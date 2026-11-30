@@ -1,0 +1,43 @@
+/* Light mode for the Decoding Bitcoin weekly plan. Same toggle and saved choice (localStorage mb-theme) as the dashboard.
+   html.me-light is set before paint; header and footer stay dark. */
+.me-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 22px; }
+.me-hero-top .eyebrow { margin: 0 !important; min-width: 0; overflow-wrap: anywhere; }
+.me-theme { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--muted); font: 600 13px "Inter", system-ui, sans-serif; cursor: pointer; flex: 0 0 auto; width: auto !important; }
+.me-theme:hover { color: var(--text); border-color: var(--dim); }
+.me-theme:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.me-theme svg { width: 15px; height: 15px; }
+.me-theme .me-theme-moon, html.me-light .me-theme .me-theme-sun { display: none; }
+html.me-light .me-theme .me-theme-moon { display: inline; }
+
+html.me-light body.mb-plan { background: #F5F4F0; }
+html.me-light body.mb-plan .site-header { background: #0A0A0A !important; backdrop-filter: none !important; }
+html.me-light .mb-plan main { color-scheme: light; --bg: #FFFFFF; --band: #EFEDE7; --card: #FFFFFF; --text: #141414; --muted: #454545; --dim: #6A6A6A; --line: rgba(0,0,0,.13); --orange: #B45A00; --orange2: #8A4500; background: #F5F4F0; color: var(--text); }
+html.me-light .mb-plan main :is(h1, h2, h3, h4, strong) { color: var(--text); }
+html.me-light .mb-plan .mb-bg::after { display: none; }
+html.me-light .mb-plan .mb-bg :is(h2, h3, .lead, .eyebrow, .mb-norms, .mb-rail, .mb-fine) { text-shadow: none; }
+html.me-light .mb-plan .me-theme { border-color: rgba(0,0,0,.2); }
+html.me-light .mb-plan main .button { background: #F7931A; color: #0A0A0A; box-shadow: none; }
+html.me-light .mb-plan main .button:hover { background: #FFA733; }
+html.me-light .mb-plan main .ghost { border-color: rgba(0,0,0,.22); color: var(--text); background: transparent; }
+html.me-light .mb-plan main .ghost:hover { border-color: var(--orange); color: var(--orange); }
+html.me-light .mb-plan main .eyebrow, html.me-light .mb-plan main .eyebrow a { color: var(--orange) !important; }
+html.me-light .mb-plan main .lead, html.me-light .mb-plan main .lead span { color: var(--muted) !important; }
+html.me-light .mb-plan main .lead a { color: var(--orange); }
+html.me-light .mb-plan main .ghost { border-color: rgba(0,0,0,.22) !important; color: var(--text) !important; }
+html.me-light .mb-plan main .ghost:hover { border-color: var(--orange) !important; color: var(--orange) !important; }
+html.me-light .mb-plan main :is(.mb-me, .feature-panel) { background: #FFFFFF !important; border-color: var(--line) !important; box-shadow: 0 1px 2px rgba(0,0,0,.04) !important; backdrop-filter: none !important; }
+html.me-light .mb-plan .mb-week { background: #FFFFFF; border-color: var(--line); box-shadow: none; }
+html.me-light .mb-plan .mb-week.is-current { border-color: rgba(247,147,26,.9); box-shadow: 0 0 0 1px rgba(247,147,26,.25); }
+html.me-light .mb-plan .mb-week summary:hover { background: rgba(0,0,0,.02); }
+html.me-light .mb-plan :is(.mb-me-stats span, .mb-list li) { background: rgba(0,0,0,.03); border-color: var(--line); }
+html.me-light .mb-plan .mb-link code { background: rgba(0,0,0,.05); color: var(--orange2); border-color: var(--line); }
+html.me-light .mb-plan .mb-toast { background: #FFFFFF; color: #141414; border-color: rgba(180,90,0,.5); box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+html.me-light .mb-plan .mb-box { border-color: rgba(0,0,0,.4); }
+html.me-light .mb-plan :is(.mb-chapters a.is-extra, .mb-count, .mb-who, .mb-tick) { border-color: rgba(0,0,0,.2); }
+html.me-light .mb-plan .mb-tick.is-done { border-color: rgba(21,128,61,.5); background: rgba(21,128,61,.08); color: #15803D; }
+html.me-light .mb-plan .mb-tick.is-done .mb-box { background: #15803D; border-color: #15803D; color: #FFFFFF; }
+html.me-light .mb-plan .mb-who.is-done { color: #15803D; border-color: rgba(21,128,61,.45); }
+html.me-light .mb-plan .mb-rail a i { background: rgba(0,0,0,.1); }
+html.me-light .mb-plan .mb-now { background: #F7931A; color: #0A0A0A; }
+html.me-light .mb-plan .mb-opening { background: rgba(247,147,26,.1); }
+html.me-light .mb-plan :is(.mb-checklink, .mb-guidelink, .mb-guidelink b) { color: var(--text) !important; }
