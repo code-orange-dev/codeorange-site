@@ -121,6 +121,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://codeorange.dev/articles/what-is-a-seed-phrase</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
