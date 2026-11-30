@@ -255,3 +255,35 @@ input[type=url] { width: 100%; min-height: 44px; padding: 10px 12px; border-radi
 }
 @media (max-width: 900px) { .me-v2 .me-card { padding: 20px 18px; } }
 .me-v2 .me-hero .eyebrow { color: var(--dim) !important; font: 600 13px "Inter", system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* ── Light mode (student dashboard only). Toggle sets html.me-light; header and footer stay dark. ── */
+.me-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.me-hero-top .eyebrow { margin: 0 !important; }
+.me-theme { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 13px "Inter", system-ui, sans-serif; cursor: pointer; flex: 0 0 auto; width: auto !important; }
+.me-theme:hover { color: var(--text); border-color: var(--dim); }
+.me-theme:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.me-theme svg { width: 15px; height: 15px; }
+.me-theme .me-theme-sun, html.me-light .me-theme .me-theme-moon { display: inline; }
+.me-theme .me-theme-moon, html.me-light .me-theme .me-theme-sun { display: none; }
+
+html.me-light body.me-v2 { background: #F5F4F0; }
+html.me-light .me-v2 main { color-scheme: light; --bg: #FFFFFF; --band: #EFEDE7; --card: #FFFFFF; --text: #141414; --muted: #454545; --dim: #6A6A6A; --line: rgba(0,0,0,.13); --orange: #B45A00; --orange2: #8A4500; background: #F5F4F0; color: var(--text); }
+html.me-light .me-v2 main :is(h1, h2, h3, h4, strong, summary) { color: var(--text); }
+html.me-light .me-v2 .me-card, html.me-light .me-v2 .me-more, html.me-light .me-v2 .me-nextstep, html.me-light .me-v2 .me-brag { background: #FFFFFF; border-color: var(--line); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+html.me-light .me-v2 .me-nextstep { border-color: rgba(247,147,26,.85); }
+html.me-light .me-v2 main .button { background: #F7931A; color: #0A0A0A; }
+html.me-light .me-v2 main .button:hover { background: #FFA733; }
+html.me-light .me-v2 main .ghost { border-color: rgba(0,0,0,.22) !important; color: var(--text) !important; background: transparent; }
+html.me-light .me-v2 main .ghost:hover { border-color: var(--orange); color: var(--orange) !important; }
+html.me-light .me-v2 main :is(input[type=email], input[type=text], input[type=number], input[type=url], textarea, select) { background: #FFFFFF; border-color: rgba(0,0,0,.22); color: var(--text); }
+html.me-light .me-v2 main ::placeholder { color: #8A8A8A; }
+html.me-light .me-v2 :is(.me-scale span, .me-pills span, .me-strip li span, .me-q label span) { border-color: rgba(0,0,0,.18); }
+html.me-light .me-v2 .me-badges li { border-color: rgba(0,0,0,.2); }
+html.me-light .me-v2 .me-tick { background: rgba(0,0,0,.035); }
+html.me-light .me-v2 .me-box { border-color: rgba(0,0,0,.38); }
+html.me-light .me-v2 :is(.me-stats span, .me-next a, .me-cert, .me-q, .me-steps li, .me-allq li) { background: rgba(0,0,0,.03); border-color: var(--line); }
+html.me-light .me-v2 .me-link code { background: rgba(0,0,0,.05); color: var(--orange2); }
+html.me-light .me-v2 .me-bar { background: rgba(0,0,0,.1); }
+html.me-light .me-v2 .me-bar i { background: rgba(0,0,0,.45); }
+html.me-light .me-v2 .me-toast { background: #FFFFFF; color: #141414; border-color: rgba(180,90,0,.5); box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+html.me-light body.me-v2 .site-header { background: #0A0A0A !important; backdrop-filter: none !important; }
