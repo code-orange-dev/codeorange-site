@@ -439,6 +439,37 @@
     return `${full.slice(0, 12)}…${full.slice(-6)}`;
   }
 
+  // ── Keep ticks in step with the dashboard (and any other open tab) ──
+  let chan = null;
+  try { chan = new BroadcastChannel("mb-done"); } catch {}
+  const tell = (item, done) => { try { chan && chan.postMessage({ item, done }); } catch {} };
+  if (chan) chan.onmessage = (e) => {
+    const m = e.data || {};
+    const me = meStudent();
+    if (!me || typeof m.item !== "string") return;
+    const has = me.done.includes(m.item);
+    if (!!m.done === has) return;
+    me.done = m.done ? [...me.done, m.item] : me.done.filter((k) => k !== m.item);
+    render();
+  };
+  let lastSync = Date.now();
+  async function resync() {
+    if (!state.token || !state.loaded || Date.now() - lastSync < 4000) return;
+    lastSync = Date.now();
+    try {
+      const res = await fetch(API, { headers: { "X-MB-Token": state.token } });
+      const data = await res.json();
+      if (!res.ok || !data.me) return;
+      const key = (list) => JSON.stringify((list || []).map((x) => [x.id, [...(x.done || [])].sort()]));
+      if (key(data.students) === key(state.students)) return;
+      state.students = data.students;
+      state.me = data.me;
+      render();
+    } catch {}
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) resync(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) resync(); });
+
   // ── Data ──
   async function load() {
     try {
@@ -496,6 +527,7 @@
       }
       try {
         await post({ action: "done", token: state.token, item, done });
+        tell(item, done);
       } catch (err) {
         me.done = done ? me.done.filter((k) => k !== item) : [...me.done, item];
         render();

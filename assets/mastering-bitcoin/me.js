@@ -138,6 +138,37 @@
     if (!res.ok) throw new Error(data.error || "Something went wrong.");
     return data;
   }
+  // ── Keep ticks in step with the weekly plan (and any other open tab) ──
+  // Ticks live on the server; an open page only knew what it loaded. Other tabs tell us
+  // straight away, and coming back to this page re-reads the list.
+  let chan = null;
+  try { chan = new BroadcastChannel("mb-done"); } catch {}
+  const tell = (item, done) => { try { chan && chan.postMessage({ item, done }); } catch {} };
+  const typing = () => [...document.querySelectorAll("#me-app textarea, #me-app input[type=text], #me-app input[type=url], #me-app input[type=number]")].some((el) => el.value !== el.defaultValue);
+  const rerender = () => { if (state.data && !typing()) render(); };
+  if (chan) chan.onmessage = (e) => {
+    const m = e.data || {};
+    if (!state.done || typeof m.item !== "string") return;
+    m.done ? state.done.add(m.item) : state.done.delete(m.item);
+    rerender();
+  };
+  let lastSync = Date.now();
+  async function resync() {
+    if (!state.token || !state.data || Date.now() - lastSync < 4000) return;
+    lastSync = Date.now();
+    try {
+      const r = await getJson(COHORT_API, { "X-MB-Token": state.token });
+      const mine = (r.students || []).find((x) => state.me && x.id === state.me.id);
+      if (!mine) return;
+      const next = new Set(mine.done || []);
+      const same = next.size === state.done.size && [...next].every((k) => state.done.has(k));
+      state.students = r.students || state.students;
+      if (!same) { state.done = next; rerender(); }
+    } catch {}
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) resync(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) resync(); });
+
   async function load() {
     if (!state.token) return renderSignedOut();
     try {
@@ -630,9 +661,28 @@
 
   // Extras stay one tap away so the page opens on what matters this week.
   const foldOpen = new Set();
-  function fold(title, html) {
+  function fold(title, html, label) {
     if (!html || !String(html).trim()) return "";
-    return `<details class="me-more me-fold me-wide" data-fold="${title}"${foldOpen.has(title) ? " open" : ""}><summary>${title}</summary>${html}</details>`;
+    return `<details class="me-more me-fold me-wide" data-fold="${title}"${foldOpen.has(title) ? " open" : ""}><summary>${label || title}</summary>${html}</details>`;
+  }
+
+  // Earlier weeks: the same ticks as the weekly plan, so nothing has to be marked twice.
+  function earlierWeeks() {
+    if (currentWeek < 1) return "";
+    const rows = C.weeks.slice(0, currentWeek).map((w, i) => {
+      const n = i + 1;
+      const ex = w.exercises.length;
+      const exDone = w.exercises.filter((_, ei) => state.done.has(`w${n}-e${ei + 1}`)).length;
+      const after = `<a class="me-exlink" href="/decoding-bitcoin/curriculum#week-${n}">${ex ? `Exercises ${exDone}/${ex} · ` : ""}open week ${n} →</a>`;
+      return tick(`w${n}-r1`, `Week ${n} lessons: ${esc(w.title)}`, after);
+    }).join("");
+    return `<div class="me-card me-wide me-earlier"><p class="me-label">Earlier weeks · catch up any time</p><ul class="me-check">${rows}</ul><p class="me-small">Ticks here and on the <a href="/decoding-bitcoin/curriculum">weekly plan</a> are the same list. Mark something once and it counts everywhere.</p></div>`;
+  }
+  function certPct() {
+    const need = { lessons: 8, exercises: 22, ...(state.data.certificate || {}) };
+    const lessons = C.weeks.filter((_, i) => state.done.has(`w${i + 1}-r1`)).length;
+    const reqEx = [...state.done].filter((k) => { const m = /^w(\d+)-e\d+$/.exec(k); return m && C.weeks[m[1] - 1] && !C.weeks[m[1] - 1].intro; }).length;
+    return Math.round(((Math.min(lessons, need.lessons) / need.lessons + Math.min(reqEx, need.exercises) / need.exercises) / 2) * 100);
   }
 
   function render() {
@@ -647,7 +697,7 @@
     const cards = currentWeek < 0
       ? [followupCard(), welcomeCard(), nextCardTop(s), goalsCard(), skillsCard(), checkCard(), thisWeekCard(), progressCard(s), buddyCard(), askCard(), nextCard(), linkCard()]
       : [followupCard(), welcomeCard(), nextCardTop(s), thisWeekCard(), allQuestionsCard(),
-        fold("Study buddy", buddyCard()), fold("Certificate progress", certBox(s, true)), fold("Weekly quiz", quizCard()), fold("Share your week", shareCard()),
+        fold("Study buddy", buddyCard()), fold("Certificate progress", certBox(s, true) + earlierWeeks(), `Certificate progress · ${certPct()}%`), fold("Weekly quiz", quizCard()), fold("Share your week", shareCard()),
         `<details class="me-more me-wide" id="more" data-fold="more"${foldOpen.has("more") ? " open" : ""}><summary>Progress, goals, skills</summary><div class="me-more-grid">`,
         progressCard(s), askCard(), projectCard(), checkCard(), goalsCard(), skillsCard(), nextCard(), linkCard(),
         `</div></details>`];
@@ -696,6 +746,7 @@
       render();
       try {
         await post(COHORT_API, { action: "done", token: state.token, item, done });
+        tell(item, done);
         if (done) toast("Nice, ticked off.");
       } catch (err) {
         done ? state.done.delete(item) : state.done.add(item);
