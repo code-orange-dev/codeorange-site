@@ -78,11 +78,10 @@
   const plus8 = (d) => new Date(d.getTime() + 8 * 36e5);
   const dayLabel = (d) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   function sessionLine(d) {
-    const p = plus8(d);
-    let s = `${dayLabel(p)} · ${utcLabel(d)} · ${pad(p.getUTCHours())}:${pad(p.getUTCMinutes())} UTC+8`;
-    const offset = -new Date().getTimezoneOffset();
-    if (offset !== 0 && offset !== 480) s += ` · ${d.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })} your time`;
-    return s;
+    // One time only: the student's own. Their device knows the zone.
+    const day = d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+    const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    return `${day} · ${time}`;
   }
 
   const state = { token: store.get(), me: null, data: null, students: [], rosterVisible: false, done: new Set(), busy: false };
@@ -370,7 +369,7 @@
       <h2>${esc(w.title)}</h2>
       <p class="me-when">${now > sessionDates[wi].getTime() + 90 * 6e4 ? "Session held" : "Next session"}: <strong>${esc(sessionLine(sessionDates[wi]))}</strong> on <a href="${C.discord}" target="_blank" rel="noopener">Discord</a></p>
       ${roles.length ? `<p class="me-role">On Monday you're the <strong>${roles.map((r) => esc(r.name)).join("</strong> and <strong>")}</strong>. ${esc(roles[0].job)}</p>` : ""}
-      ${myQs.length ? `<div class="me-myq" id="my-question"><p class="me-label">Your question${myQs.length > 1 ? "s" : ""} for Monday</p>${myQs.map((q) => `<p class="me-myq-text">Q${q.n}${q.week !== wk ? ` (week ${q.week})` : ""}: ${esc(q.text)}</p>${q.with ? `<p class="me-small">Shared by ${esc(q.with)}: prepare it together.</p>` : ""}`).join("")}<p class="me-small">Be ready to explain it in a few minutes on Monday. Post your answer in the cohort channel on Discord before the session.</p><ul class="me-check">${myQs.map((q) => tick(q.key, `Q${q.n}: I've prepared my answer and posted it on Discord`)).join("")}</ul></div>` : ""}
+      ${myQs.length ? `<div class="me-myq" id="my-question"><p class="me-label">Your question${myQs.length > 1 ? "s" : ""} for Monday</p>${myQs.map((q) => `<p class="me-myq-text">Q${q.n}${q.week !== wk ? ` (week ${q.week})` : ""}: ${esc(q.text)}</p>${q.with ? `<p class="me-small">Shared with ${esc(q.with)}. Prepare it together.</p>` : ""}`).join("")}<p class="me-small">Explain it in about 3 minutes on Monday. Post your answer on Discord first.</p><ul class="me-check">${myQs.map((q) => tick(q.key, `Q${q.n}: I've prepared my answer and posted it on Discord`)).join("")}</ul></div>` : ""}
       ${w.intro ? `<p class="me-role"><strong>Intro week: no homework.</strong> ${esc(w.introNote || "")}</p>` : `<p class="me-role"><strong>Exercises are required for the certificate.</strong> Missed Monday? Post your work on Discord and it counts.</p>`}
       ${lastHeld() >= 0 ? recordingBox(lastHeld()) : ""}
       <p class="me-open">Opening question: <em>${esc(w.opening)}</em></p>
@@ -629,6 +628,13 @@
     return `<div class="me-card me-wide me-link"><p>Your personal link signs you in on any device. Keep it private.</p><code>${esc(link)}</code><div class="me-row"><button type="button" class="ghost small" data-copy="${esc(link)}">Copy link</button><button type="button" class="me-signout" data-signout>Not you? Sign out</button></div></div>`;
   }
 
+  // Extras stay one tap away so the page opens on what matters this week.
+  const foldOpen = new Set();
+  function fold(title, html) {
+    if (!html || !String(html).trim()) return "";
+    return `<details class="me-more me-fold me-wide" data-fold="${title}"${foldOpen.has(title) ? " open" : ""}><summary>${title}</summary>${html}</details>`;
+  }
+
   function render() {
     const s = stats();
     const first = state.me.name.split(" ")[0];
@@ -640,8 +646,9 @@
         : `Week ${currentWeek + 1} of ${C.weeks.length}. ${s.streak >= 2 ? `${s.streak}-week streak, keep it going!` : "One step at a time."}`;
     const cards = currentWeek < 0
       ? [followupCard(), welcomeCard(), nextCardTop(s), goalsCard(), skillsCard(), checkCard(), thisWeekCard(), progressCard(s), buddyCard(), askCard(), nextCard(), linkCard()]
-      : [followupCard(), welcomeCard(), nextCardTop(s), thisWeekCard(), allQuestionsCard(), buddyCard(), shareCard(), certBox(s, true), quizCard(),
-        `<details class="me-more me-wide" id="more"><summary>More: progress, goals, skills</summary><div class="me-more-grid">`,
+      : [followupCard(), welcomeCard(), nextCardTop(s), thisWeekCard(), allQuestionsCard(),
+        fold("Study buddy", buddyCard()), fold("Certificate progress", certBox(s, true)), fold("Weekly quiz", quizCard()), fold("Share your week", shareCard()),
+        `<details class="me-more me-wide" id="more" data-fold="more"${foldOpen.has("more") ? " open" : ""}><summary>Progress, goals, skills</summary><div class="me-more-grid">`,
         progressCard(s), askCard(), projectCard(), checkCard(), goalsCard(), skillsCard(), nextCard(), linkCard(),
         `</div></details>`];
     $("#me-app").innerHTML = cards.join("");
@@ -664,6 +671,7 @@
       if (box && !box.open) { box.open = true; e.preventDefault(); t.scrollIntoView({ block: "start", behavior: "smooth" }); }
     });
     state.moreBound = true;
+    document.querySelectorAll("details[data-fold]").forEach((d) => d.addEventListener("toggle", () => { d.open ? foldOpen.add(d.dataset.fold) : foldOpen.delete(d.dataset.fold); }));
     bind();
     const bimg = document.querySelector(".me-brag-img");
     if (bimg) bragImage().then(({ blob }) => { bimg.src = URL.createObjectURL(blob); bimg.hidden = false; }).catch(() => {});
