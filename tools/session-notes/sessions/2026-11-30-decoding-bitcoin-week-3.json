@@ -11,7 +11,6 @@
   "share_text": "Decoding Bitcoin week 3: a payment from wallet to mempool to block, why there is no single mempool, why merchants wait for confirmations, and a raw transaction taken apart byte by byte. Notes and 4 mini-games from @CodeOrangeDevs",
   "minutes": 8,
   "duration": "about 90 min",
-  "video_pending": true,
   "journey": {
     "label": "Decoding Bitcoin",
     "unit": "Week",
@@ -205,5 +204,6 @@
       "a": 1,
       "w": "The transaction is still valid, so it returns to the waiting room and confirms again. The danger is only if someone signed a conflicting double spend that wins instead."
     }
-  ]
+  ],
+  "video": "uO9IdDEhZf8"
 }

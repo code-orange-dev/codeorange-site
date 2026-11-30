@@ -19,6 +19,7 @@ window.MB_COHORT = {
     // 1: { video: "https://youtu.be/...", recap: "/session-notes/2026-11-16-decoding-bitcoin-week-1" },
     1: { video: "https://youtu.be/VIfltkAznTA", recap: "/session-notes/2026-11-16-decoding-bitcoin-week-1" },
     2: { video: "https://youtu.be/W9FdrPt1aAY", recap: "/session-notes/2026-11-23-decoding-bitcoin-week-2" },
+    3: { video: "https://youtu.be/uO9IdDEhZf8", recap: "/session-notes/2026-11-30-decoding-bitcoin-week-3" },
   },
   // Discussion question owners. Picked by hand after each session from who was on the call
   // (Discord names; add "|Sign-up name" if it differs). Two names = a pair sharing a question.
