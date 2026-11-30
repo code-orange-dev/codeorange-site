@@ -1,0 +1,209 @@
+{
+  "game": true,
+  "slug": "2026-11-30-decoding-bitcoin-week-3",
+  "date": "2026-11-30",
+  "series": "Decoding Bitcoin",
+  "title": "Week 3: how a transaction lives",
+  "image_title": "Week 3: how a|transaction lives",
+  "host": "keypleb and Alex",
+  "tag": "Bitcoin basics",
+  "summary": "The second discussion round of our Decoding Bitcoin cohort. The group walked a payment from wallet to mempool to block, asked what happens to a failed transaction, watched a live minimum-fee payment wait in the mempool, played with the Reorg Calculator, and took a raw transaction apart in the Transaction Decoder.",
+  "share_text": "Decoding Bitcoin week 3: a payment from wallet to mempool to block, why there is no single mempool, why merchants wait for confirmations, and a raw transaction taken apart byte by byte. Notes and 4 mini-games from @CodeOrangeDevs",
+  "minutes": 8,
+  "duration": "about 90 min",
+  "video_pending": true,
+  "journey": {
+    "label": "Decoding Bitcoin",
+    "unit": "Week",
+    "current": 3,
+    "steps": [
+      "Orientation and foundations",
+      "How a transaction lives",
+      "Inside a transaction, byte by byte",
+      "Building a transaction and paying the fee",
+      "Signing and the transaction exercises",
+      "Script basics",
+      "P2SH and multisig",
+      "Project: build your own Bitcoin stack",
+      "Taproot: keys and Schnorr",
+      "Taproot scripts and graduation"
+    ],
+    "link": "/decoding-bitcoin/curriculum",
+    "link_text": "Weekly plan",
+    "next": "Week 3 questions discussed Monday 7 December"
+  },
+  "todo": {
+    "title": "Before next Monday",
+    "items": [
+      "Check your dashboard for your week 3 discussion question and prepare to explain it in your own words. <a href=\"/decoding-bitcoin/me\">Open my dashboard</a>",
+      "Read the week 3 lessons on Decoding Bitcoin: <a href=\"https://bitcoindevs.xyz/decoding/compact-size\" target=\"_blank\" rel=\"noopener\">Compact Size</a>, <a href=\"https://bitcoindevs.xyz/decoding/transaction-structure\" target=\"_blank\" rel=\"noopener\">Transaction Structure</a> (second read: every field), <a href=\"https://bitcoindevs.xyz/decoding/version\" target=\"_blank\" rel=\"noopener\">Version</a> and <a href=\"https://bitcoindevs.xyz/decoding/marker-flag\" target=\"_blank\" rel=\"noopener\">Marker and Flag</a>.",
+      "Paste a raw transaction into the <a href=\"https://bitcoindevs.xyz/decoding/transaction-decoder\" target=\"_blank\" rel=\"noopener\">Transaction Decoder</a> and label every field. Get the hex from mempool.space: open any transaction and add <code>/hex</code> via the API link.",
+      "Take a txid, reverse its byte order, and check on <a href=\"https://mempool.space\" target=\"_blank\" rel=\"noopener\">mempool.space</a> that it is the same transaction.",
+      "Find one legacy and one segwit transaction. Compare their size and weight and explain the difference.",
+      "Do the <a href=\"/decoding-bitcoin/check\">weekly check</a>: five questions, two minutes."
+    ]
+  },
+  "tldr": [
+    "A payment's life: your wallet builds and signs it, nodes check it and pass it on, it waits in the mempool, a miner puts it in a block. One block is one confirmation; big payments wait for more.",
+    "There is no single mempool. Every node keeps its own waiting room, and invalid transactions (bad signature, coins already spent) never get in.",
+    "There is no fee field. The fee is whatever is left: inputs minus outputs. Forget the change output and the miner keeps it.",
+    "Hands-on: a minimum-fee payment sent live, the Reorg Calculator, and a raw transaction taken apart in the Transaction Decoder. Next week goes down to the bytes."
+  ],
+  "chapters": [],
+  "next": {
+    "title": "Week 4: Building a transaction and paying the fee",
+    "when": "Monday 7 December, 7pm UTC+8 on Discord, discussing the week 3 questions. Before that: the Privacy Track on silent payments, Tuesday 1 December."
+  },
+  "resources": [
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 2 lesson: Transaction Lifecycle",
+      "url": "https://bitcoindevs.xyz/decoding/transaction-lifecycle",
+      "by": "The Bitcoin Dev Project",
+      "note": "from wallet to mempool to block: the background for questions 1 to 3"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Transaction Structure",
+      "url": "https://bitcoindevs.xyz/decoding/transaction-structure",
+      "by": "The Bitcoin Dev Project",
+      "note": "every field in order, with the format of each. Alex walked through it for question 5"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Tool: Transaction Decoder",
+      "url": "https://bitcoindevs.xyz/decoding/transaction-decoder",
+      "by": "The Bitcoin Dev Project",
+      "note": "paste raw transaction hex and see every field. Alex demoed it on the call"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Tool: Reorg Calculator",
+      "url": "https://bitcoindevs.xyz/decoding/reorg-calculator",
+      "by": "The Bitcoin Dev Project",
+      "note": "how likely an attacker with X% of the hashrate rewrites a payment after N confirmations"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 3 lesson: Compact Size",
+      "url": "https://bitcoindevs.xyz/decoding/compact-size",
+      "by": "The Bitcoin Dev Project",
+      "note": "homework for next Monday: how Bitcoin writes counts and lengths"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin network",
+      "title": "Bitcoin whitepaper, section 11: Calculations",
+      "url": "https://bitcoin.org/bitcoin.pdf",
+      "by": "Satoshi Nakamoto, 2008",
+      "note": "the maths behind the Reorg Calculator: the odds an attacker catches up from z blocks behind"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "mempool.space",
+      "url": "https://mempool.space",
+      "note": "watch the mempool, fee rates and blocks live. keypleb's minimum-fee payment waited at the back of the queue here"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "mempool.space API: raw transaction hex",
+      "url": "https://mempool.space/docs/api/rest#get-transaction-hex",
+      "note": "GET /api/tx/<txid>/hex gives you the raw transaction to paste into the decoder"
+    },
+    {
+      "group": "Tools",
+      "topic": "Bitcoin network",
+      "title": "Fork Observer",
+      "url": "https://fork.observer",
+      "by": "0xB10C",
+      "note": "watch stale blocks and short chain splits as they happen. Shown on the call for question 3"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "Blockstream Explorer",
+      "url": "https://blockstream.info",
+      "note": "a second block explorer, handy when mempool.space won't load"
+    },
+    {
+      "group": "What comes next",
+      "topic": "Learning paths",
+      "title": "BOSS Challenge: apply",
+      "url": "https://tally.so/r/X5589O?referrer=codeorange",
+      "by": "Chaincode Labs",
+      "note": "runs 11 January to 19 February 2027, apply by 31 December. Code Orange is a partner and will help you through it"
+    },
+    {
+      "group": "What comes next",
+      "topic": "Learning paths",
+      "title": "Saving Satoshi",
+      "url": "https://savingsatoshi.com",
+      "by": "Chaincode Labs",
+      "note": "story-driven coding challenges, the first step into the BOSS Challenge"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Weekly plan",
+      "url": "/decoding-bitcoin/curriculum",
+      "note": "all 10 weeks: lessons, discussion questions and exercises. Now with a light mode"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Privacy Track",
+      "url": "/privacy-track",
+      "note": "silent payments continue on Tuesday 1 December, hosted by Razor"
+    }
+  ],
+  "ideas": "Also on the call: a light mode for the weekly plan was requested during the session and shipped before it ended. One person found that certificate progress only showed after ticking lessons in two places (the dashboard and the weekly plan); progress is saved per browser, and keypleb is tidying this up. Open question for next time: what really happens to a low-fee transaction when the mempool gets busy?",
+  "quiz": [
+    {
+      "q": "Where is the fee in a Bitcoin transaction?",
+      "o": [
+        "In a fee field next to the outputs",
+        "Nowhere: it's the inputs minus the outputs",
+        "It is paid separately to the miner afterwards"
+      ],
+      "a": 1,
+      "w": "There is no fee field. Whatever the outputs don't claim goes to the miner, which is why a forgotten change output turns into a huge fee."
+    },
+    {
+      "q": "A transaction with a bad signature is broadcast. What happens?",
+      "o": [
+        "It waits in the mempool until a miner rejects it",
+        "Nodes reject it straight away and don't pass it on",
+        "It gets mined but the coins are frozen"
+      ],
+      "a": 1,
+      "w": "Every node checks every transaction before it enters its mempool. Invalid ones never get in."
+    },
+    {
+      "q": "Why is there no single mempool that everyone shares?",
+      "o": [
+        "Every node keeps its own, and transactions reach nodes at different times",
+        "The mempool is kept by the biggest mining pool",
+        "There is one, but only miners can see it"
+      ],
+      "a": 0,
+      "w": "No central server. Each node keeps its own waiting room with its own size limit and minimum fee, so mempools are similar but never identical."
+    },
+    {
+      "q": "Your payment is in a block that gets replaced in a reorg. What usually happens?",
+      "o": [
+        "The money is gone",
+        "It goes back to the mempool and is mined in a later block",
+        "The receiver has to send it back"
+      ],
+      "a": 1,
+      "w": "The transaction is still valid, so it returns to the waiting room and confirms again. The danger is only if someone signed a conflicting double spend that wins instead."
+    }
+  ]
+}

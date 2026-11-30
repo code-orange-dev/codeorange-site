@@ -1,0 +1,375 @@
+      <style>
+      .db-card{margin:8px 0 36px;border:1px solid rgba(247,147,26,.35);border-radius:18px;background:radial-gradient(120% 90% at 0 0,rgba(247,147,26,.13),transparent 60%) #141414;padding:22px;position:relative}
+      .db-eye{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px;font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+      .db-eye span:last-child{color:var(--dim);letter-spacing:.06em}
+      .db-card h3{margin:0 0 8px;font-size:22px;line-height:1.25;color:var(--text)}
+      .db-card>p{margin:0 0 14px;font-size:15.5px;line-height:1.55}
+      .db-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;padding:10px 18px;border-radius:99px;background:var(--orange);color:#0A0A0A;font:800 14px/1.2 "Inter",system-ui,sans-serif;text-align:center}
+      .db-btn:hover{filter:brightness(1.1)}
+      .db-btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.2)}
+      .db-btn.sm{padding:7px 12px;font-size:12.5px}
+      .db-btn[disabled]{opacity:.35;cursor:default;filter:none}
+      .db-btn:focus-visible,.db-seg button:focus-visible,.db-era:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+      .db-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      .db-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--line);margin:0 0 14px}
+      .db-seg button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 14px;border-radius:10px;color:var(--muted);font:700 13px/1.2 "Inter",system-ui,sans-serif}
+      .db-seg button.on{background:var(--orange);color:#0A0A0A}
+      .db-seg button.right{background:#2f6b3a;color:#fff}
+      .db-out{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);color:var(--muted);font-size:15px;line-height:1.5;min-height:22px}
+      .db-out b{color:var(--orange)}
+      .db-done{display:none;margin-left:8px;color:var(--orange)}
+      .db-card.won .db-done{display:inline}
+      .db-badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+      .prose a.db-badge,.db-badge{display:block;padding:12px 4px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);text-align:center;text-decoration:none;color:var(--dim);font:700 11px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.03em;transition:all .3s}
+      .db-badge i{display:block;font-style:normal;font-size:26px;line-height:1;margin-bottom:8px;filter:grayscale(1);opacity:.45;transition:all .3s}
+      .prose a.db-badge.got,.db-badge.got{border:1px solid var(--orange);background:rgba(247,147,26,.14);color:var(--text);box-shadow:0 0 24px rgba(247,147,26,.18)}
+      .db-badge.got i{filter:none;opacity:1;transform:scale(1.12)}
+      .db-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+      .db-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#FFB347);transition:width .6s ease}
+      .db-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);z-index:60;padding:12px 20px;border-radius:99px;background:var(--orange);color:#0A0A0A;font:800 14px/1.2 "Inter",system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .35s ease;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+      .db-toast.go{opacity:1;transform:translate(-50%,0)}
+      /* roadmap */
+      .db-road{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:6px 0 10px}
+      .db-wk{position:relative;padding:10px 4px 8px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.1);text-align:center;color:var(--dim);font:700 12px/1.2 "Plus Jakarta Sans",monospace}
+      .db-wk.now{border-color:var(--orange);background:rgba(247,147,26,.16);color:var(--text);box-shadow:0 0 22px rgba(247,147,26,.25)}
+      .db-wk.grad{background:linear-gradient(160deg,rgba(247,147,26,.35),rgba(20,20,20,.9))}
+      .db-phase{display:grid;grid-template-columns:5fr 2fr 1fr 2fr;gap:6px}
+      .db-phase span{padding:8px 6px;border-radius:8px;text-align:center;font:600 12.5px/1.3 "Inter",system-ui,sans-serif;color:var(--text);background:rgba(247,147,26,.1);border-top:2px solid var(--orange)}
+      .db-phase span:nth-child(2){background:rgba(255,179,71,.1);border-color:#FFB347}
+      .db-phase span:nth-child(3){background:rgba(255,255,255,.06);border-color:#bbb}
+      .db-phase span:nth-child(4){background:rgba(247,147,26,.18)}
+      .db-loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+      .db-loop div{padding:16px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+      .db-loop b{display:block;margin:0 0 4px;color:var(--orange);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase}
+      .db-loop strong{display:block;color:var(--text);margin:0 0 4px}
+      .db-loop span{color:var(--muted);font-size:14.5px;line-height:1.45}
+      /* avalanche */
+      .db-in{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin:0 0 12px}
+      .db-in label{font:700 12px "Plus Jakarta Sans",monospace;color:var(--dim);letter-spacing:.08em}
+      .db-in input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#0d0d0d;color:var(--text);font:600 15px "JetBrains Mono",ui-monospace,monospace}
+      .db-in input:focus{outline:none;border-color:var(--orange)}
+      .db-hex{font:500 12px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--dim);word-break:break-all;margin:2px 0}
+      .db-hex em{font-style:normal;color:var(--orange)}
+      .db-grid{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:12px 0 6px}
+      .db-grid i{display:block;aspect-ratio:1;border-radius:2px;background:rgba(255,255,255,.08);transition:background .25s}
+      .db-grid i.f{background:var(--orange)}
+      .db-meter{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+      .db-meter strong{font:800 34px/1 "Inter",system-ui,sans-serif;color:var(--orange)}
+      .db-meter span{color:var(--muted);font-size:14.5px}
+      /* history */
+      .db-eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+      .db-era{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:14px 12px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.12);color:var(--text);font:700 15px/1.3 "Inter",system-ui,sans-serif;text-align:center;transition:all .25s}
+      .db-era:hover{border-color:rgba(247,147,26,.6)}
+      .db-era small{display:block;margin-top:6px;color:var(--dim);font:600 11px/1.4 "Plus Jakarta Sans",monospace}
+      .db-era.placed{border-color:var(--orange);background:rgba(247,147,26,.12);cursor:default}
+      .db-era.placed small{color:var(--orange)}
+      .db-era.bad{animation:dbshake .35s}
+      @keyframes dbshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+      .db-line{list-style:none;margin:14px 0 0;padding:0 0 0 18px;border-left:2px solid rgba(247,147,26,.4)}
+      .db-line li{position:relative;margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.5}
+      .db-line li:before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+      .db-line li b{color:var(--text)}
+      /* path */
+      .db-range{width:100%;accent-color:#F7931A;margin:6px 0 4px}
+      .db-hours{display:flex;justify-content:space-between;color:var(--dim);font:600 12px "Plus Jakarta Sans",monospace}
+      .db-lane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+      .db-lane div{padding:14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);opacity:.45;transition:all .3s}
+      .db-lane div.on{opacity:1;border-color:var(--orange);background:rgba(247,147,26,.12);box-shadow:0 0 22px rgba(247,147,26,.15)}
+      .db-lane b{display:block;color:var(--text);font-size:15px;margin:0 0 4px}
+      .db-lane span{color:var(--muted);font-size:13.5px;line-height:1.4}
+      .db-bars{display:grid;gap:10px;margin:4px 0 0}
+      .db-bars div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+      .db-bars i{display:block;height:22px;border-radius:6px;background:var(--orange);position:relative}
+      .db-bars i em{position:absolute;left:8px;top:2px;font:700 12px/18px "Plus Jakarta Sans",monospace;color:#0A0A0A;font-style:normal;white-space:nowrap}
+      .db-bars i.lo em{left:calc(100% + 8px);color:var(--text)}
+      /* spinner */
+      .db-wheel{position:relative;min-height:96px;padding:18px;border-radius:14px;background:#0d0d0d;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:14px}
+      .db-wheel b{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--orange);color:#0A0A0A;font:800 18px "Inter",sans-serif}
+      .db-wheel span{color:var(--text);font-size:16px;line-height:1.45}
+      .db-wheel.spin b{animation:dbspin .5s linear infinite}
+      @keyframes dbspin{to{transform:rotate(360deg)}}
+      .db-ta{width:100%;box-sizing:border-box;min-height:96px;margin:12px 0 0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0d0d0d;color:var(--text);font:500 15px/1.5 "Inter",system-ui,sans-serif;resize:vertical}
+      .db-ta:focus{outline:none;border-color:var(--orange)}
+      .db-small{color:var(--dim);font-size:13px;margin:6px 0 0}
+      @media (max-width:700px){.db-badges{grid-template-columns:repeat(3,minmax(0,1fr))}.db-eras{grid-template-columns:repeat(2,minmax(0,1fr))}.db-lane,.db-loop{grid-template-columns:1fr}.db-road{grid-template-columns:repeat(5,minmax(0,1fr))}.db-phase{grid-template-columns:1fr 1fr}.db-bars div{grid-template-columns:1fr}.db-grid{grid-template-columns:repeat(16,minmax(0,1fr))}}
+      </style>
+      <style>
+      .db-q{display:grid;gap:10px;margin:12px 0 0}
+      .db-ticket{padding:16px;border-radius:14px;background:#0d0d0d;border:1px solid rgba(255,255,255,.14);font:600 14px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--text);min-height:74px}
+      .db-ticket small{display:block;margin:0 0 6px;color:var(--dim);font:700 11px "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase}
+      .db-ticket.in{animation:dbpop .4s}
+      .db-score{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+      .db-score i{display:block;width:22px;height:8px;border-radius:99px;background:rgba(255,255,255,.1)}
+      .db-score i.ok{background:#3c9a52}.db-score i.no{background:#c0392b}
+      .db-txbox{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:6px 0 10px}
+      .db-txbox>div{padding:14px;border-radius:12px;background:#0d0d0d;border:1px solid rgba(255,255,255,.12);font:600 14px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+      .db-txbox>div b{color:var(--text)}
+      .db-txbox>i{align-self:center;font-style:normal;color:var(--orange);font-size:22px}
+      .db-fee{padding:14px;border-radius:12px;background:rgba(247,147,26,.1);border:1px dashed rgba(247,147,26,.5);font:600 14px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--text)}
+      .db-fee b{color:var(--orange);font-size:18px}
+      .db-check{display:flex;align-items:center;gap:8px;margin:6px 0 4px;color:var(--text);font-size:15px;cursor:pointer}
+      .db-check input{accent-color:#F7931A;width:18px;height:18px}
+      .db-chain{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0 4px}
+      .db-chain i{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:rgba(247,147,26,.15);border:1px solid rgba(247,147,26,.5);color:var(--orange);font:700 11px "Plus Jakarta Sans",monospace;font-style:normal}
+      .db-chain i.me{background:var(--orange);color:#0A0A0A}
+      .db-bytes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      .db-byte{all:unset;box-sizing:border-box;cursor:pointer;min-width:42px;padding:9px 6px;border-radius:8px;background:#0d0d0d;border:1px solid rgba(255,255,255,.16);color:var(--text);font:700 15px "JetBrains Mono",ui-monospace,monospace;text-align:center;transition:all .2s}
+      .db-byte:hover{border-color:var(--orange)}
+      .db-byte.used{opacity:.25;cursor:default}
+      .db-byte.bad{animation:dbshake .35s;border-color:#c0392b}
+      .db-built{min-height:46px;padding:10px 12px;border-radius:10px;background:rgba(247,147,26,.08);border:1px dashed rgba(247,147,26,.45);font:700 15px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--orange);word-break:break-all}
+      .db-hexline{font:500 12.5px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);word-break:break-all;margin:6px 0}
+      .db-hexline b{color:var(--text)}
+      @media (max-width:700px){.db-txbox{grid-template-columns:1fr}.db-txbox>i{text-align:center;transform:rotate(90deg)}}
+      </style>
+
+      <div class="db-card" id="db-board">
+        <p class="db-eye"><span>Mission board</span><span><span id="db-xp">0</span> XP</span></p>
+        <h3>Week 3: six badges to collect</h3>
+        <p>Four mini-games built from the answers on the call, your homework checklist and a final quiz. Each one lights up a badge. Progress stays on this device and adds XP to your <a href="/session-notes#passport">builder passport</a>.</p>
+        <div class="db-badges">
+          <a class="db-badge" href="#g-fee" data-b="fee"><i>&#128184;</i>Change keeper</a>
+          <a class="db-badge" href="#g-bounce" data-b="bounce"><i>&#128682;</i>Gatekeeper</a>
+          <a class="db-badge" href="#g-reorg" data-b="reorg"><i>&#9939;</i>Six blocks</a>
+          <a class="db-badge" href="#g-flip" data-b="flip"><i>&#128257;</i>Byte flipper</a>
+          <a class="db-badge" href="#todo" data-b="todo"><i>&#9989;</i>On track</a>
+          <a class="db-badge" href="#db-quiz" data-b="quiz"><i>&#128273;</i>Decoder</a>
+        </div>
+        <div class="db-bar"><i id="db-prog"></i></div>
+      </div>
+      <div class="db-toast" id="db-toast" role="status" aria-live="polite"></div>
+
+      <h2>Highlights</h2>
+      <p><strong>Round two of the discussion.</strong> Last week everyone got one of six questions about how a transaction lives. This Monday they answered them around the table, like a Socratic seminar in a coffee shop: one person answers, the others argue, correct and add. Then Alex shared his screen and we did the exercises together.</p>
+      <div class="viz" role="figure" aria-label="The six questions discussed">
+        <p class="eyebrow">Six questions on the table</p>
+        <div class="q-grid">
+          <div class="q"><b>Q1</b><span>The lifecycle of a payment: who builds, relays and checks it, and when is it confirmed?</span></div>
+          <div class="q"><b>Q2</b><span>What is the mempool, and why is there no single one that everyone shares?</span></div>
+          <div class="q"><b>Q3</b><span>What is a chain reorganisation, and why wait for more than one confirmation?</span></div>
+          <div class="q"><b>Q4</b><span>Why does change come back as a new output instead of the old one being partly spent?</span></div>
+          <div class="q"><b>Q5</b><span>The main parts of a transaction, in order, one line each.</span></div>
+          <div class="q"><b>Q6</b><span>What does an input point to, and why does that prove where the money came from?</span></div>
+        </div>
+      </div>
+
+      <p class="part"><b>1</b>The life of a payment</p>
+      <p><strong>Three people split question 1 between them.</strong> First, the wallet. You need coins before you can spend them, and each coin you hold is a UTXO, like a banknote in a physical wallet. To pay 0.5 BTC from a 1 BTC UTXO you spend the whole note: 0.5 goes to the receiver, a small fee goes to the miner, and the rest comes back to you as change. The wallet signs it and broadcasts it.</p>
+      <p><strong>Then the network takes over.</strong> Peer-to-peer nodes check the transaction (valid signatures, coins not already spent), keep it in their mempool and pass it on. A miner picks it up, and when their block is accepted, that is your first confirmation. Every block on top adds one more. Six is the old rule of thumb for &ldquo;really final&rdquo;.</p>
+      <div class="viz" role="figure" aria-label="The life of a payment">
+        <p class="eyebrow">From your phone to the blockchain</p>
+        <div class="flow">
+          <div class="flow-step">Wallet<small>Builds + signs</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Nodes<small>Check + relay</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Mempool<small>Waits</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Miner<small>1 confirmation</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">More blocks<small>2, 3 &hellip; 6</small></div>
+        </div>
+        <p class="viz-fix"><b>The fee is not a field.</b> It is whatever the outputs don&rsquo;t claim: sum of inputs minus sum of outputs. The miner keeps the difference.</p>
+      </div>
+      <p><strong>Then a great follow-up: so how do you pay the miner?</strong> There is no fee field anywhere in a transaction. If you build one by hand, spend a 1 BTC UTXO, pay 0.5 and forget the change output, the other 0.5 is the fee, and the miner keeps it. This has happened for real. Today&rsquo;s wallets add the change output for you and warn you about silly fees, and Bitcoin Core refuses to broadcast an absurdly high fee by default. Somebody fixed this for all of us, without knowing who we are.</p>
+
+      <div class="db-card" id="g-fee">
+        <p class="db-eye"><span>Mini-game 1 &middot; Change keeper</span><span class="db-done">&#10003; badge earned</span></p>
+        <h3>Where did the fee go?</h3>
+        <p>You spend one 1 BTC UTXO to pay Alex 0.5 BTC. Set your change and watch the fee. First, try forgetting the change. Then set a sensible fee of 1 to 50 sat/vB.</p>
+        <label class="db-check"><input type="checkbox" id="db-haschg" checked> Add a change output back to me</label>
+        <label class="db-small" for="db-chg">Change back to me: <b id="db-chgv"></b></label>
+        <input type="range" class="db-range" id="db-chg" min="0" max="10000" step="1" value="9000">
+        <div class="db-txbox">
+          <div><b>IN</b><br>1.00000000 BTC</div><i>&rarr;</i>
+          <div id="db-outs"></div>
+        </div>
+        <div class="db-fee" id="db-feebox"></div>
+        <p class="db-out" id="db-feeout"></p>
+      </div>
+
+      <p class="part"><b>2</b>No single mempool</p>
+      <p><strong>Question 2: the mempool is a waiting room.</strong> One answer called it a bus station: transactions wait there until a miner&rsquo;s block picks them up. But there is no central server, so every node keeps its own. Transactions reach different nodes at different times, and each node has its own size limit and minimum fee, so mempools look alike but are never identical. Miners usually pick the transactions that pay the most per byte.</p>
+      <p><strong>Then the best question of the night: what about a failed transaction?</strong> Can you see why it failed on mempool.space? The group worked it out together, and it is worth being precise:</p>
+      <ul>
+        <li><strong>Invalid transactions never get in.</strong> A bad signature, coins that don&rsquo;t exist or are already spent in a block, outputs worth more than the inputs: every node rejects these on arrival and doesn&rsquo;t pass them on. So no explorer ever shows them.</li>
+        <li><strong>Conflicts are settled by the next block.</strong> Two valid transactions spending the same coin can each sit in different nodes&rsquo; mempools (a node keeps only one, unless the second pays a higher fee to replace the first). Once a miner&rsquo;s block confirms one, the other becomes invalid everywhere and disappears.</li>
+        <li><strong>A low fee doesn&rsquo;t make a transaction invalid.</strong> It just waits. If mempools fill up, nodes may drop it, and then the coins simply stay in your wallet. You can also speed it up by paying more (replace-by-fee).</li>
+      </ul>
+      <div class="quote"><p>&ldquo;The mempool is temporary. It&rsquo;s not a confirmation.&rdquo;</p><span>From the discussion on double spends</span></div>
+      <p><strong>keypleb tested it live.</strong> They sent a payment from their phone with the lowest fee the wallet allowed and opened it on mempool.space: unconfirmed, right at the back of the queue, paying about two cents while others paid 12 to 20. The mempool was nearly empty that evening, so even the cheapest fee was expected to get in. On a busy day it could wait a long time.</p>
+
+      <div class="db-card" id="g-bounce">
+        <p class="db-eye"><span>Mini-game 2 &middot; Gatekeeper</span><span class="db-done">&#10003; badge earned</span></p>
+        <h3>You are a node. Who gets into your mempool?</h3>
+        <p>Seven transactions arrive. Let each one in, or reject it. Get all seven right for the badge.</p>
+        <div class="db-ticket" id="db-ticket"></div>
+        <div class="db-row" style="margin-top:12px"><button type="button" class="db-btn" id="db-in">Let it in</button><button type="button" class="db-btn ghost" id="db-out">Reject</button><button type="button" class="db-btn ghost sm" id="db-again" hidden>Play again</button></div>
+        <div class="db-score" id="db-score"></div>
+        <p class="db-out" id="db-bounceout">Your mempool is empty. Here comes the first one.</p>
+      </div>
+
+      <p class="part"><b>3</b>Reorgs, and why merchants wait</p>
+      <p><strong>Question 3: a chain reorganisation.</strong> Two miners can find a block at almost the same moment. For a few minutes the network has two tips, and different nodes follow different ones. As soon as the next block lands on one side, everyone switches to the chain with the most proof of work and the other block goes stale. That switch is a reorg. keypleb showed one on <a href="https://fork.observer" target="_blank" rel="noopener">Fork Observer</a>, where you can watch these short splits happen.</p>
+      <p><strong>Then the car question.</strong> You sell your car for 1 BTC in a parking lot and the payment lands in block 1000, which then loses a reorg. Is the money gone? One participant explained it well: no. Your transaction goes back to the mempool and is mined again in the new chain&rsquo;s block 1000 or 1001. The real risk is a buyer who also signed a second, conflicting payment to themselves, and gets that one mined in the winning chain. That is the double spend confirmations protect you from.</p>
+      <div class="viz" role="figure" aria-label="A short chain split">
+        <p class="eyebrow">Two blocks at once, one winner</p>
+        <div class="anatomy">
+          <code>999 &rarr; 1000a</code><span>Your car payment is in here. Some nodes follow this tip. <em>Goes stale.</em></span>
+          <code>999 &rarr; 1000b &rarr; 1001</code><span>The next block lands on this side, so everyone switches. <em>Most work wins.</em></span>
+          <code>back to mempool</code><span>Your payment is still valid, so it gets mined again in 1001 or 1002.</span>
+        </div>
+      </div>
+      <p><strong>One participant had done the homework</strong> and walked us through the Reorg Calculator. Drag the attacker to 50% of the hashrate and they always win in the end, however long you wait. At 40% even 12 confirmations leave a real chance. At a more realistic share, a handful of blocks makes a reversal vanishingly unlikely. That is why spread-out mining matters, and why big payments wait longer than a coffee.</p>
+
+      <div class="db-card" id="g-reorg">
+        <p class="db-eye"><span>Mini-game 3 &middot; Six blocks</span><span class="db-done">&#10003; badge earned</span></p>
+        <h3>How safe is your payment?</h3>
+        <p>This week&rsquo;s exercise, playable: set the attacker to 10% of the hashrate and check 1, 3 and 6 confirmations. The odds use the formula from section 11 of the whitepaper.</p>
+        <label class="db-small" for="db-q">Attacker&rsquo;s share of all mining power: <b id="db-qv"></b>%</label>
+        <input type="range" class="db-range" id="db-q" min="1" max="50" value="10">
+        <label class="db-small" for="db-z">Confirmations you wait for: <b id="db-zv"></b></label>
+        <input type="range" class="db-range" id="db-z" min="0" max="12" value="1">
+        <div class="db-chain" id="db-chain" aria-hidden="true"></div>
+        <p class="db-big" id="db-odds"></p>
+        <p class="db-out" id="db-reorgout"></p>
+      </div>
+
+      <p class="part"><b>4</b>Why change gets a new output</p>
+      <p><strong>Question 4.</strong> There are no accounts in Bitcoin, so nothing can be partly spent. You spend whole UTXOs and new ones are created, and your change is one of them. Most wallets send it to a fresh address, and someone added the reason: privacy. If change always went back to the same address, anyone could follow your money from payment to payment. Sending change to the same address is allowed, though. It still makes a brand new UTXO; it just leaks more about you.</p>
+
+      <p class="part"><b>5</b>Inside a transaction</p>
+      <p><strong>Alex took question 5 and shared his screen.</strong> A transaction is a straight line of fields, one after another. The hard part isn&rsquo;t the order, it&rsquo;s that each field has its own size and format. That is exactly what next week&rsquo;s lessons are about.</p>
+      <div class="viz" role="figure" aria-label="The parts of a transaction">
+        <p class="eyebrow">A transaction, in order</p>
+        <div class="anatomy">
+          <code>version</code><span>Which rules this transaction follows. <em>4 bytes</em></span>
+          <code>marker + flag</code><span>&ldquo;This is a segwit transaction.&rdquo; <em>Segwit only, 2 bytes</em></span>
+          <code>input count</code><span>How many inputs follow. <em>Compact size</em></span>
+          <code>inputs</code><span>Each one: previous txid, output index, scriptSig, sequence. <em>Which coins you spend</em></span>
+          <code>output count</code><span>How many outputs follow. <em>Compact size</em></span>
+          <code>outputs</code><span>Each one: amount in sats and the locking script. <em>Who can spend next</em></span>
+          <code>witness</code><span>Signatures and keys for segwit inputs. <em>Segwit only</em></span>
+          <code>locktime</code><span>Not valid before this block height or time. <em>4 bytes, usually 0</em></span>
+        </div>
+      </div>
+      <p><strong>Question 6: what does an input point to?</strong> An earlier transaction&rsquo;s output, named by its txid and output number. Your spending is someone else&rsquo;s earlier income. Every node follows that pointer, checks the output exists, hasn&rsquo;t been spent yet, and that your signature unlocks it. Chain those checks back and every coin traces to the block reward that created it.</p>
+
+      <p class="part"><b>6</b>The exercises, live</p>
+      <p><strong>Exercise 1: decode a raw transaction.</strong> Alex pasted raw hex into the <a href="https://bitcoindevs.xyz/decoding/transaction-decoder" target="_blank" rel="noopener">Transaction Decoder</a>: one input, two outputs, version 2, locktime 0. One output is the payment, the other is most likely change. Tip from the call: on mempool.space the API gives you any transaction&rsquo;s raw hex at <code>/api/tx/&lt;txid&gt;/hex</code>.</p>
+      <div class="viz-fix" style="margin:0 0 28px"><b>Safety tip from the call:</b> a signed transaction can be broadcast by anyone who has it. Before pasting one you haven&rsquo;t sent yet into a website, make sure you trust it, or the site could broadcast it for you. Air-gapped hardware wallets avoid this by passing transactions on a microSD card or QR code.</div>
+      <p><strong>Exercise 2: flip the txid.</strong> The txid you see on an explorer is the raw bytes in reverse order. Inside a transaction, the bytes are stored little-endian; explorers show them flipped. Two hex characters make one byte, so you flip pairs, not single characters.</p>
+
+      <div class="db-card" id="g-flip">
+        <p class="db-eye"><span>Mini-game 4 &middot; Byte flipper</span><span class="db-done">&#10003; badge earned</span></p>
+        <h3>Rebuild the txid the way explorers show it</h3>
+        <p>These are the first 8 bytes of a txid as they appear inside a raw transaction. Tap them in reverse order, last byte first.</p>
+        <div class="db-bytes" id="db-bytes"></div>
+        <div class="db-built" id="db-built"></div>
+        <div class="db-row" style="margin-top:10px"><button type="button" class="db-btn ghost sm" id="db-flipreset">Start over</button></div>
+        <p class="db-out" id="db-flipout">Byte by byte: tap the last pair first.</p>
+      </div>
+
+      <p><strong>Exercise 3: legacy vs segwit.</strong> No time left on the call, so here is the short version. Segwit moved signatures into the witness, and witness bytes count four times less toward a block&rsquo;s weight limit. So the same simple payment costs fewer virtual bytes, which means a lower fee.</p>
+      <div class="viz" role="figure" aria-label="Legacy vs segwit size">
+        <p class="eyebrow">Same payment, 1 input and 2 outputs</p>
+        <div class="db-bars">
+          <div><span>Legacy (P2PKH)</span><i style="width:100%"><em>~226 vbytes</em></i></div>
+          <div><span>Native segwit (P2WPKH)</span><i style="width:62%"><em>~141 vbytes</em></i></div>
+        </div>
+        <p class="db-small">Approximate typical sizes. Weight = non-witness bytes &times; 4 + witness bytes; vbytes = weight &divide; 4.</p>
+      </div>
+
+      <p class="part"><b>7</b>The deep end: the BOSS Challenge</p>
+      <p><strong>For anyone who wants more,</strong> keypleb invited everyone to the BOSS Challenge by Chaincode Labs. It runs from 11 January to 19 February 2027 and applications close on 31 December. The first gate is Saving Satoshi, a set of story-driven coding challenges. It is not easy, but Code Orange is a partner and the community will help you through it. <a href="https://tally.so/r/X5589O?referrer=codeorange" target="_blank" rel="noopener">Apply for the BOSS Challenge</a>.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>Everyone checks everything.</strong> Every node validates every transaction before it enters its own mempool. Invalid ones never get in.</li>
+        <li><strong>The fee is what&rsquo;s left over.</strong> Inputs minus outputs. Your wallet adds change so the miner doesn&rsquo;t keep it.</li>
+        <li><strong>Confirmations are a sliding scale.</strong> One block is good, more is safer, and how many you need depends on how much is at stake.</li>
+      </ul>
+
+      <h2 id="db-quiz">Final level: the quiz</h2>
+      <p>Four questions from the call. Get all four right and the <b>Decoder</b> badge lights up on the mission board.</p>
+
+      <script>
+      (function(){
+      var $=function(i){return document.getElementById(i)},SLUG='2026-11-30-decoding-bitcoin-week-3',KEY='co-badges-'+SLUG,S={b:{}};
+      try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv&&sv.b)S=sv;}catch(e){}
+      function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+      var NAMES={fee:'Change keeper',bounce:'Gatekeeper',reorg:'Six blocks',flip:'Byte flipper',todo:'On track',quiz:'Decoder'},GAMES={fee:'g-fee',bounce:'g-bounce',reorg:'g-reorg',flip:'g-flip'};
+      function board(){var n=0;document.querySelectorAll('.db-badge').forEach(function(a){var g=!!S.b[a.dataset.b];a.classList.toggle('got',g);if(g)n++;});
+        $('db-xp').textContent=n*100;$('db-prog').style.width=(n/6*100)+'%';
+        for(var k in GAMES)if(S.b[k])$(GAMES[k]).classList.add('won');}
+      var tt;function award(k){if(S.b[k])return;S.b[k]=1;save();board();var t=$('db-toast');t.textContent='🏅 Badge unlocked: '+NAMES[k]+'  +100 XP';t.classList.add('go');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('go')},2800);}
+      board();
+      document.querySelectorAll('.db-badge').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+
+      /* 1. fee = inputs - outputs. Slider 0..10000 maps to change 0.49 .. 0.50 BTC in 100 sat steps */
+      var VB=141,sawForget=false,sawGood=false;
+      function b8(s){return (s/1e8).toFixed(8)+' BTC';}
+      function fee(){var has=$('db-haschg').checked,chg=has?49000000+(+$('db-chg').value)*100:0;
+        $('db-chg').disabled=!has;$('db-chgv').textContent=has?b8(chg):'none';
+        var f=100000000-50000000-chg,r=f/VB;
+        $('db-outs').innerHTML='<b>OUT</b><br>0.50000000 BTC to Alex'+(has?'<br>'+b8(chg)+' change to me':'<br><span style="color:var(--dim)">(no change output)</span>');
+        $('db-feebox').innerHTML='Fee = 1.00000000 &minus; 0.50000000'+(has?' &minus; '+(chg/1e8).toFixed(8):'')+' = <b>'+b8(f)+'</b><br>'+Math.round(f).toLocaleString('en-US')+' sats &divide; '+VB+' vbytes = <b>'+(r>=10?Math.round(r).toLocaleString('en-US'):r.toFixed(1))+' sat/vB</b>';
+        var o=$('db-feeout');
+        if(!has){sawForget=true;o.innerHTML='<b>Ouch.</b> No change output, so the whole leftover 0.5 BTC is the fee and the miner keeps it. No undo. Now tick the change box back on.';}
+        else if(f===0)o.innerHTML='<b>Zero fee.</b> Nodes won&rsquo;t even relay a transaction below their minimum fee rate. Leave the miner something.';
+        else if(r>1000)o.innerHTML='Fee rate '+Math.round(r).toLocaleString('en-US')+' sat/vB. Most wallets would warn you here. Slide the change up.';
+        else if(r>50)o.innerHTML='Valid, but '+Math.round(r)+' sat/vB is a lot when blocks aren&rsquo;t full. Keep going.';
+        else{sawGood=true;o.innerHTML='<b>Sensible fee: '+r.toFixed(1)+' sat/vB.</b> The miner gets '+Math.round(f).toLocaleString('en-US')+' sats, Alex gets 0.5 BTC, and the rest is back in your wallet as a new UTXO.'+(sawForget?'':' Now try unticking the change box to see the classic mistake.');}
+        if(sawForget&&sawGood)award('fee');}
+      $('db-haschg').addEventListener('change',fee);$('db-chg').addEventListener('input',fee);fee();
+
+      /* 2. mempool gatekeeper */
+      var TX=[
+        ['Alice pays Bob 0.01 BTC from an unspent coin. Signature checks out. Fee: 4 sat/vB.',1,'Valid: real coin, good signature, fair fee. In it goes, and you pass it on to your peers.'],
+        ['Carol pays Dave 0.2 BTC, but the signature doesn&rsquo;t match the key that locks the coin.',0,'Bad signature. Anyone could have written this. Rejected on arrival and never relayed.'],
+        ['Eve spends a coin that was already spent in a block last week.',0,'That coin no longer exists. Nodes check every input against the UTXO set.'],
+        ['Frank&rsquo;s outputs add up to 1.2 BTC, but his inputs only hold 1.0 BTC.',0,'You can&rsquo;t create money. Outputs can never be worth more than inputs.'],
+        ['Grace pays a shop with a coin already used by another transaction in your mempool, same fee.',0,'A conflict. Your node keeps the first one it saw, unless the newcomer pays more to replace it.'],
+        ['Grace again: same coin, but now paying a clearly higher fee to replace her first one.',1,'Replace-by-fee. A higher-fee version may replace the old one. The next block settles which one is final.'],
+        ['Heidi pays 0.001 BTC with a fee rate below your node&rsquo;s minimum.',0,'Valid, but too cheap for your policy. Your node won&rsquo;t keep or relay it. Her coins stay hers; she can try again with a higher fee.']];
+      var ti2=0,res=[];
+      function ticket(){var t=$('db-ticket');if(ti2>=TX.length){var ok=res.filter(function(x){return x}).length;t.innerHTML='<small>Round over</small>'+ok+' of 7 right.';$('db-in').hidden=$('db-out').hidden=true;$('db-again').hidden=false;
+          $('db-bounceout').innerHTML=ok===7?'<b>Perfect gatekeeping.</b> This is what every node on the network does, for every transaction, all day.':'Nearly. Play again for a clean 7 of 7.';if(ok===7)award('bounce');return;}
+        t.classList.remove('in');void t.offsetWidth;t.classList.add('in');t.innerHTML='<small>Incoming '+(ti2+1)+' of 7</small>'+TX[ti2][0];}
+      function score(){$('db-score').innerHTML=TX.map(function(_,i){return '<i class="'+(i<res.length?(res[i]?'ok':'no'):'')+'"></i>';}).join('');}
+      function pick(v){var x=TX[ti2],ok=v===x[1];res.push(ok);$('db-bounceout').innerHTML=(ok?'<b>Right.</b> ':'<b>Not quite.</b> ')+x[2];ti2++;score();ticket();}
+      $('db-in').addEventListener('click',function(){pick(1);});$('db-out').addEventListener('click',function(){pick(0);});
+      $('db-again').addEventListener('click',function(){ti2=0;res=[];$('db-in').hidden=$('db-out').hidden=false;$('db-again').hidden=true;$('db-bounceout').textContent='Fresh mempool. Here we go again.';score();ticket();});
+      score();ticket();
+
+      /* 3. reorg odds, whitepaper section 11 */
+      function attack(q,z){var p=1-q;if(q>=p)return 1;var l=z*(q/p),s=1;for(var k=0;k<=z;k++){var po=Math.exp(-l);for(var i=1;i<=k;i++)po*=l/i;s-=po*(1-Math.pow(q/p,z-k));}return Math.max(0,Math.min(1,s));}
+      var seen={};
+      function reorg(){var q=+$('db-q').value,z=+$('db-z').value,P=attack(q/100,z);$('db-qv').textContent=q;$('db-zv').textContent=z;
+        var c='<i class="me">tx</i>';for(var i=1;i<z;i++)c+='<i>+'+i+'</i>';$('db-chain').innerHTML=z?c:'';
+        var pct=P*100;$('db-odds').textContent=z===0?'100% risk':(pct>=1?pct.toFixed(1):pct>=0.001?pct.toFixed(3):pct.toExponential(1))+'% chance they reverse it';
+        var o=$('db-reorgout');
+        if(z===0)o.innerHTML='Zero confirmations: the payment is only in the mempool. A double spend can still beat it.';
+        else if(q>=50)o.innerHTML='<b>At 50% or more, the attacker always catches up eventually.</b> No number of confirmations saves you. This is why spread-out mining matters.';
+        else if(P<0.001)o.innerHTML='<b>Practically final.</b> '+z+' blocks deep against '+q+'% of the hashrate.';
+        else o.innerHTML='Still a real chance. Wait for more blocks, or hope the attacker is smaller.';
+        if(q===10&&(z===1||z===3||z===6))seen[z]=1;if(seen[1]&&seen[3]&&seen[6]){award('reorg');if(q===10&&z===6)o.innerHTML+=' <b>Exercise done:</b> at 10% the risk drops from about 20% after 1 block to about 0.02% after 6.';}}
+      $('db-q').addEventListener('input',reorg);$('db-z').addEventListener('input',reorg);reorg();
+
+      /* 4. byte flipper: Pizza Day txid */
+      var TXID='a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d',BY=TXID.match(/../g),RAW=BY.slice().reverse(),FIRST=RAW.slice(0,8),want=7,built=[];
+      function flip(){$('db-bytes').innerHTML=FIRST.map(function(b,i){return '<button type="button" class="db-byte'+(i>want?' used':'')+'" data-i="'+i+'"'+(i>want?' disabled':'')+'>'+b+'</button>';}).join('');
+        $('db-built').textContent=built.join('')||' ';
+        $('db-bytes').querySelectorAll('.db-byte').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;if(i>want)return;
+          if(i===want){built.push(FIRST[i]);want--;flip();
+            if(want<0){$('db-flipout').innerHTML='<b>That&rsquo;s it.</b> These 8 bytes, flipped, are the last 8 bytes of the txid you see on explorers: <code>&hellip;'+built.join('')+'</code>. Flip all 32 and you get the full Pizza Day txid: <a href="https://mempool.space/tx/'+TXID+'" target="_blank" rel="noopener">'+TXID.slice(0,10)+'&hellip;</a>. Flipping single characters instead would give <code>'+FIRST.join('').split('').reverse().join('')+'</code>, which matches nothing.';award('flip');}
+            else $('db-flipout').textContent='Good. Next byte from the end.';}
+          else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('db-flipout').textContent='Not that one. Start from the last byte that is still lit.';}});});}
+      $('db-flipreset').addEventListener('click',function(){want=7;built=[];$('db-flipout').textContent='Byte by byte: tap the last pair first.';flip();});
+      flip();
+
+      /* 5. homework checklist */
+      document.addEventListener('co-todo',function(e){if(e.detail&&e.detail.total&&e.detail.done===e.detail.total)award('todo');});
+      try{var td=JSON.parse(localStorage.getItem('co-todo-'+SLUG))||{},tn=0;for(var q in td)if(td[q])tn++;if(tn>=6)award('todo');}catch(e){}
+
+      /* 6. quiz */
+      function checkQuiz(){try{if((+localStorage.getItem('co-quiz-'+SLUG)||0)>=4)award('quiz');}catch(e){}}
+      checkQuiz();setInterval(checkQuiz,1500);
+      })();
+      </script>
