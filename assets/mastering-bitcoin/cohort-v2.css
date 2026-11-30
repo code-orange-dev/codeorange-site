@@ -1,0 +1,27 @@
+/* Decoding Bitcoin cohort page: same calm look as the student dashboard.
+   One font, grey labels, flat cards, orange kept for the main action. */
+.co-v2 main :not(code):not(pre):not(.tw1-hash):not(.mb-course-card):not(.mb-course-card *) { font-family: "Inter", system-ui, sans-serif; }
+
+/* labels: grey, readable, no shouting */
+.co-v2 main .eyebrow { color: var(--dim, #8a8a8a) !important; font-size: 13px !important; font-weight: 600; letter-spacing: 0 !important; text-transform: none !important; }
+.co-v2 main .pill { font-size: 14px; }
+.co-v2 main .mb-module .pill.orange { color: var(--muted, #b8b8b8); border-color: rgba(255,255,255,.16); background: none; }
+
+/* buttons: one style, sentence case */
+.co-v2 main .button, .co-v2 main .ghost { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.co-v2 main .button span, .co-v2 main .ghost span { font-size: inherit; letter-spacing: 0; text-transform: none; }
+
+/* less orange: flat grey cards, orange only on actions and links */
+.co-v2 .cu-card, .co-v2 .tw1-box, .co-v2 .mb-where { background: #111 !important; border-color: rgba(255,255,255,.12) !important; box-shadow: none !important; }
+.co-v2 .tw1-goal, .co-v2 .mb-nostr-on { border-color: rgba(255,255,255,.18) !important; }
+.co-v2 .mb-countdown div:first-child strong, .co-v2 .mb-time-main b, .co-v2 .mb-where .mb-when b, .co-v2 .mb-joined strong { color: var(--text, #f5f5f5); }
+.co-v2 .mb-book-tag { background: #1a1a1a; color: var(--text, #f5f5f5); border: 1px solid rgba(255,255,255,.16); font-weight: 600; }
+
+/* fewer, bigger text sizes: nothing below 13px, body copy 16px */
+.co-v2 main small, .co-v2 .mb-form label, .co-v2 .mb-form label span, .co-v2 .mb-fine, .co-v2 .mb-lost summary,
+.co-v2 .mb-nostr-on, .co-v2 .mb-nostr-on span, .co-v2 .tw1-meta span, .co-v2 .tw1-meta strong, .co-v2 .tw1-diffs button,
+.co-v2 .mb-where .mb-when, .co-v2 .mb-where .mb-when b, .co-v2 .mb-module b, .co-v2 .mb-tool b, .co-v2 .cu-card li small { font-size: 14px; }
+.co-v2 .tw1-steps li, .co-v2 .mb-or span { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.co-v2 .mb-countdown span { font-size: 12px; letter-spacing: .06em; }
+.co-v2 .mb-time-main { font-size: 16px; }
+.co-v2 .cu-card li b { color: var(--dim, #8a8a8a); font-size: 13px; letter-spacing: 0; text-transform: none; }

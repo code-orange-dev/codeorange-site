@@ -10,6 +10,11 @@
   },
   "redirects": [
     {
+      "source": "/decoding-bitcoin/me-next",
+      "destination": "/decoding-bitcoin/me",
+      "permanent": false
+    },
+    {
       "source": "/drafts/fellowship-month-1-floresta",
       "destination": "/articles/fellowship-month-1-floresta",
       "permanent": true
