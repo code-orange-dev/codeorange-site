@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Builders - Code Orange Dev School</title>
-<meta name="description" content="Code Orange community members and the pull requests they have merged into Bitcoin open-source projects. Every PR links to GitHub.">
+<meta name="description" content="Code Orange community members, the pull requests they have merged into Bitcoin open-source projects and the pull requests they have reviewed. Every PR links to GitHub.">
 <link rel="canonical" href="https://codeorange.dev/builders">
 <meta name="theme-color" content="#F7931A">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Code Orange Dev School">
 <meta property="og:url" content="https://codeorange.dev/builders">
 <meta property="og:title" content="Builders - Code Orange Dev School">
-<meta property="og:description" content="Pull requests merged into Bitcoin open source by Code Orange community members.">
+<meta property="og:description" content="Pull requests merged and reviewed in Bitcoin open source by Code Orange community members.">
 <meta property="og:image" content="https://codeorange.dev/assets/og/builders.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-co.svg">
@@ -38,7 +38,7 @@
   .profile { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
   .profile img { width: 96px; height: 96px; border-radius: 50%; border: 2px solid #F7931A; background: #141414; }
   h1 { font-weight: 500; font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 28px 0; }
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 28px 0; }
   .stat { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px; }
   .stat b { display: block; font-size: 34px; font-weight: 500; color: #F7931A; line-height: 1; }
   .stat span { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #858585; margin-top: 6px; }
@@ -57,6 +57,8 @@
   .person b { display: block; color: #F5F5F5; }
   .person small { color: #858585; font-size: 12px; }
   .note { font-size: 13px; color: #858585; }
+  .card-intro { font-size: 14px; color: #B8B8B8; line-height: 1.6; margin: -6px 0 18px; }
+  .state { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #858585; }
   @media (max-width: 760px) {
     .wrap { padding: 0 16px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -89,12 +91,18 @@
   <a href="https://github.com/code-orange-dev/PR-tracking-dashboard" target="_blank" rel="noopener" style="text-decoration: none;">Data source ↗</a>
 </footer>
 
-<script src="/assets/pr-data.js?v=20261118a"></script>
+<script src="/assets/pr-data.js?v=20261130a"></script>
 <script>
 (function () {
   var view = document.getElementById('view');
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var handle = decodeURIComponent((location.pathname.match(/^\/builders\/([^\/?#]+)/) || [])[1] || '');
+  // Builders who changed their GitHub handle: old link -> new profile (also redirected in vercel.json)
+  var MOVED = { 'va-an': 'vadim-anfv' };
+  if (MOVED[handle.toLowerCase()]) {
+    handle = MOVED[handle.toLowerCase()];
+    try { history.replaceState(null, '', '/builders/' + handle); } catch (e) {}
+  }
 
   function setMeta(title, desc, url) {
     document.title = title;
@@ -107,16 +115,20 @@
   }
 
   function list(d) {
-    var people = d.contributors.filter(function (c) { return c.merged > 0; });
+    var people = d.contributors.filter(function (c) { return c.merged > 0 || c.reviews > 0; });
     view.innerHTML =
       '<p class="eyebrow">Builders</p>' +
-      '<h1>' + people.length + ' builders. <span style="color:#F7931A;">' + d.stats.merged + ' merged PRs.</span></h1>' +
-      '<p style="color:#B8B8B8; font-size:17px; line-height:1.6; max-width:640px; margin:18px 0 30px;">Code Orange community members with pull requests merged into Bitcoin open-source projects. Pick anyone to see their work. Counted ' + esc(d.updated) + '.</p>' +
+      '<h1>' + people.length + ' builders. <span style="color:#F7931A;">' + d.stats.merged + ' merged PRs. ' + d.stats.reviews + ' code reviews.</span></h1>' +
+      '<p style="color:#B8B8B8; font-size:17px; line-height:1.6; max-width:640px; margin:18px 0 30px;">Code Orange community members with pull requests merged into Bitcoin open-source projects, and the pull requests they have reviewed for other developers. Pick anyone to see their work. PRs counted ' + esc(d.updated) + ', reviews ' + esc(d.reviewsUpdated) + '.</p>' +
       '<div class="grid">' + people.map(function (c) {
+        var parts = [];
+        if (c.merged) parts.push(c.merged + ' merged');
+        if (c.reviews) parts.push(c.reviews + ' reviewed');
+        var proj = c.projects.length ? c.projects : c.reviewProjects;
         return '<a class="person" href="/builders/' + encodeURIComponent(c.github) + '"><img src="https://github.com/' + encodeURIComponent(c.github) + '.png?size=96" alt="" width="48" height="48" loading="lazy">' +
-          '<span><b>' + esc(c.name) + '</b><small>' + c.merged + ' merged · ' + esc(c.projects.slice(0, 2).join(', ')) + (c.projects.length > 2 ? '…' : '') + '</small></span></a>';
+          '<span><b>' + esc(c.name) + '</b><small>' + parts.join(' · ') + ' · ' + esc(proj.slice(0, 2).join(', ')) + (proj.length > 2 ? '…' : '') + '</small></span></a>';
       }).join('') + '</div>';
-    setMeta('Builders - Code Orange Dev School', people.length + ' Code Orange builders with ' + d.stats.merged + ' pull requests merged into Bitcoin open source.', 'https://codeorange.dev/builders');
+    setMeta('Builders - Code Orange Dev School', people.length + ' Code Orange builders with ' + d.stats.merged + ' pull requests merged into Bitcoin open source and ' + d.stats.reviews + ' code reviews.', 'https://codeorange.dev/builders');
   }
 
   function profile(d, c) {
@@ -127,35 +139,55 @@
     mine.forEach(function (p) { if (months.indexOf(p.date) < 0) months.push(p.date); });
     var keyProjects = {};
     mine.forEach(function (p) { if (p.key) keyProjects[p.project] = 1; });
+    var reviews = d.reviews.filter(function (r) { return r.github === c.github; });
+    var revMonths = [];
+    reviews.forEach(function (r) { if (revMonths.indexOf(r.date) < 0) revMonths.push(r.date); });
     var url = 'https://codeorange.dev/builders/' + encodeURIComponent(c.github);
-    var summary = c.name + ' has ' + c.merged + ' pull request' + (c.merged === 1 ? '' : 's') + ' merged into Bitcoin open source: ' + c.projects.join(', ') + '.';
+    var allProjects = c.projects.slice();
+    c.reviewProjects.forEach(function (n) { if (allProjects.indexOf(n) < 0) allProjects.push(n); });
+    var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+    var summary = c.name + ' has ' + plural(c.merged, 'pull request') + ' merged into Bitcoin open source' +
+      (c.reviews ? ' and has reviewed ' + plural(c.reviews, 'pull request') + ' by other developers' : '') + ': ' + allProjects.join(', ') + '.';
+    var rv = function (r) {
+      return '<a class="pr" href="' + r.url + '" target="_blank" rel="noopener"><span class="id mono">' + esc(r.repo) + '#' + r.number + '</span>' +
+        '<span class="what">' + esc(r.project) + ' <span class="state">· ' + esc(r.status === 'open' ? 'open' : r.status) + '</span></span></a>';
+    };
     var pr = function (p) {
       return '<a class="pr" href="' + p.url + '" target="_blank" rel="noopener"><span class="id mono">' + esc(p.repo) + '#' + p.number + (p.pre ? '*' : '') + '</span>' +
         '<span class="what">' + esc(p.project) + (p.note ? ' · ' + esc(p.note) : '') + (p.fresh ? ' <span class="mono" style="color:#F7931A; font-size:11px;">NEW</span>' : '') + '</span></a>';
     };
-    view.innerHTML =
-      '<p class="eyebrow"><a href="/builders" style="text-decoration:none;">Builders</a> / ' + esc(c.name) + '</p>' +
-      '<div class="profile" style="margin-top:14px;"><img src="https://github.com/' + encodeURIComponent(c.github) + '.png?size=192" alt="" width="96" height="96">' +
-      '<div><h1>' + esc(c.name) + '</h1><p style="margin:8px 0 0; color:#B8B8B8;"><a href="https://github.com/' + encodeURIComponent(c.github) + '" target="_blank" rel="noopener" style="text-decoration:none;">@' + esc(c.github) + ' ↗</a></p></div></div>' +
-      '<div class="stats">' +
-        '<div class="stat"><b>' + c.merged + '</b><span>Merged PRs</span></div>' +
-        '<div class="stat"><b>' + c.projects.length + '</b><span>Projects</span></div>' +
-        '<div class="stat"><b>' + c.open + '</b><span>In review now</span></div>' +
-        '<div class="stat"><b>' + (fresh ? '+' + fresh : esc(c.latest.split(' ')[0] || '-')) + '</b><span>' + (fresh ? 'New this month' : 'Latest merge') + '</span></div>' +
-      '</div>' +
-      '<div class="chips">' + c.projects.map(function (n) { return '<span class="chip' + (keyProjects[n] ? ' key' : '') + '">' + esc(n) + '</span>'; }).join('') + '</div>' +
-      '<div style="display:flex; gap:10px; flex-wrap:wrap; margin:0 0 30px;">' +
-        '<button class="btn btn-solid" type="button" id="share">Copy link to share</button>' +
-        '<a class="btn" href="https://x.com/intent/post?text=' + encodeURIComponent(summary + '\n' + url) + '" target="_blank" rel="noopener">Post on X</a>' +
-      '</div>' +
-      '<div class="card"><h2 style="font-size:20px; margin:0 0 16px;">Merged pull requests</h2>' +
+    var mergedCard = mine.length ? '<div class="card" style="margin-bottom:16px;"><h2 style="font-size:20px; margin:0 0 16px;">Merged pull requests</h2>' +
         months.map(function (m) {
           return '<div class="month"><h3>' + esc(m) + '</h3>' + mine.filter(function (p) { return p.date === m; }).map(pr).join('') + '</div>';
         }).join('') +
         (c.note ? '<p class="note">* ' + esc(c.note) + '</p>' : (mine.some(function (p) { return p.pre; }) ? '<p class="note">* merged before joining Code Orange, listed as history.</p>' : '')) +
+      '</div>' : '';
+    var reviewCard = reviews.length ? '<div class="card" style="margin-bottom:16px;"><h2 style="font-size:20px; margin:0 0 16px;">Code reviews</h2>' +
+        '<p class="card-intro">Pull requests by other developers that ' + esc(c.name) + ' reviewed on GitHub (approved, asked for changes or left review comments). Reviewing is how Bitcoin code gets safe to merge. Grouped by the month the PR was opened.</p>' +
+        revMonths.map(function (m) {
+          return '<div class="month"><h3>' + esc(m) + '</h3>' + reviews.filter(function (r) { return r.date === m; }).map(rv).join('') + '</div>';
+        }).join('') +
+      '</div>' : '';
+    view.innerHTML =
+      '<p class="eyebrow"><a href="/builders" style="text-decoration:none;">Builders</a> / ' + esc(c.name) + '</p>' +
+      '<div class="profile" style="margin-top:14px;"><img src="https://github.com/' + encodeURIComponent(c.github) + '.png?size=192" alt="" width="96" height="96">' +
+      '<div><h1>' + esc(c.name) + '</h1><p style="margin:8px 0 0; color:#B8B8B8;"><a href="https://github.com/' + encodeURIComponent(c.github) + '" target="_blank" rel="noopener" style="text-decoration:none;">@' + esc(c.github) + ' ↗</a>' +
+        (/^https:\/\//.test(c.website) ? ' &nbsp;·&nbsp; <a href="' + esc(c.website) + '" target="_blank" rel="noopener" style="text-decoration:none;">' + esc(c.website.replace(/^https:\/\//, '').replace(/\/$/, '')) + ' ↗</a>' : '') + '</p></div></div>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + c.merged + '</b><span>Merged PRs</span></div>' +
+        '<div class="stat"><b>' + c.reviews + '</b><span>PRs reviewed</span></div>' +
+        '<div class="stat"><b>' + allProjects.length + '</b><span>Projects</span></div>' +
+        '<div class="stat"><b>' + c.open + '</b><span>Open PRs</span></div>' +
+        '<div class="stat"><b>' + (fresh ? '+' + fresh : esc(c.latest.split(' ')[0] || '-')) + '</b><span>' + (fresh ? 'New this month' : 'Latest merge') + '</span></div>' +
       '</div>' +
-      (open.length ? '<div class="card" style="margin-top:16px;"><h2 style="font-size:20px; margin:0 0 16px;">In review now</h2>' + open.map(pr).join('') + '</div>' : '') +
-      '<p class="note" style="margin-top:22px;">This is ' + esc(c.name) + '\'s own work. Listing it records that they are part of the Code Orange community; it doesn\'t claim Code Orange wrote or directed it. Counted ' + esc(d.updated) + '.</p>';
+      '<div class="chips">' + allProjects.map(function (n) { return '<span class="chip' + (keyProjects[n] ? ' key' : '') + '">' + esc(n) + '</span>'; }).join('') + '</div>' +
+      '<div style="display:flex; gap:10px; flex-wrap:wrap; margin:0 0 30px;">' +
+        '<button class="btn btn-solid" type="button" id="share">Copy link to share</button>' +
+        '<a class="btn" href="https://x.com/intent/post?text=' + encodeURIComponent(summary + '\n' + url) + '" target="_blank" rel="noopener">Post on X</a>' +
+      '</div>' +
+      (c.reviews > c.merged ? reviewCard + mergedCard : mergedCard + reviewCard) +
+      (open.length ? '<div class="card" style="margin-bottom:16px;"><h2 style="font-size:20px; margin:0 0 16px;">Open pull requests (waiting for review)</h2>' + open.map(pr).join('') + '</div>' : '') +
+      '<p class="note" style="margin-top:22px;">This is ' + esc(c.name) + '\'s own work. Listing it records that they are part of the Code Orange community; it doesn\'t claim Code Orange wrote or directed it. PRs counted ' + esc(d.updated) + ', reviews ' + esc(d.reviewsUpdated) + '.</p>';
     document.getElementById('share').addEventListener('click', function () {
       var b = this;
       var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link to share'; }, 1800); };
@@ -167,7 +199,7 @@
 
   coPR.load().then(function (d) {
     if (!handle) return list(d);
-    var c = d.contributors.filter(function (x) { return x.github.toLowerCase() === handle.toLowerCase() && x.merged + x.open > 0; })[0];
+    var c = d.contributors.filter(function (x) { return x.github.toLowerCase() === handle.toLowerCase() && x.merged + x.open + x.reviews > 0; })[0];
     if (!c) {
       view.innerHTML = '<h1>Builder not found</h1><p style="color:#B8B8B8;">No one with that GitHub name is on the PR dashboard yet. <a href="/builders">See all builders</a>.</p>';
       return;
