@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>How to Read a Bitcoin Block Explorer: A Beginner&#x27;s Guide</title>
+      <link>https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</guid>
+      <description>Learn how to read a Bitcoin block explorer like mempool.space: TXIDs, inputs and outputs, change, fee rates, confirmations, RBF, and how to check your own coins privately.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</title>
       <link>https://codeorange.dev/articles/what-is-a-seed-phrase</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-seed-phrase</guid>
