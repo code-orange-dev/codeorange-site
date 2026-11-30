@@ -1,6 +1,16 @@
-// "Session notes" lives in the menu without adding a top-level button:
-// on desktop it sits in a small drop-down under Programs, on phones it is its own row.
+// The Programs button opens a small drop-down on desktop: the main programs first
+// (Decoding Bitcoin on top, with the student dashboard right under it), then the rest.
+// On phones the menu gets one "Decoding Bitcoin" row; signed-in students land on their dashboard.
+const CO_PROGRAMS = [
+  ["/decoding-bitcoin", "Decoding Bitcoin", "Free 10-week cohort"],
+  ["/decoding-bitcoin/me", "My dashboard", "Students: your week and questions", "sub"],
+  ["/privacy-track", "Privacy Track"],
+  ["/programs/sovereign-bitcoiner", "Sovereign Bitcoiner"],
+  ["/programs/agentic-engineering", "Agentic Engineering"],
+  ["/programs", "All programs"],
+];
 const CO_EXTRA = [["/session-notes", "Session notes"], ["/articles", "Articles"]];
+const coSignedIn = () => { try { return !!localStorage.getItem("mb-token"); } catch { return false; } };
 (() => {
   const nav = document.querySelector('.co-links, .desktop-nav, .nav-links, [data-mq="nav-links"]');
   if (!nav) return;
@@ -12,21 +22,26 @@ const CO_EXTRA = [["/session-notes", "Session notes"], ["/articles", "Articles"]
     ".co-dd{position:fixed;z-index:1000;min-width:190px;padding:8px;border-radius:14px;background:#141414;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.55);display:none}" +
     ".co-dd.open{display:block}" +
     ".co-dd a{display:block;padding:10px 14px;border-radius:9px;color:#F5F5F5;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}" +
-    ".co-dd a:hover,.co-dd a:focus-visible{background:rgba(247,147,26,.14);color:#F7931A;outline:none}";
+    ".co-dd a:hover,.co-dd a:focus-visible{background:rgba(247,147,26,.14);color:#F7931A;outline:none}" +
+    ".co-dd a small{display:block;margin-top:4px;color:#858585;font:500 12px/1.2 Inter,system-ui,sans-serif}" +
+    ".co-dd a.sub{margin-left:14px;padding-left:12px;border-left:2px solid rgba(247,147,26,.5);border-radius:0 9px 9px 0;color:#F7931A}" +
+    ".co-dd hr{height:1px;margin:6px 8px;border:0;background:rgba(255,255,255,.1)}";
   document.head.appendChild(css);
   host.classList.add("co-dd-host");
   host.setAttribute("aria-haspopup", "true");
   const dd = document.createElement("div");
   dd.className = "co-dd";
   dd.setAttribute("role", "menu");
-  dd.innerHTML = `<a role="menuitem" href="/programs">All programs</a>` + CO_EXTRA.map(([h, t]) => `<a role="menuitem" href="${h}">${t}</a>`).join("");
+  dd.innerHTML =
+    CO_PROGRAMS.map(([h, t, note, cls]) => `<a role="menuitem" href="${h}"${cls ? ` class="${cls}"` : ""}>${t}${note ? `<small>${note}</small>` : ""}</a>`).join("") +
+    "<hr>" + CO_EXTRA.map(([h, t]) => `<a role="menuitem" href="${h}">${t}</a>`).join("");
   document.body.appendChild(dd);
   let timer;
   const show = () => {
     clearTimeout(timer);
     if (getComputedStyle(nav).display === "none") return;
     const r = host.getBoundingClientRect();
-    dd.style.left = Math.max(8, Math.min(r.left - 14, innerWidth - 210)) + "px";
+    dd.style.left = Math.max(8, Math.min(r.left - 14, innerWidth - 260)) + "px";
     dd.style.top = r.bottom + 6 + "px";
     dd.classList.add("open");
   };
@@ -93,6 +108,15 @@ const CO_EXTRA = [["/session-notes", "Session notes"], ["/articles", "Articles"]
     if (a.target) { copy.target = a.target; copy.rel = a.rel || "noopener"; }
     list.appendChild(copy);
   });
+  // Phone menu: one row for Decoding Bitcoin, right under Programs. Signed-in students go straight to their dashboard.
+  if (!links.some((a) => /^\/decoding-bitcoin(\/me)?\/?$/.test(a.getAttribute("href")))) {
+    const db = document.createElement("a");
+    db.href = coSignedIn() ? "/decoding-bitcoin/me" : "/decoding-bitcoin";
+    db.textContent = "Decoding Bitcoin";
+    db.style.color = "#F7931A";
+    const prog = [...list.children].find((a) => /^\/programs\/?$/.test(a.getAttribute("href")));
+    list.insertBefore(db, prog ? prog.nextSibling : null);
+  }
   // Phone menu only: one extra row for Session notes (not a desktop top-level button).
   if (!links.some((a) => /^\/session-notes\/?$/.test(a.getAttribute("href")))) {
     const extra = document.createElement("a");
@@ -134,6 +158,20 @@ const CO_EXTRA = [["/session-notes", "Session notes"], ["/articles", "Articles"]
   };
   sync();
   window.addEventListener("resize", sync);
+})();
+
+// Signed-in Decoding Bitcoin students: the orange banner at the top of every page
+// becomes a one-tap way back to their dashboard instead of a sign-up prompt.
+(() => {
+  if (!coSignedIn() || /^\/decoding-bitcoin\/me\/?$/.test(location.pathname)) return;
+  const ME = "/decoding-bitcoin/me";
+  document.querySelectorAll("a.announce").forEach((a) => {
+    if (!/^(\/decoding-bitcoin\/?|#signup)$/.test(a.getAttribute("href"))) return;
+    a.href = ME;
+    a.innerHTML = "Decoding Bitcoin &middot; this week's lessons and your question <span>My dashboard &rarr;</span>";
+  });
+  const last = document.querySelector(".co-announce a:last-child");
+  if (last && /^\/decoding-bitcoin\/?$/.test(last.getAttribute("href"))) { last.href = ME; last.textContent = "My dashboard \u2192"; }
 })();
 
 /* Cookie-free visitor counts (Vercel Web Analytics): no cookies, no personal data, skipped on localhost. */
