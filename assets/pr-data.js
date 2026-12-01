@@ -4,7 +4,7 @@
 // fallback; this script replaces them once the live data arrives.
 //
 // Markup hooks, filled automatically:
-//   data-pr-stat="merged|open|repos|contributors|mergedSinceJoining|checked"
+//   data-pr-stat="merged|open|repos|contributors|mergedSinceJoining|checked|reviews|reviewers|reviewsUpdated"
 //   data-pr-person="<github login>"    -> "<n> merged"
 //   data-pr-projects="<github login>"  -> "Merged PRs in: a, b, c."
 (function () {
@@ -37,28 +37,47 @@
     prs.sort(function (a, b) { return b.monthKey - a.monthKey || b.number - a.number; });
     var merged = prs.filter(function (p) { return p.status === "merged"; });
     var open = prs.filter(function (p) { return p.status === "open"; });
+    // Code reviews: other people's PRs each builder reviewed ("reviews" in prs.json)
+    var reviews = (raw.reviews || []).map(function (r) {
+      var proj = raw.projects[r.repo] || { name: r.repo };
+      return {
+        contributor: names[r.github] || r.github, github: r.github, project: proj.name, key: !!proj.key,
+        repo: r.repo, number: r.number, url: "https://github.com/" + r.repo + "/pull/" + r.number,
+        status: r.status, date: r.month, monthKey: monthKey(r.month)
+      };
+    });
+    reviews.sort(function (a, b) { return b.monthKey - a.monthKey || b.number - a.number; });
     var contributors = raw.contributors.map(function (c) {
       var mine = merged.filter(function (p) { return p.github === c.github; });
+      var rev = reviews.filter(function (r) { return r.github === c.github; });
+      var revCount = {};
+      rev.forEach(function (r) { revCount[r.project] = (revCount[r.project] || 0) + 1; });
+      var reviewProjects = Object.keys(revCount).sort(function (x, y) { return revCount[y] - revCount[x]; });
       var projects = [];
       mine.slice().sort(function (a, b) { return (b.key - a.key); }).forEach(function (p) { if (projects.indexOf(p.project) < 0) projects.push(p.project); });
       return {
         name: c.name, github: c.github, note: c.note || "", merged: mine.length,
         mergedSinceJoining: mine.filter(function (p) { return !p.pre; }).length,
         open: open.filter(function (p) { return p.github === c.github; }).length, projects: projects,
+        reviews: rev.length, reviewProjects: reviewProjects, website: c.website || "",
         first: mine.length ? mine[mine.length - 1].date : "", latest: mine.length ? mine[0].date : ""
       };
-    }).sort(function (a, b) { return b.merged - a.merged; });
+    }).sort(function (a, b) { return b.merged - a.merged || b.reviews - a.reviews; });
     var repos = {};
     merged.forEach(function (p) { repos[p.repo.toLowerCase()] = 1; });
     return {
       checked: raw.checked, updated: longDate(raw.checked), prs: prs, merged: merged, open: open,
+      reviews: reviews, reviewsUpdated: longDate(raw.reviewsChecked || raw.checked),
       contributors: contributors,
       fresh: prs.filter(function (p) { return p.fresh; }),
       stats: {
         merged: merged.length, open: open.length, repos: Object.keys(repos).length,
         contributors: contributors.filter(function (c) { return c.merged > 0; }).length,
         mergedSinceJoining: merged.filter(function (p) { return !p.pre; }).length,
-        checked: longDate(raw.checked)
+        checked: longDate(raw.checked),
+        reviews: reviews.length,
+        reviewsUpdated: longDate(raw.reviewsChecked || raw.checked),
+        reviewers: contributors.filter(function (c) { return c.reviews > 0; }).length
       }
     };
   }

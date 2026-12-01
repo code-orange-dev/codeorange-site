@@ -10,6 +10,11 @@
   },
   "redirects": [
     {
+      "source": "/builders/va-an",
+      "destination": "/builders/vadim-anfv",
+      "permanent": true
+    },
+    {
       "source": "/decoding-bitcoin/me-next",
       "destination": "/decoding-bitcoin/me",
       "permanent": false
