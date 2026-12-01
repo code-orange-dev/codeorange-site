@@ -235,7 +235,7 @@
   function todoInfo(key, k) {
     return {
       reviews: { title: `Review ${goal()}+ PRs by others`, hint: "real reviews: run the code, ask questions, leave an ACK or ask for changes" },
-      mentor: { title: "Calls with your mentor", hint: `weekly, 30–60 min${D.me.mentor ? ` with ${D.me.mentor}` : ""}${k === 3 ? ", plus your month-3 review call (45 min)" : k === 6 ? ", plus your month-6 review call (1 hour)" : ""} · ticks itself from your check-in` },
+      mentor: { title: "A call with your mentor", hint: `once a month, 30–60 min${D.me.mentor ? ` with ${D.me.mentor}` : ""}${k === 3 ? ", plus your month-3 review call (45 min)" : k === 6 ? ", plus your month-6 review call (1 hour)" : ""} · ticks itself from your check-in` },
       crc: { title: "Code Review Club", hint: `join every session${[2, 4, 6].includes(k) ? "; this month, present what you're building" : ""} · ticks itself from your check-in` },
       privacy: { title: "Privacy Track sessions", hint: "1st & 3rd Tuesday, 07:00 UTC · 15:00 UTC+8 · ticks itself from your check-in" },
       post: { title: "Share one thing publicly", hint: "a thread, a Nostr note or a session · put the link in a check-in and this ticks itself" },
@@ -640,11 +640,11 @@
     return `<section class="me-card me-wide"><p class="me-label">Your rhythm</p><h2>Every week, every month</h2>
       <ul class="fw-rhythm-list">
         <li><span>🗓️</span><div><strong>Monday</strong>Check-in here: tick what happened, add a line if you like</div></li>
-        <li><span>📞</span><div><strong>Weekly</strong>30–60 min call with your mentor${D.me.mentor ? ` (${esc(D.me.mentor)})` : ""}${calls.length ? `, plus review calls at ${listWords(calls.map(([k, t]) => `month ${k} (${t})`))}` : ""}</div></li>
         <li><span>🔍</span><div><strong>Friday</strong>Review a PR by someone else: at least ${goal()} real reviews a month</div></li>
         <li><span>🎤</span><div><strong>Code Review Club</strong>Join every session${present.length ? `. Present what you're building in ${present.length === 1 ? "month" : "months"} ${listWords(present.map(String))}` : ""}</div></li>
         <li><span>🛡️</span><div><strong>Privacy Track</strong>1st &amp; 3rd Tuesday, 07:00 UTC · 15:00 UTC+8</div></li>
         <li><span>✍️</span><div><strong>Learn in public</strong>Share one thing a month: a thread, a Nostr note or a session</div></li>
+        <li><span>📞</span><div><strong>Monthly</strong>30–60 min call with your mentor${D.me.mentor ? ` (${esc(D.me.mentor)})` : ""}${calls.length ? `, plus review calls at ${listWords(calls.map(([k, t]) => `month ${k} (${t})`))}` : ""}</div></li>
         <li><span>🧾</span><div><strong>Monthly report</strong>${isEnd() ? "Report by the 21st, paid before the month ends" : "Report by the 5th of the next month, paid by the 10th"}</div></li>
       </ul>
       <p class="me-small"><a href="/fellowships/guidelines">Guidelines</a> · <a href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">#fellowships on Discord</a> · <a href="/calendar">Calendar</a> · <a href="/privacy-track">Privacy Track</a></p>
