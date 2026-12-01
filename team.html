@@ -65,6 +65,18 @@ button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .who { font-size: 12px; font-weight: 700; color: var(--orange); background: var(--soft); border-radius: 999px; padding: 2px 10px; }
 .tag { font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
 .tag.hold { color: var(--orange2); border-color: rgba(255,179,71,.35); }
+.count { margin-left: auto; font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap; align-self: flex-start; }
+.count.on { color: var(--orange); border-color: rgba(247,147,26,.35); }
+.rhythm { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.slot { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.slot .d { font: 800 15px "Plus Jakarta Sans", sans-serif; color: var(--orange); width: 38px; flex: none; }
+.slot .w { font-weight: 600; font-size: 14px; }
+.slot .x { color: var(--dim); font-size: 13px; }
+.due { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+.due.soon { color: var(--orange2); border-color: rgba(255,179,71,.4); }
+.due.late { color: #FF7A6B; border-color: rgba(255,122,107,.45); }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+.summary b { color: var(--text); font-variant-numeric: tabular-nums; }
 .empty { color: var(--dim); font-size: 13px; padding: 4px; }
 .how { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 14px; display: grid; gap: 8px; }
 .how code { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 13px; color: var(--text); }
@@ -90,7 +102,10 @@ button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 (function () {
   var COLS = [["todo", "To do"], ["doing", "Doing"], ["done", "Done"]];
   var app = document.getElementById("app");
-  var filter = "Everyone";
+  var filter = store("co-team-filter") || "Everyone";
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function nice(d) { var a = String(d).split("-"); return Number(a[2]) + " " + MON[Number(a[1]) - 1]; }
+  function days(d) { var a = String(d).split("-"), t = new Date(); return Math.round((Date.UTC(+a[0], a[1] - 1, +a[2]) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function lock(msg) {
@@ -120,17 +135,26 @@ button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
   });
 
   function render(B) {
-    document.getElementById("updated").textContent = "Updated " + B.updated;
+    document.getElementById("updated").textContent = "Updated " + nice(B.updated);
+    var open = function (n) { return B.cards.filter(function (c) { return c.col !== "done" && (!n || c.owner === n); }).length; };
     app.textContent = "";
     var wrap = el("div"); wrap.style.display = "grid"; wrap.style.gap = "36px";
+    var sum = el("div", "summary"); [["todo", "to do"], ["doing", "in progress"], ["done", "done"]].forEach(function (x) {
+      var sp = el("span"); sp.append(el("b", "", String(B.cards.filter(function (c) { return c.col === x[0]; }).length))); sp.append(" " + x[1]); sum.append(sp); });
+    var lead = document.querySelector(".lead"); var old = document.querySelector(".summary"); if (old) old.remove(); lead.after(sum);
+    if (B.rhythm && B.rhythm.length) {
+      var rs = el("section"); rs.append(el("h2", "", "Every week")); var rg = el("div", "rhythm");
+      B.rhythm.forEach(function (r) { var sl = el("div", "slot"); sl.append(el("div", "d", r.day)); var tx = el("div"); tx.append(el("div", "w", r.what)); tx.append(el("div", "x", r.when + " \u00b7 " + r.who)); sl.append(tx); rg.append(sl); });
+      rs.append(rg); wrap.append(rs);
+    }
 
     var sec = el("section"); sec.append(el("h2", "", "Who does what"));
-    var lg = el("div", "legend"); var a = el("span"); a.append(el("i")); a.append("Agreed"); var s = el("span"); s.append(el("i", "d")); s.append("Suggested, not agreed yet"); lg.append(a, s); sec.append(lg);
+    var lg = el("div", "legend"); var a = el("span"); a.append(el("i")); a.append("Agreed"); var s = el("span"); s.append(el("i", "d")); s.append("Suggested, not agreed yet"); lg.append(a, s); if (B.people.some(function (p) { return (p.suggested || []).length; })) sec.append(lg);
     var grid = el("div", "people");
     B.people.forEach(function (p) {
       var c = el("article", "person"); var h = el("div", "head");
-      h.append(el("div", "avatar", p.name.charAt(0)));
-      var t = el("div"); t.append(el("div", "name", p.name + (p.aka ? " (" + p.aka + ")" : ""))); t.append(el("div", "role", p.role)); h.append(t); c.append(h);
+      h.append(el("div", "avatar", p.name.charAt(0).toUpperCase()));
+      var t = el("div"); t.append(el("div", "name", p.name + (p.aka ? " (" + p.aka + ")" : ""))); t.append(el("div", "role", p.role)); h.append(t); var n = open(p.name); h.append(el("span", "count" + (n ? " on" : ""), n ? n + " open" : "clear")); c.append(h);
       var ul = el("ul"); p.owns.forEach(function (x) { ul.append(el("li", "", x)); });
       (p.suggested || []).forEach(function (x) { ul.append(el("li", "sug", x)); });
       c.append(ul); grid.append(c);
@@ -138,9 +162,10 @@ button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
     sec.append(grid); wrap.append(sec);
 
     var bs = el("section"); var bar = el("div", "bar"); bar.append(el("h2", "", "Board"));
+    if (filter !== "Everyone" && !B.cards.some(function (c) { return c.owner === filter; })) filter = "Everyone";
     var chips = el("div", "chips"); var names = ["Everyone"];
     B.cards.forEach(function (c) { if (names.indexOf(c.owner) < 0) names.push(c.owner); });
-    names.forEach(function (n) { var bt = el("button", "", n); bt.type = "button"; bt.setAttribute("aria-pressed", String(filter === n)); bt.onclick = function () { filter = n; render(B); }; chips.append(bt); });
+    names.forEach(function (n) { var bt = el("button", "", n); bt.type = "button"; bt.setAttribute("aria-pressed", String(filter === n)); bt.onclick = function () { filter = n; store("co-team-filter", n); render(B); }; chips.append(bt); });
     bar.append(chips); bs.append(bar);
     var board = el("div", "board");
     COLS.forEach(function (col) {
@@ -150,6 +175,8 @@ button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
       cards.forEach(function (c) {
         var k = el("div", "card"); k.append(el("div", "t", c.title)); if (c.note) k.append(el("div", "n", c.note));
         var mt = el("div", "meta"); mt.append(el("span", "who", c.owner)); if (c.tag) mt.append(el("span", "tag" + (c.tag === "On hold" ? " hold" : ""), c.tag));
+        if (c.col !== "done" && c.due) { var dd = days(c.due); mt.append(el("span", "due" + (dd < 0 ? " late" : dd <= 2 ? " soon" : ""), dd < 0 ? "Late, was " + nice(c.due) : dd === 0 ? "Due today" : dd === 1 ? "Due tomorrow" : "Due " + nice(c.due))); }
+        if (c.col === "done" && c.done) mt.append(el("span", "due", "Done " + nice(c.done)));
         k.append(mt); lane.append(k);
       });
       board.append(lane);
