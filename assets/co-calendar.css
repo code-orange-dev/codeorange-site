@@ -104,3 +104,6 @@ html.cocal-lock { overflow: hidden; }
   .cocal-card { padding: 24px 20px 20px; }
   .cocal-card-title { font-size: 24px !important; }
 }
+
+.cocal-onlyone { display: inline-block; margin-top: 12px; color: #B8B8B8 !important; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.cocal-onlyone:hover { color: #F7931A !important; }

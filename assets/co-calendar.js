@@ -297,10 +297,22 @@
         join.href = ev.url; join.target = "_blank"; join.rel = "noopener";
         acts.appendChild(join);
       }
-      var add = el("a", "cocal-secondary", "Add to my calendar");
-      add.href = gcalLink(ev); add.target = "_blank"; add.rel = "noopener";
+      var A = window.COAddCal;
+      var every = !!(ev.rrule && A);
+      var add = el("a", "cocal-secondary", every ? "Add all sessions to Google" : "Add to Google Calendar");
+      add.href = every ? A.gcal(ev, true) : gcalLink(ev); add.target = "_blank"; add.rel = "noopener";
       acts.appendChild(add);
+      if (A) {
+        var apple = el("a", "cocal-secondary", "Apple / Outlook");
+        apple.href = A.ics(ev, every);
+        acts.appendChild(apple);
+      }
       box.appendChild(acts);
+      if (every) {
+        var one = el("a", "cocal-onlyone", "Only add this one session");
+        one.href = gcalLink(ev); one.target = "_blank"; one.rel = "noopener";
+        box.appendChild(one);
+      }
     });
   };
 
