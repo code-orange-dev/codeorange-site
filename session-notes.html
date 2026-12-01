@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitcoin Workshop Recaps &amp; Session Notes - Code Orange</title>
-<meta name="description" content="Recaps of every Code Orange Dev School session: highlights, key takeaways, recordings and every Bitcoin resource shared on the call, all in one place.">
+<meta name="description" content="Recaps of every Code Orange Dev School session, sorted into playlists: Decoding Bitcoin, Privacy Track, Code Review Club, workshops and more. Highlights, recordings and every resource shared.">
 <link rel="canonical" href="https://codeorange.dev/session-notes">
 <meta name="theme-color" content="#F7931A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Orange Dev School">
 <meta property="og:url" content="https://codeorange.dev/session-notes">
 <meta property="og:title" content="Bitcoin Workshop Recaps &amp; Session Notes - Code Orange">
-<meta property="og:description" content="Recaps of every Code Orange Dev School session: highlights, key takeaways, recordings and every Bitcoin resource shared on the call, all in one place.">
+<meta property="og:description" content="Recaps of every Code Orange Dev School session, sorted into playlists: Decoding Bitcoin, Privacy Track, Code Review Club, workshops and more. Highlights, recordings and every resource shared.">
 <meta property="og:image" content="https://codeorange.dev/assets/og/session-notes.jpg">
 <meta property="og:image:secure_url" content="https://codeorange.dev/assets/og/session-notes.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Code Orange Dev School: learn to build on Bitcoin">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Session Notes", "description": "Recaps of every Code Orange Dev School session: highlights, key takeaways, recordings and every Bitcoin resource shared on the call, all in one place.", "url": "https://codeorange.dev/session-notes"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Session Notes", "description": "Recaps of every Code Orange Dev School session, sorted into playlists: Decoding Bitcoin, Privacy Track, Code Review Club, workshops and more. Highlights, recordings and every resource shared.", "url": "https://codeorange.dev/session-notes", "hasPart": [{"@type": "CollectionPage", "name": "Decoding Bitcoin", "url": "https://codeorange.dev/session-notes/decoding-bitcoin"}, {"@type": "CollectionPage", "name": "Privacy Track", "url": "https://codeorange.dev/session-notes/privacy-track"}, {"@type": "CollectionPage", "name": "Code Review Club", "url": "https://codeorange.dev/session-notes/code-review-club"}, {"@type": "CollectionPage", "name": "Hands-on workshops", "url": "https://codeorange.dev/session-notes/workshops"}, {"@type": "CollectionPage", "name": "AI & vibe coding", "url": "https://codeorange.dev/session-notes/ai-and-vibe-coding"}, {"@type": "CollectionPage", "name": "Bitcoin Reading Club", "url": "https://codeorange.dev/session-notes/reading-club"}]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CodeOrangeDevs">
 <meta name="twitter:title" content="Bitcoin Workshop Recaps &amp; Session Notes - Code Orange">
-<meta name="twitter:description" content="Recaps of every Code Orange Dev School session: highlights, key takeaways, recordings and every Bitcoin resource shared on the call, all in one place.">
+<meta name="twitter:description" content="Recaps of every Code Orange Dev School session, sorted into playlists: Decoding Bitcoin, Privacy Track, Code Review Club, workshops and more. Highlights, recordings and every resource shared.">
 <meta name="twitter:image" content="https://codeorange.dev/assets/og/session-notes.jpg">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-co.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -454,154 +454,85 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
       <div>
         <p class="eyebrow">/Session-notes_</p>
         <h1>Session <span class="orange">notes.</span></h1>
-        <p class="lead">Short recaps of our sessions: one or two highlights, the key takeaways, and every resource shared on the call.</p>
-        <p class="note-meta"><a class="pill orange" href="/resources" style="text-decoration:none">Resource library &rarr;</a><a class="pill" href="https://github.com/code-orange-dev/session-notes" target="_blank" rel="noopener" style="text-decoration:none">Also on GitHub &rarr;</a></p>
+        <p class="lead">Short recaps of our sessions, sorted into playlists: 15 sessions in 6 playlists. Pick a playlist, or scroll for the newest in each.</p>
+        <p class="note-meta"><a class="pill orange" href="#playlists" style="text-decoration:none">Browse playlists &darr;</a><a class="pill" href="/resources" style="text-decoration:none">Resource library &rarr;</a><a class="pill" href="https://github.com/code-orange-dev/session-notes" target="_blank" rel="noopener" style="text-decoration:none">Also on GitHub &rarr;</a></p>
       </div>
     </div>
   </section>
   <section class="section-inner" style="padding-top:56px">
-    <style>.article-card{grid-template-columns:minmax(0,420px) 1fr}.article-card img{height:auto;min-height:0;max-height:none;aspect-ratio:1200/630;align-self:center;object-fit:cover}.article-card [data-stamp][hidden]{display:none}@media (max-width:760px){.article-card{grid-template-columns:1fr}}</style>
+<style>
+.pl-head { display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:0 0 18px; }
+.pl-head h2 { margin:0; font-size:clamp(26px,2.6vw,34px); }
+.pl-head p { margin:6px 0 0; color:var(--muted); }
+.pl-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 18px; margin:0 0 64px; }
+.pl { display:block; text-decoration:none; color:inherit; }
+.pl-cover { position:relative; display:block; margin-top:12px; }
+.pl-cover::before, .pl-cover::after { content:""; position:absolute; left:6%; right:6%; top:-6px; height:20px; border-radius:12px 12px 0 0; background:rgba(247,147,26,.35); }
+.pl-cover::after { left:12%; right:12%; top:-12px; background:rgba(247,147,26,.16); }
+.pl-cover img { position:relative; z-index:1; display:block; width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:14px; border:1px solid var(--line); transition:transform .18s ease, border-color .18s ease; }
+.pl:hover .pl-cover img { transform:translateY(-3px); border-color:rgba(247,147,26,.6); }
+.pl-count { position:absolute; z-index:2; right:10px; bottom:10px; padding:6px 10px; border-radius:8px; background:rgba(0,0,0,.82); color:#fff; font:700 12px "Plus Jakarta Sans",sans-serif; }
+.pl-play { position:absolute; z-index:2; inset:0; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:14px; background:rgba(0,0,0,.6); color:#fff; font:700 14px "Plus Jakarta Sans",sans-serif; letter-spacing:.06em; text-transform:uppercase; opacity:0; transition:opacity .18s ease; }
+.pl:hover .pl-play, .pl:focus-visible .pl-play { opacity:1; }
+.pl h3 { margin:14px 0 4px; font-size:20px; color:var(--text); }
+.pl:hover h3 { color:var(--orange); }
+.pl p { margin:0; color:var(--muted); font-size:15px; line-height:1.5; }
+.pl small { display:block; margin-top:8px; color:var(--dim); font:600 12px "Plus Jakarta Sans",monospace; }
+.shelf { margin:0 0 56px; scroll-margin-top:96px; }
+.shelf-row { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 48px) / 4); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 14px; scrollbar-width:thin; scrollbar-color:rgba(247,147,26,.5) transparent; }
+.ep { scroll-snap-align:start; display:block; text-decoration:none; color:inherit; }
+.ep-img { position:relative; display:block; }
+.ep-img img { display:block; width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:12px; border:1px solid var(--line); transition:border-color .18s ease; }
+.ep:hover .ep-img img { border-color:rgba(247,147,26,.6); }
+.ep-num { position:absolute; left:8px; top:8px; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,.82); color:var(--orange); font:700 11px "Plus Jakarta Sans",sans-serif; }
+.ep-vid { position:absolute; right:8px; bottom:8px; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,.82); color:#fff; font:700 11px "Plus Jakarta Sans",sans-serif; }
+.ep strong { display:block; margin:10px 0 4px; color:var(--text); font-size:16px; line-height:1.35; }
+.ep:hover strong { color:var(--orange); }
+.ep small { color:var(--dim); font:600 12px "Plus Jakarta Sans",monospace; }
+.ep [data-stamp] { margin-left:8px; color:var(--orange); } .ep [data-stamp][hidden], .ep [data-stamp]:not(.pp-got) { display:none; }
+.pl-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 30px; }
+.pl-tabs a { min-height:38px; display:inline-flex; align-items:center; padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.16); color:var(--muted); font:600 13px "Plus Jakarta Sans",monospace; text-decoration:none; }
+.pl-tabs a:hover, .pl-tabs a[aria-current="page"] { border-color:var(--orange); color:var(--orange); }
+.ep-list { display:grid; gap:16px; }
+.ep-list .article-card { grid-template-columns:56px minmax(0,360px) 1fr; align-items:center; }
+.ep-list .ep-n { align-self:stretch; display:flex; align-items:center; justify-content:center; color:var(--orange); font:700 22px "Plus Jakarta Sans",sans-serif; border-right:1px solid var(--line); }
+.ep-list .article-card img { height:auto; min-height:0; aspect-ratio:1200/630; object-fit:cover; }
+.ep-list .card-body { padding:20px 24px; }
+.ep-list h3 { margin:12px 0 6px; } .ep-list p { margin:0 0 12px; }
+@media (max-width:1000px) { .pl-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .shelf-row { grid-auto-columns:calc((100% - 32px) / 3); } }
+@media (max-width:760px) { .shelf-row { grid-auto-columns:72%; } .ep-list .article-card { grid-template-columns:1fr; } .ep-list .ep-n { border-right:0; border-bottom:1px solid var(--line); padding:8px; justify-content:flex-start; padding-left:20px; font-size:15px; } }
+@media (max-width:560px) { .pl-grid { grid-template-columns:1fr; } }
+</style>
     <div id="passport" style="scroll-margin-top:96px"></div>
-    <div class="article-list">
-      <a class="article-card" href="/session-notes/2026-12-01-privacy-track-silent-payments-part-2">
-        <img src="/assets/session-notes/2026-12-01-privacy-track-silent-payments-part-2.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Privacy</span>
-          <h3 style="margin-top:16px">Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin</h3>
-          <p>Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;A, a fact check and four mini-games.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-12-01">December 1, 2026</time></span><span class="pill">Hosted by Razor and keypleb, with a demo by Muchai</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-12-01-privacy-track-silent-payments-part-2" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-11-30-decoding-bitcoin-week-3">
-        <img src="/assets/session-notes/2026-11-30-decoding-bitcoin-week-3.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Bitcoin basics</span>
-          <h3 style="margin-top:16px">Decoding Bitcoin: Week 3: how a transaction lives</h3>
-          <p>The second discussion round of our Decoding Bitcoin cohort. The group walked a payment from wallet to mempool to block, asked what happens to a failed transaction, watched a live minimum-fee payment wait in the mempool, played with the Reorg Calculator, and took a raw transaction apart in the Transaction Decoder.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-11-30">November 30, 2026</time></span><span class="pill">Hosted by keypleb and Alex</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-11-30-decoding-bitcoin-week-3" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-11-23-decoding-bitcoin-week-2">
-        <img src="/assets/session-notes/2026-11-23-decoding-bitcoin-week-2.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Bitcoin basics</span>
-          <h3 style="margin-top:16px">Decoding Bitcoin: Week 2: from DigiCash to UTXOs</h3>
-          <p>The first discussion round of our Decoding Bitcoin cohort. Six people explained the six week 1 questions: why earlier digital cash failed, the Genesis block and Pizza Day, hash functions, UTXOs as notes in a wallet, and don't trust, verify. Plus Razor and Alex on the BOSS Challenge.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-11-23">November 23, 2026</time></span><span class="pill">Hosted by keypleb and Alex</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-11-23-decoding-bitcoin-week-2" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-11-18-agentic-engineering">
-        <img src="/assets/session-notes/2026-11-18-agentic-engineering.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">AI agents</span>
-          <h3 style="margin-top:16px">Agentic Engineering & Vibe Coding Workshop: AI agents that pay in Bitcoin</h3>
-          <p>Guest Diego showed an open lab that turns agent sessions into constellations, a free Agentic Academy and a "cyborg company" where AI agents work in a 3D office. Then an agent paid for live Bitcoin data over Lightning with L402, and a Nostr bot earned zaps.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-11-18">November 18, 2026</time></span><span class="pill">Hosted by keypleb, with guest Diego</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-11-18-agentic-engineering" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-11-17-privacy-track-silent-payments">
-        <img src="/assets/session-notes/2026-11-17-privacy-track-silent-payments.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Privacy</span>
-          <h3 style="margin-top:16px">Privacy Track: Silent Payments: one address, no reuse</h3>
-          <p>A live silent payment from Cake Wallet to Shroud, a guest who builds the Dana wallet on what silent payments fix (and what they don't), and Razor rebuilding the protocol from scratch: tweaked keys, Diffie-Hellman, Taproot. Plus where you can help.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-11-17">November 17, 2026</time></span><span class="pill">Hosted by Razor and keypleb, with guest Sosthène (Dana wallet)</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-11-17-privacy-track-silent-payments" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-11-16-decoding-bitcoin-week-1">
-        <img src="/assets/session-notes/2026-11-16-decoding-bitcoin-week-1.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Bitcoin basics</span>
-          <h3 style="margin-top:16px">Decoding Bitcoin: Week 1: how the cohort works</h3>
-          <p>Day one of our 10-week Decoding Bitcoin cohort. How the weeks work, how to earn the certificate, a tour of your personal dashboard, a live quiz where one changed letter scrambled half a hash, and Razor on what the BOSS Challenge is really like.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-11-16">November 16, 2026</time></span><span class="pill">Hosted by keypleb and Alex</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-11-16-decoding-bitcoin-week-1" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-11-12-code-review-club">
-        <img src="/assets/session-notes/2026-11-12-code-review-club.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Bitcoin network</span>
-          <h3 style="margin-top:16px">Code Review Club: Mesh networks, address spam and Floresta</h3>
-          <p>Three builders, three deep dives: Alex on FIPS, a mesh network where your Nostr npub is your address. Razor on a real attack on Bitcoin's address relay, seen through peer-observer. And our newest fellow stonepillar on his Floresta work.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-11-12">November 12, 2026</time></span><span class="pill">Hosted by Alex, Razor and stonepillar</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-11-12-code-review-club" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-11-11-sovereign-bitcoiner-workshop">
-        <img src="/assets/session-notes/2026-11-11-sovereign-bitcoiner-workshop.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Privacy</span>
-          <h3 style="margin-top:16px">Sovereign Bitcoiner Workshop: White Noise: private chats on Nostr</h3>
-          <p>Razor shows how end-to-end encrypted chat really works, from mixing a shared key to catching a man in the middle. Then we point White Noise at our own Nostr relay and look at what a relay can actually see.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-11-11">November 11, 2026</time></span><span class="pill">Hosted by Razor</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-11-11-sovereign-bitcoiner-workshop" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-10-28-bitcoin-reading-club">
-        <img src="/assets/session-notes/2026-10-28-bitcoin-reading-club.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Bitcoin basics</span>
-          <h3 style="margin-top:16px">Bitcoin Reading Club: The whitepaper abstract, line by line</h3>
-          <p>Our first Reading Club: the Bitcoin whitepaper abstract read sentence by sentence, from peer-to-peer cash to proof of work, the longest chain and nodes that come and go.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-10-28">October 28, 2026</time></span><span class="pill">Hosted by Alex</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-10-28-bitcoin-reading-club" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-10-21-agentic-engineering">
-        <img src="/assets/session-notes/2026-10-21-agentic-engineering.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">AI agents</span>
-          <h3 style="margin-top:16px">Agentic Engineering & Coding Workshop: Agentic engineering and vibe coding</h3>
-          <p>Four builders showed what they made with AI agents this month: a self-custody simulator, mempool visualizers that rain lightning tips, a Bitcoin open-source issue finder and a voice-driven orchestrator for coding agents.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-10-21">October 21, 2026</time></span><span class="pill">Hosted by Andy</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-10-21-agentic-engineering" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-10-20-privacy-track">
-        <img src="/assets/session-notes/2026-10-20-privacy-track.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Privacy</span>
-          <h3 style="margin-top:16px">Privacy Track: PayJoin v2, tested live</h3>
-          <p>PayJoin part 2: how v2 hides your payment and your IP from the servers that pass the messages, what broke when we tried it live, and where you can help fix it.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-10-20">October 20, 2026</time></span><span class="pill">Hosted by Razor</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-10-20-privacy-track" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-10-16-self-custody-workshop">
-        <img src="/assets/session-notes/2026-10-16-self-custody-workshop.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Self-custody</span>
-          <h3 style="margin-top:16px">Self-Custody Workshop: Build a multi-vendor multisig</h3>
-          <p>A live 2-of-3 multisig with Trezor, Ledger and Coldcard in Sparrow, a restore in Nunchuk, and every link shared on the call.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-10-16">October 16, 2026</time></span><span class="pill">Hosted by Andy</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-10-16-self-custody-workshop" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-10-14-sovereign-bitcoiner-workshop">
-        <img src="/assets/session-notes/2026-10-14-sovereign-bitcoiner-workshop.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Privacy</span>
-          <h3 style="margin-top:16px">Sovereign Bitcoiner Workshop: Why Privacy Matters</h3>
-          <p>Why “nothing to hide” is the wrong question, a live Lightning privacy test, and every link shared on the call.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-10-14">October 14, 2026</time></span><span class="pill">Hosted by Razor</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-10-14-sovereign-bitcoiner-workshop" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-10-08-code-review-club">
-        <img src="/assets/session-notes/2026-10-08-code-review-club.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Code review</span>
-          <h3 style="margin-top:16px">Code Review Club: Your First Code Review</h3>
-          <p>Our first Code Review Club: a Nostr identity in one command, then a real Bitcoin pull request reviewed live, step by step.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-10-08">October 8, 2026</time></span><span class="pill">Hosted by Alex and Razor</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-10-08-code-review-club" hidden></span></div>
-        </div>
-      </a>
-      <a class="article-card" href="/session-notes/2026-10-06-privacy-track">
-        <img src="/assets/session-notes/2026-10-06-privacy-track.jpg" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">Privacy</span>
-          <h3 style="margin-top:16px">Privacy Track: How PayJoin Works</h3>
-          <p>The first Privacy Track: why Bitcoin needs privacy, how PayJoin fools chain analysis, and a real PayJoin sent live on the call.</p>
-          <div class="meta"><span class="pill"><time datetime="2026-10-06">October 6, 2026</time></span><span class="pill">Hosted by Razor</span><span class="pill">&#9654; Recording</span><span class="pill orange">&#127918; Playable</span><span class="pill" data-stamp="2026-10-06-privacy-track" hidden></span></div>
-        </div>
-      </a>
-    </div>
+    <div class="pl-head" id="playlists" style="scroll-margin-top:96px"><div><h2>Playlists</h2><p>Every session, grouped by series. Tap one to see it in order.</p></div></div>
+    <div class="pl-grid"><a class="pl" href="/session-notes/decoding-bitcoin"><span class="pl-cover"><img src="/assets/session-notes/2026-11-30-decoding-bitcoin-week-3.jpg" alt="" loading="lazy" width="1200" height="630"><span class="pl-count">&#9776; 3 sessions</span><span class="pl-play">&#9654; View playlist</span></span><h3>Decoding Bitcoin</h3><p>Our 10-week cohort through the Bitcoin protocol. One recap every Monday, week by week.</p><small>Latest: Week 3: how a transaction lives, November 30, 2026</small></a><a class="pl" href="/session-notes/privacy-track"><span class="pl-cover"><img src="/assets/session-notes/2026-12-01-privacy-track-silent-payments-part-2.jpg" alt="" loading="lazy" width="1200" height="630"><span class="pl-count">&#9776; 4 sessions</span><span class="pl-play">&#9654; View playlist</span></span><h3>Privacy Track</h3><p>PayJoin, Silent Payments and the rest of Bitcoin privacy, every 1st and 3rd Tuesday.</p><small>Latest: Silent Payments part 2: how your wallet finds its bitcoin, December 1, 2026</small></a><a class="pl" href="/session-notes/code-review-club"><span class="pl-cover"><img src="/assets/session-notes/2026-11-12-code-review-club.jpg" alt="" loading="lazy" width="1200" height="630"><span class="pl-count">&#9776; 2 sessions</span><span class="pl-play">&#9654; View playlist</span></span><h3>Code Review Club</h3><p>We read real Bitcoin pull requests together and learn how open source review works.</p><small>Latest: Mesh networks, address spam and Floresta, November 12, 2026</small></a><a class="pl" href="/session-notes/workshops"><span class="pl-cover"><img src="/assets/session-notes/2026-11-11-sovereign-bitcoiner-workshop.jpg" alt="" loading="lazy" width="1200" height="630"><span class="pl-count">&#9776; 3 sessions</span><span class="pl-play">&#9654; View playlist</span></span><h3>Hands-on workshops</h3><p>Self-custody, multisig and private messaging: workshops where you set things up yourself.</p><small>Latest: White Noise: private chats on Nostr, November 11, 2026</small></a><a class="pl" href="/session-notes/ai-and-vibe-coding"><span class="pl-cover"><img src="/assets/session-notes/2026-11-18-agentic-engineering.jpg" alt="" loading="lazy" width="1200" height="630"><span class="pl-count">&#9776; 2 sessions</span><span class="pl-play">&#9654; View playlist</span></span><h3>AI &amp; vibe coding</h3><p>Building with AI agents: vibe coding, agentic engineering and agents that pay in bitcoin.</p><small>Latest: AI agents that pay in Bitcoin, November 18, 2026</small></a><a class="pl" href="/session-notes/reading-club"><span class="pl-cover"><img src="/assets/session-notes/2026-10-28-bitcoin-reading-club.jpg" alt="" loading="lazy" width="1200" height="630"><span class="pl-count">&#9776; 1 session</span><span class="pl-play">&#9654; View playlist</span></span><h3>Bitcoin Reading Club</h3><p>Slow reading of the classics, starting with the whitepaper, line by line.</p><small>Latest: The whitepaper abstract, line by line, October 28, 2026</small></a></div>
+    <section class="shelf" id="decoding-bitcoin">
+      <div class="pl-head"><div><h2>Decoding Bitcoin</h2><p>3 sessions, newest first</p></div><a class="pill orange" href="/session-notes/decoding-bitcoin" style="text-decoration:none">View playlist &rarr;</a></div>
+      <div class="shelf-row"><a class="ep" href="/session-notes/2026-11-30-decoding-bitcoin-week-3"><span class="ep-img"><img src="/assets/session-notes/2026-11-30-decoding-bitcoin-week-3.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#3</span><span class="ep-vid">&#9654; Recording</span></span><strong>Week 3: how a transaction lives</strong><small>November 30, 2026<span data-stamp="2026-11-30-decoding-bitcoin-week-3" hidden></span></small></a><a class="ep" href="/session-notes/2026-11-23-decoding-bitcoin-week-2"><span class="ep-img"><img src="/assets/session-notes/2026-11-23-decoding-bitcoin-week-2.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#2</span><span class="ep-vid">&#9654; Recording</span></span><strong>Week 2: from DigiCash to UTXOs</strong><small>November 23, 2026<span data-stamp="2026-11-23-decoding-bitcoin-week-2" hidden></span></small></a><a class="ep" href="/session-notes/2026-11-16-decoding-bitcoin-week-1"><span class="ep-img"><img src="/assets/session-notes/2026-11-16-decoding-bitcoin-week-1.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#1</span><span class="ep-vid">&#9654; Recording</span></span><strong>Week 1: how the cohort works</strong><small>November 16, 2026<span data-stamp="2026-11-16-decoding-bitcoin-week-1" hidden></span></small></a></div>
+    </section>
+    <section class="shelf" id="privacy-track">
+      <div class="pl-head"><div><h2>Privacy Track</h2><p>4 sessions, newest first</p></div><a class="pill orange" href="/session-notes/privacy-track" style="text-decoration:none">View playlist &rarr;</a></div>
+      <div class="shelf-row"><a class="ep" href="/session-notes/2026-12-01-privacy-track-silent-payments-part-2"><span class="ep-img"><img src="/assets/session-notes/2026-12-01-privacy-track-silent-payments-part-2.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#4</span><span class="ep-vid">&#9654; Recording</span></span><strong>Silent Payments part 2: how your wallet finds its bitcoin</strong><small>December 1, 2026<span data-stamp="2026-12-01-privacy-track-silent-payments-part-2" hidden></span></small></a><a class="ep" href="/session-notes/2026-11-17-privacy-track-silent-payments"><span class="ep-img"><img src="/assets/session-notes/2026-11-17-privacy-track-silent-payments.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#3</span><span class="ep-vid">&#9654; Recording</span></span><strong>Silent Payments: one address, no reuse</strong><small>November 17, 2026<span data-stamp="2026-11-17-privacy-track-silent-payments" hidden></span></small></a><a class="ep" href="/session-notes/2026-10-20-privacy-track"><span class="ep-img"><img src="/assets/session-notes/2026-10-20-privacy-track.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#2</span><span class="ep-vid">&#9654; Recording</span></span><strong>PayJoin v2, tested live</strong><small>October 20, 2026<span data-stamp="2026-10-20-privacy-track" hidden></span></small></a><a class="ep" href="/session-notes/2026-10-06-privacy-track"><span class="ep-img"><img src="/assets/session-notes/2026-10-06-privacy-track.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#1</span><span class="ep-vid">&#9654; Recording</span></span><strong>How PayJoin Works</strong><small>October 6, 2026<span data-stamp="2026-10-06-privacy-track" hidden></span></small></a></div>
+    </section>
+    <section class="shelf" id="code-review-club">
+      <div class="pl-head"><div><h2>Code Review Club</h2><p>2 sessions, newest first</p></div><a class="pill orange" href="/session-notes/code-review-club" style="text-decoration:none">View playlist &rarr;</a></div>
+      <div class="shelf-row"><a class="ep" href="/session-notes/2026-11-12-code-review-club"><span class="ep-img"><img src="/assets/session-notes/2026-11-12-code-review-club.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#2</span><span class="ep-vid">&#9654; Recording</span></span><strong>Mesh networks, address spam and Floresta</strong><small>November 12, 2026<span data-stamp="2026-11-12-code-review-club" hidden></span></small></a><a class="ep" href="/session-notes/2026-10-08-code-review-club"><span class="ep-img"><img src="/assets/session-notes/2026-10-08-code-review-club.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#1</span><span class="ep-vid">&#9654; Recording</span></span><strong>Your First Code Review</strong><small>October 8, 2026<span data-stamp="2026-10-08-code-review-club" hidden></span></small></a></div>
+    </section>
+    <section class="shelf" id="workshops">
+      <div class="pl-head"><div><h2>Hands-on workshops</h2><p>3 sessions, newest first</p></div><a class="pill orange" href="/session-notes/workshops" style="text-decoration:none">View playlist &rarr;</a></div>
+      <div class="shelf-row"><a class="ep" href="/session-notes/2026-11-11-sovereign-bitcoiner-workshop"><span class="ep-img"><img src="/assets/session-notes/2026-11-11-sovereign-bitcoiner-workshop.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#3</span><span class="ep-vid">&#9654; Recording</span></span><strong>White Noise: private chats on Nostr</strong><small>November 11, 2026<span data-stamp="2026-11-11-sovereign-bitcoiner-workshop" hidden></span></small></a><a class="ep" href="/session-notes/2026-10-16-self-custody-workshop"><span class="ep-img"><img src="/assets/session-notes/2026-10-16-self-custody-workshop.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#2</span><span class="ep-vid">&#9654; Recording</span></span><strong>Build a multi-vendor multisig</strong><small>October 16, 2026<span data-stamp="2026-10-16-self-custody-workshop" hidden></span></small></a><a class="ep" href="/session-notes/2026-10-14-sovereign-bitcoiner-workshop"><span class="ep-img"><img src="/assets/session-notes/2026-10-14-sovereign-bitcoiner-workshop.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#1</span><span class="ep-vid">&#9654; Recording</span></span><strong>Why Privacy Matters</strong><small>October 14, 2026<span data-stamp="2026-10-14-sovereign-bitcoiner-workshop" hidden></span></small></a></div>
+    </section>
+    <section class="shelf" id="ai-and-vibe-coding">
+      <div class="pl-head"><div><h2>AI &amp; vibe coding</h2><p>2 sessions, newest first</p></div><a class="pill orange" href="/session-notes/ai-and-vibe-coding" style="text-decoration:none">View playlist &rarr;</a></div>
+      <div class="shelf-row"><a class="ep" href="/session-notes/2026-11-18-agentic-engineering"><span class="ep-img"><img src="/assets/session-notes/2026-11-18-agentic-engineering.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#2</span><span class="ep-vid">&#9654; Recording</span></span><strong>AI agents that pay in Bitcoin</strong><small>November 18, 2026<span data-stamp="2026-11-18-agentic-engineering" hidden></span></small></a><a class="ep" href="/session-notes/2026-10-21-agentic-engineering"><span class="ep-img"><img src="/assets/session-notes/2026-10-21-agentic-engineering.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#1</span><span class="ep-vid">&#9654; Recording</span></span><strong>Agentic engineering and vibe coding</strong><small>October 21, 2026<span data-stamp="2026-10-21-agentic-engineering" hidden></span></small></a></div>
+    </section>
+    <section class="shelf" id="reading-club">
+      <div class="pl-head"><div><h2>Bitcoin Reading Club</h2><p>1 session, newest first</p></div><a class="pill orange" href="/session-notes/reading-club" style="text-decoration:none">View playlist &rarr;</a></div>
+      <div class="shelf-row"><a class="ep" href="/session-notes/2026-10-28-bitcoin-reading-club"><span class="ep-img"><img src="/assets/session-notes/2026-10-28-bitcoin-reading-club.jpg" alt="" loading="lazy" width="1200" height="630"><span class="ep-num">#1</span><span class="ep-vid">&#9654; Recording</span></span><strong>The whitepaper abstract, line by line</strong><small>October 28, 2026<span data-stamp="2026-10-28-bitcoin-reading-club" hidden></span></small></a></div>
+    </section>
   </section>
   <script>window.SN_SESSIONS=[{"slug": "2026-12-01-privacy-track-silent-payments-part-2", "short": "Privacy Track", "day": "1 Dec", "title": "Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin"}, {"slug": "2026-11-30-decoding-bitcoin-week-3", "short": "Decoding Bitcoin", "day": "30 Nov", "title": "Decoding Bitcoin: Week 3: how a transaction lives"}, {"slug": "2026-11-23-decoding-bitcoin-week-2", "short": "Decoding Bitcoin", "day": "23 Nov", "title": "Decoding Bitcoin: Week 2: from DigiCash to UTXOs"}, {"slug": "2026-11-18-agentic-engineering", "short": "Agentic Engineering & Vibe Coding Workshop", "day": "18 Nov", "title": "Agentic Engineering & Vibe Coding Workshop: AI agents that pay in Bitcoin"}, {"slug": "2026-11-17-privacy-track-silent-payments", "short": "Privacy Track", "day": "17 Nov", "title": "Privacy Track: Silent Payments: one address, no reuse"}, {"slug": "2026-11-16-decoding-bitcoin-week-1", "short": "Decoding Bitcoin", "day": "16 Nov", "title": "Decoding Bitcoin: Week 1: how the cohort works"}, {"slug": "2026-11-12-code-review-club", "short": "Review Club", "day": "12 Nov", "title": "Code Review Club: Mesh networks, address spam and Floresta"}, {"slug": "2026-11-11-sovereign-bitcoiner-workshop", "short": "Sovereign", "day": "11 Nov", "title": "Sovereign Bitcoiner Workshop: White Noise: private chats on Nostr"}, {"slug": "2026-10-28-bitcoin-reading-club", "short": "Reading Club", "day": "28 Oct", "title": "Bitcoin Reading Club: The whitepaper abstract, line by line"}, {"slug": "2026-10-21-agentic-engineering", "short": "Agentic", "day": "21 Oct", "title": "Agentic Engineering & Coding Workshop: Agentic engineering and vibe coding"}, {"slug": "2026-10-20-privacy-track", "short": "Privacy Track", "day": "20 Oct", "title": "Privacy Track: PayJoin v2, tested live"}, {"slug": "2026-10-16-self-custody-workshop", "short": "Self-custody", "day": "16 Oct", "title": "Self-Custody Workshop: Build a multi-vendor multisig"}, {"slug": "2026-10-14-sovereign-bitcoiner-workshop", "short": "Sovereign", "day": "14 Oct", "title": "Sovereign Bitcoiner Workshop: Why Privacy Matters"}, {"slug": "2026-10-08-code-review-club", "short": "Review Club", "day": "8 Oct", "title": "Code Review Club: Your First Code Review"}, {"slug": "2026-10-06-privacy-track", "short": "Privacy Track", "day": "6 Oct", "title": "Privacy Track: How PayJoin Works"}];</script>
-  <script src="/assets/session-notes/passport.js?v=20261113a"></script>
+  <script src="/assets/session-notes/passport.js?v=20261201a"></script>
   <section class="section-inner final-cta">
   <p class="eyebrow">Bitcoin Only</p>
   <h2>Ready to become a Bitcoin builder?</h2>

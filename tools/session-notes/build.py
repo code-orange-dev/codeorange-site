@@ -266,6 +266,94 @@ CAL_SUB = 'https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5
 HERE = pathlib.Path(__file__).resolve().parent
 TOPIC_ORDER = ['Bitcoin basics', 'Self-custody', 'Hardware wallets', 'Privacy', 'PayJoin', 'Silent Payments', 'Cypherpunk history', 'History', 'Bitcoin network', 'Bitcoin Core', 'Code review', 'Nostr', 'Mesh networking', 'Lightning', 'Ecash', 'Wallets', 'Security', 'Explorers', 'Messaging', 'AI agents', 'Vibe coding', 'Learning paths', 'Self-hosting', 'Productivity', 'Code Orange']
 
+# Playlists (categories) for the session notes, YouTube style. A recap lands in one automatically:
+# 1) JSON "category": "<id>" wins; 2) otherwise the first entry whose `match` words appear in its "series";
+# 3) otherwise a new playlist named after the series is made on the fly. Display order = this list.
+CATEGORIES = [
+    {'id': 'decoding-bitcoin', 'name': 'Decoding Bitcoin', 'match': ['decoding bitcoin'], 'link': '/decoding-bitcoin',
+     'blurb': 'Our 10-week cohort through the Bitcoin protocol. One recap every Monday, week by week.'},
+    {'id': 'privacy-track', 'name': 'Privacy Track', 'match': ['privacy track'], 'link': '/privacy-track',
+     'blurb': 'PayJoin, Silent Payments and the rest of Bitcoin privacy, every 1st and 3rd Tuesday.'},
+    {'id': 'code-review-club', 'name': 'Code Review Club', 'match': ['code review'],
+     'blurb': 'We read real Bitcoin pull requests together and learn how open source review works.'},
+    {'id': 'workshops', 'name': 'Hands-on workshops', 'match': ['sovereign bitcoiner', 'self-custody', 'self custody', 'node', 'mining'],
+     'blurb': 'Self-custody, multisig and private messaging: workshops where you set things up yourself.'},
+    {'id': 'ai-and-vibe-coding', 'name': 'AI &amp; vibe coding', 'match': ['agentic', 'vibe coding', ' ai '],
+     'blurb': 'Building with AI agents: vibe coding, agentic engineering and agents that pay in bitcoin.'},
+    {'id': 'reading-club', 'name': 'Bitcoin Reading Club', 'match': ['reading club'],
+     'blurb': 'Slow reading of the classics, starting with the whitepaper, line by line.'},
+]
+
+def slugify(x): return re.sub(r'[^a-z0-9]+', '-', strip_tags(x).lower()).strip('-')
+
+def category_of(n):
+    if n.get('category'):
+        c = next((c for c in CATEGORIES if c['id'] == n['category']), None)
+        if c: return c
+    series = f" {strip_tags(n['series']).lower()} "
+    for c in CATEGORIES:
+        if any(m in series for m in c['match']): return c
+    cid = slugify(n['series'])
+    c = next((c for c in CATEGORIES if c['id'] == cid), None)
+    if not c:
+        c = {'id': cid, 'name': n['series'], 'match': [], 'blurb': f"Every {n['series']} session, newest first.", 'auto': True}
+        CATEGORIES.append(c)
+        print(f"Note: new playlist '{n['series']}' (/session-notes/{cid}). Add it to CATEGORIES in build.py to give it a blurb and a place in the order.")
+    return c
+
+def playlists(sessions):
+    """[(category, [sessions oldest first])] in CATEGORIES order, empty ones dropped. Also sets n['cat'] and n['ep']."""
+    groups = {}
+    for n in sorted(sessions, key=lambda n: n['date']):
+        c = category_of(n); groups.setdefault(c['id'], []).append(n)
+        n['cat'], n['ep'] = c, len(groups[c['id']])
+    return [(c, groups[c['id']]) for c in CATEGORIES if c['id'] in groups]
+
+PL_CSS = """<style>
+.pl-head { display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:0 0 18px; }
+.pl-head h2 { margin:0; font-size:clamp(26px,2.6vw,34px); }
+.pl-head p { margin:6px 0 0; color:var(--muted); }
+.pl-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 18px; margin:0 0 64px; }
+.pl { display:block; text-decoration:none; color:inherit; }
+.pl-cover { position:relative; display:block; margin-top:12px; }
+.pl-cover::before, .pl-cover::after { content:""; position:absolute; left:6%; right:6%; top:-6px; height:20px; border-radius:12px 12px 0 0; background:rgba(247,147,26,.35); }
+.pl-cover::after { left:12%; right:12%; top:-12px; background:rgba(247,147,26,.16); }
+.pl-cover img { position:relative; z-index:1; display:block; width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:14px; border:1px solid var(--line); transition:transform .18s ease, border-color .18s ease; }
+.pl:hover .pl-cover img { transform:translateY(-3px); border-color:rgba(247,147,26,.6); }
+.pl-count { position:absolute; z-index:2; right:10px; bottom:10px; padding:6px 10px; border-radius:8px; background:rgba(0,0,0,.82); color:#fff; font:700 12px "Plus Jakarta Sans",sans-serif; }
+.pl-play { position:absolute; z-index:2; inset:0; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:14px; background:rgba(0,0,0,.6); color:#fff; font:700 14px "Plus Jakarta Sans",sans-serif; letter-spacing:.06em; text-transform:uppercase; opacity:0; transition:opacity .18s ease; }
+.pl:hover .pl-play, .pl:focus-visible .pl-play { opacity:1; }
+.pl h3 { margin:14px 0 4px; font-size:20px; color:var(--text); }
+.pl:hover h3 { color:var(--orange); }
+.pl p { margin:0; color:var(--muted); font-size:15px; line-height:1.5; }
+.pl small { display:block; margin-top:8px; color:var(--dim); font:600 12px "Plus Jakarta Sans",monospace; }
+.shelf { margin:0 0 56px; scroll-margin-top:96px; }
+.shelf-row { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 48px) / 4); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 14px; scrollbar-width:thin; scrollbar-color:rgba(247,147,26,.5) transparent; }
+.ep { scroll-snap-align:start; display:block; text-decoration:none; color:inherit; }
+.ep-img { position:relative; display:block; }
+.ep-img img { display:block; width:100%; height:auto; aspect-ratio:1200/630; object-fit:cover; border-radius:12px; border:1px solid var(--line); transition:border-color .18s ease; }
+.ep:hover .ep-img img { border-color:rgba(247,147,26,.6); }
+.ep-num { position:absolute; left:8px; top:8px; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,.82); color:var(--orange); font:700 11px "Plus Jakarta Sans",sans-serif; }
+.ep-vid { position:absolute; right:8px; bottom:8px; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,.82); color:#fff; font:700 11px "Plus Jakarta Sans",sans-serif; }
+.ep strong { display:block; margin:10px 0 4px; color:var(--text); font-size:16px; line-height:1.35; }
+.ep:hover strong { color:var(--orange); }
+.ep small { color:var(--dim); font:600 12px "Plus Jakarta Sans",monospace; }
+.ep [data-stamp] { margin-left:8px; color:var(--orange); } .ep [data-stamp][hidden], .ep [data-stamp]:not(.pp-got) { display:none; }
+.pl-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 30px; }
+.pl-tabs a { min-height:38px; display:inline-flex; align-items:center; padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.16); color:var(--muted); font:600 13px "Plus Jakarta Sans",monospace; text-decoration:none; }
+.pl-tabs a:hover, .pl-tabs a[aria-current="page"] { border-color:var(--orange); color:var(--orange); }
+.ep-list { display:grid; gap:16px; }
+.ep-list .article-card { grid-template-columns:56px minmax(0,360px) 1fr; align-items:center; }
+.ep-list .ep-n { align-self:stretch; display:flex; align-items:center; justify-content:center; color:var(--orange); font:700 22px "Plus Jakarta Sans",sans-serif; border-right:1px solid var(--line); }
+.ep-list .article-card img { height:auto; min-height:0; aspect-ratio:1200/630; object-fit:cover; }
+.ep-list .card-body { padding:20px 24px; }
+.ep-list h3 { margin:12px 0 6px; } .ep-list p { margin:0 0 12px; }
+@media (max-width:1000px) { .pl-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .shelf-row { grid-auto-columns:calc((100% - 32px) / 3); } }
+@media (max-width:760px) { .shelf-row { grid-auto-columns:72%; } .ep-list .article-card { grid-template-columns:1fr; } .ep-list .ep-n { border-right:0; border-bottom:1px solid var(--line); padding:8px; justify-content:flex-start; padding-left:20px; font-size:15px; } }
+@media (max-width:560px) { .pl-grid { grid-template-columns:1fr; } }
+</style>
+"""
+
 def esc(s): return _html.escape(s, quote=True)
 def strip_tags(s): return re.sub(r'<[^>]+>', '', s)
 
@@ -328,7 +416,7 @@ def recap_page(n, sessions=()):
     url, title = n['url'], f"{n['series']}: {n['title']} - Session Notes"
     words = n['title'].rsplit(' ', 1)
     h1 = f'{words[0]} <span class="orange">{words[1]}.</span>' if len(words) == 2 else f'<span class="orange">{words[0]}.</span>'
-    pills = [f'<span class="pill orange">{n["series"]}</span>', f'<span class="pill"><time datetime="{n["date"]}">{human_date(n["date"])}</time></span>']
+    pills = [f'<a class="pill orange" href="/session-notes/{n["cat"]["id"]}" style="text-decoration:none" title="See the whole playlist">{n["series"]} &middot; #{n["ep"]}</a>', f'<span class="pill"><time datetime="{n["date"]}">{human_date(n["date"])}</time></span>']
     if n.get('host'): pills.append(f'<span class="pill">Hosted by {n["host"]}</span>')
     if n.get('minutes'): pills.append(f'<span class="pill">{n["minutes"]} min read</span>')
     if n.get('video'): pills.append('<a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a>')
@@ -374,7 +462,7 @@ def recap_page(n, sessions=()):
     share = urllib.parse.quote(n.get('share_text') or f"{n['series']}: {n['title']} - notes from @CodeOrangeDevs", safe='')
     page += f'''    <div class="share-row"><strong>Share these notes:</strong><a href="https://x.com/intent/post?text={share}&amp;url={urllib.parse.quote('https://codeorange.dev' + url, safe='')}" target="_blank" rel="noopener">Post on X</a><button type="button" data-copy="https://codeorange.dev{url}">Copy link</button></div>
     {SCRIPT}
-    <script src="/assets/session-notes/passport.js?v=20261113a" data-slug="{n['slug']}" data-total="{len(sessions)}"></script>
+    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="{n['slug']}" data-total="{len(sessions)}"></script>
     {more_notes(n, sessions)}
     <p class="source-box">These notes are also on GitHub: {a(f"{REPO}/blob/main/{n['date'][:4]}/{n['slug']}.md", "code-orange-dev/session-notes")}. Free to share and reuse (CC0).</p>
   </article>
@@ -440,33 +528,79 @@ def more_notes(n, sessions):
     older = sessions[i + 1] if i + 1 < len(sessions) else None
     newer = sessions[i - 1] if i > 0 else None
     card = lambda s, label, cls: f'<a class="{cls}" href="{s["url"]}"><small>{label}</small>{s["series"]}: {s["title"]}</a>'
-    return '<nav class="more-notes" aria-label="More session notes">' + (card(older, '&larr; Earlier session', 'older') if older else '') + (card(newer, 'Later session &rarr;', 'newer') if newer else '') + '</nav>'
+    c = n['cat']; total = sum(1 for x in sessions if x['cat'] is c)
+    pl = f'<p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/{c["id"]}" style="text-decoration:none">&#9776; {c["name"]} playlist: all {plural(total)} &rarr;</a></p>'
+    return pl + '<nav class="more-notes" aria-label="More session notes">' + (card(older, '&larr; Earlier session', 'older') if older else '') + (card(newer, 'Later session &rarr;', 'newer') if newer else '') + '</nav>'
 
-def list_page(sessions):
-    cards = ''.join(f'''      <a class="article-card" href="{n['url']}">
-        <img src="{n['img']}" alt="" loading="lazy" width="1200" height="630">
-        <div class="card-body">
-          <span class="pill orange">{n['tag']}</span>
-          <h3 style="margin-top:16px">{n['series']}: {n['title']}</h3>
-          <p>{n['summary']}</p>
-          <div class="meta"><span class="pill"><time datetime="{n['date']}">{human_date(n['date'])}</time></span>{f'<span class="pill">Hosted by {n["host"]}</span>' if n.get('host') else ''}{'<span class="pill">&#9654; Recording</span>' if n.get('video') else ''}{'<span class="pill orange">&#127918; Playable</span>' if n.get('game') else ''}<span class="pill" data-stamp="{n['slug']}" hidden></span></div>
-        </div>
-      </a>
-''' for n in sessions)
-    desc = 'Recaps of every Code Orange Dev School session: highlights, key takeaways, recordings and every Bitcoin resource shared on the call, all in one place.'
-    page = head('Bitcoin Workshop Recaps &amp; Session Notes - Code Orange', desc, '/session-notes', img='/assets/og/session-notes.jpg',
-                extra=ld_json({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Session Notes", "description": desc, "url": "https://codeorange.dev/session-notes"}))
-    page += hero('/Session-notes_', 'Session <span class="orange">notes.</span>',
-                 'Short recaps of our sessions: one or two highlights, the key takeaways, and every resource shared on the call.',
-                 f'\n        <p class="note-meta"><a class="pill orange" href="/resources" style="text-decoration:none">Resource library &rarr;</a><a class="pill" href="{REPO}" target="_blank" rel="noopener" style="text-decoration:none">Also on GitHub &rarr;</a></p>', '/assets/hero/projector.webp')
+def ep_card(n):
+    vid = '<span class="ep-vid">&#9654; Recording</span>' if n.get('video') else ''
+    return (f'<a class="ep" href="{n["url"]}"><span class="ep-img"><img src="{n["img"]}" alt="" loading="lazy" width="1200" height="630">'
+            f'<span class="ep-num">#{n["ep"]}</span>{vid}</span><strong>{n["title"]}</strong>'
+            f'<small>{human_date(n["date"])}<span data-stamp="{n["slug"]}" hidden></span></small></a>')
+
+def pl_card(c, items):
+    newest = items[-1]
+    count = f'{len(items)} session' + ('s' if len(items) != 1 else '')
+    return (f'<a class="pl" href="/session-notes/{c["id"]}"><span class="pl-cover"><img src="{newest["img"]}" alt="" loading="lazy" width="1200" height="630">'
+            f'<span class="pl-count">&#9776; {count}</span><span class="pl-play">&#9654; View playlist</span></span>'
+            f'<h3>{c["name"]}</h3><p>{c["blurb"]}</p><small>Latest: {newest["title"]}, {human_date(newest["date"])}</small></a>')
+
+def pl_tabs(pls, current=''):
+    cur = ' aria-current="page"'
+    return ('<nav class="pl-tabs" aria-label="Playlists">' + f'<a href="/session-notes"{"" if current else cur}>All</a>'
+            + ''.join(f'<a href="/session-notes/{c["id"]}"{cur if c["id"] == current else ""}>{c["name"]} ({len(i)})</a>' for c, i in pls) + '</nav>\n')
+
+def passport_data(sessions):
     short = lambda n: {'Sovereign Bitcoiner Workshop': 'Sovereign', 'Bitcoin Reading Club': 'Reading Club', 'Agentic Engineering & Coding Workshop': 'Agentic', 'Agentic Engineering &amp; Coding Workshop': 'Agentic', 'Self-Custody Workshop': 'Self-custody', 'Code Review Club': 'Review Club'}.get(n['series'], n['series'])
     day = lambda n: f"{int(n['date'][8:10])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(n['date'][5:7]) - 1]}"
     data = json.dumps([{'slug': n['slug'], 'short': short(n), 'day': day(n), 'title': strip_tags(f"{n['series']}: {n['title']}")} for n in sessions]).replace('</', '<\\/')
-    page += ('  <section class="section-inner" style="padding-top:56px">\n'
-             '    <style>.article-card{grid-template-columns:minmax(0,420px) 1fr}.article-card img{height:auto;min-height:0;max-height:none;aspect-ratio:1200/630;align-self:center;object-fit:cover}.article-card [data-stamp][hidden]{display:none}@media (max-width:760px){.article-card{grid-template-columns:1fr}}</style>\n'
+    return f'  <script>window.SN_SESSIONS={data};</script>\n  <script src="/assets/session-notes/passport.js?v=20261201a"></script>\n'
+
+def plural(k): return f"{k} session{'s' if k != 1 else ''}"
+
+def shelf(c, items):
+    return (f'    <section class="shelf" id="{c["id"]}">\n'
+            f'      <div class="pl-head"><div><h2>{c["name"]}</h2><p>{plural(len(items))}, newest first</p></div>'
+            f'<a class="pill orange" href="/session-notes/{c["id"]}" style="text-decoration:none">View playlist &rarr;</a></div>\n'
+            f'      <div class="shelf-row">{"".join(ep_card(n) for n in reversed(items))}</div>\n    </section>\n')
+
+def list_page(sessions, pls):
+    desc = 'Recaps of every Code Orange Dev School session, sorted into playlists: Decoding Bitcoin, Privacy Track, Code Review Club, workshops and more. Highlights, recordings and every resource shared.'
+    page = head('Bitcoin Workshop Recaps &amp; Session Notes - Code Orange', desc, '/session-notes', img='/assets/og/session-notes.jpg',
+                extra=ld_json({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Session Notes", "description": desc, "url": "https://codeorange.dev/session-notes",
+                               "hasPart": [{"@type": "CollectionPage", "name": strip_tags(_html.unescape(c['name'])), "url": f"https://codeorange.dev/session-notes/{c['id']}"} for c, _ in pls]}))
+    page += hero('/Session-notes_', 'Session <span class="orange">notes.</span>',
+                 f'Short recaps of our sessions, sorted into playlists: {len(sessions)} sessions in {len(pls)} playlists. Pick a playlist, or scroll for the newest in each.',
+                 f'\n        <p class="note-meta"><a class="pill orange" href="#playlists" style="text-decoration:none">Browse playlists &darr;</a><a class="pill" href="/resources" style="text-decoration:none">Resource library &rarr;</a><a class="pill" href="{REPO}" target="_blank" rel="noopener" style="text-decoration:none">Also on GitHub &rarr;</a></p>', '/assets/hero/projector.webp')
+    page += ('  <section class="section-inner" style="padding-top:56px">\n' + PL_CSS +
              '    <div id="passport" style="scroll-margin-top:96px"></div>\n'
-             f'    <div class="article-list">\n{cards}    </div>\n  </section>\n'
-             f'  <script>window.SN_SESSIONS={data};</script>\n  <script src="/assets/session-notes/passport.js?v=20261113a"></script>\n' + final_cta)
+             '    <div class="pl-head" id="playlists" style="scroll-margin-top:96px"><div><h2>Playlists</h2><p>Every session, grouped by series. Tap one to see it in order.</p></div></div>\n'
+             f'    <div class="pl-grid">{"".join(pl_card(c, i) for c, i in pls)}</div>\n'
+             + ''.join(shelf(c, i) for c, i in pls) + '  </section>\n' + passport_data(sessions) + final_cta)
+    return page
+
+def ep_row(n):
+    host = f'<span class="pill">Hosted by {n["host"]}</span>' if n.get('host') else ''
+    rec = '<span class="pill">&#9654; Recording</span>' if n.get('video') else ''
+    return (f'      <a class="article-card" href="{n["url"]}">\n        <span class="ep-n">#{n["ep"]}</span>\n'
+            f'        <img src="{n["img"]}" alt="" loading="lazy" width="1200" height="630">\n'
+            f'        <div class="card-body">\n          <span class="pill orange">{n["tag"]}</span>\n          <h3>{n["title"]}</h3>\n          <p>{n["summary"]}</p>\n'
+            f'          <div class="meta"><span class="pill"><time datetime="{n["date"]}">{human_date(n["date"])}</time></span>{host}{rec}<span class="pill" data-stamp="{n["slug"]}" hidden></span></div>\n'
+            f'        </div>\n      </a>\n')
+
+def playlist_page(c, items, sessions, pls):
+    url = f"/session-notes/{c['id']}"
+    name = strip_tags(_html.unescape(c['name']))
+    desc = esc(f"{name}: recaps of all {plural(len(items))} at Code Orange Dev School, in order, with recordings, takeaways and every resource shared. {strip_tags(_html.unescape(c['blurb']))}")
+    page = head(f'{c["name"]} - Session Notes Playlist - Code Orange', desc, url, img=items[-1]['img'], img_alt=esc(name),
+                extra=ld_json({"@context": "https://schema.org", "@type": "ItemList", "name": f"{name} session notes", "url": f"https://codeorange.dev{url}",
+                               "itemListElement": [{"@type": "ListItem", "position": n['ep'], "url": f"https://codeorange.dev{n['url']}", "name": strip_tags(n['title'])} for n in items]}))
+    more = f'<a class="pill" href="{c["link"]}" style="text-decoration:none">About {c["name"]} &rarr;</a>' if c.get('link') else ''
+    page += hero(f'<a href="/session-notes" style="text-decoration:none">/Session-notes</a>/{c["id"]}_', f'<span class="orange">{c["name"]}.</span>', c['blurb'],
+                 f'\n        <p class="note-meta"><span class="pill orange">Playlist &middot; {plural(len(items))}</span><a class="pill" href="{items[0]["url"]}" style="text-decoration:none">&#9654; Start from #1</a>{more}<a class="pill" href="/session-notes" style="text-decoration:none">&larr; All playlists</a></p>',
+                 items[-1].get('hero_photo', ''))
+    page += ('  <section class="section-inner" style="padding-top:48px">\n' + PL_CSS + '    <div id="passport" hidden></div>\n    ' + pl_tabs(pls, c['id']) +
+             f'    <div class="ep-list">\n{"".join(ep_row(n) for n in items)}    </div>\n  </section>\n' + passport_data(sessions) + final_cta)
     return page
 
 def resources_page(sessions):
@@ -519,18 +653,48 @@ def write(rel, text):
     mirror.write_text(text)
 
 sessions = load_sessions()
+pls = playlists(sessions)
+taken = {n['slug'] for n in sessions}
+for c, items in pls:
+    if c['id'] in taken: raise SystemExit(f"Playlist id {c['id']} clashes with a recap slug")
+    write(f"session-notes/{c['id']}.html", playlist_page(c, items, sessions, pls))
 for n in sessions:
     if not (site / n['img'].lstrip('/')).exists():
         raise SystemExit(f"Missing share image {n['img']}: run tools/session-notes/make-image.js first")
     write(f"session-notes/{n['slug']}.html", recap_page(n, sessions))
-write('session-notes.html', list_page(sessions))
+write('session-notes.html', list_page(sessions, pls))
 write('resources.html', resources_page(sessions))
 
 sm = site / 'sitemap.xml'
 xml = sm.read_text()
-for path in ['/session-notes', '/resources'] + [n['url'] for n in sessions]:
+for path in ['/session-notes', '/resources'] + [f"/session-notes/{c['id']}" for c, _ in pls] + [n['url'] for n in sessions]:
     loc = f'<loc>https://codeorange.dev{path}</loc>'
     if loc not in xml:
         xml = xml.replace('</urlset>', f'  <url>\n    {loc}\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n</urlset>')
 sm.write_text(xml)
-print(f"Built {len(sessions)} session page(s), session-notes, resources")
+print(f"Built {len(sessions)} session page(s), {len(pls)} playlist page(s), session-notes, resources")
+for c, items in pls: print(f"  {strip_tags(_html.unescape(c['name']))}: {len(items)}")
+
+# Keep the GitHub copy's README grouped the same way (sibling checkout, or SN_REPO=/path/to/session-notes).
+import os
+readme = pathlib.Path(os.environ.get('SN_REPO', site.parent / 'session-notes')) / 'README.md'
+if readme.exists():
+    md = readme.read_text()
+    rows = {}
+    for line in md.splitlines():
+        m = re.match(r'\|\s*(?:\d+\s*\|\s*)?([^|]+?)\s*\|\s*\[([^\]]+)\]\((\d{4})/([^)]+)\.md\)\s*\|\s*(.*?)\s*\|\s*$', line)
+        if m: rows[m.group(4)] = (m.group(2), m.group(5))
+    out = ['## Playlists', '', 'Every session, grouped by series like a playlist, newest first. The same playlists are on the website: https://codeorange.dev/session-notes', '']
+    out += [f"- [{strip_tags(_html.unescape(c['name']))}](#{re.sub(r'[^a-z0-9 -]', '', strip_tags(_html.unescape(c['name'])).lower()).replace(' ', '-')}) ({plural(len(items))})" for c, items in pls] + ['']
+    for c, items in pls:
+        out += [f"### {strip_tags(_html.unescape(c['name']))}", '', strip_tags(_html.unescape(c['blurb'])) + f" On the website: https://codeorange.dev/session-notes/{c['id']}", '',
+                '| # | Date | Session | Topic |', '|---|---|---|---|']
+        for n in reversed(items):
+            label, topic = rows.get(n['slug'], (strip_tags(_html.unescape(n['series'])), strip_tags(_html.unescape(n['title']))))
+            d = _date.fromisoformat(n['date'])
+            out.append(f"| {n['ep']} | {d.day} {d.strftime('%b')} {d.year} | [{label}]({n['date'][:4]}/{n['slug']}.md) | {topic} |")
+        out.append('')
+    cut = re.search(r'^## (Playlists|\d{4})\s*$', md, re.M)
+    readme.write_text((md[:cut.start()] if cut else md.rstrip() + '\n\n') + '\n'.join(out))
+    print(f"Updated {readme}")
+

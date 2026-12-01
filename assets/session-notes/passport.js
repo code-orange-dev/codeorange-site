@@ -69,8 +69,9 @@
     setTimeout(function () { var b = box.querySelector('.pp-bar i'); if (b) b.style.width = (n / list.length * 100) + '%'; }, 60);
     var r = box.querySelector('.pp-reset'); if (r) r.addEventListener('click', function () { if (confirm('Clear your stamps on this device?')) { save({ s: {} }); draw(); } });
     list.forEach(function (s) {
-      var p = document.querySelector('[data-stamp="' + s.slug + '"]'); if (!p) return;
+      document.querySelectorAll('[data-stamp="' + s.slug + '"]').forEach(function (p) {
       var got = !!v.s[s.slug]; p.hidden = false; p.textContent = got ? '✓ Stamped' : 'Collect stamp'; p.classList.toggle('pp-got', got);
+      });
     });
   }
   draw();
