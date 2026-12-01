@@ -215,7 +215,39 @@
     const mm = String(url).match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/(?:pull|issues)\/(\d+)/i);
     if (!mm) return "";
     const t = titles[keyOf(`${mm[1]}/${mm[2]}`, mm[3])];
-    return `<a class="fw-ref" href="${esc(url)}" target="_blank" rel="noopener">${t ? stateBadge(t.state) : ""}<span class="fw-ref-num">${esc(`${mm[2]} #${mm[3]}`)}</span>${t && t.title ? ` <span class="fw-ref-title">${esc(t.title)}</span>` : ""}</a>`;
+    const fill = t && t.title ? "" : ` data-fill="${esc(`${mm[1]}/${mm[2]}/${mm[3]}`)}"`;
+    return `<a class="fw-ref" href="${esc(url)}" target="_blank" rel="noopener"${fill}>${t ? stateBadge(t.state) : ""}<span class="fw-ref-num">${esc(`${mm[2]} #${mm[3]}`)}</span>${t && t.title ? ` <span class="fw-ref-title">${esc(t.title)}</span>` : ""}</a>`;
+  }
+  // Report links our server couldn't title yet (GitHub busy): ask GitHub from the browser, a few
+  // per visit, remembered for the tab.
+  const CHIP_MAX = 6;
+  async function fillChips() {
+    const done = new Map();
+    let calls = 0;
+    for (const el of document.querySelectorAll(".fw-ref[data-fill]")) {
+      const ref = el.dataset.fill;
+      let got = done.get(ref);
+      if (got === undefined) {
+        const ck = `fw-t:${ref.toLowerCase()}`;
+        try { got = JSON.parse(sessionStorage.getItem(ck) || "null"); } catch { got = null; }
+        if (!got) {
+          if (calls >= CHIP_MAX) break;
+          calls++;
+          const [o, r, n] = ref.split("/");
+          const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}/issues/${Number(n)}`, { headers: { Accept: "application/vnd.github+json" } }).catch(() => null);
+          if (!res || res.status === 403 || res.status === 429) break; // rate limit: keep the plain links
+          const d = res.ok ? await res.json().catch(() => null) : null;
+          got = d && d.title ? { title: String(d.title), state: d.pull_request && d.pull_request.merged_at ? "merged" : d.state === "open" && d.draft ? "draft" : d.state } : { none: true };
+          try { sessionStorage.setItem(ck, JSON.stringify(got)); } catch {}
+        }
+        done.set(ref, got);
+      }
+      if (got && got.title) {
+        el.insertAdjacentHTML("afterbegin", stateBadge(got.state));
+        el.insertAdjacentHTML("beforeend", ` <span class="fw-ref-title">${esc(got.title)}</span>`);
+      }
+      el.removeAttribute("data-fill");
+    }
   }
   function hashRefs(escaped, f, titles) {
     const project = repoOfUrl(f.projectUrl);
@@ -375,6 +407,7 @@
       try { await navigator.clipboard.writeText(url); $("#fw-copy").textContent = "Copied ✓"; } catch {}
     });
     if (gh.ok) fillPending(f, gh);
+    fillChips();
   }
 
   if (!handle) {
