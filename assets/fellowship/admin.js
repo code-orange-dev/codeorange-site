@@ -100,7 +100,7 @@
         <label class="me-small">Call them <input type="text" data-f="nick" value="${esc(a.discord || "")}" placeholder="e.g. their Discord name"></label></div>
         <div class="fw-inline"><label class="me-small">Pay schedule ${scheduleSelect("next")}</label></div>
         <div class="fw-inline"><label class="me-small" style="flex:1;min-width:240px">Milestones, one line per month (optional, they can edit them)<textarea data-f="plan" rows="3" style="width:100%"></textarea></label>
-        <label class="me-small" style="flex:1;min-width:200px">PRs to keep moving (optional: #numbers or links)<textarea data-f="focus" rows="3" style="width:100%"></textarea></label></div>
+        <label class="me-small" style="flex:1;min-width:200px">Also watching (optional: PRs they review or follow, #numbers or links; their own PRs show up by themselves)<textarea data-f="focus" rows="3" style="width:100%"></textarea></label></div>
         <div class="fw-inline"><label class="me-small"><input type="checkbox" data-f="email" checked> email them their dashboard link</label>
         <button class="button small" type="button" data-act="accept">Accept</button></div>
         <p class="me-small">The guidelines say: only start once a mentor is confirmed.</p></details>` : ""}
@@ -110,8 +110,11 @@
   const SCHEDULES = { next: "Report by the 5th of next month, paid by the 10th", end: "Report by the 21st, paid by the end of the month" };
   const scheduleSelect = (cur) => `<select data-f="schedule">${Object.entries(SCHEDULES).map(([v, l]) => `<option value="${v}" ${v === cur ? "selected" : ""}>${l}</option>`).join("")}</select>`;
   const TODO_LABELS = { reviews: "reviews", mentor: "mentor call", crc: "Code Review Club", privacy: "Privacy Track", post: "public post" };
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  // To-do evidence is written for the fellow ("your check-in"); read it as the organiser.
+  const their = (s) => String(s || "").replace(/\byour\b/g, "their").replace(/\bYour\b/g, "Their");
 
-  const tick = (k) => (D.weekTicks || {})[k] || k;
+  const tick = (k) => (D.tickLabels || D.weekTicks || {})[k] || k;
   const standupBody = (s) => `${s.ticks && s.ticks.length ? `<p>${s.ticks.map((k) => `✓ ${esc(tick(k))}`).join(" · ")}</p>` : ""}${s.hours != null ? `<p><strong>Hours</strong> ${esc(s.hours)}</p>` : ""}`;
   // The latest Monday check-in, shown without opening anything.
   function weekLine(f) {
@@ -121,18 +124,49 @@
     return `<div class="fw-weekline"><p class="me-small"><strong>${fresh ? "This week's check-in" : `Last check-in: week of ${esc(s.week)}`}</strong>${s.help ? ' <span class="fw-flag">help</span>' : ""}</p>${standupBody(s)}${s.did ? `<p class="me-small">${linkify(s.did)}</p>` : ""}${s.blockers ? `<p class="me-small"><strong>Blocked:</strong> ${linkify(s.blockers)}</p>` : ""}</div>`;
   }
 
+  // This month's to-dos as the fellow sees them (auto ones say why), plus earlier months' scores.
+  function todoLine(f) {
+    const all = f.monthTodos || [];
+    const cur = all.find((m) => m.month === f.month);
+    if (!cur) return "";
+    const items = cur.todos.map((t) => {
+      const why = t.evidence ? their(t.evidence) : t.manual ? "ticked by them" : "";
+      return `<span${why ? ` title="${esc(why)}"` : ""}>${t.done ? "✓" : "○"} ${esc(TODO_LABELS[t.key] || t.key)}${t.auto ? " (auto)" : ""}</span>`;
+    });
+    const earlier = all.filter((m) => m.month < f.month).map((m) => `month ${m.month}: ${m.done}/${m.total}`);
+    return `<p class="me-small">Month ${cur.month} to-dos ${cur.done}/${cur.total}: ${items.join(" · ")}${earlier.length ? ` · earlier ${earlier.join(", ")}` : ""}</p>`;
+  }
+  const ghLine = (g) => (g ? `<p class="me-small">GitHub since the start: ${g.merged} merged · ${g.opened} opened · ${g.reviews} reviewed · ${g.issues} issues</p>` : "");
+
+  // Every payout record of a month. Duplicates (same month, same amount) are flagged for
+  // deleting; a record without sats gets a small form to add them.
+  function payCell(f, k) {
+    const recs = f.payouts.filter((x) => x.month === k);
+    if (!recs.length) return "—";
+    const m = (f.payMonths || []).find((x) => x.month === k);
+    const dup = new Set(m ? m.duplicateIds : []);
+    return recs.map((x) => {
+      const isDup = dup.has(x.id);
+      const sats = x.sats ? `${fmt(x.sats)} sats` : x.rate ? `≈ ${fmt(Math.round((x.usd / x.rate) * 1e8))} sats` : "<em>no sats yet</em>";
+      return `<div class="fw-payrec" data-rec="${x.id}">$${fmt(x.usd)} · ${sats} · ${esc((x.paidAt || "").slice(0, 10))}${x.rail ? ` · ${esc(x.rail)}` : ""}
+        ${isDup ? ' <span class="fw-flag">duplicate: delete it</span>' : ""} <button class="ghost small" type="button" data-act="del-pay" data-pay="${x.id}" title="Delete this payout record">×</button>
+        ${!x.sats && !isDup ? `<span class="fw-inline"><input type="number" data-e="rate" step="0.01" placeholder="BTC price" style="width:110px;min-width:0"><input type="number" data-e="sats" placeholder="or sats" style="width:120px;min-width:0"><button class="ghost small" type="button" data-act="edit-pay" data-pay="${x.id}">add sats</button></span>` : ""}</div>`;
+    }).join("");
+  }
+
   function fellowCard(f) {
     const rep = Object.fromEntries(f.reports.map((r) => [r.month, r]));
     const months = Array.from({ length: f.months }, (_, i) => i + 1);
     return `<article class="fw-app" data-fellow="${f.id}">
       <h3><span class="fw-dot ${esc(f.status)}"></span> ${esc(f.name)} <span class="fw-badge">${esc(f.status)}</span></h3>
-      <p class="me-small">@${esc(f.github)} · ${esc(f.project)} · ${f.month < 1 ? `starts ${f.startMonth}` : `month ${f.month} of ${f.months}`} · ${f.standups.length} standups · $${f.paidUsd} paid
+      <p class="me-small">@${esc(f.github)} · ${esc(f.project)} · ${f.month < 1 ? `starts ${f.startMonth}` : `month ${f.month} of ${f.months}`} · ${f.standups.length} check-ins · $${fmt(f.paidUsd)} paid
         · <a href="/fellowships/f/${encodeURIComponent(f.github)}" target="_blank">public page</a> · <button class="ghost small" type="button" data-act="copy-link" data-link="${esc(location.origin)}/fellowships/me?me=${esc(f.token)}">copy dashboard link</button></p>
       ${f.flags.length ? `<p>${f.flags.map((x) => `<span class="fw-flag">${esc(x)}</span>`).join("")}</p>` : ""}
-      <p class="me-small">Mentor: ${f.mentor ? esc(f.mentor) : "not set"} · ${f.mentorOk ? `<span class="fw-ok">✓</span> confirmed ${esc(f.mentorOk.slice(0, 10))}${f.mentorNote ? ` (“${esc(f.mentorNote)}”)` : ""}` : "not confirmed yet"}
+      <p class="me-small">Mentor: ${f.mentor ? esc(f.mentor) : "not set"} · ${f.mentorOk ? `<span class="fw-ok">✓</span> confirmed ${esc(f.mentorOk.slice(0, 10))}${f.mentorNote ? ` (“${esc(f.mentorNote)}”)` : ""}` : `not confirmed yet${f.mentor ? ' <button class="ghost small" type="button" data-act="mentor-ok" title="They confirmed by email or on a call">mark confirmed</button>' : ""}`}
         ${f.mentorLink ? ` · <button class="ghost small" type="button" data-act="copy-mentor" data-link="${esc(f.mentorLink)}">copy mentor link</button>` : ""}</p>
       ${weekLine(f)}
-      ${f.month >= 1 && f.month <= f.months ? `<p class="me-small">Month ${f.month} to-dos ticked: ${Object.entries((f.checks || {})[f.month] || {}).filter(([, v]) => v).map(([k]) => esc(TODO_LABELS[k] || k)).join(", ") || "none yet"}</p>` : ""}
+      ${todoLine(f)}
+      ${ghLine(f.ghStats)}
       <div class="fw-inline">
         <select data-f="status">${FSTATUS.map((s) => `<option ${s === f.status ? "selected" : ""}>${s}</option>`).join("")}</select>
         <input type="text" data-f="mentor" placeholder="Mentor" value="${esc(f.mentor)}">
@@ -147,9 +181,8 @@
         <div class="fw-scroll"><table class="fw-pay"><thead><tr><th>Month</th><th>Due</th><th>Report</th><th>Paid</th></tr></thead><tbody>
         ${months.map((k) => {
           const r = rep[k];
-          const p = f.payouts.filter((x) => x.month === k);
-          return `<tr><td>${k}</td><td>${f.dueDates[k - 1]}${f.calendar ? `<br><span class="me-small">pay by ${f.calendar[k - 1].payBy}</span>` : ""}</td><td>${r ? `${r.approved ? "✓ approved" : "sent"} <button class="ghost small" type="button" data-act="approve" data-month="${k}" data-to="${!r.approved}">${r.approved ? "un-approve" : "approve"}</button>${r.help ? ' <span class="fw-flag">help</span>' : ""}` : "—"}</td>
-            <td>${p.map((x) => `${x.sats ? x.sats.toLocaleString("en-US") + " sats" : "$" + x.usd} (${(x.paidAt || "").slice(0, 10)}) <button class="ghost small" type="button" data-act="del-pay" data-pay="${x.id}" title="Delete payout">×</button>`).join("<br>") || "—"}</td></tr>`;
+          return `<tr><td data-l="Month">${k}</td><td data-l="Due">${f.dueDates[k - 1]}${f.calendar ? `<br><span class="me-small">pay by ${f.calendar[k - 1].payBy}</span>` : ""}</td><td data-l="Report">${r ? `${r.approved ? "✓ approved" : "sent"} <button class="ghost small" type="button" data-act="approve" data-month="${k}" data-to="${!r.approved}">${r.approved ? "un-approve" : "approve"}</button>${r.help ? ' <span class="fw-flag">help</span>' : ""}` : "—"}</td>
+            <td data-l="Paid">${payCell(f, k)}</td></tr>`;
         }).join("")}</tbody></table></div>
         ${f.reports.map((r) => `<div class="fw-log"><details><summary>Month ${r.month} report (${(r.submittedAt || "").slice(0, 10)})</summary>
           <p>${linkify(r.summary)}</p>${r.prs ? `<p><strong>PRs</strong><br>${linkify(r.prs)}</p>` : ""}${r.reviews ? `<p><strong>Reviews</strong><br>${linkify(r.reviews)}</p>` : ""}${r.other ? `<p><strong>Other</strong><br>${linkify(r.other)}</p>` : ""}${r.next ? `<p><strong>Next</strong> ${linkify(r.next)}</p>` : ""}${r.mentorNote ? `<p><strong>Mentor's note</strong> ${linkify(r.mentorNote)}</p>` : ""}${r.blockers ? `<p><strong>Got in the way (private)</strong> ${linkify(r.blockers)}</p>` : ""}
@@ -166,7 +199,7 @@
           <label class="me-small">Paid <input type="date" data-p="paidAt" value="${new Date().toISOString().slice(0, 10)}"></label>
           <button class="button small" type="button" data-act="pay">Save payout</button></div>
       </details>
-      <details><summary class="me-small" style="cursor:pointer">Standups (${f.standups.length})</summary><div class="fw-log">
+      <details><summary class="me-small" style="cursor:pointer">Check-ins (${f.standups.length})</summary><div class="fw-log">
         ${f.standups.slice(0, 12).map((s) => `<details><summary>Week of ${s.week}${s.help ? ' <span class="fw-flag">help</span>' : ""}</summary>${standupBody(s)}${s.did ? `<p><strong>Did</strong> ${linkify(s.did)}</p>` : ""}${s.next ? `<p><strong>Next</strong> ${linkify(s.next)}</p>` : ""}${s.blockers ? `<p><strong>Blocked</strong> ${linkify(s.blockers)}</p>` : ""}${s.links ? `<p>${linkify(s.links)}</p>` : ""}</details>`).join("") || "<p>None yet.</p>"}</div></details>
     </article>`;
   }
@@ -176,9 +209,11 @@
     app.querySelectorAll("[data-filter]").forEach((b) => (b.onclick = () => { filter = b.dataset.filter; render(); }));
     app.onclick = async (e) => {
       const b = e.target.closest("[data-act]");
-      if (!b) return;
+      if (!b || b.disabled) return;
       const card = b.closest("[data-app], [data-fellow]");
       const val = (sel) => card.querySelector(sel);
+      // One click, one save: the button stays off until the answer is back.
+      b.disabled = true;
       try {
         switch (b.dataset.act) {
           case "save-app":
@@ -214,10 +249,33 @@
           }
           case "pay": {
             const g = (k) => val(`[data-p=${k}]`).value;
-            const r = await call({ action: "admin-payout", id: Number(card.dataset.fellow), month: Number(g("month")), usd: Number(g("usd")), rate: Number(g("rate")) || null, sats: Number(g("sats")) || null, rail: g("rail"), ref: g("ref"), paidAt: g("paidAt") });
-            note(`Payout saved${r.sats ? `: ${r.sats.toLocaleString("en-US")} sats` : ""}`);
+            const body = { action: "admin-payout", id: Number(card.dataset.fellow), month: Number(g("month")), usd: Number(g("usd")), rate: Number(g("rate")) || null, sats: Number(g("sats")) || null, rail: g("rail"), ref: g("ref"), paidAt: g("paidAt") };
+            let r;
+            try {
+              r = await call(body);
+            } catch (err) {
+              // The month already has a payout: only save a second one on purpose.
+              if (!/already has a payout/.test(err.message)) throw err;
+              if (!confirm(`${err.message}\n\nSave it as an extra payment for month ${body.month}?`)) return;
+              r = await call({ ...body, extra: true });
+            }
+            note(`Payout saved${r.sats ? `: ${fmt(r.sats)} sats` : ""}`);
             return load();
           }
+          case "edit-pay": {
+            const row = b.closest(".fw-payrec");
+            const rate = Number(row.querySelector("[data-e=rate]").value) || null;
+            const sats = Number(row.querySelector("[data-e=sats]").value) || null;
+            if (!rate && !sats) return note("Type the BTC price on the day, or the sats sent.");
+            const r = await call({ action: "admin-payout-edit", payout: Number(b.dataset.pay), rate, sats });
+            note(`Saved${r.sats ? `: ${fmt(r.sats)} sats` : ""}`);
+            return load();
+          }
+          case "mentor-ok":
+            if (!confirm(`Mark ${fellowOf(card).mentor || "the mentor"} as confirmed (by email or on a call)?`)) return;
+            await call({ action: "admin-fellow", id: Number(card.dataset.fellow), mentorOk: true });
+            note("Mentor marked as confirmed. Their public page shows the tick within about 10 minutes.");
+            return load();
           case "del-pay":
             if (!confirm("Delete this payout record?")) return;
             await call({ action: "admin-payout-delete", payout: Number(b.dataset.pay) });
@@ -233,9 +291,12 @@
         }
       } catch (err) {
         note(err.message);
+      } finally {
+        if (b.isConnected) b.disabled = false;
       }
     };
   }
+  const fellowOf = (card) => D.fellows.find((x) => x.id === Number(card.dataset.fellow)) || {};
 
   load();
 })();

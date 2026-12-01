@@ -801,6 +801,7 @@ async function mentorView(key) {
       mentorNote: f.mentor_note || "",
       weekTicks: WEEK_TICKS,
       tickLabels: TICK_LABELS,
+      reviewGoal: REVIEW_GOAL,
       months: months.map(({ todos, done, total, month, ym }) => ({ month, ym, done, total, todos: todos.map(({ key, done: d, auto }) => ({ key, done: d, auto })) })),
       checkins: standups.slice(0, 4).map((x) => { const { links, ...rest } = x; return rest; }),
     },
@@ -1198,7 +1199,13 @@ function deriveWork(w, f, cur, publicView) {
     before: beforeGroups.filter((g) => g.relevant).flatMap((g) => g.items).slice(0, 15),
     queries: w.queries,
   };
-  if (w.ok === false) out.owners = [...BITCOIN_OWNERS];
+  // GitHub didn't answer and nothing is saved yet: the browser asks GitHub itself
+  // (assets/fellowship/fellow.js), so it needs the Bitcoin owners list and the fellow's pins and
+  // hides to show the same page.
+  if (w.ok === false) {
+    out.owners = [...BITCOIN_OWNERS];
+    out.curation = cur;
+  }
   if (!publicView) {
     // PRs to keep moving: their open PRs (quiet or non-Bitcoin ones fold away), and what was
     // merged or closed lately.
@@ -1416,6 +1423,7 @@ async function overview(withPrivate) {
   return {
     thisWeek,
     weekTicks: WEEK_TICKS,
+    tickLabels: TICK_LABELS,
     applications: apps.map((a) => ({
       id: Number(a.id),
       name: a.name,
@@ -1475,8 +1483,10 @@ async function overview(withPrivate) {
         calendar: calendarOf(f),
         dueDates: calendarOf(f).map((c) => c.due),
         checks: checksOf(f),
-        months: monthsOf(f, shapedStandups, shapedReports, work, checksOf(f)),
-        github: work ? (({ stats }) => stats)(deriveWork(work, f, curationOf(f), true)) : null,
+        // Named apart from `months` (how long the fellowship runs, from fellowCore).
+        monthTodos: monthsOf(f, shapedStandups, shapedReports, work, checksOf(f)),
+        // Named apart from `github` (the login, from fellowCore) so it can't replace it.
+        ghStats: work ? deriveWork(work, f, curationOf(f), true).stats : null,
         standups: shapedStandups,
         reports: shapedReports.map((out) => {
           if (!withPrivate) delete out.address;
@@ -1551,7 +1561,7 @@ async function adminAccept(body) {
         "How signing in works: there's no password. The button below is your personal key and signs you in on this device. Keep it private and don't forward this email. Lost it, or on a new device? Go to codeorange.dev/fellowships/me, type this email address and we'll email you the link again. You can also swap it for a new link from the dashboard at any time, which signs out every other device.",
         `<p><a href="${dashLink(token)}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#F7931A;color:#000;font-weight:700;text-decoration:none">Open my fellow dashboard</a></p>`,
         `The rhythm: a short check-in every Monday; ${rhythm}.`,
-        "First steps: check your milestones on the dashboard, add the PRs you want to keep moving, and post your first check-in on the first Monday (tick a few boxes, add a line if you like).",
+        "First steps: check your milestones on the dashboard and post your first check-in on the first Monday (tick a few boxes, add a line if you like). Your PRs, reviews and issues show up on their own from GitHub, and so does your public proof-of-work page.",
         `<p>Guidelines: <a href="${SITE}/fellowships/guidelines" style="color:#d97706">codeorange.dev/fellowships/guidelines</a></p>`,
       ]);
       emailed = true;

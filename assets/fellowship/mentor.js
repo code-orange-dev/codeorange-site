@@ -29,7 +29,7 @@
     const [y, m, dd] = d.slice(0, 10).split("-").map(Number);
     return `${dd} ${MONTHS[m - 1]} ${y}`;
   };
-  const TODOS = { reviews: "3+ reviews", mentor: "Call with you", crc: "Code Review Club", privacy: "Privacy Track", post: "Public post" };
+  const TODOS = { reviews: "Reviews of other people's PRs", mentor: "Call with you", crc: "Code Review Club", privacy: "Privacy Track session", post: "Shared one thing publicly" };
   const prLinks = (text, projectUrl) =>
     esc(text).replace(/(https?:\/\/github\.com\/[^\s<]+\/pull\/(\d+))|#(\d+)/g, (m, url, n1, n2) => {
       const href = url || (projectUrl ? `${projectUrl.replace(/\/$/, "")}/pull/${n2}` : "");
@@ -63,15 +63,22 @@
           </form></section>`;
 
     const plan = `<section class="me-card"><p class="me-label">Milestones</p><h2>The ${f.months}-month plan</h2>
-      <ol class="fw-plan read">${f.plan.map((p, i) => `<li class="${p.done ? "is-done" : ""}"><span class="fw-m">${i + 1}</span><span><strong>${ymLabel(f.startMonth, i)}</strong> · ${esc(p.goal)}</span></li>`).join("")}</ol>
-      ${f.focus ? `<p class="me-small" style="margin-top:12px"><strong>PRs to keep moving:</strong> ${prLinks(f.focus, f.projectUrl)}</p>` : ""}</section>`;
+      <ol class="fw-plan read">${f.plan.map((p, i) => `<li class="${p.done ? "is-done" : ""}"><span class="fw-m">${i + 1}</span><span><strong>${ymLabel(f.startMonth, i)}</strong>${p.done ? " · ✓ done" : ""} · ${esc(p.goal)}${p.was ? `<br><span class="me-small">Changed from: ${esc(p.was)}${p.why ? `. Why: ${esc(p.why)}` : ""}</span>` : ""}</span></li>`).join("")}</ol>
+      ${f.focus ? `<p class="me-small" style="margin-top:12px"><strong>Also watching:</strong> ${prLinks(f.focus, f.projectUrl)}</p>` : ""}
+      <p class="me-small">Their own PRs, reviews and issues are listed on their <a href="/fellowships/f/${encodeURIComponent(f.github)}">public page</a>, straight from GitHub.</p></section>`;
 
+    // To-dos come from the API: reviews tick themselves from GitHub, the rest from check-ins,
+    // the monthly report, or the fellow ticking them by hand.
+    const goal = d.reviewGoal || 2;
+    const label = (k) => (k === "reviews" ? `${goal}+ reviews of other people's PRs` : TODOS[k] || k);
+    const mon = (d.months || []).find((m) => m.month === cur);
     const ticked = (f.checks || {})[cur] || {};
-    const month = `<section class="me-card"><p class="me-label">${f.month < 1 ? `Starts ${ymLabel(f.startMonth)}` : `Month ${cur} · ${ymLabel(f.startMonth, cur - 1)}`}</p><h2>This month</h2>
-      <ul class="fw-todo read">${Object.entries(TODOS).map(([k, label]) => `<li class="${ticked[k] ? "is-done" : ""}">${ticked[k] ? "✓" : "○"} ${esc(label)}</li>`).join("")}</ul>
-      <p class="me-small" style="margin-top:10px">Their report for this month is due on <strong>${dayLabel(cal.due)}</strong>. It includes a short note from you: ${esc(who)} will ask for it.</p></section>`;
+    const todos = mon ? mon.todos : Object.keys(TODOS).map((k) => ({ key: k, done: !!ticked[k], auto: false }));
+    const month = `<section class="me-card"><p class="me-label">${f.month < 1 ? `Starts ${ymLabel(f.startMonth)}` : `Month ${cur} · ${ymLabel(f.startMonth, cur - 1)}`}</p><h2>This month${mon ? ` · ${mon.done}/${mon.total}` : ""}</h2>
+      <ul class="fw-todo read">${todos.map((t) => `<li class="${t.done ? "is-done" : ""}">${t.done ? "✓" : "○"} ${esc(label(t.key))}${t.auto ? ' <span class="me-small">(auto)</span>' : ""}</li>`).join("")}</ul>
+      <p class="me-small" style="margin-top:10px">Reviews tick themselves from GitHub; the rest from ${esc(who)}'s Monday check-ins. Their report for this month is due on <strong>${dayLabel(cal.due)}</strong>. It includes a short note from you: ${esc(who)} will ask for it.</p></section>`;
 
-    const ticks = d.weekTicks || {};
+    const ticks = d.tickLabels || d.weekTicks || {};
     const checkins = `<section class="me-card me-wide"><p class="me-label">Monday check-ins</p><h2>Recent weeks</h2>
       ${d.checkins.length ? `<div class="fw-log">${d.checkins.map((c, i) => `<details ${i === 0 ? "open" : ""}><summary>Week of ${dayLabel(c.week)}${c.hours ? ` · ${c.hours} h` : ""}${c.ticks.includes("blocked") ? " · ⚠️ blocked" : ""}</summary>
         ${c.ticks.length ? `<p>${c.ticks.map((t) => `${t === "blocked" ? "⚠️" : "✓"} ${esc(ticks[t] || t)}`).join(" · ")}</p>` : ""}
