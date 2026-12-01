@@ -1,0 +1,225 @@
+{
+  "game": true,
+  "slug": "2026-12-01-privacy-track-silent-payments-part-2",
+  "date": "2026-12-01",
+  "series": "Privacy Track",
+  "title": "Silent Payments part 2: how your wallet finds its bitcoin",
+  "image_title": "Silent Payments part 2:|indexers and scanners",
+  "host": "Razor and keypleb, with a demo by Muchai",
+  "tag": "Privacy",
+  "hero_photo": "/assets/hero/privacy-roundtable.webp",
+  "summary": "Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;A, a fact check and four mini-games.",
+  "share_text": "How does a silent payment find you? Scan keys, tweak data, indexers and scanners, explained with 4 mini-games. Notes from the @CodeOrangeDevs Privacy Track",
+  "minutes": 9,
+  "video_pending": true,
+  "duration": "about 82 min",
+  "tldr": [
+    "Sending a silent payment is easy. Receiving is the hard part: nobody tells you that you were paid, so your wallet has to check every Taproot-era transaction to find yours.",
+    "A silent payment address holds two keys. The <strong>scan key</strong> can only find payments, the <strong>spend key</strong> can move them. Hand a server your scan key and you lose privacy, never your coins.",
+    "Most of the heavy maths is the same for everyone, so an <strong>indexer</strong> can precompute it (the &ldquo;tweak data&rdquo;). Then you choose who does the rest: your phone, your home server, or a public server.",
+    "Silent payments stop address reuse, not every leak. Our live payment of exactly 6,000 sats was spotted as the payment in one look, because round amounts and the smaller output give you away."
+  ],
+  "chapters": [
+    [0, "Welcome and the plan: three live silent payments"],
+    [171, "Why Bitcoin needs privacy"],
+    [376, "Which wallets support silent payments?"],
+    [512, "BOSS Challenge: Razor's story"],
+    [637, "Live demo: sending silent payments from Cake Wallet"],
+    [782, "Inputs, outputs and change on mempool.space"],
+    [966, "\"Where is my payment?\" The receiver's side"],
+    [1321, "Muchai's TxProbe: a transaction through a chain analyst's eyes"],
+    [1571, "Spotting change: round amounts and the bigger output"],
+    [1790, "Fiat matching, and why you should add random sats"],
+    [1908, "Razor's deep dive: recap of part 1"],
+    [2344, "Indexers and scanners: why scanning is slow"],
+    [2413, "Scan key vs spend key"],
+    [2517, "What a first scan costs: 250,000 blocks, 15 GB"],
+    [2698, "Q&A: does a second wallet have to scan again?"],
+    [2857, "Tweak data: what an indexer precomputes"],
+    [3146, "Four ways to scan, and their trade-offs"],
+    [3362, "BlindBit Oracle, Frigate and GPU scanning"],
+    [3741, "Can you trust the indexer?"],
+    [3781, "The project map: where to contribute"],
+    [3855, "Quiz"],
+    [4672, "Where to start: Shroud indexer, BDK-SP"],
+    [4775, "Wrap-up and what's next"]
+  ],
+  "todo": {
+    "title": "Try it before next time",
+    "items": [
+      "Paste one of your own past transaction IDs into <a href=\"https://mempool.space\" target=\"_blank\" rel=\"noopener\">mempool.space</a>. Could a stranger tell which output was the payment and which was your change?",
+      "Next time you pay someone, add a few random sats so the amount is not round.",
+      "Get a silent payment address (Cake Wallet or Sparrow), turn on scanning, and set a start date so the first scan is short.",
+      "Skim the light client post on <a href=\"https://delvingbitcoin.org/t/silent-payments-light-client-protocol/891\" target=\"_blank\" rel=\"noopener\">Delving Bitcoin</a>, then pick one project from the map below and build it."
+    ]
+  },
+  "next": {
+    "title": "Privacy Track: ecash and Fedimint",
+    "when": "Tuesday 15 December, 07:00 UTC on Discord, hopefully with guests from the ecash world. Before that: Decoding Bitcoin week 4 on Monday 7 December, and the Sovereign Bitcoiner Workshop with Razor on Wednesday 9 December."
+  },
+  "resources": [
+    {
+      "group": "Reading",
+      "topic": "Silent Payments",
+      "title": "Silent Payments: Light Client Protocol",
+      "url": "https://delvingbitcoin.org/t/silent-payments-light-client-protocol/891",
+      "by": "Delving Bitcoin",
+      "note": "Razor's pick for developers: the trade-offs of building a light client that receives silent payments"
+    },
+    {
+      "group": "Reading",
+      "topic": "Silent Payments",
+      "title": "BIP 352: Silent Payments",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki",
+      "by": "Josie Baker and Ruben Somsen",
+      "note": "the spec. Covers which inputs count, the counter for several outputs, and labels"
+    },
+    {
+      "group": "Reading",
+      "topic": "Silent Payments",
+      "title": "silentpayments.xyz",
+      "url": "https://silentpayments.xyz",
+      "note": "the map of every wallet, indexer and library, with how far along each one is"
+    },
+    {
+      "group": "Reading",
+      "topic": "Silent Payments",
+      "title": "Silent payment index (Bitcoin Core PR #28241)",
+      "url": "https://github.com/bitcoin/bitcoin/pull/28241",
+      "by": "Sjors Provoost",
+      "note": "adds a tweak index to Bitcoin Core, for light wallets and as a way to check an indexer did not leave anything out. Still open"
+    },
+    {
+      "group": "Tools",
+      "topic": "Silent Payments",
+      "title": "BlindBit Oracle",
+      "url": "https://github.com/setavenger/blindbit-oracle",
+      "note": "an indexing server: downloads blocks and serves the tweak data. Never sees your keys"
+    },
+    {
+      "group": "Tools",
+      "topic": "Silent Payments",
+      "title": "BlindBit Scan",
+      "url": "https://github.com/setavenger/blindbit-scan",
+      "note": "a scanner you run yourself, for example on a home server. It gets your scan key but never your spend key"
+    },
+    {
+      "group": "Tools",
+      "topic": "Silent Payments",
+      "title": "Frigate",
+      "url": "https://github.com/sparrowwallet/frigate",
+      "by": "Craig Raw",
+      "note": "the scanning server Sparrow uses by default. Easy, but a public one learns your scan key. Looking for contributors"
+    },
+    {
+      "group": "Tools",
+      "topic": "Silent Payments",
+      "title": "Shroud indexer",
+      "url": "https://github.com/CypherCommons/shroud-indexer",
+      "note": "Razor's shout-out for where to start contributing"
+    },
+    {
+      "group": "Tools",
+      "topic": "Silent Payments",
+      "title": "sp-tweak-indexer",
+      "url": "https://github.com/macgyver13/sp-tweak-indexer",
+      "note": "another tweak indexer from Razor's project map, written in Rust"
+    },
+    {
+      "group": "Tools",
+      "topic": "Silent Payments",
+      "title": "BDK-SP",
+      "url": "https://github.com/bitcoindevkit/bdk-sp",
+      "note": "silent payments for the Bitcoin Dev Kit. Experimental, and a contributor from our community already sent a testing PR"
+    },
+    {
+      "group": "Tools",
+      "topic": "Privacy",
+      "title": "TxProbe",
+      "url": "https://github.com/muchai254/TxProbe",
+      "by": "Muchai",
+      "note": "paste a transaction ID and see what a chain analyst sees: common inputs, change detection, address reuse, and a privacy score"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "mempool.space",
+      "url": "https://mempool.space",
+      "note": "where we read the three live payments"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Cake Wallet",
+      "url": "https://cakewallet.com",
+      "note": "sent all three demo payments. Receiving needs silent payment scanning turned on in the Bitcoin settings"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Sparrow Wallet",
+      "url": "https://sparrowwallet.com",
+      "note": "desktop wallet that sends and receives silent payments, scanning through a Frigate server"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Silent Payments part 1 recap",
+      "url": "https://codeorange.dev/session-notes/2026-11-17-privacy-track-silent-payments",
+      "note": "the sending side, built from scratch, with 4 more mini-games"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Privacy Track",
+      "url": "https://codeorange.dev/privacy-track",
+      "note": "every 1st and 3rd Tuesday. Next up: ecash and Fedimint"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Learning paths",
+      "title": "BOSS Challenge",
+      "url": "https://bosschallenge.xyz",
+      "note": "the deep end after Code Orange. Razor completed it; the waitlist for the next one is open"
+    }
+  ],
+  "ideas": "Also on the call: the idea (from Jack Dorsey and Jeff Booth) that without private payments Bitcoin fails as money; meeting Dan Gould of PayJoin at the Bitcoin Thailand conference; and Razor's Privacy Track leaderboard, where quiz points and real pull requests both count. Four PRs have come out of this track so far.",
+  "quiz": [
+    {
+      "q": "What is the tweak data an indexer precomputes for a transaction?",
+      "o": ["A value derived from the receiver's scan key", "A value derived from the transaction's input public keys", "A signature made by the indexer"],
+      "a": 1,
+      "w": "The indexer adds up the input public keys and multiplies by the input hash. That part is the same for every receiver, so it needs no keys at all."
+    },
+    {
+      "q": "A public Frigate server scans for you using your scan key. Which is true?",
+      "o": ["It can spend your coins", "It can see your incoming payments", "It can change your silent payment address"],
+      "a": 1,
+      "w": "The scan key finds payments. Only the spend key moves them, and the server never gets it. Like showing someone your xpub."
+    },
+    {
+      "q": "An indexer leaves one transaction out of the tweak data it serves. What does a wallet that relies only on that indexer see?",
+      "o": ["An error message", "The payment just doesn't show up", "The payment shows up as unconfirmed"],
+      "a": 1,
+      "w": "You can't see what you were never shown. Cross-check another indexer, rescan, or run your own."
+    },
+    {
+      "q": "Why does a new silent payments wallet only need to scan from Taproot activation?",
+      "o": ["Older blocks were pruned", "Silent payment outputs are always Taproot", "Miners stopped using older scripts"],
+      "a": 1,
+      "w": "BIP 352 outputs are always Taproot, so nothing before block 709,632 (November 2021) can be a silent payment."
+    },
+    {
+      "q": "How does the receiver's scanning cost grow?",
+      "o": ["With the number of payments received", "With the number of eligible transactions on chain", "With the size of their balance"],
+      "a": 1,
+      "w": "You pay the cost even if you received nothing, because you can't know that until you've checked."
+    },
+    {
+      "q": "What does a remote scanner need to find your payments?",
+      "o": ["Your scan public key", "Your scan private key", "Your spend private key"],
+      "a": 1,
+      "w": "The scan private key. Razor picked the public key first in the live quiz and corrected himself: anyone can know your public keys."
+    }
+  ]
+}

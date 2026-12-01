@@ -299,5 +299,6 @@
       "w": "Translations were the other ask, Chinese first."
     }
   ],
-  "game": true
+  "game": true,
+  "hero_photo": "/assets/hero/site-screen.webp"
 }

@@ -205,5 +205,6 @@
       "w": "The transaction is still valid, so it returns to the waiting room and confirms again. The danger is only if someone signed a conflicting double spend that wins instead."
     }
   ],
-  "video": "uO9IdDEhZf8"
+  "video": "uO9IdDEhZf8",
+  "hero_photo": "/assets/hero/projector.webp"
 }

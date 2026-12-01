@@ -306,5 +306,6 @@
       "w": "The four: who, how likely, how bad, and how much effort you'll spend."
     }
   ],
-  "game": true
+  "game": true,
+  "hero_photo": "/assets/hero/miner-build.webp"
 }

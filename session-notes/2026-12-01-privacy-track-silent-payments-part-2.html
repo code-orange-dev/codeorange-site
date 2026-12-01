@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin - Session Notes</title>
+<meta name="description" content="Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;amp;A, a fact check and four mini-games.">
+<link rel="canonical" href="https://codeorange.dev/session-notes/2026-12-01-privacy-track-silent-payments-part-2">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/session-notes/2026-12-01-privacy-track-silent-payments-part-2">
+<meta property="og:title" content="Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin - Session Notes">
+<meta property="og:description" content="Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;amp;A, a fact check and four mini-games.">
+<meta property="og:image" content="https://codeorange.dev/assets/session-notes/2026-12-01-privacy-track-silent-payments-part-2.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/session-notes/2026-12-01-privacy-track-silent-payments-part-2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin">
+<meta property="article:published_time" content="2026-12-01">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin", "description": "Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;A, a fact check and four mini-games.", "datePublished": "2026-12-01", "url": "https://codeorange.dev/session-notes/2026-12-01-privacy-track-silent-payments-part-2", "image": "https://codeorange.dev/assets/session-notes/2026-12-01-privacy-track-silent-payments-part-2.jpg", "author": {"@type": "Organization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodeOrangeDevs">
+<meta name="twitter:title" content="Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin - Session Notes">
+<meta name="twitter:description" content="Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;amp;A, a fact check and four mini-games.">
+<meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-12-01-privacy-track-silent-payments-part-2.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-co.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+
+.article-hero .hero-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+.article-hero h1 { max-width: 900px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 32px 24px; }
+.article-figure { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.article-figure.inline { margin: 8px 0 32px; }
+.article-figure.inline img { aspect-ratio: auto; }
+.article-figure figcaption { padding: 12px 16px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.byline { align-items: center; }
+.byline-avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(247,147,26,.5); }
+.author-box { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.author-box img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--orange); flex: 0 0 auto; }
+.author-box strong { font-size: 18px; }
+.author-box p { margin: 2px 0 0; color: var(--dim); }
+.prose { color: var(--muted); font-size: 19px; line-height: 1.78; }
+.prose p, .prose ul, .prose ol { margin: 0 0 24px; }
+.prose h2 { margin: 52px 0 18px; font-size: clamp(28px, 2.8vw, 40px); }
+.prose strong { color: var(--text); }
+.prose a { color: var(--orange); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li { margin-bottom: 10px; padding-left: 4px; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose .pull { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 12px 12px 0; color: var(--text); font-size: 21px; }
+.prose .closing { color: var(--text); font-size: 21px; }
+.newsletter { max-width: 760px; margin: 24px auto 0; padding: 0 32px; }
+.newsletter-card { padding: 30px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; }
+.newsletter-card h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.newsletter-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,6,6,.6); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.newsletter-form input[type=email]:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.newsletter-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.article-list { display: grid; gap: 22px; }
+.article-card { display: grid; grid-template-columns: 320px 1fr; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); transition: transform .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.article-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.article-card p { color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) {
+  .article-wrap { padding: 40px 20px 16px; }
+  .newsletter { padding: 0 20px; }
+  .prose { font-size: 17px; }
+  .prose .pull, .prose .closing { font-size: 19px; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-card img { min-height: 200px; max-height: 240px; }
+}
+@media (max-width: 560px) {
+  .article-wrap { padding: 32px 18px 12px; }
+  .newsletter { padding: 0 18px; }
+  .newsletter-card { padding: 22px; }
+  .newsletter-form button { width: 100%; }
+}
+
+.notes-link { display:inline-flex; align-items:center; gap:8px; margin-top:4px; color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; text-decoration:none; }
+.notes-link:hover { color: var(--orange); }
+.note-meta { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.prose h3 { margin: 30px 0 12px; font-size: 21px; color: var(--text); }
+.prose ol li strong:first-child { color: var(--text); }
+.source-box { margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--dim); font-size: 15px; line-height: 1.6; }
+.source-box a { color: var(--orange); }
+.tldr { margin: 0 0 40px; padding: 22px 24px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.3); border-radius: 16px; }
+.tldr .eyebrow { margin: 0 0 10px; }
+.tldr ul { margin: 0; padding-left: 20px; }
+.tldr li { margin: 0 0 6px; color: var(--text); }
+.viz { margin: 8px 0 36px; padding: 24px; background: var(--band); border: 1px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.55; }
+.viz .eyebrow { margin: 0 0 6px; }
+.viz-title { margin: 0 0 18px; color: var(--text); font-size: 21px; font-weight: 600; }
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.flow-step { flex: 1 1 0; min-width: 92px; padding: 14px 12px; text-align: center; background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: var(--text); font-weight: 600; }
+.flow-step small { display: block; margin-top: 4px; color: var(--dim); font: 600 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.flow-hop { color: var(--orange); font: 700 15px "Plus Jakarta Sans", monospace; white-space: nowrap; }
+.viz ul { margin: 0 0 16px; padding-left: 20px; }
+.viz li { margin: 0 0 4px; }
+.viz-fix { margin: 0; padding: 14px 16px; border-radius: 12px; background: rgba(247,147,26,.12); border: 1px solid rgba(247,147,26,.4); color: var(--text); }
+.viz-fix b { color: var(--orange); }
+.layers { display: grid; gap: 10px; }
+.layer { padding: 16px 18px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.layer.top { background: rgba(247,147,26,.12); border-color: rgba(247,147,26,.5); }
+.layer strong { display: block; color: var(--text); font-size: 18px; }
+.layer p { margin: 4px 0 6px; }
+.layer span { color: var(--orange); font: 600 13px "Plus Jakarta Sans", monospace; }
+.layer-scale { display: flex; justify-content: space-between; margin: 0 0 8px; color: var(--dim); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.layer-scale b { color: var(--orange); }
+.q-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.q { padding: 16px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.q b { display: block; color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; margin-bottom: 4px; }
+.q span { color: var(--text); }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0 0; }
+.share-row strong { color: var(--text); margin-right: 4px; }
+.share-row a, .share-row button { min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--text); font: 600 14px "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.share-row a:hover, .share-row button:hover { border-color: var(--orange); color: var(--orange); }
+.note-figure img { aspect-ratio: 1200 / 630; }
+.video { position: relative; margin: 0 0 14px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.video .play { position: absolute; left: 72%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--orange); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: transform .15s ease; }
+.video .play:after { content: ""; position: absolute; left: 33px; top: 26px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #0A0A0A; }
+.video button:hover .play { transform: scale(1.08); }
+.video-note { margin: 0 0 32px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.video-note a { color: var(--orange); }
+.chapters { margin: 0 0 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.chapters summary { padding: 16px 20px; cursor: pointer; color: var(--text); font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.chapters summary::-webkit-details-marker { display: none; }
+.chapters summary:after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; }
+.chapters[open] summary:after { content: "−"; }
+.chapters ol { list-style: none; margin: 0; padding: 0 8px 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 12px; }
+.chapters li { margin: 0; }
+.chapters a { display: flex; gap: 12px; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.chapters a:hover { background: var(--card); color: var(--text); }
+.chapters time { flex: 0 0 auto; min-width: 56px; color: var(--orange); font: 600 13px/1.6 "Plus Jakarta Sans", monospace; }
+.quote { margin: 8px 0 32px; padding: 24px 26px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 16px 16px 0; }
+.quote p { margin: 0 0 10px; color: var(--text); font-size: 22px; line-height: 1.45; }
+.quote cite { color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; font-style: normal; }
+.part { display: flex; align-items: center; gap: 12px; margin: 44px 0 14px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.part::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(247,147,26,.5), transparent); }
+.part b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #0A0A0A; font-size: 13px; letter-spacing: 0; }
+.term { margin: 8px 0 30px; border-radius: 14px; overflow: hidden; background: #0d0d0d; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1a1a1a; border-bottom: 1px solid rgba(255,255,255,.08); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+.term-bar i:first-child { background: #F7931A; }
+.term-bar span { margin-left: 8px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.term pre { margin: 0; padding: 18px 20px; overflow-x: auto; color: #d8d8d8; font: 500 13.5px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; }
+.term .p { color: #F7931A; } .term .ok { color: #7bd88f; } .term .bad { color: #ff6b6b; } .term .c { color: #7a7a7a; }
+.term-note { margin: -22px 0 30px; color: var(--dim); font-size: 13px; }
+.svg-viz svg { display: block; width: 100%; height: auto; }
+.svg-scroll { overflow-x: auto; margin: 0 -6px 16px; padding: 0 6px; }
+@media (max-width: 560px) { .svg-scroll svg { min-width: 540px; } .prose .term pre { font-size: 12px; } }
+.prose .term-note { margin-top: -20px; }
+.swipe { display: none; margin: -8px 0 14px; color: var(--dim); font-size: 13px; }
+@media (max-width: 560px) { .swipe { display: block; } }
+.svg-viz text { font-family: "Inter", system-ui, sans-serif; }
+.anatomy { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; font-size: 15px; }
+.anatomy code { padding: 10px 14px; background: #0d0d0d; color: #F7931A; font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span { padding: 10px 14px; color: var(--text); background: var(--card); border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span em { color: var(--dim); font-style: normal; }
+.more-notes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 28px 0 0; }
+.more-notes a { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); }
+.more-notes a:hover { border-color: rgba(247,147,26,.5); }
+.more-notes small { display: block; margin-bottom: 6px; color: var(--orange); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.more-notes a.newer { text-align: right; grid-column: 2; }
+@media (max-width: 560px) { .more-notes { grid-template-columns: 1fr; } .more-notes a.newer { grid-column: 1; text-align: left; } }
+.next-card { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin: 40px 0 0; padding: 24px; background: linear-gradient(145deg, rgba(247,147,26,.14), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.35); border-radius: 16px; }
+.next-card .eyebrow { margin: 0 0 8px; }
+.next-card h3 { font-size: 24px; }
+.next-card p { margin: 6px 0 0; color: var(--muted); }
+.next-card .cta-row { flex-wrap: wrap; }
+.next-card.nx { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: start; }
+.nx-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.nx-list li { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--line); }
+.nx-list li.same { border-color: rgba(247,147,26,.6); }
+.nx-date { display: grid; justify-items: center; font: 800 20px/1.05 "Plus Jakarta Sans", sans-serif; color: var(--text); }
+.nx-date b { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.nx-date i { font: 600 11px "Plus Jakarta Sans", sans-serif; color: var(--dim); font-style: normal; text-transform: uppercase; }
+.nx-text { display: grid; gap: 2px; min-width: 0; }
+.nx-text strong { color: var(--text); font-size: 15px; line-height: 1.3; }
+.nx-text span { color: var(--muted); font-size: 12.5px; }
+.nx-text em { font: 700 10px "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-style: normal; }
+.nx-add { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); color: var(--text); text-decoration: none; font: 700 12px "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+.nx-add:hover { border-color: var(--orange); color: var(--orange); }
+.nx-head, .nx-side { min-width: 0; }
+.nx-side { display: grid; gap: 14px; }
+.nx-form label { display: block; margin-bottom: 8px; color: var(--muted); font: 600 13px "Plus Jakarta Sans", sans-serif; }
+.nx-form div { display: flex; gap: 8px; flex-wrap: wrap; }
+.nx-form input[type=email] { flex: 1 1 160px; min-width: 0; min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.45); color: var(--text); font: 15px "Inter", sans-serif; }
+.nx-form input[type=email]:focus { outline: none; border-color: var(--orange); }
+.nx-form button { flex: none; min-height: 40px; width: auto; cursor: pointer; background: transparent; font: inherit; font-weight: 700; }
+.nx-msg { margin: 0; color: var(--orange); font-size: 13px; }
+@media (max-width: 860px) { .next-card.nx { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .nx-list li { grid-template-columns: 46px 1fr; } .nx-add { grid-column: 2; justify-self: start; } }
+.qz { margin: 40px 0; padding: 24px; border: 1px solid rgba(247,147,26,.4); border-radius: 16px; background: linear-gradient(145deg, rgba(247,147,26,.1), rgba(20,20,20,.92)); }
+.qz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.qz-head .eyebrow { margin: 0; }
+.qz-best { color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.qz-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin: 14px 0; overflow: hidden; }
+.qz-bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .4s ease; }
+.qz-n { margin: 0 0 4px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.prose .qz-q { margin: 0 0 14px; font-size: 20px; line-height: 1.35; }
+.qz-opts { display: grid; gap: 10px; margin-bottom: 14px; }
+.qz-opts button { text-align: left; min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.4); color: var(--text); font: 15px/1.45 "Inter", sans-serif; cursor: pointer; }
+.qz-opts button:hover:not(:disabled) { border-color: var(--orange); }
+.qz-opts button.right { border-color: #4ade80; background: rgba(74,222,128,.12); }
+.qz-opts button.wrong { border-color: #f87171; background: rgba(248,113,113,.1); }
+.prose .qz-why { padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 15px; margin: 0 0 14px; }
+.qz button.button, .qz button.ghost { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.qz button.ghost { border: 1px solid rgba(255,255,255,.16); background: transparent; }
+.prose .qz-score { margin: 10px 0 4px; font: 800 44px "Plus Jakarta Sans", sans-serif; color: var(--orange); }
+/* v6 template pieces: reading progress, recording-coming-soon slot, series journey, homework checklist */
+.rp { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--orange), #FFB347); z-index: 200; pointer-events: none; }
+.soon { position: relative; margin: 0 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.soon img { display: block; width: 100%; height: auto; filter: brightness(.5) saturate(.8); }
+.soon-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 99px; background: rgba(10,10,10,.82); border: 1px solid rgba(247,147,26,.55); color: var(--text); font: 700 14px/1.2 "Inter", system-ui, sans-serif; white-space: nowrap; }
+.soon-tag i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); animation: soonp 1.6s ease-in-out infinite; }
+@keyframes soonp { 50% { opacity: .2; } }
+.chapters li > span { display: flex; gap: 12px; padding: 8px 12px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.jr { margin: 0 0 30px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.jr-top { display: flex; justify-content: space-between; gap: 6px 14px; align-items: baseline; flex-wrap: wrap; margin: 0 0 12px; }
+.jr-top b { font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.jr-top a { color: var(--dim); font-size: 13px; }
+.jr ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap: 5px; }
+.jr li { margin: 0; height: 9px; border-radius: 99px; background: rgba(255,255,255,.1); }
+.jr li.done { background: rgba(247,147,26,.55); }
+.jr li.now { background: var(--orange); box-shadow: 0 0 0 3px rgba(247,147,26,.22), 0 0 18px rgba(247,147,26,.45); }
+.jr-now { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.jr-now strong { color: var(--text); }
+.todo { margin: 0 0 40px; padding: 20px 22px 14px; border: 1px solid rgba(247,147,26,.3); border-radius: 16px; background: var(--card); }
+.todo .eyebrow { margin: 0 0 4px; display: flex; justify-content: space-between; gap: 10px; }
+.todo .eyebrow span { color: var(--dim); letter-spacing: .06em; }
+.todo label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); cursor: pointer; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+.todo label:first-of-type { border-top: 0; }
+.todo input { accent-color: #F7931A; width: 18px; height: 18px; margin: 2px 0 0; flex: none; cursor: pointer; }
+.todo label.on > span { color: var(--dim); text-decoration: line-through; }
+.todo label a { color: var(--orange); }
+.todo-msg { margin: 6px 0 0; color: var(--orange); font: 600 13px/1.5 "Plus Jakarta Sans", monospace; min-height: 1em; }
+.join-cta { margin: 44px 0 0; padding: 28px; border-radius: 18px; border: 1px solid var(--orange); background: radial-gradient(120% 120% at 0 0, rgba(247,147,26,.22), transparent 60%) #141414; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; }
+.join-cta > div { flex: 1 1 320px; }
+.join-cta .eyebrow { margin: 0 0 8px; }
+.join-cta h3 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; color: var(--text); }
+.join-cta p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.join-cta .button { flex: none; }
+@media (max-width: 700px) { .chapters ol { grid-template-columns: 1fr; } .next-card { grid-template-columns: 1fr; } .quote p { font-size: 19px; } }
+
+@media (max-width: 560px) { .viz { padding: 18px; font-size: 15px; } .q-grid { grid-template-columns: 1fr; } .flow-hop { flex: 0 0 100%; text-align: center; } .flow-step { flex-basis: 100%; } .flow-hop i { display: inline-block; font-style: normal; transform: rotate(90deg); } }
+.res-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 28px; }
+.res-tools input { flex: 1 1 260px; min-height: 46px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: var(--card); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.res-tools input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.chip { min-height: 38px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--muted); font: 600 13px "Plus Jakarta Sans", monospace; cursor: pointer; }
+.chip:hover, .chip[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
+.res-group { margin: 0 0 36px; }
+.res-group h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 0 0 14px; }
+.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.res { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
+.res strong { display: block; color: var(--text); font-size: 17px; line-height: 1.35; }
+.res p { margin: 6px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.res small { color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.res small a { color: var(--orange); text-decoration: none; position: relative; z-index: 1; }
+.res-empty { color: var(--dim); }
+@media (max-width: 700px) { .res-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261124a">
+<script src="/assets/site-menu.js?v=20261130a" defer></script>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-dot-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/community">Community</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/community">Community</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero article-hero" style="--hero-photo:url('/assets/hero/privacy-roundtable.webp')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+    <div class="glow"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><a href="/session-notes" style="text-decoration:none">/Session-notes</a>/2026-12-01_</p>
+        <h1>Silent Payments part 2: how your wallet finds its <span class="orange">bitcoin.</span></h1>
+        <p class="lead">Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;A, a fact check and four mini-games.</p>
+        <p class="note-meta"><span class="pill orange">Privacy Track</span><span class="pill"><time datetime="2026-12-01">December 1, 2026</time></span><span class="pill">Hosted by Razor and keypleb, with a demo by Muchai</span><span class="pill">9 min read</span></p>
+      </div>
+    </div>
+  </section>
+  <article class="article-wrap">
+    <div class="soon" id="recording"><img src="/assets/session-notes/2026-12-01-privacy-track-silent-payments-part-2.jpg" alt="Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin" width="1200" height="630"><span class="soon-tag"><i></i>Recording coming soon</span></div>
+    <p class="video-note">The recording goes up on YouTube shortly and will play right here.</p>
+    <details class="chapters"><summary>What we covered, minute by minute <span style="color:var(--dim);font-weight:500">(23 moments)</span></summary><ol><li><span><time>00:00</time><span>Welcome and the plan: three live silent payments</span></span></li><li><span><time>02:51</time><span>Why Bitcoin needs privacy</span></span></li><li><span><time>06:16</time><span>Which wallets support silent payments?</span></span></li><li><span><time>08:32</time><span>BOSS Challenge: Razor's story</span></span></li><li><span><time>10:37</time><span>Live demo: sending silent payments from Cake Wallet</span></span></li><li><span><time>13:02</time><span>Inputs, outputs and change on mempool.space</span></span></li><li><span><time>16:06</time><span>"Where is my payment?" The receiver's side</span></span></li><li><span><time>22:01</time><span>Muchai's TxProbe: a transaction through a chain analyst's eyes</span></span></li><li><span><time>26:11</time><span>Spotting change: round amounts and the bigger output</span></span></li><li><span><time>29:50</time><span>Fiat matching, and why you should add random sats</span></span></li><li><span><time>31:48</time><span>Razor's deep dive: recap of part 1</span></span></li><li><span><time>39:04</time><span>Indexers and scanners: why scanning is slow</span></span></li><li><span><time>40:13</time><span>Scan key vs spend key</span></span></li><li><span><time>41:57</time><span>What a first scan costs: 250,000 blocks, 15 GB</span></span></li><li><span><time>44:58</time><span>Q&A: does a second wallet have to scan again?</span></span></li><li><span><time>47:37</time><span>Tweak data: what an indexer precomputes</span></span></li><li><span><time>52:26</time><span>Four ways to scan, and their trade-offs</span></span></li><li><span><time>56:02</time><span>BlindBit Oracle, Frigate and GPU scanning</span></span></li><li><span><time>1:02:21</time><span>Can you trust the indexer?</span></span></li><li><span><time>1:03:01</time><span>The project map: where to contribute</span></span></li><li><span><time>1:04:15</time><span>Quiz</span></span></li><li><span><time>1:17:52</time><span>Where to start: Shroud indexer, BDK-SP</span></span></li><li><span><time>1:19:35</time><span>Wrap-up and what's next</span></span></li></ol></details>
+    <div class="prose">
+      <div class="tldr">
+        <p class="eyebrow">TL;DR</p>
+        <ul>
+          <li>Sending a silent payment is easy. Receiving is the hard part: nobody tells you that you were paid, so your wallet has to check every Taproot-era transaction to find yours.</li>
+          <li>A silent payment address holds two keys. The <strong>scan key</strong> can only find payments, the <strong>spend key</strong> can move them. Hand a server your scan key and you lose privacy, never your coins.</li>
+          <li>Most of the heavy maths is the same for everyone, so an <strong>indexer</strong> can precompute it (the &ldquo;tweak data&rdquo;). Then you choose who does the rest: your phone, your home server, or a public server.</li>
+          <li>Silent payments stop address reuse, not every leak. Our live payment of exactly 6,000 sats was spotted as the payment in one look, because round amounts and the smaller output give you away.</li>
+        </ul>
+      </div>
+
+      <section class="todo" id="todo" data-todo="2026-12-01-privacy-track-silent-payments-part-2"><p class="eyebrow">Try it before next time<span data-todo-count>0 / 4</span></p><label><input type="checkbox" data-i="0"><span>Paste one of your own past transaction IDs into <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>. Could a stranger tell which output was the payment and which was your change?</span></label><label><input type="checkbox" data-i="1"><span>Next time you pay someone, add a few random sats so the amount is not round.</span></label><label><input type="checkbox" data-i="2"><span>Get a silent payment address (Cake Wallet or Sparrow), turn on scanning, and set a start date so the first scan is short.</span></label><label><input type="checkbox" data-i="3"><span>Skim the light client post on <a href="https://delvingbitcoin.org/t/silent-payments-light-client-protocol/891" target="_blank" rel="noopener">Delving Bitcoin</a>, then pick one project from the map below and build it.</span></label><p class="todo-msg" role="status" aria-live="polite"></p></section>
+      <script>(function(){var r=document.getElementById('todo'),K='co-todo-'+r.dataset.todo,S={};try{S=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+      var bs=r.querySelectorAll('input'),c=r.querySelector('[data-todo-count]'),m=r.querySelector('.todo-msg');
+      function draw(){var n=0;bs.forEach(function(b){b.checked=!!S[b.dataset.i];b.parentNode.classList.toggle('on',b.checked);if(b.checked)n++;});c.textContent=n+' / '+bs.length;m.textContent=n==bs.length?'All done. See you next time.':'';document.dispatchEvent(new CustomEvent('co-todo',{detail:{done:n,total:bs.length}}));}
+      bs.forEach(function(b){b.addEventListener('change',function(){S[b.dataset.i]=b.checked?1:0;try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}draw();});});draw();})();</script>
+
+      <style>
+      .s2-card{margin:8px 0 36px;border:1px solid rgba(247,147,26,.35);border-radius:18px;background:radial-gradient(120% 90% at 0 0,rgba(247,147,26,.13),transparent 60%) #141414;padding:22px;position:relative}
+      .s2-eye{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px;font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+      .s2-eye span:last-child{color:var(--dim);letter-spacing:.06em}
+      .s2-card h3{margin:0 0 8px;font-size:22px;line-height:1.25;color:var(--text)}
+      .s2-card>p{margin:0 0 14px;font-size:15.5px;line-height:1.55}
+      .s2-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;padding:10px 18px;border-radius:99px;background:var(--orange);color:#0A0A0A;font:800 14px/1.2 "Inter",system-ui,sans-serif;text-align:center}
+      .s2-btn:hover{filter:brightness(1.1)}
+      .s2-btn:focus-visible,.s2-seg button:focus-visible,.s2-pick:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+      .s2-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--line);margin:0 0 14px;max-width:100%}
+      .s2-seg button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 14px;border-radius:10px;color:var(--muted);font:700 13px/1.2 "Inter",system-ui,sans-serif}
+      .s2-seg button.on{background:var(--orange);color:#0A0A0A}
+      .s2-seg button.right{background:#2f6b3a;color:#fff}
+      .s2-seg button.wrong{background:#6b2f2f;color:#fff}
+      .s2-out{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);color:var(--muted);font-size:15px;line-height:1.5;min-height:22px}
+      .s2-out b{color:var(--orange)}
+      .s2-done{display:none;color:var(--orange)}
+      .s2-card.won .s2-done{display:inline}
+      .s2-badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+      .prose a.s2-badge,.s2-badge{display:block;padding:12px 4px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);text-align:center;text-decoration:none;color:var(--dim);font:700 11px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.03em;transition:all .3s}
+      .s2-badge i{display:block;font-style:normal;font-size:26px;line-height:1;margin-bottom:8px;filter:grayscale(1);opacity:.45;transition:all .3s}
+      .prose a.s2-badge.got,.s2-badge.got{border:1px solid var(--orange);background:rgba(247,147,26,.14);color:var(--text);box-shadow:0 0 24px rgba(247,147,26,.18)}
+      .s2-badge.got i{filter:none;opacity:1;transform:scale(1.12)}
+      .s2-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+      .s2-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#FFB347);transition:width .6s ease}
+      .s2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);z-index:60;padding:12px 20px;border-radius:99px;background:var(--orange);color:#0A0A0A;font:800 14px/1.2 "Inter",system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .35s ease;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+      .s2-toast.go{opacity:1;transform:translate(-50%,0)}
+      .s2-mono{font:500 13px/1.5 "JetBrains Mono",ui-monospace,monospace}
+      /* new here + numbers */
+      .s2-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .s2-new p.eyebrow{margin:0 0 10px}
+      .s2-new ol{margin:0;padding-left:20px}
+      .s2-new li{margin:0 0 8px;line-height:1.5}
+      .s2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .s2-stats div{padding:14px 12px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+      .s2-stats b{display:block;font:800 26px/1.1 "Inter",system-ui,sans-serif;color:var(--orange);letter-spacing:-.02em}
+      .s2-stats span{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.4}
+      /* tx view */
+      .s2-tx{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:4px 0 14px}
+      .s2-io{display:flex;flex-direction:column;gap:6px}
+      .s2-io h4{margin:0 0 2px;font:700 11px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+      .s2-io span,.s2-pick{display:block;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.12);font:600 13.5px/1.35 "JetBrains Mono",ui-monospace,monospace;color:var(--text)}
+      .s2-io small,.s2-pick small{display:block;color:var(--dim);font:600 11.5px/1.3 "Inter",system-ui,sans-serif;margin-top:2px}
+      .s2-pick{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.12);font:600 13.5px/1.35 "JetBrains Mono",ui-monospace,monospace;color:var(--text);transition:all .2s}
+      .s2-pick:hover{border-color:var(--orange)}
+      .s2-pick.right{border-color:#4caf50;background:rgba(76,175,80,.14)}
+      .s2-pick.wrong{border-color:#e05a47;background:rgba(224,90,71,.12)}
+      .s2-arrow{color:var(--orange);font-size:22px;text-align:center;pointer-events:none}
+      .s2-ctrl{display:grid;gap:12px;margin:6px 0 4px}
+      .s2-ctrl label{display:block;color:var(--text);font-weight:600;font-size:14.5px}
+      .s2-ctrl input[type=range]{width:100%;accent-color:#F7931A}
+      .s2-flags{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+      .s2-flags li{padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.4;background:rgba(76,175,80,.12);color:#b6e3b8}
+      .s2-flags li.bad{background:rgba(224,90,71,.14);color:#ffb3a7}
+      .s2-score{display:flex;align-items:center;gap:12px;margin:12px 0 0}
+      .s2-score b{font:800 30px/1 "Inter",system-ui,sans-serif;color:var(--orange);min-width:66px}
+      .s2-score div{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+      .s2-score div i{display:block;height:100%;background:linear-gradient(90deg,#b4492f,#c9a227,#4caf50);transition:width .4s}
+      /* keys + pipeline */
+      .s2-keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .s2-keys div{padding:16px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.12)}
+      .s2-keys div.sk{border-color:rgba(247,147,26,.6)}
+      .s2-keys b{display:block;margin:0 0 6px;color:var(--text);font-size:17px}
+      .s2-keys span{color:var(--muted);font-size:14.5px;line-height:1.5}
+      .s2-pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-top:6px}
+      .s2-pipe>div{padding:12px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:13.5px;line-height:1.45;color:var(--muted)}
+      .s2-pipe>div b{display:block;color:var(--text);margin:0 0 4px;font-size:15px}
+      .s2-pipe>div em{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;font-style:normal;font:700 11px "Plus Jakarta Sans",monospace;letter-spacing:.04em;background:rgba(255,255,255,.08);color:var(--dim)}
+      .s2-pipe>div em.k{background:rgba(247,147,26,.18);color:var(--orange)}
+      .s2-pipe>i{align-self:center;font-style:normal;color:var(--orange);font-size:20px}
+      .s2-math{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#0d0d0d;border:1px solid var(--line);font:500 13.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);overflow-x:auto}
+      .s2-math em{font-style:normal;color:var(--orange)}
+      /* tables */
+      .s2-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 0}
+      .s2-table th,.s2-table td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;line-height:1.45}
+      .s2-table th{color:var(--dim);font:700 11px "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .s2-table td:first-child{color:var(--text);font-weight:600}
+      .s2-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+      .s2-scroll table{min-width:560px}
+      /* setups game */
+      .s2-person{margin:0 0 12px;padding:14px;border-radius:12px;background:#0d0d0d;border:1px solid var(--line)}
+      .s2-person p{margin:0 0 10px;color:var(--text);font-size:15px;line-height:1.5}
+      .s2-person .s2-seg{margin:0}
+      /* map */
+      .s2-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+      .s2-map div{padding:14px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+      .s2-map h4{margin:0 0 4px;color:var(--orange);font:700 12px "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase}
+      .s2-map p{margin:0 0 8px;color:var(--muted);font-size:13.5px;line-height:1.45}
+      .s2-map ul{margin:0;padding-left:18px;font-size:14px}
+      .s2-map li{margin:0 0 4px}
+      /* q&a, fact check, words */
+      .s2-qa details{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+      .s2-qa summary{cursor:pointer;padding:14px 16px;color:var(--text);font-weight:600;line-height:1.4;list-style:none}
+      .s2-qa summary::-webkit-details-marker{display:none}
+      .s2-qa summary::before{content:"Q";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:7px;background:rgba(247,147,26,.18);color:var(--orange);font:800 12px "Inter",sans-serif}
+      .s2-qa details[open] summary{border-bottom:1px solid var(--line)}
+      .s2-qa details>div{padding:12px 16px 14px;font-size:15px;line-height:1.55}
+      .s2-qa details>div p{margin:0 0 8px}
+      .s2-qa small{color:var(--dim)}
+      .s2-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .s2-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .s2-fact ul{margin:0;padding-left:20px}
+      .s2-fact li{margin:0 0 10px;line-height:1.5}
+      .s2-fact li b{color:var(--text)}
+      .s2-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .s2-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .s2-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.s2-badges{grid-template-columns:repeat(3,minmax(0,1fr))}.s2-stats{grid-template-columns:1fr 1fr}.s2-keys,.s2-map,.s2-words{grid-template-columns:1fr}.s2-pipe{grid-template-columns:1fr}.s2-pipe>i{transform:rotate(90deg);justify-self:center}.s2-tx{grid-template-columns:1fr}.s2-arrow{display:none}}
+      </style>
+
+      <div class="s2-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>A normal address is like a public inbox.</strong> Post it once and anyone can look up every payment it ever got.</li>
+          <li><strong>A silent payment address</strong> (it starts with <code>sp1</code>) can be posted anywhere, and every payment to it lands on a brand new address that nobody can link back to you.</li>
+          <li><strong>The catch:</strong> because each payment lands somewhere new, nobody tells your wallet where to look. It has to search the blockchain for you. That search is called <em>scanning</em>, and it is what this session is about.</li>
+          <li>Skip the maths if you like. Every part below starts in plain words and has a game you can play without any.</li>
+        </ol>
+      </div>
+
+      <div class="s2-stats" aria-label="The session in numbers">
+        <div><b>3</b><span>real silent payments sent live from Cake Wallet</span></div>
+        <div><b>~250k</b><span>blocks a new wallet must scan, back to Taproot (Nov 2021)</span></div>
+        <div><b>~15 GB</b><span>of tweak data for that first scan on a phone</span></div>
+        <div><b>4</b><span>pull requests already sent by people on this track</span></div>
+      </div>
+
+      <div class="s2-card" id="s2-board">
+        <p class="s2-eye"><span>Mission board</span><span><span id="s2-xp">0</span> XP</span></p>
+        <h3>Six badges to find your payments</h3>
+        <p>Four mini-games from the call, a try-it checklist and a final quiz. Each one lights up a badge. Progress stays on this device and adds XP to your <a href="/session-notes#passport">builder passport</a>.</p>
+        <div class="s2-badges">
+          <a class="s2-badge" href="#g-change" data-b="change"><i>&#128373;</i>Detective</a>
+          <a class="s2-badge" href="#g-clock" data-b="clock"><i>&#9201;</i>Scanner</a>
+          <a class="s2-badge" href="#g-keys" data-b="keys"><i>&#128273;</i>Key keeper</a>
+          <a class="s2-badge" href="#g-liar" data-b="liar"><i>&#128737;</i>Verifier</a>
+          <a class="s2-badge" href="#todo" data-b="todo"><i>&#9989;</i>Tried it</a>
+          <a class="s2-badge" href="#s2-quiz" data-b="quiz"><i>&#129323;</i>Silent</a>
+        </div>
+        <div class="s2-bar"><i id="s2-prog"></i></div>
+      </div>
+      <div class="s2-toast" id="s2-toast" role="status" aria-live="polite"></div>
+
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>Why we bother</p>
+      <p><strong>keypleb opened with a question:</strong> why does Bitcoin need privacy at all? Alex answered: everything on Bitcoin is public by default. Buy from a KYC exchange and your address is tied to your name, and from there anyone can follow what you pay for, even a hotel room. And if people know how much you hold, you risk the five dollar wrench attack (&ldquo;with inflation it&rsquo;s a 21 dollar wrench now&rdquo;).</p>
+      <p>keypleb added a bigger idea from Jack Dorsey and Jeff Booth: if Bitcoin payments can&rsquo;t be private, Bitcoin fails as money. That is also why a donation page should show a silent payment QR code, not a plain address, as Razor showed with a privacy project&rsquo;s donation page in part 1.</p>
+      <p><strong>Can everyone pay a silent payment address yet?</strong> No. The <em>sender&rsquo;s</em> wallet has to support it. Someone looked it up during the call: BlueWallet can send to one but can&rsquo;t receive yet. That gap is the job: &ldquo;we are the builders of this privacy infrastructure.&rdquo; Razor, who finished the BOSS Challenge, said it was hard, technical, and the best way to meet people doing real Bitcoin work. The next one has a waitlist.</p>
+
+      <p class="part"><b>2</b>Three live payments, one chain analyst</p>
+      <p><strong>keypleb sent three silent payments from Cake Wallet</strong>, a few dollars each, and we read them on mempool.space. The one to Alex used two of keypleb&rsquo;s coins (11,655 and 4,251 sats) and had two outputs: 6,000 sats to Alex and 9,466 sats of change back to keypleb. On the explorer it looks like any Taproot transaction. That is the point: nothing says &ldquo;silent payment&rdquo;, and Alex&rsquo;s address is never reused.</p>
+      <p><strong>Then Muchai shared his screen.</strong> He built <a href="https://github.com/muchai254/TxProbe" target="_blank" rel="noopener">TxProbe</a>, a tool that runs the same heuristics chain analysis firms use. He pasted our transaction and it guessed the change straight away. How? Two simple rules:</p>
+      <ul>
+        <li><strong>Round numbers are human.</strong> People type 6,000, not 6,013. The round output is probably the payment, the odd one is probably change.</li>
+        <li><strong>Change is usually the bigger output.</strong> You tend to spend a coin larger than what you owe.</li>
+        <li>And a third, from part 1: analysts also convert to dollars at the time of the transaction, so &ldquo;exactly $10&rdquo; is just as round.</li>
+      </ul>
+      <p>The fix from the call: add a few random sats, like a tip. Or &ldquo;use ecash, but that&rsquo;s another topic&rdquo; (it is the next one). Silent payments hide <em>where</em> the money went, not <em>which</em> output was the payment.</p>
+
+      <div class="s2-card" id="g-change">
+        <p class="s2-eye"><span>Mini-game 1 &middot; Change detective</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Spot the payment, then hide it</h3>
+        <p>This is the real transaction from the call. First, play the analyst: which output went to Alex?</p>
+        <div class="s2-tx">
+          <div class="s2-io"><h4>Inputs (keypleb&rsquo;s coins)</h4><span>11,655 sats</span><span>4,251 sats</span></div>
+          <div class="s2-arrow" aria-hidden="true">&rarr;</div>
+          <div class="s2-io" id="s2-outs"><h4>Outputs (tap the payment)</h4>
+            <button type="button" class="s2-pick" data-o="pay">6,000 sats<small>Taproot</small></button>
+            <button type="button" class="s2-pick" data-o="chg">9,466 sats<small>Taproot</small></button>
+          </div>
+        </div>
+        <p class="s2-out" id="s2-cout">Fee: 440 sats. Look at the amounts.</p>
+        <div id="s2-fix" hidden>
+          <p style="margin:18px 0 10px;color:var(--text)"><strong>Now you are the sender.</strong> Same coins, same fee. Change what you pay and which coins you use until TxProbe-style rules can&rsquo;t tell. Get the privacy score to 80 or more.</p>
+          <div class="s2-ctrl">
+            <div class="s2-seg" id="s2-coins" role="group" aria-label="Coins to spend"><button type="button" class="on" data-c="2">Two coins</button><button type="button" data-c="1">One bigger coin (15,906 sats)</button></div>
+            <label for="s2-amt">Amount to pay: <span class="s2-mono" id="s2-amtv">6,000</span> sats</label>
+            <input type="range" id="s2-amt" min="5000" max="8000" step="1" value="6000">
+          </div>
+          <div class="s2-score"><b id="s2-sc">0</b><div><i id="s2-scbar"></i></div></div>
+          <ul class="s2-flags" id="s2-flags"></ul>
+          <p class="s2-out" id="s2-fout">Drag the slider.</p>
+        </div>
+      </div>
+
+      <p class="part"><b>3</b>The receiving side: why scanning hurts</p>
+      <p><strong>Then Alex asked the question of the day:</strong> &ldquo;How do I know I received it?&rdquo; His Cake Wallet showed nothing, even though the payment was sitting in the mempool. He found a setting in Cake&rsquo;s Bitcoin settings to turn on silent payment scanning, with an option to start from a block height so the scan is shorter. Someone remembered from part 1 that some scanners only look at blocks, not the mempool. The transaction finally confirmed about 40 minutes later.</p>
+      <p><strong>Razor took over.</strong> With a normal wallet you know which addresses to watch. With silent payments you don&rsquo;t: for every eligible transaction your wallet must do an elliptic curve multiplication (slow maths) and check whether the result is yours. And you pay that cost even if nobody paid you, because you can&rsquo;t know until you&rsquo;ve looked.</p>
+      <p>To make this safer, a silent payment address carries <strong>two keys</strong>:</p>
+      <div class="viz" role="figure" aria-label="Scan key and spend key">
+        <p class="eyebrow">One address, two keys</p>
+        <p class="viz-title">Split the job: finding payments and moving them.</p>
+        <div class="s2-keys">
+          <div class="sk"><b>Scan key</b><span>Only finds payments. You can put it on a phone or a server. If it leaks, someone can see what you received, like a leaked xpub. They still can&rsquo;t take anything.</span></div>
+          <div><b>Spend key</b><span>Moves the coins. Keep it on your device or a hardware wallet. Never hand it to a scanner.</span></div>
+        </div>
+      </div>
+      <p><strong>The first scan is the big one.</strong> Silent payment outputs are always Taproot, so a new wallet only has to go back to Taproot activation in November 2021. That is still about 250,000 blocks. A talk at btc++ in Berlin claimed about a second per block, and Razor&rsquo;s numbers put the data from an indexer at around 15 GB for a phone. Luckily you only pay that once. Try it:</p>
+
+      <div class="s2-card" id="g-clock">
+        <p class="s2-eye"><span>Mini-game 2 &middot; The scan clock</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>How long until your wallet finds your coins?</h3>
+        <p>Pick when your wallet was created (its &ldquo;birthday&rdquo;) and who does the work. Find a setup that is ready in under a minute, after trying the worst one.</p>
+        <div class="s2-seg" id="s2-bday" role="group" aria-label="Wallet birthday"><button type="button" class="on" data-n="250000">Scan from Taproot (2021)</button><button type="button" data-n="52560">1 year ago</button><button type="button" data-n="4380">1 month ago</button><button type="button" data-n="144">Yesterday</button></div>
+        <div class="s2-seg" id="s2-who" role="group" aria-label="Who scans"><button type="button" class="on" data-w="phone">My phone (CPU)</button><button type="button" data-w="gpu">A GPU at home</button><button type="button" data-w="always">An always-on server</button></div>
+        <div class="s2-stats" style="margin:4px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div><b id="s2-t">69 h</b><span>to scan</span></div>
+          <div><b id="s2-d">15 GB</b><span>downloaded to the phone</span></div>
+          <div><b id="s2-b">250,000</b><span>blocks to check</span></div>
+        </div>
+        <p class="s2-out" id="s2-tout">Rough numbers: 1 second per block on a phone, at least 10 times faster on a GPU (Razor&rsquo;s estimate), about 60 KB of tweak data per block.</p>
+      </div>
+
+      <p class="part"><b>4</b>Tweak data, indexers and scanners</p>
+      <p><strong>Razor&rsquo;s key insight:</strong> most of the maths is the same for everyone. To check a transaction, a receiver adds up the public keys of its inputs (<span class="s2-mono">A</span>), multiplies by a hash of the inputs, and only then multiplies by their own scan key. The first part has nothing to do with you. That shared part is the <strong>tweak data</strong>, and a server can compute it once for everybody. A server that does that is an <strong>indexer</strong>.</p>
+      <div class="viz" role="figure" aria-label="From blockchain to wallet: indexer, scanner, wallet">
+        <p class="eyebrow">Who does what</p>
+        <p class="viz-title">Splitting the work is safe because the maths splits cleanly.</p>
+        <div class="s2-pipe">
+          <div><b>Blockchain</b>Every Taproot-era transaction.<br><em>public</em></div><i>&rarr;</i>
+          <div><b>Indexer</b>Downloads blocks, computes tweak data for each transaction.<br><em>no keys</em></div><i>&rarr;</i>
+          <div><b>Scanner</b>Multiplies tweaks by your scan key, finds your outputs.<br><em class="k">scan key</em></div><i>&rarr;</i>
+          <div><b>Wallet</b>Shows the payments and spends them.<br><em class="k">spend key</em></div>
+        </div>
+        <div class="s2-math">shared secret = <em>b<sub>scan</sub></em> &middot; (input_hash &middot; A)<br><em>b<sub>scan</sub></em>: your scan key, only you (or your scanner) have it<br>input_hash &middot; A: the same for everyone, the tweak data an indexer precomputes</div>
+      </div>
+      <p>That also answered Andy&rsquo;s question: <em>if I make a second wallet, does it scan everything again?</em> Yes, because it has a different scan key. But the expensive shared part can be computed once and reused, which halves the work. That is exactly what an indexer is for.</p>
+      <p><strong>Then: four ways to scan.</strong> Each one moves the work, and your scan key, to a different place.</p>
+      <div class="s2-scroll">
+        <table class="s2-table">
+          <thead><tr><th>Setup</th><th>Who holds your scan key</th><th>Effort</th><th>Privacy</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Phone + indexer</td><td>Only your phone</td><td>High: phone does the maths, downloads tweaks</td><td>Best</td><td>BlindBit Oracle</td></tr>
+            <tr><td>Home server</td><td>Your own computer</td><td>Setup once, phone stays light</td><td>Very good</td><td>BlindBit Scan</td></tr>
+            <tr><td>Public server</td><td>Someone else&rsquo;s server</td><td>None</td><td>Weak: it sees all your payments</td><td>Public Frigate (Sparrow&rsquo;s default)</td></tr>
+            <tr><td>Self-hosted scanner</td><td>Your own server</td><td>High</td><td>Very good</td><td>Your own Frigate, BlindBit Scan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px">Frigate has a bonus: the per-transaction maths doesn&rsquo;t depend on other transactions, so it runs in parallel, and GPUs love parallel work. Razor&rsquo;s estimate: at least 10 times faster than a CPU.</p>
+
+      <div class="s2-card" id="g-keys">
+        <p class="s2-eye"><span>Mini-game 3 &middot; Key keeper</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Three people, pick each one&rsquo;s setup</h3>
+        <p>Match each person to the setup that fits them best.</p>
+        <div id="s2-people"></div>
+        <p class="s2-out" id="s2-kout">Three to go.</p>
+      </div>
+
+      <p class="part"><b>5</b>Can you trust the indexer?</p>
+      <p><strong>One subtle problem:</strong> once you lean on an indexer, you have stepped a little outside Bitcoin&rsquo;s rules. Your wallet can check that the transactions it gets are valid, but not that it got <em>all</em> of them. An indexer that leaves one out makes that payment invisible to you. One fix in progress is a <a href="https://github.com/bitcoin/bitcoin/pull/28241" target="_blank" rel="noopener">silent payment index in Bitcoin Core</a> that you could check against.</p>
+
+      <div class="s2-card" id="g-liar">
+        <p class="s2-eye"><span>Mini-game 4 &middot; The lying indexer</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Three people paid you. Your wallet shows two.</h3>
+        <p>Your indexer quietly left one transaction out of its tweak data. What do you do?</p>
+        <div class="s2-seg" id="s2-def" role="group" aria-label="What do you do" style="display:flex">
+          <button type="button" data-d="wait">Wait a day</button><button type="button" data-d="rescan">Rescan from earlier, same indexer</button><button type="button" data-d="second">Cross-check a second indexer</button><button type="button" data-d="own">Run my own indexer</button>
+        </div>
+        <p class="s2-out" id="s2-lout">Pick one. You can try them all.</p>
+      </div>
+
+      <p><strong>Want to help?</strong> Razor closed with his map of the silent payments world. Every project on it is small and welcomes contributors. His tip: start with the Shroud indexer, or BDK-SP, where someone from this track has already sent a testing PR.</p>
+      <div class="viz" role="figure" aria-label="Map of silent payments projects">
+        <p class="eyebrow">Razor&rsquo;s project map</p>
+        <p class="viz-title">Pick a box, build the project, read the open issues.</p>
+        <div class="s2-map">
+          <div><h4>Indexing</h4><p>Compute tweak data for every block.</p><ul><li><a href="https://github.com/setavenger/blindbit-oracle" target="_blank" rel="noopener">BlindBit Oracle</a></li><li><a href="https://github.com/CypherCommons/shroud-indexer" target="_blank" rel="noopener">Shroud indexer</a></li><li><a href="https://github.com/macgyver13/sp-tweak-indexer" target="_blank" rel="noopener">sp-tweak-indexer</a></li></ul></div>
+          <div><h4>Scanning</h4><p>Use a scan key to find outputs.</p><ul><li><a href="https://github.com/sparrowwallet/frigate" target="_blank" rel="noopener">Frigate</a></li><li><a href="https://github.com/setavenger/blindbit-scan" target="_blank" rel="noopener">BlindBit Scan</a></li></ul></div>
+          <div><h4>Wallets and libraries</h4><p>Show and spend what was found.</p><ul><li><a href="https://github.com/bitcoindevkit/bdk-sp" target="_blank" rel="noopener">BDK-SP</a></li><li><a href="https://cakewallet.com" target="_blank" rel="noopener">Cake Wallet</a>, <a href="https://sparrowwallet.com" target="_blank" rel="noopener">Sparrow</a></li><li><a href="https://silentpayments.xyz" target="_blank" rel="noopener">Full list on silentpayments.xyz</a></li></ul></div>
+        </div>
+      </div>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>Silent payments move the work to the receiver.</strong> No notification, no interaction, so your wallet has to search. Faster searching is the open problem.</li>
+        <li><strong>Scan key finds, spend key spends.</strong> Every scanning setup is a choice about who holds your scan key. None should ever get your spend key.</li>
+        <li><strong>Set a wallet birthday.</strong> Telling your wallet when it was created turns days of scanning into seconds.</li>
+        <li><strong>Mind your amounts.</strong> Round numbers and a smaller payment output give the game away, silent payment or not.</li>
+      </ul>
+
+      <h2 id="qa">Questions from the call, answered</h2>
+      <div class="s2-qa">
+        <details><summary>Can I pay a silent payment address from any wallet?</summary><div><p>No. The sender&rsquo;s wallet must support BIP 352 to turn an <code>sp1</code> address into a fresh Taproot output. Cake Wallet and Sparrow send and receive; BlueWallet can send but not receive (looked up live on the call). The full list is on <a href="https://silentpayments.xyz" target="_blank" rel="noopener">silentpayments.xyz</a>.</p></div></details>
+        <details><summary>How do I know I received a silent payment?</summary><div><p>Your wallet has to scan for it. In Cake Wallet, turn on silent payment scanning in the Bitcoin settings, and pick a start height close to when you created the address so it doesn&rsquo;t scan from 2021.</p></div></details>
+        <details><summary>Why didn&rsquo;t Alex see the payment while it was in the mempool?</summary><div><p>Some scanners also watch the mempool, others only look at blocks. If yours only reads blocks, an unconfirmed payment is invisible until it is mined. Alex&rsquo;s took about 40 minutes to confirm. <small>(Whether Cake Wallet should show it earlier is a fair question for its developers.)</small></p></div></details>
+        <details><summary>If I make a second wallet in the same app, does it scan everything again?</summary><div><p>Yes: a new wallet has a new scan key, and the scan is per key. But the expensive half, the tweak data, is the same for everyone, so a smart wallet (or an indexer) computes it once and reuses it for both keys. Razor didn&rsquo;t know if wallets do that today.</p></div></details>
+        <details><summary>Is giving a server my scan key like sharing my xpub?</summary><div><p>Exactly. It can see every payment you receive, so you lose privacy, but it can&rsquo;t spend anything.</p></div></details>
+        <details><summary>Can a chain analyst tell it was a silent payment?</summary><div><p>Not from the output: it is a normal Taproot output, and a new one every time. But the rest of the transaction still leaks the usual things: which output is change, and that the inputs belong to the same person.</p></div></details>
+      </div>
+
+      <div class="s2-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>Which inputs count?</b> On the call, P2PK came up. BIP 352 actually uses public keys from P2TR, P2WPKH, P2SH-P2WPKH and P2PKH inputs. Other input types are skipped.</li>
+          <li><b>How many blocks since Taproot?</b> &ldquo;At most 300,000&rdquo; was the first guess. Taproot activated at block 709,632 in November 2021, so it is about 250,000 blocks, the number Razor used a minute later.</li>
+          <li><b>Quiz: what does a remote scanner need?</b> Your scan <em>private</em> key, as Razor corrected himself. Public keys are, well, public.</li>
+          <li><b>Labels.</b> Razor said that if you forget your labels you lose those addresses. More precisely: each label comes from your scan key plus a small number, so a wallet needs to know which numbers to look for. Back them up, or let the wallet search a range.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="s2-words">
+        <div><b>Scanning</b>Your wallet checking transactions to find payments meant for you.</div>
+        <div><b>Scan key</b>The key that can find your payments, but not spend them.</div>
+        <div><b>Spend key</b>The key that moves your coins. Keep it to yourself.</div>
+        <div><b>Tweak data</b>The part of the maths that is the same for every receiver, so it can be computed in advance.</div>
+        <div><b>Indexer</b>A server that computes tweak data for every block. Needs no keys.</div>
+        <div><b>Wallet birthday</b>The block your wallet was created at. Scanning from there saves hours.</div>
+        <div><b>Change</b>The part of your coin that comes back to you. Easy to spot if you are careless.</div>
+        <div><b>Label</b>A way to have several silent payment addresses from one key pair, and tell their payments apart.</div>
+      </div>
+      <div id="s2-quiz"></div>
+
+      <script>
+      (function(){
+      var SLUG='2026-12-01-privacy-track-silent-payments-part-2',KEY='co-badges-'+SLUG,B={};
+      try{B=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+      function $(id){return document.getElementById(id);}
+      var ALL=['change','clock','keys','liar','todo','quiz'],NAMES={change:'Detective',clock:'Scanner',keys:'Key keeper',liar:'Verifier',todo:'Tried it',quiz:'Silent'},CARD={change:'g-change',clock:'g-clock',keys:'g-keys',liar:'g-liar'};
+      function draw(){var n=0;ALL.forEach(function(k){var el=document.querySelector('.s2-badge[data-b="'+k+'"]');if(B[k]){n++;el&&el.classList.add('got');if(CARD[k])$(CARD[k]).classList.add('won');}});$('s2-xp').textContent=n*100;$('s2-prog').style.width=(n/ALL.length*100)+'%';}
+      var tt;function toast(t){var e=$('s2-toast');e.textContent=t;e.classList.add('go');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('go');},2600);}
+      function award(k){if(B[k])return;B[k]=1;try{localStorage.setItem(KEY,JSON.stringify(B));}catch(e){}draw();toast('Badge unlocked: '+NAMES[k]+' (+100 XP)');}
+      draw();
+      function fmt(n){return n.toLocaleString('en-US');}
+
+      /* 1. change detective */
+      document.querySelectorAll('#s2-outs .s2-pick').forEach(function(b){b.addEventListener('click',function(){
+        document.querySelectorAll('#s2-outs .s2-pick').forEach(function(x){x.classList.remove('right','wrong');});
+        if(b.dataset.o==='pay'){b.classList.add('right');$('s2-cout').innerHTML='<b>Right.</b> 6,000 is round and it is the smaller output. Two rules, both point the same way. TxProbe said the same.';$('s2-fix').hidden=false;fix();}
+        else{b.classList.add('wrong');$('s2-cout').textContent='That one is the change. Which amount looks like a human typed it?';}
+      });});
+      var coins=2;
+      $('s2-coins').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){coins=+b.dataset.c;$('s2-coins').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});fix();});});
+      $('s2-amt').addEventListener('input',fix);
+      function fix(){var a=+$('s2-amt').value,chg=15906-440-a,f=[],s=100;$('s2-amtv').textContent=fmt(a);
+        if(a%1000===0){f.push([1,'Very round amount: '+fmt(a)+' looks typed by a human']);s-=40;}else if(a%100===0){f.push([1,'Round amount: ends in 00']);s-=30;}else if(a%10===0){f.push([1,'A bit round: ends in 0']);s-=12;}else f.push([0,'Amount is not round']);
+        if(a<chg){f.push([1,'The payment ('+fmt(a)+') is smaller than the change ('+fmt(chg)+'), so the bigger one looks like change']);s-=25;}else f.push([0,'The change ('+fmt(chg)+') is not the bigger output']);
+        if(coins===2){f.push([1,'Two coins spent together: anyone can assume both are yours']);s-=20;}else f.push([0,'One coin spent: nothing new linked']);
+        s=Math.max(0,s);$('s2-sc').textContent=s;$('s2-scbar').style.width=s+'%';
+        $('s2-flags').innerHTML=f.map(function(x){return '<li class="'+(x[0]?'bad':'')+'">'+(x[0]?'&#9888; ':'&#10003; ')+x[1]+'</li>';}).join('');
+        if(s>=80){$('s2-fout').innerHTML='<b>Hidden.</b> No rule singles out the payment. In real life your wallet&rsquo;s coin selection and a few random sats do this for you.';award('change');}
+        else $('s2-fout').textContent='Still easy to read. Try fewer round numbers, and look at the other two flags.';}
+
+      /* 2. scan clock */
+      var bd=250000,who='phone',worst=false;
+      function clock(){var sec=who==='phone'?bd:who==='gpu'?bd/10:0,data=who==='phone'?bd*60000:who==='gpu'?0:Math.min(bd,144)*60000/50;
+        function t(x){if(x<1)return 'instant';if(x<60)return Math.round(x)+' s';if(x<3600)return Math.round(x/60)+' min';if(x<172800)return Math.round(x/3600)+' h';return Math.round(x/86400)+' days';}
+        function d(x){if(x<1e6)return Math.max(1,Math.round(x/1e3))+' KB';if(x<1e9)return Math.round(x/1e6)+' MB';return (x/1e9).toFixed(1).replace('.0','')+' GB';}
+        $('s2-t').textContent=t(sec);$('s2-d').textContent=who==='phone'?d(data):(who==='gpu'?'0 (home)':'a few KB');$('s2-b').textContent=who==='always'?'already done':fmt(bd);
+        if(who==='phone'&&bd===250000)worst=true;
+        var msg=who==='phone'?'Your phone does every multiplication itself and downloads the tweak data.':who==='gpu'?'Your home machine has the scan key and does the maths in parallel. Your phone just asks it.':'A server that never sleeps scans every new block as it arrives. Open the wallet and the payments are already there. Whoever runs it holds your scan key.';
+        $('s2-tout').innerHTML=msg+(bd<=4380?' <b>A recent birthday is the biggest win of all.</b>':'');
+        if(worst&&sec<60)award('clock');}
+      [['s2-bday','n'],['s2-who','w']].forEach(function(p){$(p[0]).querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){$(p[0]).querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});if(p[1]==='n')bd=+b.dataset.n;else who=b.dataset.w;clock();});});});
+      clock();
+
+      /* 3. key keeper */
+      var SET=['Phone + indexer','Home server','Public server'];
+      var PP=[{t:'<strong>Ana</strong> runs a small donation page. Privacy comes first, she only has a phone, and she doesn&rsquo;t mind waiting for a scan.',a:0,ok:'Her phone keeps the scan key and downloads tweak data. Slow, but nobody else learns anything.'},
+              {t:'<strong>Ben</strong> has an Umbrel box at home that is always on. He wants payments to show up fast on his phone.',a:1,ok:'His own box holds the scan key and does the maths. Fast, and the key never leaves his house.'},
+              {t:'<strong>Chi</strong> is trying silent payments for the first time with a few sats and wants zero setup.',a:2,ok:'Fine for trying it out: the public server sees her payments but can never spend them. She can move to a private setup later.'}];
+      var got=0;
+      $('s2-people').innerHTML=PP.map(function(p,i){return '<div class="s2-person"><p>'+p.t+'</p><div class="s2-seg" data-p="'+i+'">'+SET.map(function(s,j){return '<button type="button" data-j="'+j+'">'+s+'</button>';}).join('')+'</div></div>';}).join('');
+      document.querySelectorAll('#s2-people .s2-seg').forEach(function(seg){var p=PP[+seg.dataset.p],done=false;seg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(done)return;
+        if(+b.dataset.j===p.a){b.className='right';done=true;got++;$('s2-kout').innerHTML='<b>'+(got<3?'Yes.':'All three.')+'</b> '+p.ok+(got<3?' '+(3-got)+' to go.':' And notice: nobody ever needed the spend key.');if(got===3)award('keys');}
+        else{b.className='wrong';$('s2-kout').textContent='Not the best fit. Who should hold the scan key here?';}});});});
+
+      /* 4. lying indexer */
+      var tried={},DEF={wait:[0,'Nothing changes. The indexer will keep leaving it out, and you can&rsquo;t see what you were never shown.'],
+        rescan:[0,'Helps if it was a glitch, not if the indexer leaves it out on purpose. Same source, same gap.'],
+        second:[1,'<b>Found it.</b> The second indexer had the missing transaction. Two independent sources are hard to fool at once.'],
+        own:[1,'<b>Found it.</b> Your own indexer reads blocks from your own node, so nothing can be hidden from you. The most work, the most trust.']};
+      $('s2-def').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var r=DEF[b.dataset.d];b.className=r[0]?'right':'wrong';tried[b.dataset.d]=r[0];$('s2-lout').innerHTML=r[1];
+        var wins=(tried.second?1:0)+(tried.own?1:0);if(wins>=2)award('liar');else if(wins===1)$('s2-lout').innerHTML+=' Can you find a second way?';});});
+
+      /* 5. todo + 6. quiz */
+      document.addEventListener('co-todo',function(e){if(e.detail&&e.detail.total&&e.detail.done===e.detail.total)award('todo');});
+      try{var td=JSON.parse(localStorage.getItem('co-todo-'+SLUG))||{},tn=0;for(var q in td)if(td[q])tn++;if(tn>=4)award('todo');}catch(e){}
+      function checkQuiz(){try{if((+localStorage.getItem('co-quiz-'+SLUG)||0)>=5)award('quiz');}catch(e){}}
+      checkQuiz();setInterval(checkQuiz,1500);
+      })();
+      </script>
+
+      <section class="qz" data-quiz="2026-12-01-privacy-track-silent-payments-part-2" aria-label="Test yourself">
+        <script type="application/json">[{"q": "What is the tweak data an indexer precomputes for a transaction?", "o": ["A value derived from the receiver's scan key", "A value derived from the transaction's input public keys", "A signature made by the indexer"], "a": 1, "w": "The indexer adds up the input public keys and multiplies by the input hash. That part is the same for every receiver, so it needs no keys at all."}, {"q": "A public Frigate server scans for you using your scan key. Which is true?", "o": ["It can spend your coins", "It can see your incoming payments", "It can change your silent payment address"], "a": 1, "w": "The scan key finds payments. Only the spend key moves them, and the server never gets it. Like showing someone your xpub."}, {"q": "An indexer leaves one transaction out of the tweak data it serves. What does a wallet that relies only on that indexer see?", "o": ["An error message", "The payment just doesn't show up", "The payment shows up as unconfirmed"], "a": 1, "w": "You can't see what you were never shown. Cross-check another indexer, rescan, or run your own."}, {"q": "Why does a new silent payments wallet only need to scan from Taproot activation?", "o": ["Older blocks were pruned", "Silent payment outputs are always Taproot", "Miners stopped using older scripts"], "a": 1, "w": "BIP 352 outputs are always Taproot, so nothing before block 709,632 (November 2021) can be a silent payment."}, {"q": "How does the receiver's scanning cost grow?", "o": ["With the number of payments received", "With the number of eligible transactions on chain", "With the size of their balance"], "a": 1, "w": "You pay the cost even if you received nothing, because you can't know that until you've checked."}, {"q": "What does a remote scanner need to find your payments?", "o": ["Your scan public key", "Your scan private key", "Your spend private key"], "a": 1, "w": "The scan private key. Razor picked the public key first in the live quiz and corrected himself: anyone can know your public keys."}]</script>
+        <div class="qz-head"><p class="eyebrow">Test yourself</p><span class="qz-best"></span></div>
+        <div class="qz-play"><div class="qz-bar"><i></i></div><p class="qz-n"></p><h3 class="qz-q"></h3><div class="qz-opts"></div><p class="qz-why" hidden></p><button type="button" class="button small qz-next" hidden>Next question</button></div>
+        <div class="qz-done" hidden><p class="qz-score"></p><p class="qz-msg"></p><div class="cta-row"><button type="button" class="ghost small qz-again">Play again</button><a class="ghost small qz-x" href="#" target="_blank" rel="noopener">Post my score on X</a><a class="ghost small" href="/session-notes#passport">See my passport</a></div></div>
+      </section>
+      <script src="/assets/session-notes/quiz.js?v=20261112b" defer></script>
+      <h2>Resources shared</h2>
+      <h3>Reading</h3>
+      <ul>
+        <li><a href="https://delvingbitcoin.org/t/silent-payments-light-client-protocol/891" target="_blank" rel="noopener">Silent Payments: Light Client Protocol</a>, Delving Bitcoin: Razor's pick for developers: the trade-offs of building a light client that receives silent payments</li>
+        <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki" target="_blank" rel="noopener">BIP 352: Silent Payments</a>, Josie Baker and Ruben Somsen: the spec. Covers which inputs count, the counter for several outputs, and labels</li>
+        <li><a href="https://silentpayments.xyz" target="_blank" rel="noopener">silentpayments.xyz</a>: the map of every wallet, indexer and library, with how far along each one is</li>
+        <li><a href="https://github.com/bitcoin/bitcoin/pull/28241" target="_blank" rel="noopener">Silent payment index (Bitcoin Core PR #28241)</a>, Sjors Provoost: adds a tweak index to Bitcoin Core, for light wallets and as a way to check an indexer did not leave anything out. Still open</li>
+      </ul>
+      <h3>Tools</h3>
+      <ul>
+        <li><a href="https://github.com/setavenger/blindbit-oracle" target="_blank" rel="noopener">BlindBit Oracle</a>: an indexing server: downloads blocks and serves the tweak data. Never sees your keys</li>
+        <li><a href="https://github.com/setavenger/blindbit-scan" target="_blank" rel="noopener">BlindBit Scan</a>: a scanner you run yourself, for example on a home server. It gets your scan key but never your spend key</li>
+        <li><a href="https://github.com/sparrowwallet/frigate" target="_blank" rel="noopener">Frigate</a>, Craig Raw: the scanning server Sparrow uses by default. Easy, but a public one learns your scan key. Looking for contributors</li>
+        <li><a href="https://github.com/CypherCommons/shroud-indexer" target="_blank" rel="noopener">Shroud indexer</a>: Razor's shout-out for where to start contributing</li>
+        <li><a href="https://github.com/macgyver13/sp-tweak-indexer" target="_blank" rel="noopener">sp-tweak-indexer</a>: another tweak indexer from Razor's project map, written in Rust</li>
+        <li><a href="https://github.com/bitcoindevkit/bdk-sp" target="_blank" rel="noopener">BDK-SP</a>: silent payments for the Bitcoin Dev Kit. Experimental, and a contributor from our community already sent a testing PR</li>
+        <li><a href="https://github.com/muchai254/TxProbe" target="_blank" rel="noopener">TxProbe</a>, Muchai: paste a transaction ID and see what a chain analyst sees: common inputs, change detection, address reuse, and a privacy score</li>
+        <li><a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>: where we read the three live payments</li>
+      </ul>
+      <h3>Wallets</h3>
+      <ul>
+        <li><a href="https://cakewallet.com" target="_blank" rel="noopener">Cake Wallet</a>: sent all three demo payments. Receiving needs silent payment scanning turned on in the Bitcoin settings</li>
+        <li><a href="https://sparrowwallet.com" target="_blank" rel="noopener">Sparrow Wallet</a>: desktop wallet that sends and receives silent payments, scanning through a Frigate server</li>
+      </ul>
+      <h3>Code Orange</h3>
+      <ul>
+        <li><a href="https://codeorange.dev/session-notes/2026-11-17-privacy-track-silent-payments" target="_blank" rel="noopener">Silent Payments part 1 recap</a>: the sending side, built from scratch, with 4 more mini-games</li>
+        <li><a href="https://codeorange.dev/privacy-track" target="_blank" rel="noopener">Privacy Track</a>: every 1st and 3rd Tuesday. Next up: ecash and Fedimint</li>
+        <li><a href="https://bosschallenge.xyz" target="_blank" rel="noopener">BOSS Challenge</a>: the deep end after Code Orange. Razor completed it; the waitlist for the next one is open</li>
+      </ul>
+      <p>Also on the call: the idea (from Jack Dorsey and Jeff Booth) that without private payments Bitcoin fails as money; meeting Dan Gould of PayJoin at the Bitcoin Thailand conference; and Razor's Privacy Track leaderboard, where quiz points and real pull requests both count. Four PRs have come out of this track so far.</p>
+      <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
+    </div>
+    <aside class="next-card nx" data-next data-match="privacy track">
+      <div class="nx-head"><p class="eyebrow">Come to the next one</p><div data-next-static><h3>Privacy Track: ecash and Fedimint</h3><p>Tuesday 15 December, 07:00 UTC on Discord, hopefully with guests from the ecash world. Before that: Decoding Bitcoin week 4 on Monday 7 December, and the Sovereign Bitcoiner Workshop with Razor on Wednesday 9 December.</p></div>
+        <div data-next-live hidden><h3>Up next at Code Orange</h3><ol class="nx-list" data-next-list></ol></div></div>
+      <div class="nx-side">
+        <div class="cta-row"><a class="button small" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Add all sessions to my calendar</a><a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+        <form class="nx-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post"><label for="nx-email">Or get the week's sessions by email</label><div><input type="email" id="nx-email" name="fields[email]" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="ghost small" type="submit">Subscribe</button></div></form>
+        <p class="nx-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </aside>
+    <script src="/assets/session-notes/next.js?v=20261112b" defer></script>
+    <div class="share-row"><strong>Share these notes:</strong><a href="https://x.com/intent/post?text=How%20does%20a%20silent%20payment%20find%20you%3F%20Scan%20keys%2C%20tweak%20data%2C%20indexers%20and%20scanners%2C%20explained%20with%204%20mini-games.%20Notes%20from%20the%20%40CodeOrangeDevs%20Privacy%20Track&amp;url=https%3A%2F%2Fcodeorange.dev%2Fsession-notes%2F2026-12-01-privacy-track-silent-payments-part-2" target="_blank" rel="noopener">Post on X</a><button type="button" data-copy="https://codeorange.dev/session-notes/2026-12-01-privacy-track-silent-payments-part-2">Copy link</button></div>
+    <div class="rp" aria-hidden="true"></div><script>(function(){var b=document.querySelector('.rp');if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}addEventListener('scroll',u,{passive:true});u();})();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Link copied';});});});
+(function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>
+    <script src="/assets/session-notes/passport.js?v=20261113a" data-slug="2026-12-01-privacy-track-silent-payments-part-2" data-total="15"></script>
+    <nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-11-30-decoding-bitcoin-week-3"><small>&larr; Earlier session</small>Decoding Bitcoin: Week 3: how a transaction lives</a></nav>
+    <p class="source-box">These notes are also on GitHub: <a href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-01-privacy-track-silent-payments-part-2.md" target="_blank" rel="noopener">code-orange-dev/session-notes</a>. Free to share and reuse (CC0).</p>
+  </article>
+  <section class="section-inner final-cta">
+  <p class="eyebrow">Bitcoin Only</p>
+  <h2>Ready to become a Bitcoin builder?</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Join the next cohort, drop into a workshop, or come say hello in Discord. The community is free and open.</p>
+  <div class="cta-row" style="justify-content:center"><a class="button" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a><a class="ghost" href="/apply">Apply Now</a></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Real workshops. Real devices. Real Bitcoin builders.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-dot-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

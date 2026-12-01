@@ -223,9 +223,11 @@ def head(title, desc, url, og_type='website', extra='', img='/assets/og-codeoran
 {fonts}{style}
 {header_to_main}'''
 
-def hero(eyebrow, h1, lead, byline=''):
+def hero(eyebrow, h1, lead, byline='', photo=''):
+    """photo: a /assets/hero/*.webp shown faded behind the hero (JSON: hero_photo)."""
+    style = f" style=\"--hero-photo:url('{photo}')\"" if photo else ''
     return f'''
-  <section class="hero article-hero">{hero_fx}    <div class="glow"></div>
+  <section class="hero article-hero"{style}>{hero_fx}    <div class="glow"></div>
     <div class="hero-grid">
       <div>
         <p class="eyebrow">{eyebrow}</p>
@@ -333,7 +335,7 @@ def recap_page(n, sessions=()):
     page = head(title, esc(strip_tags(n['summary'])), url, 'article',
                 f'<meta property="article:published_time" content="{n["date"]}">\n' + article_ld(n), n['img'], esc(f"{n['series']}: {n['title']}"))
     page += hero(f'<a href="/session-notes" style="text-decoration:none">/Session-notes</a>/{n["date"]}_', h1, n['summary'],
-                 '\n        <p class="note-meta">' + ''.join(pills) + '</p>')
+                 '\n        <p class="note-meta">' + ''.join(pills) + '</p>', n.get('hero_photo', ''))
     page += '  <article class="article-wrap">\n'
     if n.get('video'):
         page += f'''    <div class="video" id="video" data-yt="{n['video']}"><img src="{n['img']}" alt="{esc(n['series'] + ': ' + n['title'])}" width="1200" height="630"><button type="button" aria-label="Play the session recording"><span class="play"></span></button></div>
@@ -452,11 +454,11 @@ def list_page(sessions):
       </a>
 ''' for n in sessions)
     desc = 'Recaps of every Code Orange Dev School session: highlights, key takeaways, recordings and every Bitcoin resource shared on the call, all in one place.'
-    page = head('Bitcoin Workshop Recaps &amp; Session Notes - Code Orange', desc, '/session-notes',
+    page = head('Bitcoin Workshop Recaps &amp; Session Notes - Code Orange', desc, '/session-notes', img='/assets/og/session-notes.jpg',
                 extra=ld_json({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Session Notes", "description": desc, "url": "https://codeorange.dev/session-notes"}))
     page += hero('/Session-notes_', 'Session <span class="orange">notes.</span>',
                  'Short recaps of our sessions: one or two highlights, the key takeaways, and every resource shared on the call.',
-                 f'\n        <p class="note-meta"><a class="pill orange" href="/resources" style="text-decoration:none">Resource library &rarr;</a><a class="pill" href="{REPO}" target="_blank" rel="noopener" style="text-decoration:none">Also on GitHub &rarr;</a></p>')
+                 f'\n        <p class="note-meta"><a class="pill orange" href="/resources" style="text-decoration:none">Resource library &rarr;</a><a class="pill" href="{REPO}" target="_blank" rel="noopener" style="text-decoration:none">Also on GitHub &rarr;</a></p>', '/assets/hero/projector.webp')
     short = lambda n: {'Sovereign Bitcoiner Workshop': 'Sovereign', 'Bitcoin Reading Club': 'Reading Club', 'Agentic Engineering & Coding Workshop': 'Agentic', 'Agentic Engineering &amp; Coding Workshop': 'Agentic', 'Self-Custody Workshop': 'Self-custody', 'Code Review Club': 'Review Club'}.get(n['series'], n['series'])
     day = lambda n: f"{int(n['date'][8:10])} {['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(n['date'][5:7]) - 1]}"
     data = json.dumps([{'slug': n['slug'], 'short': short(n), 'day': day(n), 'title': strip_tags(f"{n['series']}: {n['title']}")} for n in sessions]).replace('</', '<\\/')
@@ -495,11 +497,11 @@ def resources_page(sessions):
     chips = '<button class="chip" type="button" aria-pressed="true" data-chip="">All</button>' + ''.join(f'<button class="chip" type="button" aria-pressed="false" data-chip="{esc(t)}">{t}</button>' for t in order)
     count = len(by_url)
     desc = f'Every Bitcoin book, article, tool and wallet shared in Code Orange Dev School sessions, in one searchable list by topic ({count} so far).'
-    page = head('Bitcoin Learning Resources Library - Code Orange Dev School', desc, '/resources',
+    page = head('Bitcoin Learning Resources Library - Code Orange Dev School', desc, '/resources', img='/assets/og/resources.jpg',
                 extra=ld_json({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Resource Library", "description": desc, "url": "https://codeorange.dev/resources"}))
     page += hero('<a href="/session-notes" style="text-decoration:none">/Session-notes</a>/resources_', 'Resource <span class="orange">library.</span>',
                  f'Every book, article, tool and wallet shared in our sessions, in one place. {count} resources from {len(sessions)} session{"s" if len(sessions) != 1 else ""} so far.',
-                 '\n        <p class="note-meta"><a class="pill" href="/session-notes" style="text-decoration:none">&larr; All session notes</a></p>')
+                 '\n        <p class="note-meta"><a class="pill" href="/session-notes" style="text-decoration:none">&larr; All session notes</a></p>', '/assets/hero/ecash-session.webp')
     page += f'''  <section class="section-inner" style="padding-top:48px">
     <div class="res-tools"><input type="search" id="res-q" placeholder="Search resources, e.g. Lightning, wallet, Schneier" aria-label="Search resources">{chips}</div>
 {groups}    <p class="res-empty" id="res-empty" hidden>Nothing matches that search yet.</p>

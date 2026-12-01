@@ -166,5 +166,6 @@
       "w": "The idea from the call: even 5 to 10% of payments as PayJoins would break that guess."
     }
   ],
-  "game": true
+  "game": true,
+  "hero_photo": "/assets/hero/privacy-roundtable.webp"
 }

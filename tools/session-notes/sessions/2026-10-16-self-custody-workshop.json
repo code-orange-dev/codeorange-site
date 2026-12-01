@@ -145,5 +145,6 @@
       "w": "Resellers are where supply chain attacks happen."
     }
   ],
-  "game": true
+  "game": true,
+  "hero_photo": "/assets/hero/mining-class.webp"
 }

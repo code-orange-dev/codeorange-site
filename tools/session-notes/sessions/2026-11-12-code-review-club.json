@@ -269,5 +269,6 @@
       "a": 0,
       "w": "Before the fix the file was saved empty on shutdown, so the node had to find peers all over again on restart."
     }
-  ]
+  ],
+  "hero_photo": "/assets/hero/community-screen.webp"
 }

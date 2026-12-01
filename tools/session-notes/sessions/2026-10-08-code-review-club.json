@@ -285,5 +285,6 @@
       "w": "For a small fix, just open the PR. For a bigger change, talk about it in an issue first."
     }
   ],
-  "game": true
+  "game": true,
+  "hero_photo": "/assets/hero/community-screen.webp"
 }

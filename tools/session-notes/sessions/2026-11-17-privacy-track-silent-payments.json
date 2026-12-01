@@ -239,5 +239,6 @@
       "a": 0,
       "w": "Round numbers (in sats or in fiat at that moment) look human-entered. Ask for a few extra random sats to blur it."
     }
-  ]
+  ],
+  "hero_photo": "/assets/hero/privacy-roundtable.webp"
 }

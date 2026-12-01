@@ -161,5 +161,6 @@
       "w": "If the sender misbehaves, the receiver broadcasts that payment and still gets paid."
     }
   ],
-  "game": true
+  "game": true,
+  "hero_photo": "/assets/hero/privacy-roundtable.webp"
 }

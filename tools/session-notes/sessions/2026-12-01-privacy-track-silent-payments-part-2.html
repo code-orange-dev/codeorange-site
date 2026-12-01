@@ -1,0 +1,383 @@
+      <style>
+      .s2-card{margin:8px 0 36px;border:1px solid rgba(247,147,26,.35);border-radius:18px;background:radial-gradient(120% 90% at 0 0,rgba(247,147,26,.13),transparent 60%) #141414;padding:22px;position:relative}
+      .s2-eye{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px;font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+      .s2-eye span:last-child{color:var(--dim);letter-spacing:.06em}
+      .s2-card h3{margin:0 0 8px;font-size:22px;line-height:1.25;color:var(--text)}
+      .s2-card>p{margin:0 0 14px;font-size:15.5px;line-height:1.55}
+      .s2-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;padding:10px 18px;border-radius:99px;background:var(--orange);color:#0A0A0A;font:800 14px/1.2 "Inter",system-ui,sans-serif;text-align:center}
+      .s2-btn:hover{filter:brightness(1.1)}
+      .s2-btn:focus-visible,.s2-seg button:focus-visible,.s2-pick:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+      .s2-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--line);margin:0 0 14px;max-width:100%}
+      .s2-seg button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 14px;border-radius:10px;color:var(--muted);font:700 13px/1.2 "Inter",system-ui,sans-serif}
+      .s2-seg button.on{background:var(--orange);color:#0A0A0A}
+      .s2-seg button.right{background:#2f6b3a;color:#fff}
+      .s2-seg button.wrong{background:#6b2f2f;color:#fff}
+      .s2-out{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);color:var(--muted);font-size:15px;line-height:1.5;min-height:22px}
+      .s2-out b{color:var(--orange)}
+      .s2-done{display:none;color:var(--orange)}
+      .s2-card.won .s2-done{display:inline}
+      .s2-badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+      .prose a.s2-badge,.s2-badge{display:block;padding:12px 4px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);text-align:center;text-decoration:none;color:var(--dim);font:700 11px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.03em;transition:all .3s}
+      .s2-badge i{display:block;font-style:normal;font-size:26px;line-height:1;margin-bottom:8px;filter:grayscale(1);opacity:.45;transition:all .3s}
+      .prose a.s2-badge.got,.s2-badge.got{border:1px solid var(--orange);background:rgba(247,147,26,.14);color:var(--text);box-shadow:0 0 24px rgba(247,147,26,.18)}
+      .s2-badge.got i{filter:none;opacity:1;transform:scale(1.12)}
+      .s2-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+      .s2-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#FFB347);transition:width .6s ease}
+      .s2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);z-index:60;padding:12px 20px;border-radius:99px;background:var(--orange);color:#0A0A0A;font:800 14px/1.2 "Inter",system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .35s ease;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+      .s2-toast.go{opacity:1;transform:translate(-50%,0)}
+      .s2-mono{font:500 13px/1.5 "JetBrains Mono",ui-monospace,monospace}
+      /* new here + numbers */
+      .s2-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .s2-new p.eyebrow{margin:0 0 10px}
+      .s2-new ol{margin:0;padding-left:20px}
+      .s2-new li{margin:0 0 8px;line-height:1.5}
+      .s2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .s2-stats div{padding:14px 12px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+      .s2-stats b{display:block;font:800 26px/1.1 "Inter",system-ui,sans-serif;color:var(--orange);letter-spacing:-.02em}
+      .s2-stats span{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.4}
+      /* tx view */
+      .s2-tx{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:4px 0 14px}
+      .s2-io{display:flex;flex-direction:column;gap:6px}
+      .s2-io h4{margin:0 0 2px;font:700 11px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+      .s2-io span,.s2-pick{display:block;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.12);font:600 13.5px/1.35 "JetBrains Mono",ui-monospace,monospace;color:var(--text)}
+      .s2-io small,.s2-pick small{display:block;color:var(--dim);font:600 11.5px/1.3 "Inter",system-ui,sans-serif;margin-top:2px}
+      .s2-pick{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.12);font:600 13.5px/1.35 "JetBrains Mono",ui-monospace,monospace;color:var(--text);transition:all .2s}
+      .s2-pick:hover{border-color:var(--orange)}
+      .s2-pick.right{border-color:#4caf50;background:rgba(76,175,80,.14)}
+      .s2-pick.wrong{border-color:#e05a47;background:rgba(224,90,71,.12)}
+      .s2-arrow{color:var(--orange);font-size:22px;text-align:center;pointer-events:none}
+      .s2-ctrl{display:grid;gap:12px;margin:6px 0 4px}
+      .s2-ctrl label{display:block;color:var(--text);font-weight:600;font-size:14.5px}
+      .s2-ctrl input[type=range]{width:100%;accent-color:#F7931A}
+      .s2-flags{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+      .s2-flags li{padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.4;background:rgba(76,175,80,.12);color:#b6e3b8}
+      .s2-flags li.bad{background:rgba(224,90,71,.14);color:#ffb3a7}
+      .s2-score{display:flex;align-items:center;gap:12px;margin:12px 0 0}
+      .s2-score b{font:800 30px/1 "Inter",system-ui,sans-serif;color:var(--orange);min-width:66px}
+      .s2-score div{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+      .s2-score div i{display:block;height:100%;background:linear-gradient(90deg,#b4492f,#c9a227,#4caf50);transition:width .4s}
+      /* keys + pipeline */
+      .s2-keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .s2-keys div{padding:16px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.12)}
+      .s2-keys div.sk{border-color:rgba(247,147,26,.6)}
+      .s2-keys b{display:block;margin:0 0 6px;color:var(--text);font-size:17px}
+      .s2-keys span{color:var(--muted);font-size:14.5px;line-height:1.5}
+      .s2-pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-top:6px}
+      .s2-pipe>div{padding:12px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:13.5px;line-height:1.45;color:var(--muted)}
+      .s2-pipe>div b{display:block;color:var(--text);margin:0 0 4px;font-size:15px}
+      .s2-pipe>div em{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;font-style:normal;font:700 11px "Plus Jakarta Sans",monospace;letter-spacing:.04em;background:rgba(255,255,255,.08);color:var(--dim)}
+      .s2-pipe>div em.k{background:rgba(247,147,26,.18);color:var(--orange)}
+      .s2-pipe>i{align-self:center;font-style:normal;color:var(--orange);font-size:20px}
+      .s2-math{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#0d0d0d;border:1px solid var(--line);font:500 13.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);overflow-x:auto}
+      .s2-math em{font-style:normal;color:var(--orange)}
+      /* tables */
+      .s2-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 0}
+      .s2-table th,.s2-table td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;line-height:1.45}
+      .s2-table th{color:var(--dim);font:700 11px "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .s2-table td:first-child{color:var(--text);font-weight:600}
+      .s2-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+      .s2-scroll table{min-width:560px}
+      /* setups game */
+      .s2-person{margin:0 0 12px;padding:14px;border-radius:12px;background:#0d0d0d;border:1px solid var(--line)}
+      .s2-person p{margin:0 0 10px;color:var(--text);font-size:15px;line-height:1.5}
+      .s2-person .s2-seg{margin:0}
+      /* map */
+      .s2-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+      .s2-map div{padding:14px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+      .s2-map h4{margin:0 0 4px;color:var(--orange);font:700 12px "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase}
+      .s2-map p{margin:0 0 8px;color:var(--muted);font-size:13.5px;line-height:1.45}
+      .s2-map ul{margin:0;padding-left:18px;font-size:14px}
+      .s2-map li{margin:0 0 4px}
+      /* q&a, fact check, words */
+      .s2-qa details{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+      .s2-qa summary{cursor:pointer;padding:14px 16px;color:var(--text);font-weight:600;line-height:1.4;list-style:none}
+      .s2-qa summary::-webkit-details-marker{display:none}
+      .s2-qa summary::before{content:"Q";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:7px;background:rgba(247,147,26,.18);color:var(--orange);font:800 12px "Inter",sans-serif}
+      .s2-qa details[open] summary{border-bottom:1px solid var(--line)}
+      .s2-qa details>div{padding:12px 16px 14px;font-size:15px;line-height:1.55}
+      .s2-qa details>div p{margin:0 0 8px}
+      .s2-qa small{color:var(--dim)}
+      .s2-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .s2-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .s2-fact ul{margin:0;padding-left:20px}
+      .s2-fact li{margin:0 0 10px;line-height:1.5}
+      .s2-fact li b{color:var(--text)}
+      .s2-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .s2-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .s2-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.s2-badges{grid-template-columns:repeat(3,minmax(0,1fr))}.s2-stats{grid-template-columns:1fr 1fr}.s2-keys,.s2-map,.s2-words{grid-template-columns:1fr}.s2-pipe{grid-template-columns:1fr}.s2-pipe>i{transform:rotate(90deg);justify-self:center}.s2-tx{grid-template-columns:1fr}.s2-arrow{display:none}}
+      </style>
+
+      <div class="s2-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>A normal address is like a public inbox.</strong> Post it once and anyone can look up every payment it ever got.</li>
+          <li><strong>A silent payment address</strong> (it starts with <code>sp1</code>) can be posted anywhere, and every payment to it lands on a brand new address that nobody can link back to you.</li>
+          <li><strong>The catch:</strong> because each payment lands somewhere new, nobody tells your wallet where to look. It has to search the blockchain for you. That search is called <em>scanning</em>, and it is what this session is about.</li>
+          <li>Skip the maths if you like. Every part below starts in plain words and has a game you can play without any.</li>
+        </ol>
+      </div>
+
+      <div class="s2-stats" aria-label="The session in numbers">
+        <div><b>3</b><span>real silent payments sent live from Cake Wallet</span></div>
+        <div><b>~250k</b><span>blocks a new wallet must scan, back to Taproot (Nov 2021)</span></div>
+        <div><b>~15 GB</b><span>of tweak data for that first scan on a phone</span></div>
+        <div><b>4</b><span>pull requests already sent by people on this track</span></div>
+      </div>
+
+      <div class="s2-card" id="s2-board">
+        <p class="s2-eye"><span>Mission board</span><span><span id="s2-xp">0</span> XP</span></p>
+        <h3>Six badges to find your payments</h3>
+        <p>Four mini-games from the call, a try-it checklist and a final quiz. Each one lights up a badge. Progress stays on this device and adds XP to your <a href="/session-notes#passport">builder passport</a>.</p>
+        <div class="s2-badges">
+          <a class="s2-badge" href="#g-change" data-b="change"><i>&#128373;</i>Detective</a>
+          <a class="s2-badge" href="#g-clock" data-b="clock"><i>&#9201;</i>Scanner</a>
+          <a class="s2-badge" href="#g-keys" data-b="keys"><i>&#128273;</i>Key keeper</a>
+          <a class="s2-badge" href="#g-liar" data-b="liar"><i>&#128737;</i>Verifier</a>
+          <a class="s2-badge" href="#todo" data-b="todo"><i>&#9989;</i>Tried it</a>
+          <a class="s2-badge" href="#s2-quiz" data-b="quiz"><i>&#129323;</i>Silent</a>
+        </div>
+        <div class="s2-bar"><i id="s2-prog"></i></div>
+      </div>
+      <div class="s2-toast" id="s2-toast" role="status" aria-live="polite"></div>
+
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>Why we bother</p>
+      <p><strong>keypleb opened with a question:</strong> why does Bitcoin need privacy at all? Alex answered: everything on Bitcoin is public by default. Buy from a KYC exchange and your address is tied to your name, and from there anyone can follow what you pay for, even a hotel room. And if people know how much you hold, you risk the five dollar wrench attack (&ldquo;with inflation it&rsquo;s a 21 dollar wrench now&rdquo;).</p>
+      <p>keypleb added a bigger idea from Jack Dorsey and Jeff Booth: if Bitcoin payments can&rsquo;t be private, Bitcoin fails as money. That is also why a donation page should show a silent payment QR code, not a plain address, as Razor showed with a privacy project&rsquo;s donation page in part 1.</p>
+      <p><strong>Can everyone pay a silent payment address yet?</strong> No. The <em>sender&rsquo;s</em> wallet has to support it. Someone looked it up during the call: BlueWallet can send to one but can&rsquo;t receive yet. That gap is the job: &ldquo;we are the builders of this privacy infrastructure.&rdquo; Razor, who finished the BOSS Challenge, said it was hard, technical, and the best way to meet people doing real Bitcoin work. The next one has a waitlist.</p>
+
+      <p class="part"><b>2</b>Three live payments, one chain analyst</p>
+      <p><strong>keypleb sent three silent payments from Cake Wallet</strong>, a few dollars each, and we read them on mempool.space. The one to Alex used two of keypleb&rsquo;s coins (11,655 and 4,251 sats) and had two outputs: 6,000 sats to Alex and 9,466 sats of change back to keypleb. On the explorer it looks like any Taproot transaction. That is the point: nothing says &ldquo;silent payment&rdquo;, and Alex&rsquo;s address is never reused.</p>
+      <p><strong>Then Muchai shared his screen.</strong> He built <a href="https://github.com/muchai254/TxProbe" target="_blank" rel="noopener">TxProbe</a>, a tool that runs the same heuristics chain analysis firms use. He pasted our transaction and it guessed the change straight away. How? Two simple rules:</p>
+      <ul>
+        <li><strong>Round numbers are human.</strong> People type 6,000, not 6,013. The round output is probably the payment, the odd one is probably change.</li>
+        <li><strong>Change is usually the bigger output.</strong> You tend to spend a coin larger than what you owe.</li>
+        <li>And a third, from part 1: analysts also convert to dollars at the time of the transaction, so &ldquo;exactly $10&rdquo; is just as round.</li>
+      </ul>
+      <p>The fix from the call: add a few random sats, like a tip. Or &ldquo;use ecash, but that&rsquo;s another topic&rdquo; (it is the next one). Silent payments hide <em>where</em> the money went, not <em>which</em> output was the payment.</p>
+
+      <div class="s2-card" id="g-change">
+        <p class="s2-eye"><span>Mini-game 1 &middot; Change detective</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Spot the payment, then hide it</h3>
+        <p>This is the real transaction from the call. First, play the analyst: which output went to Alex?</p>
+        <div class="s2-tx">
+          <div class="s2-io"><h4>Inputs (keypleb&rsquo;s coins)</h4><span>11,655 sats</span><span>4,251 sats</span></div>
+          <div class="s2-arrow" aria-hidden="true">&rarr;</div>
+          <div class="s2-io" id="s2-outs"><h4>Outputs (tap the payment)</h4>
+            <button type="button" class="s2-pick" data-o="pay">6,000 sats<small>Taproot</small></button>
+            <button type="button" class="s2-pick" data-o="chg">9,466 sats<small>Taproot</small></button>
+          </div>
+        </div>
+        <p class="s2-out" id="s2-cout">Fee: 440 sats. Look at the amounts.</p>
+        <div id="s2-fix" hidden>
+          <p style="margin:18px 0 10px;color:var(--text)"><strong>Now you are the sender.</strong> Same coins, same fee. Change what you pay and which coins you use until TxProbe-style rules can&rsquo;t tell. Get the privacy score to 80 or more.</p>
+          <div class="s2-ctrl">
+            <div class="s2-seg" id="s2-coins" role="group" aria-label="Coins to spend"><button type="button" class="on" data-c="2">Two coins</button><button type="button" data-c="1">One bigger coin (15,906 sats)</button></div>
+            <label for="s2-amt">Amount to pay: <span class="s2-mono" id="s2-amtv">6,000</span> sats</label>
+            <input type="range" id="s2-amt" min="5000" max="8000" step="1" value="6000">
+          </div>
+          <div class="s2-score"><b id="s2-sc">0</b><div><i id="s2-scbar"></i></div></div>
+          <ul class="s2-flags" id="s2-flags"></ul>
+          <p class="s2-out" id="s2-fout">Drag the slider.</p>
+        </div>
+      </div>
+
+      <p class="part"><b>3</b>The receiving side: why scanning hurts</p>
+      <p><strong>Then Alex asked the question of the day:</strong> &ldquo;How do I know I received it?&rdquo; His Cake Wallet showed nothing, even though the payment was sitting in the mempool. He found a setting in Cake&rsquo;s Bitcoin settings to turn on silent payment scanning, with an option to start from a block height so the scan is shorter. Someone remembered from part 1 that some scanners only look at blocks, not the mempool. The transaction finally confirmed about 40 minutes later.</p>
+      <p><strong>Razor took over.</strong> With a normal wallet you know which addresses to watch. With silent payments you don&rsquo;t: for every eligible transaction your wallet must do an elliptic curve multiplication (slow maths) and check whether the result is yours. And you pay that cost even if nobody paid you, because you can&rsquo;t know until you&rsquo;ve looked.</p>
+      <p>To make this safer, a silent payment address carries <strong>two keys</strong>:</p>
+      <div class="viz" role="figure" aria-label="Scan key and spend key">
+        <p class="eyebrow">One address, two keys</p>
+        <p class="viz-title">Split the job: finding payments and moving them.</p>
+        <div class="s2-keys">
+          <div class="sk"><b>Scan key</b><span>Only finds payments. You can put it on a phone or a server. If it leaks, someone can see what you received, like a leaked xpub. They still can&rsquo;t take anything.</span></div>
+          <div><b>Spend key</b><span>Moves the coins. Keep it on your device or a hardware wallet. Never hand it to a scanner.</span></div>
+        </div>
+      </div>
+      <p><strong>The first scan is the big one.</strong> Silent payment outputs are always Taproot, so a new wallet only has to go back to Taproot activation in November 2021. That is still about 250,000 blocks. A talk at btc++ in Berlin claimed about a second per block, and Razor&rsquo;s numbers put the data from an indexer at around 15 GB for a phone. Luckily you only pay that once. Try it:</p>
+
+      <div class="s2-card" id="g-clock">
+        <p class="s2-eye"><span>Mini-game 2 &middot; The scan clock</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>How long until your wallet finds your coins?</h3>
+        <p>Pick when your wallet was created (its &ldquo;birthday&rdquo;) and who does the work. Find a setup that is ready in under a minute, after trying the worst one.</p>
+        <div class="s2-seg" id="s2-bday" role="group" aria-label="Wallet birthday"><button type="button" class="on" data-n="250000">Scan from Taproot (2021)</button><button type="button" data-n="52560">1 year ago</button><button type="button" data-n="4380">1 month ago</button><button type="button" data-n="144">Yesterday</button></div>
+        <div class="s2-seg" id="s2-who" role="group" aria-label="Who scans"><button type="button" class="on" data-w="phone">My phone (CPU)</button><button type="button" data-w="gpu">A GPU at home</button><button type="button" data-w="always">An always-on server</button></div>
+        <div class="s2-stats" style="margin:4px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div><b id="s2-t">69 h</b><span>to scan</span></div>
+          <div><b id="s2-d">15 GB</b><span>downloaded to the phone</span></div>
+          <div><b id="s2-b">250,000</b><span>blocks to check</span></div>
+        </div>
+        <p class="s2-out" id="s2-tout">Rough numbers: 1 second per block on a phone, at least 10 times faster on a GPU (Razor&rsquo;s estimate), about 60 KB of tweak data per block.</p>
+      </div>
+
+      <p class="part"><b>4</b>Tweak data, indexers and scanners</p>
+      <p><strong>Razor&rsquo;s key insight:</strong> most of the maths is the same for everyone. To check a transaction, a receiver adds up the public keys of its inputs (<span class="s2-mono">A</span>), multiplies by a hash of the inputs, and only then multiplies by their own scan key. The first part has nothing to do with you. That shared part is the <strong>tweak data</strong>, and a server can compute it once for everybody. A server that does that is an <strong>indexer</strong>.</p>
+      <div class="viz" role="figure" aria-label="From blockchain to wallet: indexer, scanner, wallet">
+        <p class="eyebrow">Who does what</p>
+        <p class="viz-title">Splitting the work is safe because the maths splits cleanly.</p>
+        <div class="s2-pipe">
+          <div><b>Blockchain</b>Every Taproot-era transaction.<br><em>public</em></div><i>&rarr;</i>
+          <div><b>Indexer</b>Downloads blocks, computes tweak data for each transaction.<br><em>no keys</em></div><i>&rarr;</i>
+          <div><b>Scanner</b>Multiplies tweaks by your scan key, finds your outputs.<br><em class="k">scan key</em></div><i>&rarr;</i>
+          <div><b>Wallet</b>Shows the payments and spends them.<br><em class="k">spend key</em></div>
+        </div>
+        <div class="s2-math">shared secret = <em>b<sub>scan</sub></em> &middot; (input_hash &middot; A)<br><em>b<sub>scan</sub></em>: your scan key, only you (or your scanner) have it<br>input_hash &middot; A: the same for everyone, the tweak data an indexer precomputes</div>
+      </div>
+      <p>That also answered Andy&rsquo;s question: <em>if I make a second wallet, does it scan everything again?</em> Yes, because it has a different scan key. But the expensive shared part can be computed once and reused, which halves the work. That is exactly what an indexer is for.</p>
+      <p><strong>Then: four ways to scan.</strong> Each one moves the work, and your scan key, to a different place.</p>
+      <div class="s2-scroll">
+        <table class="s2-table">
+          <thead><tr><th>Setup</th><th>Who holds your scan key</th><th>Effort</th><th>Privacy</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Phone + indexer</td><td>Only your phone</td><td>High: phone does the maths, downloads tweaks</td><td>Best</td><td>BlindBit Oracle</td></tr>
+            <tr><td>Home server</td><td>Your own computer</td><td>Setup once, phone stays light</td><td>Very good</td><td>BlindBit Scan</td></tr>
+            <tr><td>Public server</td><td>Someone else&rsquo;s server</td><td>None</td><td>Weak: it sees all your payments</td><td>Public Frigate (Sparrow&rsquo;s default)</td></tr>
+            <tr><td>Self-hosted scanner</td><td>Your own server</td><td>High</td><td>Very good</td><td>Your own Frigate, BlindBit Scan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px">Frigate has a bonus: the per-transaction maths doesn&rsquo;t depend on other transactions, so it runs in parallel, and GPUs love parallel work. Razor&rsquo;s estimate: at least 10 times faster than a CPU.</p>
+
+      <div class="s2-card" id="g-keys">
+        <p class="s2-eye"><span>Mini-game 3 &middot; Key keeper</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Three people, pick each one&rsquo;s setup</h3>
+        <p>Match each person to the setup that fits them best.</p>
+        <div id="s2-people"></div>
+        <p class="s2-out" id="s2-kout">Three to go.</p>
+      </div>
+
+      <p class="part"><b>5</b>Can you trust the indexer?</p>
+      <p><strong>One subtle problem:</strong> once you lean on an indexer, you have stepped a little outside Bitcoin&rsquo;s rules. Your wallet can check that the transactions it gets are valid, but not that it got <em>all</em> of them. An indexer that leaves one out makes that payment invisible to you. One fix in progress is a <a href="https://github.com/bitcoin/bitcoin/pull/28241" target="_blank" rel="noopener">silent payment index in Bitcoin Core</a> that you could check against.</p>
+
+      <div class="s2-card" id="g-liar">
+        <p class="s2-eye"><span>Mini-game 4 &middot; The lying indexer</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Three people paid you. Your wallet shows two.</h3>
+        <p>Your indexer quietly left one transaction out of its tweak data. What do you do?</p>
+        <div class="s2-seg" id="s2-def" role="group" aria-label="What do you do" style="display:flex">
+          <button type="button" data-d="wait">Wait a day</button><button type="button" data-d="rescan">Rescan from earlier, same indexer</button><button type="button" data-d="second">Cross-check a second indexer</button><button type="button" data-d="own">Run my own indexer</button>
+        </div>
+        <p class="s2-out" id="s2-lout">Pick one. You can try them all.</p>
+      </div>
+
+      <p><strong>Want to help?</strong> Razor closed with his map of the silent payments world. Every project on it is small and welcomes contributors. His tip: start with the Shroud indexer, or BDK-SP, where someone from this track has already sent a testing PR.</p>
+      <div class="viz" role="figure" aria-label="Map of silent payments projects">
+        <p class="eyebrow">Razor&rsquo;s project map</p>
+        <p class="viz-title">Pick a box, build the project, read the open issues.</p>
+        <div class="s2-map">
+          <div><h4>Indexing</h4><p>Compute tweak data for every block.</p><ul><li><a href="https://github.com/setavenger/blindbit-oracle" target="_blank" rel="noopener">BlindBit Oracle</a></li><li><a href="https://github.com/CypherCommons/shroud-indexer" target="_blank" rel="noopener">Shroud indexer</a></li><li><a href="https://github.com/macgyver13/sp-tweak-indexer" target="_blank" rel="noopener">sp-tweak-indexer</a></li></ul></div>
+          <div><h4>Scanning</h4><p>Use a scan key to find outputs.</p><ul><li><a href="https://github.com/sparrowwallet/frigate" target="_blank" rel="noopener">Frigate</a></li><li><a href="https://github.com/setavenger/blindbit-scan" target="_blank" rel="noopener">BlindBit Scan</a></li></ul></div>
+          <div><h4>Wallets and libraries</h4><p>Show and spend what was found.</p><ul><li><a href="https://github.com/bitcoindevkit/bdk-sp" target="_blank" rel="noopener">BDK-SP</a></li><li><a href="https://cakewallet.com" target="_blank" rel="noopener">Cake Wallet</a>, <a href="https://sparrowwallet.com" target="_blank" rel="noopener">Sparrow</a></li><li><a href="https://silentpayments.xyz" target="_blank" rel="noopener">Full list on silentpayments.xyz</a></li></ul></div>
+        </div>
+      </div>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>Silent payments move the work to the receiver.</strong> No notification, no interaction, so your wallet has to search. Faster searching is the open problem.</li>
+        <li><strong>Scan key finds, spend key spends.</strong> Every scanning setup is a choice about who holds your scan key. None should ever get your spend key.</li>
+        <li><strong>Set a wallet birthday.</strong> Telling your wallet when it was created turns days of scanning into seconds.</li>
+        <li><strong>Mind your amounts.</strong> Round numbers and a smaller payment output give the game away, silent payment or not.</li>
+      </ul>
+
+      <h2 id="qa">Questions from the call, answered</h2>
+      <div class="s2-qa">
+        <details><summary>Can I pay a silent payment address from any wallet?</summary><div><p>No. The sender&rsquo;s wallet must support BIP 352 to turn an <code>sp1</code> address into a fresh Taproot output. Cake Wallet and Sparrow send and receive; BlueWallet can send but not receive (looked up live on the call). The full list is on <a href="https://silentpayments.xyz" target="_blank" rel="noopener">silentpayments.xyz</a>.</p></div></details>
+        <details><summary>How do I know I received a silent payment?</summary><div><p>Your wallet has to scan for it. In Cake Wallet, turn on silent payment scanning in the Bitcoin settings, and pick a start height close to when you created the address so it doesn&rsquo;t scan from 2021.</p></div></details>
+        <details><summary>Why didn&rsquo;t Alex see the payment while it was in the mempool?</summary><div><p>Some scanners also watch the mempool, others only look at blocks. If yours only reads blocks, an unconfirmed payment is invisible until it is mined. Alex&rsquo;s took about 40 minutes to confirm. <small>(Whether Cake Wallet should show it earlier is a fair question for its developers.)</small></p></div></details>
+        <details><summary>If I make a second wallet in the same app, does it scan everything again?</summary><div><p>Yes: a new wallet has a new scan key, and the scan is per key. But the expensive half, the tweak data, is the same for everyone, so a smart wallet (or an indexer) computes it once and reuses it for both keys. Razor didn&rsquo;t know if wallets do that today.</p></div></details>
+        <details><summary>Is giving a server my scan key like sharing my xpub?</summary><div><p>Exactly. It can see every payment you receive, so you lose privacy, but it can&rsquo;t spend anything.</p></div></details>
+        <details><summary>Can a chain analyst tell it was a silent payment?</summary><div><p>Not from the output: it is a normal Taproot output, and a new one every time. But the rest of the transaction still leaks the usual things: which output is change, and that the inputs belong to the same person.</p></div></details>
+      </div>
+
+      <div class="s2-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>Which inputs count?</b> On the call, P2PK came up. BIP 352 actually uses public keys from P2TR, P2WPKH, P2SH-P2WPKH and P2PKH inputs. Other input types are skipped.</li>
+          <li><b>How many blocks since Taproot?</b> &ldquo;At most 300,000&rdquo; was the first guess. Taproot activated at block 709,632 in November 2021, so it is about 250,000 blocks, the number Razor used a minute later.</li>
+          <li><b>Quiz: what does a remote scanner need?</b> Your scan <em>private</em> key, as Razor corrected himself. Public keys are, well, public.</li>
+          <li><b>Labels.</b> Razor said that if you forget your labels you lose those addresses. More precisely: each label comes from your scan key plus a small number, so a wallet needs to know which numbers to look for. Back them up, or let the wallet search a range.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="s2-words">
+        <div><b>Scanning</b>Your wallet checking transactions to find payments meant for you.</div>
+        <div><b>Scan key</b>The key that can find your payments, but not spend them.</div>
+        <div><b>Spend key</b>The key that moves your coins. Keep it to yourself.</div>
+        <div><b>Tweak data</b>The part of the maths that is the same for every receiver, so it can be computed in advance.</div>
+        <div><b>Indexer</b>A server that computes tweak data for every block. Needs no keys.</div>
+        <div><b>Wallet birthday</b>The block your wallet was created at. Scanning from there saves hours.</div>
+        <div><b>Change</b>The part of your coin that comes back to you. Easy to spot if you are careless.</div>
+        <div><b>Label</b>A way to have several silent payment addresses from one key pair, and tell their payments apart.</div>
+      </div>
+      <div id="s2-quiz"></div>
+
+      <script>
+      (function(){
+      var SLUG='2026-12-01-privacy-track-silent-payments-part-2',KEY='co-badges-'+SLUG,B={};
+      try{B=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+      function $(id){return document.getElementById(id);}
+      var ALL=['change','clock','keys','liar','todo','quiz'],NAMES={change:'Detective',clock:'Scanner',keys:'Key keeper',liar:'Verifier',todo:'Tried it',quiz:'Silent'},CARD={change:'g-change',clock:'g-clock',keys:'g-keys',liar:'g-liar'};
+      function draw(){var n=0;ALL.forEach(function(k){var el=document.querySelector('.s2-badge[data-b="'+k+'"]');if(B[k]){n++;el&&el.classList.add('got');if(CARD[k])$(CARD[k]).classList.add('won');}});$('s2-xp').textContent=n*100;$('s2-prog').style.width=(n/ALL.length*100)+'%';}
+      var tt;function toast(t){var e=$('s2-toast');e.textContent=t;e.classList.add('go');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('go');},2600);}
+      function award(k){if(B[k])return;B[k]=1;try{localStorage.setItem(KEY,JSON.stringify(B));}catch(e){}draw();toast('Badge unlocked: '+NAMES[k]+' (+100 XP)');}
+      draw();
+      function fmt(n){return n.toLocaleString('en-US');}
+
+      /* 1. change detective */
+      document.querySelectorAll('#s2-outs .s2-pick').forEach(function(b){b.addEventListener('click',function(){
+        document.querySelectorAll('#s2-outs .s2-pick').forEach(function(x){x.classList.remove('right','wrong');});
+        if(b.dataset.o==='pay'){b.classList.add('right');$('s2-cout').innerHTML='<b>Right.</b> 6,000 is round and it is the smaller output. Two rules, both point the same way. TxProbe said the same.';$('s2-fix').hidden=false;fix();}
+        else{b.classList.add('wrong');$('s2-cout').textContent='That one is the change. Which amount looks like a human typed it?';}
+      });});
+      var coins=2;
+      $('s2-coins').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){coins=+b.dataset.c;$('s2-coins').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});fix();});});
+      $('s2-amt').addEventListener('input',fix);
+      function fix(){var a=+$('s2-amt').value,chg=15906-440-a,f=[],s=100;$('s2-amtv').textContent=fmt(a);
+        if(a%1000===0){f.push([1,'Very round amount: '+fmt(a)+' looks typed by a human']);s-=40;}else if(a%100===0){f.push([1,'Round amount: ends in 00']);s-=30;}else if(a%10===0){f.push([1,'A bit round: ends in 0']);s-=12;}else f.push([0,'Amount is not round']);
+        if(a<chg){f.push([1,'The payment ('+fmt(a)+') is smaller than the change ('+fmt(chg)+'), so the bigger one looks like change']);s-=25;}else f.push([0,'The change ('+fmt(chg)+') is not the bigger output']);
+        if(coins===2){f.push([1,'Two coins spent together: anyone can assume both are yours']);s-=20;}else f.push([0,'One coin spent: nothing new linked']);
+        s=Math.max(0,s);$('s2-sc').textContent=s;$('s2-scbar').style.width=s+'%';
+        $('s2-flags').innerHTML=f.map(function(x){return '<li class="'+(x[0]?'bad':'')+'">'+(x[0]?'&#9888; ':'&#10003; ')+x[1]+'</li>';}).join('');
+        if(s>=80){$('s2-fout').innerHTML='<b>Hidden.</b> No rule singles out the payment. In real life your wallet&rsquo;s coin selection and a few random sats do this for you.';award('change');}
+        else $('s2-fout').textContent='Still easy to read. Try fewer round numbers, and look at the other two flags.';}
+
+      /* 2. scan clock */
+      var bd=250000,who='phone',worst=false;
+      function clock(){var sec=who==='phone'?bd:who==='gpu'?bd/10:0,data=who==='phone'?bd*60000:who==='gpu'?0:Math.min(bd,144)*60000/50;
+        function t(x){if(x<1)return 'instant';if(x<60)return Math.round(x)+' s';if(x<3600)return Math.round(x/60)+' min';if(x<172800)return Math.round(x/3600)+' h';return Math.round(x/86400)+' days';}
+        function d(x){if(x<1e6)return Math.max(1,Math.round(x/1e3))+' KB';if(x<1e9)return Math.round(x/1e6)+' MB';return (x/1e9).toFixed(1).replace('.0','')+' GB';}
+        $('s2-t').textContent=t(sec);$('s2-d').textContent=who==='phone'?d(data):(who==='gpu'?'0 (home)':'a few KB');$('s2-b').textContent=who==='always'?'already done':fmt(bd);
+        if(who==='phone'&&bd===250000)worst=true;
+        var msg=who==='phone'?'Your phone does every multiplication itself and downloads the tweak data.':who==='gpu'?'Your home machine has the scan key and does the maths in parallel. Your phone just asks it.':'A server that never sleeps scans every new block as it arrives. Open the wallet and the payments are already there. Whoever runs it holds your scan key.';
+        $('s2-tout').innerHTML=msg+(bd<=4380?' <b>A recent birthday is the biggest win of all.</b>':'');
+        if(worst&&sec<60)award('clock');}
+      [['s2-bday','n'],['s2-who','w']].forEach(function(p){$(p[0]).querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){$(p[0]).querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});if(p[1]==='n')bd=+b.dataset.n;else who=b.dataset.w;clock();});});});
+      clock();
+
+      /* 3. key keeper */
+      var SET=['Phone + indexer','Home server','Public server'];
+      var PP=[{t:'<strong>Ana</strong> runs a small donation page. Privacy comes first, she only has a phone, and she doesn&rsquo;t mind waiting for a scan.',a:0,ok:'Her phone keeps the scan key and downloads tweak data. Slow, but nobody else learns anything.'},
+              {t:'<strong>Ben</strong> has an Umbrel box at home that is always on. He wants payments to show up fast on his phone.',a:1,ok:'His own box holds the scan key and does the maths. Fast, and the key never leaves his house.'},
+              {t:'<strong>Chi</strong> is trying silent payments for the first time with a few sats and wants zero setup.',a:2,ok:'Fine for trying it out: the public server sees her payments but can never spend them. She can move to a private setup later.'}];
+      var got=0;
+      $('s2-people').innerHTML=PP.map(function(p,i){return '<div class="s2-person"><p>'+p.t+'</p><div class="s2-seg" data-p="'+i+'">'+SET.map(function(s,j){return '<button type="button" data-j="'+j+'">'+s+'</button>';}).join('')+'</div></div>';}).join('');
+      document.querySelectorAll('#s2-people .s2-seg').forEach(function(seg){var p=PP[+seg.dataset.p],done=false;seg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(done)return;
+        if(+b.dataset.j===p.a){b.className='right';done=true;got++;$('s2-kout').innerHTML='<b>'+(got<3?'Yes.':'All three.')+'</b> '+p.ok+(got<3?' '+(3-got)+' to go.':' And notice: nobody ever needed the spend key.');if(got===3)award('keys');}
+        else{b.className='wrong';$('s2-kout').textContent='Not the best fit. Who should hold the scan key here?';}});});});
+
+      /* 4. lying indexer */
+      var tried={},DEF={wait:[0,'Nothing changes. The indexer will keep leaving it out, and you can&rsquo;t see what you were never shown.'],
+        rescan:[0,'Helps if it was a glitch, not if the indexer leaves it out on purpose. Same source, same gap.'],
+        second:[1,'<b>Found it.</b> The second indexer had the missing transaction. Two independent sources are hard to fool at once.'],
+        own:[1,'<b>Found it.</b> Your own indexer reads blocks from your own node, so nothing can be hidden from you. The most work, the most trust.']};
+      $('s2-def').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var r=DEF[b.dataset.d];b.className=r[0]?'right':'wrong';tried[b.dataset.d]=r[0];$('s2-lout').innerHTML=r[1];
+        var wins=(tried.second?1:0)+(tried.own?1:0);if(wins>=2)award('liar');else if(wins===1)$('s2-lout').innerHTML+=' Can you find a second way?';});});
+
+      /* 5. todo + 6. quiz */
+      document.addEventListener('co-todo',function(e){if(e.detail&&e.detail.total&&e.detail.done===e.detail.total)award('todo');});
+      try{var td=JSON.parse(localStorage.getItem('co-todo-'+SLUG))||{},tn=0;for(var q in td)if(td[q])tn++;if(tn>=4)award('todo');}catch(e){}
+      function checkQuiz(){try{if((+localStorage.getItem('co-quiz-'+SLUG)||0)>=5)award('quiz');}catch(e){}}
+      checkQuiz();setInterval(checkQuiz,1500);
+      })();
+      </script>
