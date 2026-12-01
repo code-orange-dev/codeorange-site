@@ -179,8 +179,10 @@ h3 { margin: 0; font-size: 26px; line-height: 1.15; }
 }
 </style>
 <link rel="stylesheet" href="/assets/theme.css?v=20261124a">
-<link rel="stylesheet" href="/assets/co-calendar.css?v=20261012a">
-<script src="/assets/co-calendar.js?v=20261015a" defer></script>
+<link rel="stylesheet" href="/assets/co-calendar.css?v=20261201a">
+<script src="/assets/co-calendar.js?v=20261201a" defer></script>
+<link rel="stylesheet" href="/assets/co-addcal.css?v=20261201a">
+<script src="/assets/co-addcal.js?v=20261201a" defer></script>
 <script src="/assets/site-menu.js?v=20261130a" defer></script>
 </head>
 <body>
@@ -220,7 +222,7 @@ h3 { margin: 0; font-size: 26px; line-height: 1.15; }
         <h1>Always something <span class="orange">happening.</span></h1>
         <p class="lead">The school runs on a monthly rhythm of cohorts, workshops, reading groups, accountability calls, and open community sessions.</p>
         <div class="cta-row">
-          <a class="button" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <a class="button" href="#add-to-calendar">Add classes to my calendar</a>
           <a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a>
         </div>
       </div>
@@ -234,7 +236,7 @@ h3 { margin: 0; font-size: 26px; line-height: 1.15; }
   </section>
   <section class="section-inner">
   <div class="split"><div><p class="eyebrow">Student Calendar</p><h2>The live monthly rhythm.</h2></div><p class="lead">Use this calendar as the source of truth for cohorts, workshops, reading clubs, and community sessions. Save the page, check the month ahead, and plan your Bitcoin study time with intention.</p></div>
-  <div class="calendar-subscribe"><div><p class="eyebrow">One click setup</p><h3 style="margin:0">Keep every Code Orange event in your calendar.</h3><p>Add the full calendar once. New and updated sessions appear automatically in Google Calendar.</p></div><a class="button" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Add all events ↗</a></div>
+  <div class="coadd" id="add-to-calendar" data-addcal><div class="coadd-head"><p class="coadd-eyebrow">Never miss a class</p><h3>Put our classes in your calendar.</h3><p>Tap <b>Add all sessions</b> on a class. Every session lands in your own calendar, with your usual reminders.</p></div><div class="coadd-list" hidden></div><div class="coadd-all"><p><b>Want everything?</b> Subscribe once and new classes show up by themselves.<small>Tip: turn on notifications for the Code Orange calendar to get reminders.</small></p><div class="coadd-acts"><a class="coadd-btn coadd-primary" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Google Calendar</a><a class="coadd-btn" href="webcal://calendar.google.com/calendar/ical/466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com/public/basic.ics">iPhone / Mac</a><a class="coadd-btn" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2F466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&amp;name=Code%20Orange" target="_blank" rel="noopener">Outlook</a></div></div></div>
   <div class="calendar-frame" aria-label="Code Orange public student calendar">
     <div class="terminal-bar"><span></span><span></span><span></span><strong>codeorange.dev/calendar</strong></div>
     <iframe title="Code Orange public student calendar" src="https://calendar.google.com/calendar/embed?src=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com&ctz=Asia%2FMakassar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

@@ -51,7 +51,7 @@ function parseICS(text) {
       case "DTSTART": cur.dtstart = parseDate(p); break;
       case "DTEND": cur.dtend = parseDate(p); break;
       case "DURATION": cur.duration = parseDuration(p.value); break;
-      case "RRULE": cur.rrule = parseRRule(p.value); break;
+      case "RRULE": cur.rrule = parseRRule(p.value); cur.rruleRaw = p.value; break;
       case "RECURRENCE-ID": cur.recurrenceId = parseDate(p); break;
       case "EXDATE": for (const v of p.value.split(",")) cur.exdates.push(parseDate({ params: p.params, value: v })); break;
       case "RDATE": for (const v of p.value.split(",")) cur.rdates.push(parseDate({ params: p.params, value: v })); break;
@@ -241,7 +241,7 @@ function buildEvents(text, now) {
   for (const e of all) if (e.recurrenceId) (overrides[e.uid] ||= {})[key(e.recurrenceId)] = e;
 
   const out = [];
-  const push = (ev, start) => {
+  const push = (ev, start, series) => {
     if (ev.status === "CANCELLED") return;
     const startMs = toUtc(start);
     let len = ev.duration;
@@ -258,6 +258,10 @@ function buildEvents(text, now) {
       location: ev.location || "",
       url: firstUrl(ev.location, ev.description),
       description: desc.length > 1200 ? desc.slice(0, 1200).trimEnd() + "…" : desc,
+      // Series info so visitors can add every session of a class in one click.
+      series: ev.uid,
+      rrule: series && series.rruleRaw ? series.rruleRaw : null,
+      tz: ev.dtstart.tz || CAL_TZ,
     });
   };
 
@@ -275,13 +279,13 @@ function buildEvents(text, now) {
     for (const occ of days) {
       const k = key(occ);
       if (ex.has(k)) continue;
-      if (ov[k]) { push(ov[k], ov[k].dtstart); delete ov[k]; continue; }
-      push(ev, occ);
+      if (ov[k]) { push(ov[k], ov[k].dtstart, ev); delete ov[k]; continue; }
+      push(ev, occ, ev);
     }
     // Overrides moved into the window from an occurrence outside it.
     for (const o of Object.values(ov)) {
       const d = Math.floor(toUtc(o.dtstart) / DAY);
-      if (d >= fromDay && d <= toDay) push(o, o.dtstart);
+      if (d >= fromDay && d <= toDay) push(o, o.dtstart, ev);
     }
   }
   // Orphan overrides whose series isn't in the feed.
@@ -297,6 +301,66 @@ function buildEvents(text, now) {
     .sort((a, b) => a.start.localeCompare(b.start));
 }
 
+// ---------- .ics download (Apple Calendar, Outlook, any calendar app) ----------
+// /api/calendar?ics=<series uid>  -> every session of that class, with reminders
+// /api/calendar?event=<event id>  -> just that one session
+
+function icsText(v) {
+  return String(v || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+}
+function icsFold(line) {
+  const out = [];
+  while (line.length > 74) { out.push(line.slice(0, 74)); line = " " + line.slice(74); }
+  out.push(line);
+  return out.join("\r\n");
+}
+function icsStamp(ms) { return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+function wallStr(ms, tz) {
+  const p = {};
+  const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  for (const x of f.formatToParts(new Date(ms))) p[x.type] = x.value;
+  return `${p.year}${p.month}${p.day}T${String(+p.hour % 24).padStart(2, "0")}${p.minute}${p.second}`;
+}
+function offsetStr(tz, ms) {
+  const o = Math.round(tzOffsetMs(tz, ms) / 60000);
+  const a = Math.abs(o);
+  return (o < 0 ? "-" : "+") + String(Math.floor(a / 60)).padStart(2, "0") + String(a % 60).padStart(2, "0");
+}
+
+function buildICS(ev, recurring, now) {
+  let tz = ev.allDay ? null : ev.tz === "UTC" ? "UTC" : ev.tz || CAL_TZ;
+  if (tz && tz !== "UTC") { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); } catch { tz = CAL_TZ; } }
+  const s = Date.parse(ev.start), e = Date.parse(ev.end);
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Code Orange//codeorange.dev//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  if (tz && tz !== "UTC") {
+    const off = offsetStr(tz, s);
+    L.push("BEGIN:VTIMEZONE", `TZID:${tz}`, "BEGIN:STANDARD", "DTSTART:19700101T000000", `TZOFFSETFROM:${off}`, `TZOFFSETTO:${off}`, "END:STANDARD", "END:VTIMEZONE");
+  }
+  const when = (ms) => ev.allDay ? `;VALUE=DATE:${new Date(ms).toISOString().slice(0, 10).replace(/-/g, "")}`
+    : tz === "UTC" ? `:${icsStamp(ms)}` : `;TZID=${tz}:${wallStr(ms, tz)}`;
+  let rule = recurring && ev.rrule ? ev.rrule.replace(/;?COUNT=\d+/i, "").replace(/^;/, "") : null;
+  L.push("BEGIN:VEVENT",
+    `UID:${(recurring ? ev.series : ev.id).replace(/[^\w.@|-]/g, "")}@codeorange.dev`,
+    `DTSTAMP:${icsStamp(now)}`,
+    `DTSTART${when(s)}`, `DTEND${when(e)}`);
+  if (rule) L.push(`RRULE:${rule}`);
+  const details = [ev.url ? `Join: ${ev.url}` : "", ev.description || "", "All Code Orange classes: https://codeorange.dev/calendar"].filter(Boolean).join("\n\n");
+  L.push(`SUMMARY:${icsText(ev.title)}`, `DESCRIPTION:${icsText(details)}`);
+  if (ev.location) L.push(`LOCATION:${icsText(ev.location)}`);
+  if (ev.url) L.push(`URL:${ev.url}`);
+  L.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(ev.title)} starts tomorrow`, "TRIGGER:-P1D", "END:VALARM");
+  L.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(ev.title)} starts in 30 minutes`, "TRIGGER:-PT30M", "END:VALARM");
+  L.push("END:VEVENT", "END:VCALENDAR");
+  return L.map(icsFold).join("\r\n") + "\r\n";
+}
+
+function pickForICS(events, q, now) {
+  if (q.event) return { ev: events.find((x) => x.id === q.event), recurring: false };
+  const list = events.filter((x) => x.series === q.ics);
+  const ev = list.find((x) => Date.parse(x.end) > now) || list[list.length - 1];
+  return { ev, recurring: true };
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
@@ -307,6 +371,17 @@ module.exports = async function handler(req, res) {
     if (!r.ok) throw new Error(`Calendar feed returned ${r.status}`);
     const text = await r.text();
     const events = buildEvents(text, Date.now());
+    const q = Object.fromEntries(new URL(req.url || "/", "https://codeorange.dev").searchParams);
+    if (q.ics || q.event) {
+      const now = Date.now();
+      const { ev, recurring } = pickForICS(events, q, now);
+      if (!ev) { res.setHeader("Cache-Control", "no-store"); return res.status(404).json({ error: "Class not found" }); }
+      const slug = ev.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "class";
+      res.setHeader("Content-Type", "text/calendar; charset=utf-8");
+      res.setHeader("Content-Disposition", `attachment; filename="code-orange-${slug}.ics"`);
+      res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=86400");
+      return res.status(200).send(buildICS(ev, recurring, now));
+    }
     res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=86400");
     return res.status(200).json({ timeZone: CAL_TZ, updated: new Date().toISOString(), events });
   } catch (err) {
@@ -316,3 +391,5 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.buildEvents = buildEvents;
+module.exports.buildICS = buildICS;
+module.exports.pickForICS = pickForICS;

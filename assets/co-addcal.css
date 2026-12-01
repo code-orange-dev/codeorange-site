@@ -1,0 +1,36 @@
+/* "Put our classes in your calendar" box (assets/co-addcal.js). Black glass + Bitcoin orange. */
+.coadd { --o: #F7931A; --o2: #FFB347; --tx: #F5F5F5; --mu: #B8B8B8; --di: #8A8A8A;
+  margin-top: 24px; padding: 24px; border: 1px solid rgba(247,147,26,.34); border-radius: 18px; text-align: left; color: var(--tx);
+  background: radial-gradient(900px 300px at 100% -20%, rgba(247,147,26,.16), transparent 60%), rgba(16,16,16,.92);
+  box-shadow: 0 24px 70px rgba(0,0,0,.32); font-family: "Inter", system-ui, sans-serif; }
+.coadd *, .coadd *::before { box-sizing: border-box; }
+.coadd-eyebrow { margin: 0 0 6px !important; color: var(--o) !important; font: 700 12px "Plus Jakarta Sans", monospace !important; letter-spacing: .14em; text-transform: uppercase; }
+.coadd-head h3 { margin: 0 !important; color: var(--tx); font: 700 clamp(22px, 3vw, 30px)/1.15 "Inter", system-ui, sans-serif !important; letter-spacing: -.01em; }
+.coadd-head p:not(.coadd-eyebrow) { margin: 8px 0 0 !important; color: var(--mu) !important; font-size: 15px !important; line-height: 1.5 !important; max-width: 62ch; }
+.coadd-head b { color: var(--tx); }
+.coadd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 20px; }
+.coadd-list[hidden] { display: none; }
+.coadd-card { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.035); transition: border-color .15s; }
+.coadd-card:hover { border-color: rgba(247,147,26,.5); }
+.coadd-title { margin: 0 !important; color: var(--tx); font: 700 17px/1.25 "Inter", system-ui, sans-serif !important; }
+.coadd-meta { margin: 0 !important; color: var(--mu) !important; font-size: 13.5px !important; line-height: 1.45 !important; }
+.coadd-meta b { color: var(--o2); font-weight: 600; }
+.coadd-next { margin: 0 !important; color: var(--di) !important; font: 600 12px "Plus Jakarta Sans", monospace !important; letter-spacing: .04em; }
+.coadd-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+.coadd-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
+  color: var(--tx) !important; background: rgba(255,255,255,.04); font: 600 14px/1 "Inter", system-ui, sans-serif; text-decoration: none !important; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
+.coadd-btn:hover { border-color: var(--o); color: var(--o) !important; }
+.coadd-primary { border-color: var(--o); background: var(--o); color: #0A0A0A !important; }
+.coadd-primary:hover { background: var(--o2); border-color: var(--o2); color: #0A0A0A !important; }
+.coadd-btn:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+.coadd-all { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); }
+.coadd-all p { margin: 0 !important; color: var(--mu) !important; font-size: 14px !important; line-height: 1.5 !important; }
+.coadd-all p b { color: var(--tx); }
+.coadd-all small { display: block; margin-top: 3px; color: var(--di); font-size: 12.5px; }
+.coadd-all .coadd-acts { margin: 0; padding: 0; }
+@media (max-width: 640px) {
+  .coadd { padding: 18px 16px; border-radius: 14px; }
+  .coadd-list { grid-template-columns: 1fr; }
+  .coadd-acts .coadd-btn { flex: 1 1 0; }
+  .coadd-all .coadd-acts { width: 100%; }
+}
