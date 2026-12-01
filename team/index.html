@@ -123,6 +123,37 @@ button.face:hover { transform: translateY(-2px); z-index: 2; }
 .slot .day { font-weight: 700; color: var(--accent-text); }
 .slot > div b { display: block; font-weight: 600; }
 .slot > div span { color: var(--sub); font-size: 12.5px; }
+.search { background: var(--surface); border: 1px solid var(--line2); border-radius: 6px; padding: 6px 10px; width: 180px; max-width: 100%; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.panel + .panel { margin-top: 16px; }
+.panel h2 { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sub); margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+.panel h2 .n { background: var(--hover); border-radius: 999px; padding: 0 7px; letter-spacing: 0; }
+.item { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 10px 16px; min-width: 0; }
+.item:first-of-type { border-top: 0; }
+button.item:hover { background: var(--hover); }
+.item .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item small { display: block; color: var(--dim); font-size: 12.5px; }
+.hello { font-size: 15px; color: var(--sub); margin: -8px 0 16px; }
+.hello b { color: var(--text); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.stat b { display: block; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--sub); font-size: 12.5px; }
+.stat.bad b { color: var(--bad); }
+.stage { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; border-radius: 3px; padding: 2px 7px; background: var(--hover); color: var(--sub); white-space: nowrap; }
+.stage.talking { background: var(--warn-bg); color: var(--warn); }
+.stage.confirmed { background: var(--ok-bg); color: var(--ok); }
+.contact { display: grid; grid-template-columns: minmax(0, 1.4fr) 110px minmax(0, 1.4fr) auto auto; gap: 14px; padding: 12px 16px; border-top: 1px solid var(--line); align-items: center; }
+.contact:first-child { border-top: 0; }
+.contact b { display: block; font-weight: 600; }
+.contact small { color: var(--sub); font-size: 12.5px; display: block; overflow-wrap: anywhere; }
+.note { padding: 16px 18px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.note:first-child { border-top: 0; }
+.note .nh { display: flex; gap: 10px; align-items: center; }
+.note .nh b { font-size: 15px; font-weight: 600; flex: 1; min-width: 0; }
+.note .nd { color: var(--dim); font-size: 12.5px; white-space: nowrap; }
+.note p { margin: 0; white-space: pre-wrap; color: var(--text); max-width: 72ch; overflow-wrap: anywhere; }
 .below { margin-top: 12px; }
 .help { color: var(--dim); font-size: 12.5px; margin-top: 22px; display: grid; gap: 6px; max-width: 760px; }
 .lock { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; max-width: 520px; }
@@ -156,6 +187,11 @@ dialog::backdrop { background: var(--scrim); }
   .slot { grid-template-columns: 48px minmax(0, 1fr) auto; }
   .slot .face { display: none; }
   .counts { margin-left: 0; width: 100%; }
+  .grid2 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact { grid-template-columns: 1fr auto; }
+  .contact .face { display: none; }
+  .search { width: 100%; }
   .two { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .face { transition: none; } }
@@ -166,9 +202,12 @@ dialog::backdrop { background: var(--scrim); }
   <aside class="side">
     <div class="proj"><div class="logo">CO</div><div><b>Code Orange</b><span>Core team</span></div></div>
     <nav class="nav" aria-label="Views">
+      <button type="button" data-view="home"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 7.200 8 2.500l5.500 4.700V13a.8.8 0 0 1-.8.8H3.300a.8.8 0 0 1-.8-.8z"/><path d="M6.500 13.800V9.500h3v4.300"/></svg>My work</button>
       <button type="button" data-view="board"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2.5" width="3.2" height="11" rx="1"/><rect x="6.4" y="2.5" width="3.2" height="7.5" rx="1"/><rect x="10.8" y="2.5" width="3.2" height="9.5" rx="1"/></svg>Board</button>
       <button type="button" data-view="team"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.8 13.5c.5-2.4 2.2-3.6 4.2-3.6s3.7 1.2 4.2 3.6M10.5 3.2a2.5 2.5 0 0 1 0 4.600M12 10.300c1.200.5 2 1.600 2.300 3.200"/></svg>Who does what</button>
       <button type="button" data-view="week"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Every week</button>
+      <button type="button" data-view="contacts"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.500" y="2" width="11" height="12" rx="1.500"/><circle cx="8" cy="6.500" r="1.800"/><path d="M5 11.500c.5-1.500 1.700-2.200 3-2.200s2.500.7 3 2.200"/></svg>Contacts</button>
+      <button type="button" data-view="notes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h6l3 3v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M5.500 7.500h5M5.500 10h5"/></svg>Notes</button>
     </nav>
     <div class="foot"><button type="button" class="me" id="me" hidden></button><span>Private. Keep the team link inside the core team.</span></div>
   </aside>
@@ -188,7 +227,9 @@ dialog::backdrop { background: var(--scrim); }
 <script>
 (function () {
   var COLS = [["todo", "To do"], ["doing", "In progress"], ["done", "Done"]];
-  var TITLES = { board: "Team board", team: "Who does what", week: "Every week" };
+  var TITLES = { home: "My work", board: "Team board", team: "Who does what", week: "Every week", contacts: "Contacts", notes: "Notes" };
+  var STAGES = [["lead", "To contact"], ["talking", "Talking"], ["confirmed", "Confirmed"], ["past", "Past"]];
+  var query = "";
   var HUES = ["#B8621B", "#3D7A8C", "#6B5CA5", "#3F7D58", "#A34A6A", "#5F6B7A", "#8C6D1F"];
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
@@ -230,7 +271,7 @@ dialog::backdrop { background: var(--scrim); }
   function go(v) { view = v; for (var i = 0; i < navs.length; i++) { if (navs[i].dataset.view === v) navs[i].setAttribute("aria-current", "page"); else navs[i].removeAttribute("aria-current"); }
     document.getElementById("title").textContent = TITLES[v]; if (B) render(); }
   for (var i = 0; i < navs.length; i++) navs[i].onclick = function () { go(this.dataset.view); };
-  go("board");
+  go(store("co-team-me") ? "home" : "board");
   if (!key) return lock();
   if (!window.crypto || !crypto.subtle) return lock("This browser cannot open the board. Try a current Chrome, Safari or Firefox.");
 
@@ -241,7 +282,7 @@ dialog::backdrop { background: var(--scrim); }
       .then(function (d) { canEdit = true; rev = d.rev || 0; if (d.rev) return decrypt(d); return seed(); }, function () { canEdit = false; rev = 0; return seed(); });
   }
   function seed() { return fetch("/assets/team/board.enc.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(decrypt); }
-  function show(data) { B = data; B.people = B.people || []; B.cards = B.cards || []; B.rhythm = B.rhythm || [];
+  function show(data) { B = data; B.people = B.people || []; B.cards = B.cards || []; B.rhythm = B.rhythm || []; B.contacts = B.contacts || []; B.notes = B.notes || []; B.log = B.log || [];
     document.getElementById("updated").textContent = "Updated " + nice(B.updated) + (canEdit ? "" : " · view only");
     var mb = document.getElementById("me"); mb.hidden = !canEdit; mb.textContent = me ? "You are " + me + " (change)" : "Say who you are";
     render(); }
@@ -254,8 +295,10 @@ dialog::backdrop { background: var(--scrim); }
   });
 
   /* Saving: encrypt in the browser, send only the scrambled copy. */
-  function save(msg) {
-    if (!canEdit || saving) return; saving = true; B.updated = today(); render();
+  function save(msg, did) {
+    if (!canEdit || saving) return; saving = true; B.updated = today();
+    if (did) { B.log.unshift({ d: today(), by: me || "Someone", text: did }); B.log = B.log.slice(0, 40); }
+    render();
     var iv = crypto.getRandomValues(new Uint8Array(12));
     crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, cryptoKey, new TextEncoder().encode(JSON.stringify(B))).then(function (ct) {
       return fetch("/api/team", { method: "PUT", headers: { "x-team-auth": auth, "Content-Type": "application/json" }, body: JSON.stringify({ iv: toB64(iv), ct: toB64(ct), baseRev: rev, by: me }) });
@@ -266,6 +309,8 @@ dialog::backdrop { background: var(--scrim); }
       toast("Could not save. Showing the last saved version."); return load().then(show);
     }).catch(function () { saving = false; toast("Could not save. Check your connection."); load().then(show, function () {}); });
   }
+  function colName(k) { for (var i = 0; i < COLS.length; i++) if (COLS[i][0] === k) return COLS[i][1]; return k; }
+  function uid(list, pre) { var mx = 0; list.forEach(function (x) { var n = Number(String(x.id).replace(/\D/g, "")); if (n > mx) mx = n; }); return pre + (mx + 1); }
   function names() { var n = B.people.map(function (p) { return p.name; }); B.cards.forEach(function (c) { if (c.owner && n.indexOf(c.owner) < 0) n.push(c.owner); }); return n; }
   function nextId() { var mx = 0; B.cards.forEach(function (c) { var n = Number(String(c.id).replace(/\D/g, "")); if (n > mx) mx = n; }); return "c" + (mx + 1); }
 
@@ -293,8 +338,8 @@ dialog::backdrop { background: var(--scrim); }
       var was = c.col; c.title = title; c.note = n.value.trim(); c.owner = o.value; c.col = s.value; c.tag = g.value.trim();
       if (d.value) c.due = d.value; else delete c.due;
       if (c.col === "done" && (was !== "done" || !c.done)) c.done = today(); if (c.col !== "done") delete c.done;
-      if (isNew) B.cards.push(c); save(isNew ? "Task added" : "Saved");
-    }, isNew ? null : function () { B.cards = B.cards.filter(function (x) { return x !== c; }); save("Task deleted"); });
+      if (isNew) B.cards.push(c); save(isNew ? "Task added" : "Saved", (isNew ? "added" : was !== c.col ? "moved to " + colName(c.col) + ":" : "edited") + " \u201c" + c.title + "\u201d");
+    }, isNew ? null : function () { B.cards = B.cards.filter(function (x) { return x !== c; }); save("Task deleted", "deleted \u201c" + c.title + "\u201d"); });
     t.focus();
   }
   function editPerson(p) {
@@ -305,8 +350,8 @@ dialog::backdrop { background: var(--scrim); }
       var name = n.value.trim(); if (!name) return false;
       if (!isNew && name !== p.name) { B.cards.forEach(function (c) { if (c.owner === p.name) c.owner = name; }); B.rhythm.forEach(function (s) { if (s.who === p.name) s.who = name; }); if (me === p.name) { me = name; store("co-team-me", me); } }
       p.name = name; p.role = r.value.trim(); p.owns = o.value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); p.suggested = [];
-      if (isNew) B.people.push(p); save();
-    }, isNew ? null : function () { B.people = B.people.filter(function (x) { return x !== p; }); save(p.name + " removed. Their tasks stay on the board."); });
+      if (isNew) B.people.push(p); save("Saved", (isNew ? "added " : "updated the role of ") + p.name);
+    }, isNew ? null : function () { B.people = B.people.filter(function (x) { return x !== p; }); save(p.name + " removed. Their tasks stay on the board.", "removed " + p.name + " from the team"); });
   }
   function editSlot(s) {
     var isNew = !s; s = s || { day: "Mon", what: "", when: "", who: me || (B.people[0] || {}).name || "" };
@@ -314,22 +359,43 @@ dialog::backdrop { background: var(--scrim); }
     var two = el("div", "two"); two.append(field("Day", d, "f-day"), field("Host", o, "f-who"));
     dialog(isNew ? "New weekly session" : "Edit session", [field("Session", w, "f-what"), two, field("Time", t, "f-when")], function () {
       if (!w.value.trim()) return false; s.day = d.value; s.what = w.value.trim(); s.when = t.value.trim(); s.who = o.value;
-      if (isNew) B.rhythm.push(s); B.rhythm.sort(function (a, b) { return DAYS.indexOf(a.day) - DAYS.indexOf(b.day); }); save();
-    }, isNew ? null : function () { B.rhythm = B.rhythm.filter(function (x) { return x !== s; }); save("Session removed"); });
+      if (isNew) B.rhythm.push(s); B.rhythm.sort(function (a, b) { return DAYS.indexOf(a.day) - DAYS.indexOf(b.day); }); save("Saved", (isNew ? "added" : "edited") + " weekly session \u201c" + s.what + "\u201d");
+    }, isNew ? null : function () { B.rhythm = B.rhythm.filter(function (x) { return x !== s; }); save("Session removed", "removed weekly session \u201c" + s.what + "\u201d"); });
+  }
+  function editContact(c) {
+    var isNew = !c; c = c || { id: uid(B.contacts, "p"), name: "", what: "", stage: "lead", owner: me || (B.people[0] || {}).name || "", next: "", note: "" };
+    var n = input(c.name), w = input(c.what), st = select(STAGES, c.stage), o = select(names().map(function (x) { return [x, x]; }), c.owner), nx = input(c.next), nt = el("textarea"); nt.value = c.note || "";
+    n.required = true; n.maxLength = 60; w.maxLength = 80; nx.maxLength = 120; nt.maxLength = 600;
+    var two = el("div", "two"); two.append(field("Stage", st, "f-stage"), field("Who looks after them", o, "f-cowner"));
+    dialog(isNew ? "New contact" : "Edit contact", [field("Name", n, "f-cname"), field("Who they are (speaker, partner, mentor...)", w, "f-what"), two, field("Next step", nx, "f-next"), field("Notes (optional)", nt, "f-cnote"), el("div", "hint", "Keep it light: no emails, phone numbers or pay details here.")], function () {
+      if (!n.value.trim()) return false; c.name = n.value.trim(); c.what = w.value.trim(); c.stage = st.value; c.owner = o.value; c.next = nx.value.trim(); c.note = nt.value.trim();
+      if (isNew) B.contacts.push(c); save("Saved", (isNew ? "added contact " : "updated contact ") + c.name);
+    }, isNew ? null : function () { B.contacts = B.contacts.filter(function (x) { return x !== c; }); save("Contact removed", "removed contact " + c.name); });
+  }
+  function editNote(x) {
+    var isNew = !x; x = x || { id: uid(B.notes, "n"), date: today(), title: "", text: "" };
+    var t = input(x.title), d = input(x.date, "date"), b = el("textarea"); b.value = x.text || ""; b.style.minHeight = "200px"; t.required = true; t.maxLength = 100; b.maxLength = 4000;
+    var two = el("div", "two"); two.append(field("Title", t, "f-ntitle"), field("Date", d, "f-ndate"));
+    dialog(isNew ? "New note" : "Edit note", [two, field("Note", b, "f-ntext")], function () {
+      if (!t.value.trim()) return false; x.title = t.value.trim(); x.date = d.value || today(); x.text = b.value.trim();
+      if (isNew) B.notes.push(x); save("Saved", (isNew ? "wrote note" : "edited note") + " \u201c" + x.title + "\u201d");
+    }, isNew ? null : function () { B.notes = B.notes.filter(function (y) { return y !== x; }); save("Note deleted", "deleted note \u201c" + x.title + "\u201d"); });
   }
   document.getElementById("me").onclick = function () {
     var o = select(names().map(function (x) { return [x, x]; }), me || names()[0]);
     dialog("Who are you?", [field("Your name", o, "f-me"), el("div", "hint", "Only used to show who saved a change.")], function () { me = o.value; store("co-team-me", me); show(B); });
   };
-  document.getElementById("create").onclick = function () { (view === "team" ? editPerson : view === "week" ? editSlot : editCard)(); };
+  var MAKE = { team: editPerson, week: editSlot, contacts: editContact, notes: editNote };
+  var VIEWS = { home: home, board: board, team: team, week: week, contacts: contacts, notes: notes };
+  document.getElementById("create").onclick = function () { (MAKE[view] || editCard)(); };
 
   function openCount(n) { return B.cards.filter(function (c) { return c.col !== "done" && c.owner === n; }).length; }
   function render() {
     app.textContent = ""; var cb = document.getElementById("create"); cb.hidden = !canEdit; cb.disabled = saving;
-    cb.textContent = view === "team" ? "Add member" : view === "week" ? "Add session" : "Create";
-    (view === "team" ? team : view === "week" ? week : board)();
+    cb.textContent = { team: "Add member", week: "Add session", contacts: "Add contact", notes: "New note" }[view] || "Create";
+    VIEWS[view]();
     var h = el("div", "help");
-    h.append(el("div", "", canEdit ? (view === "board" ? "Click a task to edit it, or drag it to another column. Changes save straight away for the whole team." : "Use Edit to change an entry. Changes save straight away for the whole team.") : "View only right now: the saved board could not be reached. Reload to try again."));
+    h.append(el("div", "", canEdit ? (view === "board" || view === "home" ? "Click a task to edit it. On the board you can also drag it to another column. Changes save straight away for the whole team." : "Use Edit to change an entry. Changes save straight away for the whole team.") : "View only right now: the saved board could not be reached. Reload to try again."));
     h.append(el("div", "", "Every change is kept in the history, and a copy goes to the private GitHub repo."));
     app.append(h);
   }
@@ -341,12 +407,15 @@ dialog::backdrop { background: var(--scrim); }
       f.onclick = function () { filter = filter === n ? "" : n; store("co-team-filter", filter); render(); }; faces.append(f); });
     bar.append(faces);
     if (filter) { var c = el("button", "clear", "Showing " + filter + " · clear"); c.type = "button"; c.onclick = function () { filter = ""; store("co-team-filter", ""); render(); }; bar.append(c); }
+    if (B.cards.length > 6) { var sq = el("input", "search"); sq.type = "search"; sq.id = "search"; sq.placeholder = "Search tasks"; sq.setAttribute("aria-label", "Search tasks"); sq.value = query;
+      sq.oninput = function () { query = sq.value; render(); var z = document.getElementById("search"); z.focus(); z.setSelectionRange(query.length, query.length); }; bar.append(sq); }
+    var ql = query.trim().toLowerCase(); var hit = function (c) { return !ql || [c.title, c.note, c.tag, c.owner].join(" ").toLowerCase().indexOf(ql) >= 0; };
     var n = function (k) { return B.cards.filter(function (c) { return c.col === k; }).length; };
     bar.append(el("span", "counts", n("todo") + " to do · " + n("doing") + " in progress · " + n("done") + " done"));
     app.append(bar);
     var grid = el("div", "board");
     COLS.forEach(function (col) {
-      var cards = B.cards.filter(function (c) { return c.col === col[0] && (!filter || c.owner === filter); });
+      var cards = B.cards.filter(function (c) { return c.col === col[0] && (!filter || c.owner === filter) && hit(c); });
       var lane = el("section", "col " + col[0]); var h = el("div", "col-h"); h.append(el("span", "", col[1])); h.append(el("span", "n", String(cards.length)));
       if (col[0] === "done") h.append(el("span", "tick", "✓")); lane.append(h);
       if (canEdit) {
@@ -354,7 +423,7 @@ dialog::backdrop { background: var(--scrim); }
         lane.ondragleave = function (e) { if (!lane.contains(e.relatedTarget)) lane.classList.remove("over"); };
         lane.ondrop = function (e) { e.preventDefault(); lane.classList.remove("over"); var id = e.dataTransfer.getData("text/plain");
           var c = B.cards.filter(function (x) { return x.id === id; })[0]; if (!c || c.col === col[0]) return;
-          c.col = col[0]; if (c.col === "done") c.done = today(); else delete c.done; save("Moved to " + col[1]); };
+          c.col = col[0]; if (c.col === "done") c.done = today(); else delete c.done; save("Moved to " + col[1], "moved to " + col[1] + ": \u201c" + c.title + "\u201d"); };
       }
       if (!cards.length) lane.append(el("div", "empty", "Nothing here."));
       cards.forEach(function (c) {
@@ -372,6 +441,49 @@ dialog::backdrop { background: var(--scrim); }
       grid.append(lane);
     });
     app.append(grid);
+  }
+  function dueLabel(c) { var d = days(c.due); return el("span", "label due" + (d < 0 ? " late" : d <= 2 ? " soon" : ""), d < 0 ? "Late, was " + nice(c.due) : d === 0 ? "Due today" : d === 1 ? "Due tomorrow" : "Due " + nice(c.due)); }
+  function taskRow(c, showOwner) { var r = el(canEdit ? "button" : "div", "item"); if (canEdit) { r.type = "button"; r.onclick = function () { editCard(c); }; }
+    var id = el("span", "key"); id.append(el("i")); id.append("CO-" + String(c.id).replace(/\D/g, "")); r.append(id);
+    var g = el("span", "grow", c.title); r.append(g); if (c.due) r.append(dueLabel(c)); r.append(el("span", "stage" + (c.col === "doing" ? " talking" : ""), colName(c.col))); if (showOwner) r.append(face(c.owner, "span", "sm")); return r; }
+  function panel(title, count) { var p = el("section", "panel"); var h = el("h2", "", title); if (count != null) h.append(el("span", "n", String(count))); p.append(h); return p; }
+  function home() {
+    var open = B.cards.filter(function (c) { return c.col !== "done"; });
+    var late = open.filter(function (c) { return c.due && days(c.due) < 0; }), wk = B.cards.filter(function (c) { return c.col === "done" && c.done && days(c.done) >= -7; });
+    var hello = el("p", "hello"); if (me) { hello.append("Hi "); hello.append(el("b", "", me)); hello.append(". Here is what is on your plate and what the team is up to. "); if (canEdit) { var ch = el("button", "clear", "Not you?"); ch.type = "button"; ch.onclick = function () { document.getElementById("me").click(); }; hello.append(ch); } } else hello.append("Pick your name (bottom left, or under the menu on a phone) to see your own tasks first.");
+    app.append(hello);
+    if (!me && canEdit) { var pick = el("button", "btn", "Say who you are"); pick.type = "button"; pick.onclick = function () { document.getElementById("me").click(); }; pick.style.marginBottom = "16px"; app.append(pick); }
+    var st = el("div", "stats"); [[open.length, "open tasks", ""], [B.cards.filter(function (c) { return c.col === "doing"; }).length, "in progress", ""], [late.length, "late", late.length ? "bad" : ""], [wk.length, "done in the last 7 days", ""]].forEach(function (x) { var d = el("div", "stat " + x[2]); d.append(el("b", "", String(x[0]))); d.append(el("span", "", x[1])); st.append(d); });
+    app.append(st);
+    var g = el("div", "grid2"), L = el("div"), R = el("div");
+    var mine = open.filter(function (c) { return c.owner === me; }).sort(function (a, b) { return (a.due || "9") < (b.due || "9") ? -1 : 1; });
+    if (me) { var p1 = panel("Your open tasks", mine.length); if (!mine.length) p1.append(el("div", "empty", "Nothing open. Nice.")); mine.forEach(function (c) { p1.append(taskRow(c)); }); L.append(p1); }
+    var soon = open.filter(function (c) { return c.due && days(c.due) <= 7 && c.owner !== me; }).sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+    var p2 = panel(me ? "Team: due in the next 7 days" : "Due in the next 7 days", soon.length); if (!soon.length) p2.append(el("div", "empty", "Nothing with a date coming up.")); soon.forEach(function (c) { p2.append(taskRow(c, true)); }); L.append(p2);
+    var p3 = panel("Every week"); B.rhythm.forEach(function (s) { var r = el("div", "item"); var d = el("b", "", s.day); d.style.width = "36px"; d.style.color = "var(--accent-text)"; r.append(d); var x = el("span", "grow", s.what); x.append(el("small", "", [s.when, s.who].filter(Boolean).join(" \u00b7 "))); r.append(x); if (s.who === me) r.append(el("span", "stage confirmed", "You host")); p3.append(r); });
+    if (!B.rhythm.length) p3.append(el("div", "empty", "No weekly sessions yet.")); R.append(p3);
+    var p4 = panel("Latest changes"); B.log.slice(0, 8).forEach(function (l) { var r = el("div", "item"); r.append(face(l.by, "span", "sm")); var x = el("span", "grow"); x.append(el("b", "", l.by)); x.append(" " + l.text); x.append(el("small", "", nice(l.d))); r.append(x); p4.append(r); });
+    if (!B.log.length) p4.append(el("div", "empty", "Changes the team makes will show up here.")); R.append(p4);
+    g.append(L, R); app.append(g);
+  }
+  function contacts() {
+    var t = el("div", "table"); var order = STAGES.map(function (x) { return x[0]; });
+    B.contacts.slice().sort(function (a, b) { return order.indexOf(a.stage) - order.indexOf(b.stage); }).forEach(function (c) {
+      var r = el("div", "contact"); var a = el("div"); a.append(el("b", "", c.name)); if (c.what) a.append(el("small", "", c.what)); r.append(a);
+      var lab = STAGES.filter(function (x) { return x[0] === c.stage; })[0] || STAGES[0]; var sw = el("div"); sw.append(el("span", "stage " + c.stage, lab[1])); r.append(sw);
+      var nx = el("div"); nx.append(el("small", "", c.next ? "Next: " + c.next : "No next step yet")); if (c.note) nx.append(el("small", "", c.note)); r.append(nx);
+      r.append(face(c.owner, "span", "sm")); if (canEdit) r.append(editBtn(function () { editContact(c); })); else r.append(el("span")); t.append(r);
+    });
+    if (!B.contacts.length) t.append(el("div", "empty", "No contacts yet. Add guest speakers, partners and mentors here, with who looks after them and the next step."));
+    app.append(t);
+  }
+  function notes() {
+    var t = el("div", "table");
+    B.notes.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (x) {
+      var r = el("article", "note"); var h = el("div", "nh"); h.append(el("b", "", x.title)); h.append(el("span", "nd", nice(x.date) + " " + String(x.date).slice(0, 4))); if (canEdit) h.append(editBtn(function () { editNote(x); })); r.append(h); r.append(el("p", "", x.text)); t.append(r);
+    });
+    if (!B.notes.length) t.append(el("div", "empty", "No notes yet. Write down decisions from the Wednesday call here."));
+    app.append(t);
   }
   function editBtn(fn) { var b = el("button", "btn", "Edit"); b.type = "button"; b.onclick = fn; return b; }
   function team() {
