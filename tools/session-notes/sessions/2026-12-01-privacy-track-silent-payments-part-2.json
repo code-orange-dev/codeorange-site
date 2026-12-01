@@ -11,7 +11,6 @@
   "summary": "Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;A, a fact check and four mini-games.",
   "share_text": "How does a silent payment find you? Scan keys, tweak data, indexers and scanners, explained with 4 mini-games. Notes from the @CodeOrangeDevs Privacy Track",
   "minutes": 9,
-  "video_pending": true,
   "duration": "about 82 min",
   "tldr": [
     "Sending a silent payment is easy. Receiving is the hard part: nobody tells you that you were paid, so your wallet has to check every Taproot-era transaction to find yours.",
@@ -20,29 +19,98 @@
     "Silent payments stop address reuse, not every leak. Our live payment of exactly 6,000 sats was spotted as the payment in one look, because round amounts and the smaller output give you away."
   ],
   "chapters": [
-    [0, "Welcome and the plan: three live silent payments"],
-    [171, "Why Bitcoin needs privacy"],
-    [376, "Which wallets support silent payments?"],
-    [512, "BOSS Challenge: Razor's story"],
-    [637, "Live demo: sending silent payments from Cake Wallet"],
-    [782, "Inputs, outputs and change on mempool.space"],
-    [966, "\"Where is my payment?\" The receiver's side"],
-    [1321, "Muchai's TxProbe: a transaction through a chain analyst's eyes"],
-    [1571, "Spotting change: round amounts and the bigger output"],
-    [1790, "Fiat matching, and why you should add random sats"],
-    [1908, "Razor's deep dive: recap of part 1"],
-    [2344, "Indexers and scanners: why scanning is slow"],
-    [2413, "Scan key vs spend key"],
-    [2517, "What a first scan costs: 250,000 blocks, 15 GB"],
-    [2698, "Q&A: does a second wallet have to scan again?"],
-    [2857, "Tweak data: what an indexer precomputes"],
-    [3146, "Four ways to scan, and their trade-offs"],
-    [3362, "BlindBit Oracle, Frigate and GPU scanning"],
-    [3741, "Can you trust the indexer?"],
-    [3781, "The project map: where to contribute"],
-    [3855, "Quiz"],
-    [4672, "Where to start: Shroud indexer, BDK-SP"],
-    [4775, "Wrap-up and what's next"]
+    [
+      0,
+      "Welcome and the plan: three live silent payments"
+    ],
+    [
+      171,
+      "Why Bitcoin needs privacy"
+    ],
+    [
+      376,
+      "Which wallets support silent payments?"
+    ],
+    [
+      512,
+      "BOSS Challenge: Razor's story"
+    ],
+    [
+      637,
+      "Live demo: sending silent payments from Cake Wallet"
+    ],
+    [
+      782,
+      "Inputs, outputs and change on mempool.space"
+    ],
+    [
+      966,
+      "\"Where is my payment?\" The receiver's side"
+    ],
+    [
+      1321,
+      "Muchai's TxProbe: a transaction through a chain analyst's eyes"
+    ],
+    [
+      1571,
+      "Spotting change: round amounts and the bigger output"
+    ],
+    [
+      1790,
+      "Fiat matching, and why you should add random sats"
+    ],
+    [
+      1908,
+      "Razor's deep dive: recap of part 1"
+    ],
+    [
+      2344,
+      "Indexers and scanners: why scanning is slow"
+    ],
+    [
+      2413,
+      "Scan key vs spend key"
+    ],
+    [
+      2517,
+      "What a first scan costs: 250,000 blocks, 15 GB"
+    ],
+    [
+      2698,
+      "Q&A: does a second wallet have to scan again?"
+    ],
+    [
+      2857,
+      "Tweak data: what an indexer precomputes"
+    ],
+    [
+      3146,
+      "Four ways to scan, and their trade-offs"
+    ],
+    [
+      3362,
+      "BlindBit Oracle, Frigate and GPU scanning"
+    ],
+    [
+      3741,
+      "Can you trust the indexer?"
+    ],
+    [
+      3781,
+      "The project map: where to contribute"
+    ],
+    [
+      3855,
+      "Quiz"
+    ],
+    [
+      4672,
+      "Where to start: Shroud indexer, BDK-SP"
+    ],
+    [
+      4775,
+      "Wrap-up and what's next"
+    ]
   ],
   "todo": {
     "title": "Try it before next time",
@@ -187,39 +255,64 @@
   "quiz": [
     {
       "q": "What is the tweak data an indexer precomputes for a transaction?",
-      "o": ["A value derived from the receiver's scan key", "A value derived from the transaction's input public keys", "A signature made by the indexer"],
+      "o": [
+        "A value derived from the receiver's scan key",
+        "A value derived from the transaction's input public keys",
+        "A signature made by the indexer"
+      ],
       "a": 1,
       "w": "The indexer adds up the input public keys and multiplies by the input hash. That part is the same for every receiver, so it needs no keys at all."
     },
     {
       "q": "A public Frigate server scans for you using your scan key. Which is true?",
-      "o": ["It can spend your coins", "It can see your incoming payments", "It can change your silent payment address"],
+      "o": [
+        "It can spend your coins",
+        "It can see your incoming payments",
+        "It can change your silent payment address"
+      ],
       "a": 1,
       "w": "The scan key finds payments. Only the spend key moves them, and the server never gets it. Like showing someone your xpub."
     },
     {
       "q": "An indexer leaves one transaction out of the tweak data it serves. What does a wallet that relies only on that indexer see?",
-      "o": ["An error message", "The payment just doesn't show up", "The payment shows up as unconfirmed"],
+      "o": [
+        "An error message",
+        "The payment just doesn't show up",
+        "The payment shows up as unconfirmed"
+      ],
       "a": 1,
       "w": "You can't see what you were never shown. Cross-check another indexer, rescan, or run your own."
     },
     {
       "q": "Why does a new silent payments wallet only need to scan from Taproot activation?",
-      "o": ["Older blocks were pruned", "Silent payment outputs are always Taproot", "Miners stopped using older scripts"],
+      "o": [
+        "Older blocks were pruned",
+        "Silent payment outputs are always Taproot",
+        "Miners stopped using older scripts"
+      ],
       "a": 1,
       "w": "BIP 352 outputs are always Taproot, so nothing before block 709,632 (November 2021) can be a silent payment."
     },
     {
       "q": "How does the receiver's scanning cost grow?",
-      "o": ["With the number of payments received", "With the number of eligible transactions on chain", "With the size of their balance"],
+      "o": [
+        "With the number of payments received",
+        "With the number of eligible transactions on chain",
+        "With the size of their balance"
+      ],
       "a": 1,
       "w": "You pay the cost even if you received nothing, because you can't know that until you've checked."
     },
     {
       "q": "What does a remote scanner need to find your payments?",
-      "o": ["Your scan public key", "Your scan private key", "Your spend private key"],
+      "o": [
+        "Your scan public key",
+        "Your scan private key",
+        "Your spend private key"
+      ],
       "a": 1,
       "w": "The scan private key. Razor picked the public key first in the live quiz and corrected himself: anyone can know your public keys."
     }
-  ]
+  ],
+  "video": "2b5FRV0B2kQ"
 }
