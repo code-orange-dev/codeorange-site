@@ -260,7 +260,7 @@ function buildEvents(text, now) {
       description: desc.length > 1200 ? desc.slice(0, 1200).trimEnd() + "…" : desc,
       // Series info so visitors can add every session of a class in one click.
       series: ev.uid,
-      rrule: series && series.rruleRaw ? series.rruleRaw : null,
+      rrule: series && series.rruleRaw ? series.rruleOut || series.rruleRaw : null,
       tz: ev.dtstart.tz || CAL_TZ,
     });
   };
@@ -275,6 +275,13 @@ function buildEvents(text, now) {
     const ex = new Set(ev.exdates.filter(Boolean).map(key));
     const ov = overrides[ev.uid] || {};
     const days = occurrenceDays(ev, fromDay, toDay);
+    // "COUNT=10" can't be copied into someone's calendar starting mid-series, so turn it into an end date.
+    if (ev.rrule.count && ev.rruleRaw) {
+      const last = days[days.length - 1];
+      ev.rruleOut = last
+        ? ev.rruleRaw.replace(/COUNT=\d+/i, "UNTIL=" + new Date(toUtc(last) + 3600000).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""))
+        : ev.rruleRaw;
+    }
     for (const r of ev.rdates.filter(Boolean)) days.push({ ...ev.dtstart, y: r.y, mo: r.mo, d: r.d });
     for (const occ of days) {
       const k = key(occ);
