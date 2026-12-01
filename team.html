@@ -7,190 +7,391 @@
 <meta name="description" content="Private board for the Code Orange core team.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-co.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Theme: saved choice, else the device setting. Set before paint to avoid a flash. */
+(function () { var t = null; try { t = localStorage.getItem("co-team-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t); })();
+</script>
 <style>
-:root { color-scheme: dark; --bg:#0A0A0A; --card:#141414; --card2:#1A1A1A; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --soft:rgba(247,147,26,.12); --line:rgba(255,255,255,.08); --ok:#5CCB8A; }
+/* Light: soft warm grey, no pure white behind text, dark slate text (not black). */
+:root, :root[data-theme="light"] { color-scheme: light;
+  --page:#F3F2EF; --side:#ECEAE6; --surface:#FBFAF8; --col:#E9E7E2; --card:#FDFCFA; --hover:#E3E0DA;
+  --text:#2B3440; --sub:#5B6673; --dim:#7D8793; --line:#D9D5CE; --line2:#C9C4BB;
+  --accent:#C2660A; --accent-bg:#FBE9D2; --accent-text:#8A4500; --on-accent:#FFFFFF;
+  --ok:#2F7D55; --ok-bg:#DDEFE4; --warn:#9A5B00; --warn-bg:#FBEBCB; --bad:#B03A2E; --bad-bg:#F8DEDA;
+  --shadow:0 1px 1px rgba(43,52,64,.10), 0 0 1px rgba(43,52,64,.18); --scrim:rgba(43,52,64,.45); }
+:root[data-theme="dark"] { color-scheme: dark;
+  --page:#1B1D20; --side:#16181A; --surface:#1F2225; --col:#131517; --card:#24282C; --hover:#2C3136;
+  --text:#C9D1D9; --sub:#9AA5B1; --dim:#7A8591; --line:#2E3338; --line2:#3A4046;
+  --accent:#F7931A; --accent-bg:#3A2A14; --accent-text:#FFB95E; --on-accent:#16181A;
+  --ok:#6CC79A; --ok-bg:#1C3328; --warn:#F1B95A; --warn-bg:#3A2E14; --bad:#F08A7E; --bad-bg:#3D211E;
+  --shadow:0 1px 1px rgba(0,0,0,.35), 0 0 1px rgba(0,0,0,.4); --scrim:rgba(0,0,0,.6); }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; }
-body { -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
-a { color: inherit; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left)); display: grid; gap: 36px; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.top img { height: 40px; width: auto; display: block; }
-.pill { font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
-.eyebrow { font: 700 13px "Plus Jakarta Sans", monospace; color: var(--orange); letter-spacing: .04em; margin: 0 0 10px; }
-h1 { font: 800 clamp(32px, 6vw, 56px)/1.05 "Plus Jakarta Sans", sans-serif; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
-h1 span { color: var(--orange); }
-.lead { color: var(--muted); max-width: 620px; margin: 14px 0 0; font-size: 17px; }
-h2 { font: 700 22px "Plus Jakarta Sans", sans-serif; margin: 0 0 16px; }
-.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-.person { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); border: 1px solid var(--line); border-radius: 16px; padding: 20px; min-width: 0; }
-.person .head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
-.avatar { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--soft); color: var(--orange); font: 800 18px "Plus Jakarta Sans", sans-serif; flex: none; }
-.person .name { font: 700 18px "Plus Jakarta Sans", sans-serif; }
-.person .role { color: var(--orange); font-size: 13px; font-weight: 600; }
-.person ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.person li { font-size: 14px; color: var(--text); padding-left: 18px; position: relative; }
-.person li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 7px; height: 7px; border-radius: 2px; background: var(--orange); }
-.person li.sug { color: var(--muted); }
-.person li.sug::before { background: transparent; border: 1.5px dashed var(--dim); }
-.legend { color: var(--dim); font-size: 13px; margin: -6px 0 16px; display: flex; gap: 18px; flex-wrap: wrap; }
-.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); margin-right: 6px; }
-.legend i.d { background: transparent; border: 1.5px dashed var(--dim); }
-.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.bar h2 { margin: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips button { font: 600 13px "Inter", sans-serif; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-.chips button:hover { color: var(--text); border-color: rgba(255,255,255,.2); }
-.chips button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #0A0A0A; }
-button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
-.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
-@media (max-width: 820px) { .board { grid-template-columns: 1fr; } }
-.lane { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
-.lane-h { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 6px; }
-.lane-h b { font: 700 15px "Plus Jakarta Sans", sans-serif; display: flex; align-items: center; gap: 8px; }
-.lane-h b::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dim); }
-.lane.doing .lane-h b::before { background: var(--orange); box-shadow: 0 0 0 4px var(--soft); }
-.lane.done .lane-h b::before { background: var(--ok); }
-.lane-h span { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
-.card { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
-.lane.done .card .t { color: var(--muted); }
-.card .t { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
-.card .n { color: var(--dim); font-size: 13px; overflow-wrap: anywhere; }
-.meta { display: flex; gap: 6px; flex-wrap: wrap; }
-.who { font-size: 12px; font-weight: 700; color: var(--orange); background: var(--soft); border-radius: 999px; padding: 2px 10px; }
-.tag { font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
-.tag.hold { color: var(--orange2); border-color: rgba(255,179,71,.35); }
-.count { margin-left: auto; font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap; align-self: flex-start; }
-.count.on { color: var(--orange); border-color: rgba(247,147,26,.35); }
-.rhythm { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.slot { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
-.slot .d { font: 800 15px "Plus Jakarta Sans", sans-serif; color: var(--orange); width: 38px; flex: none; }
-.slot .w { font-weight: 600; font-size: 14px; }
-.slot .x { color: var(--dim); font-size: 13px; }
-.due { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
-.due.soon { color: var(--orange2); border-color: rgba(255,179,71,.4); }
-.due.late { color: #FF7A6B; border-color: rgba(255,122,107,.45); }
-.summary { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 14px; margin: 18px 0 0; }
-.summary b { color: var(--text); font-variant-numeric: tabular-nums; }
-.empty { color: var(--dim); font-size: 13px; padding: 4px; }
-.how { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 14px; display: grid; gap: 8px; }
-.how code { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 13px; color: var(--text); }
-.lock { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; max-width: 560px; }
-.lock p { color: var(--muted); margin: 8px 0 0; }
-@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s ease; } .card:hover { border-color: rgba(247,147,26,.35); } }
+html, body { margin: 0; height: 100%; background: var(--page); color: var(--text); font: 14px/1.45 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100%; }
+/* Sidebar */
+.side { background: var(--side); border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; }
+.proj { display: flex; gap: 10px; align-items: center; padding: 4px 6px; }
+.proj .logo { width: 32px; height: 32px; border-radius: 7px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.proj b { display: block; font-size: 14px; }
+.proj span { color: var(--dim); font-size: 12px; }
+.nav { display: grid; gap: 2px; }
+.nav button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 6px; padding: 8px 10px; color: var(--sub); font-weight: 500; }
+.nav button:hover { background: var(--hover); color: var(--text); }
+.nav button[aria-current="page"] { background: var(--accent-bg); color: var(--accent-text); font-weight: 600; }
+.nav svg { width: 16px; height: 16px; flex: none; }
+.side .foot { margin-top: auto; color: var(--dim); font-size: 12px; padding: 0 6px; display: grid; gap: 8px; }
+.me { background: transparent; border: 1px solid var(--line2); border-radius: 6px; padding: 6px 8px; text-align: left; color: var(--sub); }
+.me:hover { background: var(--hover); }
+/* Main */
+.main { min-width: 0; padding: 18px 28px 48px; }
+.crumbs { color: var(--dim); font-size: 12.5px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4px 0 18px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+.tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stamp { color: var(--dim); font-size: 12.5px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--line2); border-radius: 6px; padding: 6px 12px; font-weight: 500; color: var(--sub); }
+.btn:hover { background: var(--hover); color: var(--text); }
+.btn svg { width: 15px; height: 15px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
+.btn.danger { color: var(--bad); border-color: transparent; background: transparent; }
+.btn.danger:hover { background: var(--bad-bg); }
+.btn[disabled] { opacity: .55; cursor: default; }
+.filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.faces { display: flex; padding-left: 6px; }
+.face { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--page); margin-left: -6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; padding: 0; transition: transform .12s ease; }
+button.face:hover { transform: translateY(-2px); z-index: 2; }
+.face[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); z-index: 3; }
+.face.sm { width: 24px; height: 24px; font-size: 10px; border: 0; margin: 0; flex: none; }
+.clear { background: transparent; border: 0; color: var(--sub); padding: 6px 8px; border-radius: 6px; font-weight: 500; }
+.clear:hover { background: var(--hover); }
+.counts { color: var(--dim); font-size: 12.5px; margin-left: auto; }
+/* Board */
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.col { background: var(--col); border-radius: 8px; padding: 8px; display: grid; gap: 6px; min-width: 0; border: 2px solid transparent; }
+.col.over { border-color: var(--accent); }
+.col-h { display: flex; align-items: center; gap: 8px; padding: 6px 6px 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sub); }
+.col-h .n { background: var(--hover); border-radius: 999px; padding: 0 7px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.col-h .tick { color: var(--ok); margin-left: auto; }
+.card { background: var(--card); border-radius: 6px; box-shadow: var(--shadow); padding: 10px 12px; display: grid; gap: 8px; min-width: 0; text-align: left; border: 0; width: 100%; }
+.card:hover { background: var(--surface); }
+.card.drag { opacity: .45; }
+.card .t { font-size: 14px; overflow-wrap: anywhere; }
+.card .note { color: var(--dim); font-size: 12.5px; overflow-wrap: anywhere; }
+.col.done .card .t { color: var(--sub); }
+.labels { display: flex; gap: 6px; flex-wrap: wrap; }
+.label { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; border-radius: 3px; padding: 1px 6px; background: var(--hover); color: var(--sub); }
+.label.due { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.label.soon, .label.hold { background: var(--warn-bg); color: var(--warn); }
+.label.late { background: var(--bad-bg); color: var(--bad); }
+.label.fin { background: var(--ok-bg); color: var(--ok); text-transform: none; letter-spacing: 0; font-weight: 500; }
+.row { display: flex; align-items: center; gap: 8px; }
+.key { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); font-size: 12px; font-weight: 500; }
+.key i { width: 14px; height: 14px; border-radius: 3px; background: var(--accent); display: inline-grid; place-items: center; }
+.key i::after { content: ""; width: 7px; height: 4px; border-left: 1.6px solid var(--on-accent); border-bottom: 1.6px solid var(--on-accent); transform: rotate(-45deg) translate(1px, -1px); }
+.col.done .key { text-decoration: line-through; }
+.row .face.sm { margin-left: auto; }
+.create { background: transparent; border: 0; border-radius: 6px; padding: 8px; text-align: left; color: var(--sub); font-weight: 500; }
+.create:hover { background: var(--hover); color: var(--text); }
+.empty { color: var(--dim); font-size: 12.5px; padding: 10px 6px; }
+/* Team + schedule views */
+.table { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.person { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 16px; padding: 16px 18px; border-top: 1px solid var(--line); align-items: start; }
+.person:first-child { border-top: 0; }
+.who { display: flex; gap: 12px; align-items: center; }
+.who .face { margin: 0; border: 0; width: 36px; height: 36px; }
+.who > div b { display: block; font-size: 15px; }
+.who > div span { color: var(--sub); font-size: 12.5px; }
+.duties { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.duties li { padding-left: 16px; position: relative; }
+.duties li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.pside { display: grid; gap: 8px; justify-items: end; }
+.open { font-size: 12px; font-weight: 600; border-radius: 3px; padding: 2px 7px; background: var(--hover); color: var(--sub); white-space: nowrap; }
+.open.on { background: var(--accent-bg); color: var(--accent-text); }
+.slot { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; gap: 16px; padding: 14px 18px; border-top: 1px solid var(--line); align-items: center; }
+.slot:first-child { border-top: 0; }
+.slot .day { font-weight: 700; color: var(--accent-text); }
+.slot > div b { display: block; font-weight: 600; }
+.slot > div span { color: var(--sub); font-size: 12.5px; }
+.below { margin-top: 12px; }
+.help { color: var(--dim); font-size: 12.5px; margin-top: 22px; display: grid; gap: 6px; max-width: 760px; }
+.lock { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; max-width: 520px; }
+.lock h2 { margin: 0 0 6px; font-size: 17px; }
+.lock p { margin: 0; color: var(--sub); }
+/* Editor */
+dialog { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); padding: 0; width: min(520px, calc(100vw - 24px)); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+dialog::backdrop { background: var(--scrim); }
+.dlg { padding: 20px; display: grid; gap: 14px; }
+.dlg h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.field { display: grid; gap: 5px; }
+.field label { font-size: 12px; font-weight: 600; color: var(--sub); }
+.field input, .field select, .field textarea { background: var(--card); border: 1px solid var(--line2); border-radius: 6px; padding: 8px 10px; width: 100%; }
+.field textarea { min-height: 76px; resize: vertical; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hint { color: var(--dim); font-size: 12px; }
+.acts { display: flex; gap: 8px; align-items: center; }
+.acts .sp { margin-left: auto; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--page); border-radius: 6px; padding: 9px 14px; font-weight: 500; z-index: 20; max-width: calc(100vw - 32px); }
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .proj span, .side .foot { display: none; }
+  .nav { display: flex; gap: 2px; margin-left: auto; }
+  .nav button { white-space: nowrap; padding: 7px 9px; }
+  .nav svg { display: none; }
+  .main { padding: 14px 14px 40px; }
+  .board { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; gap: 10px; }
+  .pside { justify-items: start; grid-auto-flow: column; justify-content: start; align-items: center; }
+  .slot { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .slot .face { display: none; }
+  .counts { margin-left: 0; width: 100%; }
+  .two { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .face { transition: none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <a href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-dot-wordmark.svg" alt="Code Orange Dev School"></a>
-    <span class="pill" id="updated">Core team only</span>
-  </div>
-  <section>
-    <p class="eyebrow">/Team_</p>
-    <h1>Who does what, <span>and what's next.</span></h1>
-    <p class="lead">The Code Orange core team board. The record lives in our private GitHub repo; this page shows the latest version.</p>
-  </section>
-  <div id="app" aria-live="polite"></div>
+<div class="shell">
+  <aside class="side">
+    <div class="proj"><div class="logo">CO</div><div><b>Code Orange</b><span>Core team</span></div></div>
+    <nav class="nav" aria-label="Views">
+      <button type="button" data-view="board"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2.5" width="3.2" height="11" rx="1"/><rect x="6.4" y="2.5" width="3.2" height="7.5" rx="1"/><rect x="10.8" y="2.5" width="3.2" height="9.5" rx="1"/></svg>Board</button>
+      <button type="button" data-view="team"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.8 13.5c.5-2.4 2.2-3.6 4.2-3.6s3.7 1.2 4.2 3.6M10.5 3.2a2.5 2.5 0 0 1 0 4.600M12 10.300c1.200.5 2 1.600 2.300 3.200"/></svg>Who does what</button>
+      <button type="button" data-view="week"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Every week</button>
+    </nav>
+    <div class="foot"><button type="button" class="me" id="me" hidden></button><span>Private. Keep the team link inside the core team.</span></div>
+  </aside>
+  <main class="main">
+    <div class="crumbs">Code Orange / Core team</div>
+    <div class="head">
+      <h1 id="title">Team board</h1>
+      <div class="tools"><span class="stamp" id="updated"></span>
+        <button type="button" class="btn primary" id="create" hidden>Create</button>
+        <button type="button" class="btn" id="theme" aria-label="Switch between light and dark"></button></div>
+    </div>
+    <div id="app" aria-live="polite"></div>
+  </main>
 </div>
+<dialog id="dlg"><form class="dlg" id="form" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 <script>
 (function () {
-  var COLS = [["todo", "To do"], ["doing", "Doing"], ["done", "Done"]];
-  var app = document.getElementById("app");
-  var filter = store("co-team-filter") || "Everyone";
+  var COLS = [["todo", "To do"], ["doing", "In progress"], ["done", "Done"]];
+  var TITLES = { board: "Team board", team: "Who does what", week: "Every week" };
+  var HUES = ["#B8621B", "#3D7A8C", "#6B5CA5", "#3F7D58", "#A34A6A", "#5F6B7A", "#8C6D1F"];
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  function nice(d) { var a = String(d).split("-"); return Number(a[2]) + " " + MON[Number(a[1]) - 1]; }
-  function days(d) { var a = String(d).split("-"), t = new Date(); return Math.round((Date.UTC(+a[0], a[1] - 1, +a[2]) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var app = document.getElementById("app"), dlg = document.getElementById("dlg"), form = document.getElementById("form");
+  var B = null, view = "board", rev = 0, canEdit = false, saving = false, cryptoKey = null, auth = "";
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var filter = store("co-team-filter") || "", me = store("co-team-me") || "";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function nice(d) { var a = String(d).split("-"); return Number(a[2]) + " " + MON[Number(a[1]) - 1]; }
+  function today() { var t = new Date(); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
+  function days(d) { var a = String(d).split("-"), t = new Date(); return Math.round((Date.UTC(+a[0], a[1] - 1, +a[2]) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); }
+  function hue(name) { var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0; return HUES[h % HUES.length]; }
+  function face(name, tag, cls) { name = name || "?"; var f = el(tag || "span", "face" + (cls ? " " + cls : ""), name.slice(0, 2).toUpperCase()); f.style.background = hue(name); f.title = name; return f; }
+  var toastT; function toast(t) { var x = document.getElementById("toast"); x.textContent = t; x.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { x.hidden = true; }, 3200); }
+
+  /* Theme switch */
+  var tb = document.getElementById("theme");
+  var SUN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>';
+  var MOON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.5 9.5A5.800 5.800 0 0 1 6.500 2.500a5.800 5.800 0 1 0 7 7z"/></svg>';
+  function paintTheme() { var dark = document.documentElement.getAttribute("data-theme") === "dark"; tb.innerHTML = (dark ? SUN : MOON) + "<span>" + (dark ? "Light" : "Dark") + "</span>"; }
+  tb.onclick = function () { var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); store("co-team-theme", next); paintTheme(); };
+  paintTheme();
+
   function lock(msg) {
-    app.textContent = "";
+    app.textContent = ""; document.getElementById("create").hidden = true;
     var b = el("div", "lock"); b.append(el("h2", "", "This page is for the core team"));
-    b.append(el("p", "", msg || "Open it with the team link (the one that ends in #k=...). Ask Code if you do not have it."));
+    b.append(el("p", "", msg || "Open it with the team link (the one that ends in #k=...). Ask keypleb if you do not have it."));
     app.append(b);
   }
   function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
   function b64url(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return b64(s); }
+  function toB64(buf) { var u = new Uint8Array(buf), s = ""; for (var i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join(""); }
 
   var m = /[#&]k=([A-Za-z0-9_-]{40,})/.exec(location.hash);
   var key = m ? m[1] : store("co-team-key");
   if (m) { store("co-team-key", key); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+  var navs = document.querySelectorAll(".nav button");
+  function go(v) { view = v; for (var i = 0; i < navs.length; i++) { if (navs[i].dataset.view === v) navs[i].setAttribute("aria-current", "page"); else navs[i].removeAttribute("aria-current"); }
+    document.getElementById("title").textContent = TITLES[v]; if (B) render(); }
+  for (var i = 0; i < navs.length; i++) navs[i].onclick = function () { go(this.dataset.view); };
+  go("board");
   if (!key) return lock();
   if (!window.crypto || !crypto.subtle) return lock("This browser cannot open the board. Try a current Chrome, Safari or Firefox.");
 
-  fetch("/assets/team/board.enc.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (box) {
-    return crypto.subtle.importKey("raw", b64url(key), "AES-GCM", false, ["decrypt"]).then(function (k) {
-      return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, k, b64(box.ct));
-    });
-  }).then(function (buf) {
-    render(JSON.parse(new TextDecoder().decode(buf)));
-  }).catch(function () {
+  function decrypt(box) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, cryptoKey, b64(box.ct)).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); }); }
+  function load() {
+    /* Latest saved version from the team store; if none yet (or the store is down), the copy shipped with the site. */
+    return fetch("/api/team", { headers: { "x-team-auth": auth }, cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("api"); return r.json(); })
+      .then(function (d) { canEdit = true; rev = d.rev || 0; if (d.rev) return decrypt(d); return seed(); }, function () { canEdit = false; rev = 0; return seed(); });
+  }
+  function seed() { return fetch("/assets/team/board.enc.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(decrypt); }
+  function show(data) { B = data; B.people = B.people || []; B.cards = B.cards || []; B.rhythm = B.rhythm || [];
+    document.getElementById("updated").textContent = "Updated " + nice(B.updated) + (canEdit ? "" : " · view only");
+    var mb = document.getElementById("me"); mb.hidden = !canEdit; mb.textContent = me ? "You are " + me + " (change)" : "Say who you are";
+    render(); }
+
+  crypto.subtle.importKey("raw", b64url(key), "AES-GCM", false, ["encrypt", "decrypt"]).then(function (k) {
+    cryptoKey = k; return crypto.subtle.digest("SHA-256", new TextEncoder().encode("co-team-auth:" + key));
+  }).then(function (d) { auth = hex(d); return load(); }).then(show).catch(function () {
     try { localStorage.removeItem("co-team-key"); } catch (e) {}
-    lock("That team link did not work. It may be old: ask Code for the current one.");
+    lock("That team link did not work. It may be old: ask keypleb for the current one.");
   });
 
-  function render(B) {
-    document.getElementById("updated").textContent = "Updated " + nice(B.updated);
-    var open = function (n) { return B.cards.filter(function (c) { return c.col !== "done" && (!n || c.owner === n); }).length; };
-    app.textContent = "";
-    var wrap = el("div"); wrap.style.display = "grid"; wrap.style.gap = "36px";
-    var sum = el("div", "summary"); [["todo", "to do"], ["doing", "in progress"], ["done", "done"]].forEach(function (x) {
-      var sp = el("span"); sp.append(el("b", "", String(B.cards.filter(function (c) { return c.col === x[0]; }).length))); sp.append(" " + x[1]); sum.append(sp); });
-    var lead = document.querySelector(".lead"); var old = document.querySelector(".summary"); if (old) old.remove(); lead.after(sum);
-    if (B.rhythm && B.rhythm.length) {
-      var rs = el("section"); rs.append(el("h2", "", "Every week")); var rg = el("div", "rhythm");
-      B.rhythm.forEach(function (r) { var sl = el("div", "slot"); sl.append(el("div", "d", r.day)); var tx = el("div"); tx.append(el("div", "w", r.what)); tx.append(el("div", "x", r.when + " \u00b7 " + r.who)); sl.append(tx); rg.append(sl); });
-      rs.append(rg); wrap.append(rs);
-    }
+  /* Saving: encrypt in the browser, send only the scrambled copy. */
+  function save(msg) {
+    if (!canEdit || saving) return; saving = true; B.updated = today(); render();
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, cryptoKey, new TextEncoder().encode(JSON.stringify(B))).then(function (ct) {
+      return fetch("/api/team", { method: "PUT", headers: { "x-team-auth": auth, "Content-Type": "application/json" }, body: JSON.stringify({ iv: toB64(iv), ct: toB64(ct), baseRev: rev, by: me }) });
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); }).then(function (x) {
+      saving = false;
+      if (x.ok) { rev = x.d.rev; document.getElementById("updated").textContent = "Updated " + nice(B.updated); toast(msg || "Saved"); return; }
+      if (x.status === 409) { toast("Someone else just saved. Showing the latest, please redo your change."); return load().then(show); }
+      toast("Could not save. Showing the last saved version."); return load().then(show);
+    }).catch(function () { saving = false; toast("Could not save. Check your connection."); load().then(show, function () {}); });
+  }
+  function names() { var n = B.people.map(function (p) { return p.name; }); B.cards.forEach(function (c) { if (c.owner && n.indexOf(c.owner) < 0) n.push(c.owner); }); return n; }
+  function nextId() { var mx = 0; B.cards.forEach(function (c) { var n = Number(String(c.id).replace(/\D/g, "")); if (n > mx) mx = n; }); return "c" + (mx + 1); }
 
-    var sec = el("section"); sec.append(el("h2", "", "Who does what"));
-    var lg = el("div", "legend"); var a = el("span"); a.append(el("i")); a.append("Agreed"); var s = el("span"); s.append(el("i", "d")); s.append("Suggested, not agreed yet"); lg.append(a, s); if (B.people.some(function (p) { return (p.suggested || []).length; })) sec.append(lg);
-    var grid = el("div", "people");
-    B.people.forEach(function (p) {
-      var c = el("article", "person"); var h = el("div", "head");
-      h.append(el("div", "avatar", p.name.charAt(0).toUpperCase()));
-      var t = el("div"); t.append(el("div", "name", p.name + (p.aka ? " (" + p.aka + ")" : ""))); t.append(el("div", "role", p.role)); h.append(t); var n = open(p.name); h.append(el("span", "count" + (n ? " on" : ""), n ? n + " open" : "clear")); c.append(h);
-      var ul = el("ul"); p.owns.forEach(function (x) { ul.append(el("li", "", x)); });
-      (p.suggested || []).forEach(function (x) { ul.append(el("li", "sug", x)); });
-      c.append(ul); grid.append(c);
-    });
-    sec.append(grid); wrap.append(sec);
+  /* Editor dialog */
+  function field(label, node, id) { var f = el("div", "field"); var l = el("label", "", label); l.htmlFor = id; node.id = id; f.append(l, node); return f; }
+  function input(v, type) { var i = el("input"); i.type = type || "text"; i.value = v || ""; return i; }
+  function select(opts, v) { var s = el("select"); opts.forEach(function (o) { var x = el("option", "", o[1]); x.value = o[0]; s.append(x); }); s.value = v; return s; }
+  function dialog(title, fields, onSave, onDelete) {
+    form.textContent = ""; form.append(el("h2", "", title)); fields.forEach(function (f) { form.append(f); });
+    var a = el("div", "acts"); var armed = false;
+    if (onDelete) { var del = el("button", "btn danger", "Delete"); del.type = "button"; del.onclick = function () { if (!armed) { armed = true; del.textContent = "Tap again to delete"; return; } dlg.close(); onDelete(); }; a.append(del); }
+    var cancel = el("button", "btn sp", "Cancel"); cancel.type = "button"; cancel.onclick = function () { dlg.close(); };
+    var ok = el("button", "btn primary", "Save"); ok.type = "submit"; a.append(cancel, ok); form.append(a);
+    form.onsubmit = function (e) { e.preventDefault(); if (onSave() !== false) dlg.close(); };
+    dlg.showModal();
+  }
+  function editCard(c, col) {
+    var isNew = !c; c = c || { id: nextId(), col: col || "todo", title: "", owner: me || (B.people[0] || {}).name || "", note: "", tag: "" };
+    var t = input(c.title); t.required = true; t.maxLength = 140; var n = el("textarea"); n.value = c.note || ""; n.maxLength = 400;
+    var o = select(names().map(function (x) { return [x, x]; }), c.owner), s = select(COLS, c.col), g = input(c.tag), d = input(c.due, "date"); g.maxLength = 24;
+    var two1 = el("div", "two"); two1.append(field("Who", o, "f-owner"), field("Status", s, "f-col"));
+    var two2 = el("div", "two"); two2.append(field("Label", g, "f-tag"), field("Due date (optional)", d, "f-due"));
+    dialog(isNew ? "New task" : "Edit task", [field("Task", t, "f-title"), field("Note (optional)", n, "f-note"), two1, two2], function () {
+      var title = t.value.trim(); if (!title) return false;
+      var was = c.col; c.title = title; c.note = n.value.trim(); c.owner = o.value; c.col = s.value; c.tag = g.value.trim();
+      if (d.value) c.due = d.value; else delete c.due;
+      if (c.col === "done" && (was !== "done" || !c.done)) c.done = today(); if (c.col !== "done") delete c.done;
+      if (isNew) B.cards.push(c); save(isNew ? "Task added" : "Saved");
+    }, isNew ? null : function () { B.cards = B.cards.filter(function (x) { return x !== c; }); save("Task deleted"); });
+    t.focus();
+  }
+  function editPerson(p) {
+    var isNew = !p; p = p || { name: "", role: "", owns: [], suggested: [] };
+    var n = input(p.name), r = input(p.role), o = el("textarea"); n.required = true; n.maxLength = 30; r.maxLength = 40; o.style.minHeight = "150px"; o.value = p.owns.concat(p.suggested || []).join("\n");
+    var two = el("div", "two"); two.append(field("Name", n, "f-name"), field("Role", r, "f-role"));
+    dialog(isNew ? "Add a team member" : "Edit " + p.name, [two, field("Responsibilities", o, "f-owns"), el("div", "hint", "One per line.")], function () {
+      var name = n.value.trim(); if (!name) return false;
+      if (!isNew && name !== p.name) { B.cards.forEach(function (c) { if (c.owner === p.name) c.owner = name; }); B.rhythm.forEach(function (s) { if (s.who === p.name) s.who = name; }); if (me === p.name) { me = name; store("co-team-me", me); } }
+      p.name = name; p.role = r.value.trim(); p.owns = o.value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); p.suggested = [];
+      if (isNew) B.people.push(p); save();
+    }, isNew ? null : function () { B.people = B.people.filter(function (x) { return x !== p; }); save(p.name + " removed. Their tasks stay on the board."); });
+  }
+  function editSlot(s) {
+    var isNew = !s; s = s || { day: "Mon", what: "", when: "", who: me || (B.people[0] || {}).name || "" };
+    var d = select(DAYS.map(function (x) { return [x, x]; }), s.day), w = input(s.what), t = input(s.when), o = select(names().map(function (x) { return [x, x]; }), s.who); w.required = true; w.maxLength = 80; t.maxLength = 40;
+    var two = el("div", "two"); two.append(field("Day", d, "f-day"), field("Host", o, "f-who"));
+    dialog(isNew ? "New weekly session" : "Edit session", [field("Session", w, "f-what"), two, field("Time", t, "f-when")], function () {
+      if (!w.value.trim()) return false; s.day = d.value; s.what = w.value.trim(); s.when = t.value.trim(); s.who = o.value;
+      if (isNew) B.rhythm.push(s); B.rhythm.sort(function (a, b) { return DAYS.indexOf(a.day) - DAYS.indexOf(b.day); }); save();
+    }, isNew ? null : function () { B.rhythm = B.rhythm.filter(function (x) { return x !== s; }); save("Session removed"); });
+  }
+  document.getElementById("me").onclick = function () {
+    var o = select(names().map(function (x) { return [x, x]; }), me || names()[0]);
+    dialog("Who are you?", [field("Your name", o, "f-me"), el("div", "hint", "Only used to show who saved a change.")], function () { me = o.value; store("co-team-me", me); show(B); });
+  };
+  document.getElementById("create").onclick = function () { (view === "team" ? editPerson : view === "week" ? editSlot : editCard)(); };
 
-    var bs = el("section"); var bar = el("div", "bar"); bar.append(el("h2", "", "Board"));
-    if (filter !== "Everyone" && !B.cards.some(function (c) { return c.owner === filter; })) filter = "Everyone";
-    var chips = el("div", "chips"); var names = ["Everyone"];
-    B.cards.forEach(function (c) { if (names.indexOf(c.owner) < 0) names.push(c.owner); });
-    names.forEach(function (n) { var bt = el("button", "", n); bt.type = "button"; bt.setAttribute("aria-pressed", String(filter === n)); bt.onclick = function () { filter = n; store("co-team-filter", n); render(B); }; chips.append(bt); });
-    bar.append(chips); bs.append(bar);
-    var board = el("div", "board");
+  function openCount(n) { return B.cards.filter(function (c) { return c.col !== "done" && c.owner === n; }).length; }
+  function render() {
+    app.textContent = ""; var cb = document.getElementById("create"); cb.hidden = !canEdit; cb.disabled = saving;
+    cb.textContent = view === "team" ? "Add member" : view === "week" ? "Add session" : "Create";
+    (view === "team" ? team : view === "week" ? week : board)();
+    var h = el("div", "help");
+    h.append(el("div", "", canEdit ? (view === "board" ? "Click a task to edit it, or drag it to another column. Changes save straight away for the whole team." : "Use Edit to change an entry. Changes save straight away for the whole team.") : "View only right now: the saved board could not be reached. Reload to try again."));
+    h.append(el("div", "", "Every change is kept in the history, and a copy goes to the private GitHub repo."));
+    app.append(h);
+  }
+  function board() {
+    var owners = []; B.cards.forEach(function (c) { if (owners.indexOf(c.owner) < 0) owners.push(c.owner); });
+    if (filter && owners.indexOf(filter) < 0) filter = "";
+    var bar = el("div", "filters"); var faces = el("div", "faces");
+    owners.forEach(function (n) { var f = face(n, "button"); f.type = "button"; f.setAttribute("aria-pressed", String(filter === n)); f.setAttribute("aria-label", "Show only " + n);
+      f.onclick = function () { filter = filter === n ? "" : n; store("co-team-filter", filter); render(); }; faces.append(f); });
+    bar.append(faces);
+    if (filter) { var c = el("button", "clear", "Showing " + filter + " · clear"); c.type = "button"; c.onclick = function () { filter = ""; store("co-team-filter", ""); render(); }; bar.append(c); }
+    var n = function (k) { return B.cards.filter(function (c) { return c.col === k; }).length; };
+    bar.append(el("span", "counts", n("todo") + " to do · " + n("doing") + " in progress · " + n("done") + " done"));
+    app.append(bar);
+    var grid = el("div", "board");
     COLS.forEach(function (col) {
-      var cards = B.cards.filter(function (c) { return c.col === col[0] && (filter === "Everyone" || c.owner === filter); });
-      var lane = el("div", "lane " + col[0]); var lh = el("div", "lane-h"); lh.append(el("b", "", col[1])); lh.append(el("span", "", String(cards.length))); lane.append(lh);
+      var cards = B.cards.filter(function (c) { return c.col === col[0] && (!filter || c.owner === filter); });
+      var lane = el("section", "col " + col[0]); var h = el("div", "col-h"); h.append(el("span", "", col[1])); h.append(el("span", "n", String(cards.length)));
+      if (col[0] === "done") h.append(el("span", "tick", "✓")); lane.append(h);
+      if (canEdit) {
+        lane.ondragover = function (e) { e.preventDefault(); lane.classList.add("over"); };
+        lane.ondragleave = function (e) { if (!lane.contains(e.relatedTarget)) lane.classList.remove("over"); };
+        lane.ondrop = function (e) { e.preventDefault(); lane.classList.remove("over"); var id = e.dataTransfer.getData("text/plain");
+          var c = B.cards.filter(function (x) { return x.id === id; })[0]; if (!c || c.col === col[0]) return;
+          c.col = col[0]; if (c.col === "done") c.done = today(); else delete c.done; save("Moved to " + col[1]); };
+      }
       if (!cards.length) lane.append(el("div", "empty", "Nothing here."));
       cards.forEach(function (c) {
-        var k = el("div", "card"); k.append(el("div", "t", c.title)); if (c.note) k.append(el("div", "n", c.note));
-        var mt = el("div", "meta"); mt.append(el("span", "who", c.owner)); if (c.tag) mt.append(el("span", "tag" + (c.tag === "On hold" ? " hold" : ""), c.tag));
-        if (c.col !== "done" && c.due) { var dd = days(c.due); mt.append(el("span", "due" + (dd < 0 ? " late" : dd <= 2 ? " soon" : ""), dd < 0 ? "Late, was " + nice(c.due) : dd === 0 ? "Due today" : dd === 1 ? "Due tomorrow" : "Due " + nice(c.due))); }
-        if (c.col === "done" && c.done) mt.append(el("span", "due", "Done " + nice(c.done)));
-        k.append(mt); lane.append(k);
+        var k = el(canEdit ? "button" : "article", "card"); if (canEdit) { k.type = "button"; k.draggable = true; k.onclick = function () { editCard(c); };
+          k.ondragstart = function (e) { e.dataTransfer.setData("text/plain", c.id); e.dataTransfer.effectAllowed = "move"; k.classList.add("drag"); }; k.ondragend = function () { k.classList.remove("drag"); }; }
+        k.append(el("div", "t", c.title)); if (c.note) k.append(el("div", "note", c.note));
+        var ls = el("div", "labels"); if (c.tag) ls.append(el("span", "label" + (/on hold/i.test(c.tag) ? " hold" : ""), c.tag));
+        if (c.col !== "done" && c.due) { var d = days(c.due); ls.append(el("span", "label due" + (d < 0 ? " late" : d <= 2 ? " soon" : ""), d < 0 ? "Late, was " + nice(c.due) : d === 0 ? "Due today" : d === 1 ? "Due tomorrow" : "Due " + nice(c.due))); }
+        if (c.col === "done" && c.done) ls.append(el("span", "label fin", "Done " + nice(c.done)));
+        if (ls.childNodes.length) k.append(ls);
+        var r = el("div", "row"); var id = el("span", "key"); id.append(el("i")); id.append("CO-" + String(c.id).replace(/\D/g, "")); r.append(id); r.append(face(c.owner, "span", "sm")); k.append(r);
+        lane.append(k);
       });
-      board.append(lane);
+      if (canEdit) { var add = el("button", "create", "+ Create"); add.type = "button"; add.onclick = function () { editCard(null, col[0]); }; lane.append(add); }
+      grid.append(lane);
     });
-    bs.append(board); wrap.append(bs);
-
-    var how = el("div", "how");
-    var p1 = el("div"); p1.append("To change something, tell Claude in the project chat: ");
-    ["add “book a podcast mic” for Alex", "move the Privacy Track video to doing", "podcast test done"].forEach(function (t, i) { if (i) p1.append(", "); p1.append(el("code", "", t)); });
-    p1.append(".");
-    how.append(p1);
-    how.append(el("div", "", "Every change is saved in the private GitHub repo (code-orange-dev/private, team folder), so we keep the full history. Please keep the team link inside the core team."));
-    wrap.append(how);
-    app.append(wrap);
+    app.append(grid);
+  }
+  function editBtn(fn) { var b = el("button", "btn", "Edit"); b.type = "button"; b.onclick = fn; return b; }
+  function team() {
+    var t = el("div", "table");
+    B.people.forEach(function (p) {
+      var r = el("div", "person"); var w = el("div", "who"); w.append(face(p.name)); var x = el("div"); x.append(el("b", "", p.name)); x.append(el("span", "", p.role)); w.append(x); r.append(w);
+      var ul = el("ul", "duties"); p.owns.concat(p.suggested || []).forEach(function (d) { ul.append(el("li", "", d)); }); r.append(ul);
+      var s = el("div", "pside"); var n = openCount(p.name); s.append(el("span", "open" + (n ? " on" : ""), n ? n + " open" : "No open tasks")); if (canEdit) s.append(editBtn(function () { editPerson(p); })); r.append(s); t.append(r);
+    });
+    if (!t.childNodes.length) t.append(el("div", "empty", "No team members yet."));
+    app.append(t);
+  }
+  function week() {
+    var t = el("div", "table");
+    B.rhythm.forEach(function (s) {
+      var r = el("div", "slot"); r.append(el("div", "day", s.day)); var x = el("div"); x.append(el("b", "", s.what)); x.append(el("span", "", [s.when, s.who].filter(Boolean).join(" · "))); r.append(x); r.append(face(s.who, "span", "sm"));
+      if (canEdit) r.append(editBtn(function () { editSlot(s); })); t.append(r);
+    });
+    if (!t.childNodes.length) t.append(el("div", "empty", "No weekly sessions listed yet."));
+    app.append(t);
   }
 })();
 </script>
