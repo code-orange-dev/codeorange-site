@@ -5,8 +5,7 @@
   "outputDirectory": ".",
   "git": {
     "deploymentEnabled": {
-      "claude/**": false,
-      "claude/project-thread-oevrzr": true
+      "claude/**": false
     }
   },
   "redirects": [
