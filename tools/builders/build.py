@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 raw = json.loads(re.search(r'const RAW = (\{.*?\});\n', (ROOT / 'dashboard.html').read_text(), re.S).group(1))
 names = {c['github']: c['name'] for c in raw['contributors']}
 prs = [dict(p, contributor=names[p['github']], project=raw['projects'][p['repo']]['name'], date=p['month'],
-            pre=p.get('beforeJoining', False), url=f"https://github.com/{p['repo']}/pull/{p['number']}") for p in raw['prs']]
+            pre=p.get('beforeJoining', False), url=p.get('url') or f"https://github.com/{p['repo']}/pull/{p['number']}") for p in raw['prs']]
 mergedl = [p for p in prs if p['status'] == 'merged']
 contribs = sorted([dict(c, merged=sum(1 for p in mergedl if p['github'] == c['github'])) for c in raw['contributors']], key=lambda c: -c['merged'])
 d = {'prs': prs, 'contributors': contribs, 'stats': {

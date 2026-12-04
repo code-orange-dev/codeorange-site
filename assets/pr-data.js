@@ -30,7 +30,9 @@
       return {
         contributor: names[p.github] || p.github, github: p.github, project: proj.name, key: !!proj.key,
         education: !!proj.education, repo: p.repo, number: p.number,
-        url: "https://github.com/" + p.repo + "/pull/" + p.number, note: p.note || "", status: p.status,
+        // "url" = self-reported work on a forge GitHub search can't see (added by hand, never scraped)
+        url: p.url || ("https://github.com/" + p.repo + "/pull/" + p.number), selfReported: !!p.url,
+        note: [p.note, p.url ? "self-reported" : ""].filter(Boolean).join(" · "), status: p.status,
         date: p.month, monthKey: monthKey(p.month), pre: !!p.beforeJoining, fresh: p.firstSeen === raw.checked
       };
     });
