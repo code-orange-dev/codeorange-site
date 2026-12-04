@@ -31,7 +31,7 @@ function page(g, c) {
 <link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="Certificate of completion from Code Orange Dev School."><meta property="og:image" content="https://codeorange.dev/assets/certificates/${g.id}-share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://codeorange.dev/assets/certificates/${g.id}-share.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon-co.svg"><style>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg"><style>
 body{margin:0;background:#0A0A0A;color:#F5F5F5;font-family:Inter,system-ui,sans-serif}main{max-width:1000px;margin:0 auto;padding:40px 18px 70px}
 a{color:#F7931A}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.top img{height:34px}
 .cert{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);display:block}
@@ -39,7 +39,7 @@ h1{font-size:clamp(26px,4vw,40px);margin:28px 0 8px}p{color:#B8B8B8;line-height:
 .ok{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:99px;background:rgba(61,220,132,.12);color:#3ddc84;font-weight:600;font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btns a{padding:12px 18px;border-radius:999px;border:1px solid rgba(247,147,26,.5);color:#F5F5F5;text-decoration:none;font-weight:600}
 .btns a.p{background:#F7931A;color:#0A0A0A;border-color:#F7931A}</style></head><body><main>
-<div class="top"><a href="/"><img src="/assets/logo-dot-wordmark.svg" alt="Code Orange Dev School"></a>${g.id === 'sample' ? '<span class="ok" style="background:rgba(247,147,26,.14);color:#F7931A">Sample certificate</span>' : '<span class="ok">&#10003; Verified certificate</span>'}</div>
+<div class="top"><a href="/"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>${g.id === 'sample' ? '<span class="ok" style="background:rgba(247,147,26,.14);color:#F7931A">Sample certificate</span>' : '<span class="ok">&#10003; Verified certificate</span>'}</div>
 <img class="cert" src="/assets/certificates/${g.id}.jpg" alt="Certificate of completion for ${esc(g.name)}" width="1600" height="1131">
 <h1>${esc(g.name)} completed ${esc(c.name)}</h1>
 <p>Issued by Code Orange Dev School on ${nice(c.date)}. Certificate ID: ${esc(g.id)}.${g.github ? ` GitHub: <a href="https://github.com/${esc(g.github)}">@${esc(g.github)}</a>.` : ''}</p>

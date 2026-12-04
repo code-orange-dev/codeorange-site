@@ -302,3 +302,14 @@ html::before, html::after { content: none !important; }
 /* The decorative "student@codeorange" terminal card in heroes is hidden so the photo shows. */
 .hero .hero-grid > .terminal-card { display: none !important; }
 .hero.has-own-media::before { content: none; }
+
+/* BOSS Challenge strip (Dec 2026; elements carry data-until and remove themselves on 1 Jan 2027) */
+.co-boss-strip { display: flex; align-items: center; gap: 18px; max-width: 1180px; margin: 28px auto; padding: 18px 22px; border: 1px solid rgba(247,147,26,.55); border-radius: 18px; background: linear-gradient(100deg, rgba(247,147,26,.16), rgba(14,14,14,.86) 55%); color: #F5F5F5 !important; text-decoration: none !important; transition: transform .2s ease, border-color .2s ease; }
+.co-boss-strip:hover { transform: translateY(-2px); border-color: #F7931A; }
+.co-boss-strip b { display: block; font-size: 18px; line-height: 1.25; }
+.co-boss-strip small { display: block; margin-top: 3px; color: #BDBDBD; font-size: 14px; line-height: 1.45; }
+.co-boss-strip .co-boss-day { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; background: #F7931A; color: #0A0A0A; font-weight: 800; font-size: 20px; line-height: .95; text-align: center; }
+.co-boss-strip .co-boss-day em { display: block; font-style: normal; font-size: 10px; letter-spacing: .12em; }
+.co-boss-strip .co-boss-go { margin-left: auto; flex: none; padding: 11px 18px; border-radius: 999px; background: #F7931A; color: #0A0A0A; font-weight: 800; font-size: 14px; white-space: nowrap; }
+@media (max-width: 700px) { .co-boss-strip { margin: 20px 16px; flex-wrap: wrap; } .co-boss-strip .co-boss-go { margin-left: 0; width: 100%; text-align: center; } }
+@media (max-width: 640px) { a.announce { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 6px !important; padding: 8px 14px !important; font-size: 12px !important; line-height: 1.35 !important; } }

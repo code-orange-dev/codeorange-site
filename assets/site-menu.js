@@ -182,26 +182,32 @@ const coSignedIn = () => { try { return !!localStorage.getItem("mb-token"); } ca
   document.head.appendChild(s);
 })();
 
-/* BOSS Challenge 2027 (sign-ups 1-31 Dec 2026): the orange top bar on every page points to the
-   BOSS sign-up until 1 Jan 2027 (UTC+8), then the page's normal banner comes back by itself.
-   Skipped on the Decoding Bitcoin and Privacy Track pages and for signed-in students. */
+/* BOSS Challenge 2027 (sign-ups 1-31 Dec 2026). Until 1 Jan 2027 (UTC+8):
+   - the orange top bar on every page points to the BOSS sign-up (not on Decoding Bitcoin / Privacy Track, not for signed-in students)
+   - the header "Apply now" button becomes "Join BOSS"
+   Elements with data-until remove themselves after that time; data-primary-after turns a button primary. */
 (() => {
-  const UNTIL = Date.parse("2027-01-01T00:00:00+08:00");
   const URL = "https://tally.so/r/X5589O?referrer=codeorange";
-  const expired = Date.now() >= UNTIL;
-  document.querySelectorAll("[data-until]").forEach((el) => { if (Date.now() >= Date.parse(el.dataset.until)) el.remove(); });
-  if (expired || coSignedIn() || /^\/(decoding-bitcoin|privacy-track)(\/|$)/.test(location.pathname)) return;
+  const now = Date.now();
+  document.querySelectorAll("[data-until]").forEach((el) => { if (now >= Date.parse(el.dataset.until)) el.remove(); });
+  document.querySelectorAll("[data-primary-after]").forEach((el) => { if (now >= Date.parse(el.dataset.primaryAfter)) el.classList.add("primary"); });
+  if (now >= Date.parse("2027-01-01T00:00:00+08:00")) return;
+  const small = window.matchMedia("(max-width: 640px)").matches;
   const open = (a) => { a.href = URL; a.target = "_blank"; a.rel = "noopener"; };
+  document.querySelectorAll('header .co-actions a.co-button.primary[href="/apply"], header .header-actions a.button[href="/apply"]').forEach((a) => {
+    open(a); a.textContent = "Join BOSS";
+  });
+  if (coSignedIn() || /^\/(decoding-bitcoin|privacy-track)(\/|$)/.test(location.pathname)) return;
   const home = document.querySelector(".co-announce");
   if (home) {
     home.innerHTML = "";
     const a = document.createElement("a"); open(a);
-    a.innerHTML = "BOSS Challenge 2027 &middot; free 6-week Bitcoin dev program with Chaincode Labs &middot; apply by 31 Dec &rarr;";
+    a.innerHTML = small ? "BOSS Challenge 2027 &middot; free &middot; apply by 31 Dec &rarr;" : "BOSS Challenge 2027 &middot; free Bitcoin dev program with Chaincode Labs &middot; apply by 31 Dec &rarr;";
     home.appendChild(a);
     home.setAttribute("aria-label", "BOSS Challenge sign-up");
   }
   document.querySelectorAll("a.announce").forEach((a) => {
     open(a);
-    a.innerHTML = "BOSS Challenge 2027 &middot; free 6-week Bitcoin dev program with Chaincode Labs <span>Apply by 31 Dec &rarr;</span>";
+    a.innerHTML = small ? "BOSS Challenge 2027 &middot; free dev program <span>Apply &rarr;</span>" : "BOSS Challenge 2027 &middot; free Bitcoin dev program with Chaincode Labs <span>Apply by 31 Dec &rarr;</span>";
   });
 })();

@@ -27,15 +27,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/new-workshops/workshop-nodes-miners.jpg">
 <script src="/assets/lazy-video.js?v=20261117a" defer></script>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon-co.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"Code Orange Dev School","url":"https://codeorange.dev","email":"hello@codeorange.dev","description":"Bitcoin developer workshops, technical cohorts, open-source contributor training, and fellowships for builders.","sameAs":["https://github.com/code-orange-dev","https://x.com/CodeOrangeDevs","https://www.instagram.com/codeorangedevs","https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0"],"@id":"https://codeorange.dev/#org","logo":"https://codeorange.dev/assets/logo-dot-wordmark.svg","image":"https://codeorange.dev/assets/og/home.jpg","address":{"@type":"PostalAddress","addressLocality":"Bali","addressRegion":"Bali","addressCountry":"ID"},"areaServed":["Indonesia","Asia","Worldwide (online)"],"knowsAbout":["Bitcoin","Bitcoin development","Lightning Network","Bitcoin self-custody","Bitcoin privacy","Nostr","Open-source software"]},{"@type":"WebSite","@id":"https://codeorange.dev/#website","name":"Code Orange Dev School","url":"https://codeorange.dev/","publisher":{"@id":"https://codeorange.dev/#org"},"inLanguage":"en"}]}</script>
-<link rel="stylesheet" href="/assets/theme.css?v=20261124a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"Code Orange Dev School","url":"https://codeorange.dev","email":"hello@codeorange.dev","description":"Bitcoin developer workshops, technical cohorts, open-source contributor training, and fellowships for builders.","sameAs":["https://github.com/code-orange-dev","https://x.com/CodeOrangeDevs","https://www.instagram.com/codeorangedevs","https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0"],"@id":"https://codeorange.dev/#org","logo":"https://codeorange.dev/assets/logo-v3-wordmark.svg","image":"https://codeorange.dev/assets/og/home.jpg","address":{"@type":"PostalAddress","addressLocality":"Bali","addressRegion":"Bali","addressCountry":"ID"},"areaServed":["Indonesia","Asia","Worldwide (online)"],"knowsAbout":["Bitcoin","Bitcoin development","Lightning Network","Bitcoin self-custody","Bitcoin privacy","Nostr","Open-source software"]},{"@type":"WebSite","@id":"https://codeorange.dev/#website","name":"Code Orange Dev School","url":"https://codeorange.dev/","publisher":{"@id":"https://codeorange.dev/#org"},"inLanguage":"en"}]}</script>
+<link rel="stylesheet" href="/assets/theme.css?v=20261204a">
 <link rel="stylesheet" href="/assets/co-calendar.css?v=20261201a">
 <script src="/assets/co-calendar.js?v=20261201a" defer></script>
 <link rel="stylesheet" href="/assets/co-addcal.css?v=20261201a">
 <script src="/assets/co-addcal.js?v=20261201a" defer></script>
-<script src="/assets/site-menu.js?v=20261204a" defer></script>
+<script src="/assets/site-menu.js?v=20261204b" defer></script>
 <style>
     #static-homepage .co-upnext { padding: 34px 0 6px; }
     #static-homepage .co-upnext-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
@@ -404,10 +404,29 @@
       #static-homepage .co-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 8px; }
       #static-homepage .co-bento-item { border-radius: 12px; }
     }
+    /* Phone: shorter homepage (2026-12-04). Card rows become swipe rows, extra photos and the terminal box are hidden. */
+    #static-homepage .co-hero .co-actions { flex-wrap: wrap; }
+    #static-homepage .co-hero-grid { grid-template-columns: minmax(0, 760px); }
+    @media (max-width: 760px) {
+      #static-homepage .co-hero .co-actions .co-button { width: 100%; justify-content: center; text-align: center; padding: 17px 16px; font-size: 15px; }
+      #static-homepage .co-terminal { display: none !important; }
+      #static-homepage .co-event-preview, #static-homepage .co-proof-grid, #static-homepage .co-grid-4 { display: grid !important; grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 8px; scrollbar-width: none; }
+      #static-homepage .co-event-preview::-webkit-scrollbar, #static-homepage .co-proof-grid::-webkit-scrollbar, #static-homepage .co-grid-4::-webkit-scrollbar { display: none; }
+      #static-homepage .co-event-preview > *, #static-homepage .co-proof-grid > *, #static-homepage .co-grid-4 > * { scroll-snap-align: start; }
+      #static-homepage .co-bento-item:nth-child(n+7) { display: none; }
+      #static-homepage .co-media-footer { display: none; }
+      #static-homepage .pl { --ring: 72px; margin-top: 26px; }
+      #static-homepage .pl-steps { gap: 14px; }
+      #static-homepage .pl-num { width: 30px; height: 30px; font-size: 14px; left: calc(var(--ring) - 20px); }
+      #static-homepage .co-event-preview img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+      #static-homepage .co-event-preview a { min-height: 0; }
+      #static-homepage .coadd-list > :nth-child(n+4) { display: none; }
+      #static-homepage .co-calendar { display: none; }
+    }
   </style>
   <div class="co-announce" role="navigation" aria-label="Current enrollment opportunities"><a href="/decoding-bitcoin">Decoding Bitcoin · free 10-week cohort, Mondays · join anytime</a><a href="/privacy-track">Bitcoin Privacy Track · open for enrollment</a><a href="/decoding-bitcoin">Sign up →</a></div>
   <header class="co-band"><div class="co-wrap co-nav">
-    <a href="#top"><img src="/assets/logo-dot-wordmark.svg" alt="Code Orange Dev School"></a>
+    <a href="#top"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
     <nav class="co-links" aria-label="Primary"><a href="/start">Start here</a><a href="/programs">Programs</a><a href="/portal">Portal</a><a href="/fellowships">Fellowships</a><a href="/calendar">Calendar</a><a href="/community">Community</a><a href="/about">About</a></nav>
     <details class="co-mobile-menu"><summary aria-label="Open menu"><span></span></summary><div class="co-mobile-panel"><a href="/start">Start here</a><a href="/programs">Programs</a><a href="/portal">Portal</a><a href="/fellowships">Fellowships</a><a href="/calendar">Calendar</a><a href="/community">Community</a><a href="/about">About</a></div></details>
     <div class="co-actions"><a class="co-button" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a><a class="co-button primary" href="/apply">Apply now</a></div>
@@ -416,39 +435,16 @@
     <div class="co-hero-grid">
       <div>
         <p class="co-eyebrow">Bitcoin Developer School</p>
-        <h1>A Bitcoin OSS contributor pipeline<span class="co-dot-accent">.</span></h1>
-        <p class="co-lead">Learn practical Bitcoin skills, become a capable builder, or bring hands-on Bitcoin education to your community.</p>
-        <div class="co-actions"><a class="co-button primary co-xl" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord, it’s free</a></div>
+        <h1>Learn to build on Bitcoin. <span class="orange">Free</span><span class="co-dot-accent">.</span></h1>
+        <p class="co-lead">From your first meetup to merged code in Bitcoin open source. Workshops, study cohorts and fellowships, online and in person.</p>
+        <div class="co-actions"><a class="co-button primary co-xl" data-until="2027-01-01T00:00:00+08:00" href="https://tally.so/r/X5589O?referrer=codeorange" target="_blank" rel="noopener">Apply for BOSS Challenge</a><a class="co-button co-xl" data-primary-after="2027-01-01T00:00:00+08:00" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord, it’s free</a></div>
+        <p class="co-hero-sub co-boss-sub" data-until="2027-01-01T00:00:00+08:00">BOSS Challenge 2027 with Chaincode Labs: free, 6 weeks online from 11 Jan. Apply by 31 Dec. <a href="/boss">What is it?</a></p>
         <p class="co-hero-sub">New here? <a href="/start">Start here</a> · <a href="#pathway">See the 6 steps</a></p>
-        <a class="co-mb-card co-boss-card" data-until="2027-01-01T00:00:00+08:00" href="https://tally.so/r/X5589O?referrer=codeorange" target="_blank" rel="noopener"><span class="co-mb-icon co-mb-icon-sm" aria-hidden="true">31<small>DEC</small></span><span><em>Apply by 31 Dec · free · with Chaincode Labs</em><b>BOSS Challenge 2027</b><small>6 weeks online, 11 Jan to 19 Feb. Learn Bitcoin and Lightning development, at your own pace.</small></span><i aria-hidden="true">→</i></a>
         <a class="co-mb-card" href="/decoding-bitcoin"><span class="co-mb-icon" aria-hidden="true">₿</span><span><em>New study cohort · free</em><b>Decoding Bitcoin: join anytime</b><small>10 weeks of interactive lessons, Mondays 7–8:30pm (UTC+8) on Discord</small></span><i aria-hidden="true">→</i></a>
-      </div>
-      <div class="co-terminal" aria-label="Code Orange developer pipeline">
-        <div class="co-terminal-top"><span class="co-dot" style="background:#FF5F56"></span><span class="co-dot" style="background:#FFBD2E"></span><span class="co-dot" style="background:#27C93F"></span><span class="co-prompt">student@codeorange: ~</span></div>
-        <div class="co-terminal-body">
-          <p style="color:#F7931A; margin-bottom:12px;">$ cat developer-pipeline.txt</p>
-          <p style="color:#F5F5F5; margin-bottom:16px;">Our developer pipeline:</p>
-          <ol>
-            <li>Workshops and meetups</li>
-            <li>Study cohorts</li>
-            <li>Privacy Track</li>
-            <li>Code Review Club</li>
-            <li>Fellowships</li>
-            <li style="color:#F5F5F5;">Full-time Bitcoin OSS development</li>
-          </ol>
-          <p style="margin-top:16px; color:#858585;">$ status: builders moving from first meetup to public contribution<span class="co-cursor"></span></p>
-        </div>
       </div>
     </div>
   </div></section>
-  <section class="co-stats co-dark" aria-label="Code Orange in numbers"><div class="co-wrap"><ul>
-    <li><b>28</b><span>builders in the community</span></li>
-    <li><b>11</b><span>with merged PRs in Bitcoin open source</span></li>
-    <li><b>6</b><span>steps from first meetup to full-time</span></li>
-    <li><b>100%</b><span>free, online and in Bali</span></li>
-  </ul><a class="co-stats-link" href="/dashboard">See every merged PR &rarr;</a></div></section>
-  <section class="co-upnext co-dark" data-upnext hidden aria-label="Upcoming sessions"><div class="co-wrap"><div class="co-upnext-head"><p>Up next</p><a href="/calendar">Full calendar &rarr;</a></div><div class="co-upnext-list" data-upnext-list></div></div></section>
-  <section id="pathway" class="co-section co-dark"><div class="co-wrap"><p class="co-eyebrow">How it works</p><h2>The pathway: first meetup to full-time Bitcoin OSS.</h2><p class="co-lead">Six steps. Start wherever you are — every step is free, and every step points at real public work.</p>
+<section id="pathway" class="co-section co-dark"><div class="co-wrap"><p class="co-eyebrow">How it works</p><h2>The pathway: first meetup to full-time Bitcoin OSS.</h2><p class="co-lead">Six steps. Start wherever you are — every step is free, and every step points at real public work.</p>
     <div class="pl" data-pl aria-label="Code Orange developer pathway, 6 steps">
       <div class="pl-track" aria-hidden="true"><span class="pl-fill"></span><span class="pl-spark"></span></div>
       <ol class="pl-steps">
@@ -467,6 +463,14 @@
 if(!('IntersectionObserver' in window)){el.classList.add('is-in');return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){el.classList.add('is-in');io.disconnect();}});},{threshold:.25});io.observe(el);})();
 </script>
+  <section class="co-stats co-dark" aria-label="Code Orange in numbers"><div class="co-wrap"><ul>
+    <li><b>28</b><span>builders in the community</span></li>
+    <li><b>11</b><span>with merged PRs in Bitcoin open source</span></li>
+    <li><b>6</b><span>steps from first meetup to full-time</span></li>
+    <li><b>100%</b><span>free, online and in Bali</span></li>
+  </ul><a class="co-stats-link" href="/dashboard">See every merged PR &rarr;</a></div></section>
+  <section class="co-upnext co-dark" data-upnext hidden aria-label="Upcoming sessions"><div class="co-wrap"><div class="co-upnext-head"><p>Up next</p><a href="/calendar">Full calendar &rarr;</a></div><div class="co-upnext-list" data-upnext-list></div></div></section>
+  
   <section class="co-calendar-section co-dark co-band"><div class="co-wrap"><p class="co-eyebrow">Recurring events</p><h2>Always something happening.</h2><div class="co-event-preview" aria-label="Featured Code Orange community sessions"><a href="https://discord.gg/6XPJ96sCY4?event=1545332635348246528" target="_blank" rel="noopener"><img src="/assets/event-cards/code-review-club.webp?v=2" alt="Code Review Club session with hardware wallet and laptop" loading="lazy" width="1100" height="1467"><span>Build &amp; review</span><h3>Code Review Club</h3><p>Discuss real upstream Bitcoin work, test ideas, and practise useful review notes.</p><b>Open Discord event →</b></a><a href="https://discord.gg/6XPJ96sCY4?event=1520663887471710248" target="_blank" rel="noopener"><img src="/assets/event-cards/self-custody.webp?v=2" alt="Hardware wallets and Code Orange stickers" loading="lazy" width="1050" height="1400"><span>Hands-on workshop</span><h3>Self-custody</h3><p>Bring practical questions and learn the tools and habits of Bitcoin self-custody.</p><b>Open Discord event →</b></a><a href="https://discord.gg/6XPJ96sCY4?event=1387624917339472053" target="_blank" rel="noopener"><img src="/assets/event-cards/bitcoin-reading-club.webp" alt="Steel seed backup plates for Bitcoin self-custody" loading="lazy" width="1050" height="1400"><span>Study together</span><h3>Bitcoin Reading Club</h3><p>Work through essential Bitcoin writing alongside people who care about the details.</p><b>Open Discord event →</b></a></div><div class="coadd" id="add-to-calendar" data-addcal data-addcal-max="6"><div class="coadd-head"><p class="coadd-eyebrow">Never miss a class</p><h3>Put our classes in your calendar.</h3><p>Tap <b>Add all sessions</b> on a class. Every session lands in your own calendar, with your usual reminders.</p></div><div class="coadd-list" hidden></div><div class="coadd-all"><p><b>Want everything?</b> Subscribe once and new classes show up by themselves.<small>Tip: turn on notifications for the Code Orange calendar to get reminders.</small></p><div class="coadd-acts"><a class="coadd-btn coadd-primary" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Google Calendar</a><a class="coadd-btn" href="webcal://calendar.google.com/calendar/ical/466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com/public/basic.ics">iPhone / Mac</a><a class="coadd-btn" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2F466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&amp;name=Code%20Orange" target="_blank" rel="noopener">Outlook</a></div></div></div><div class="co-weekly" id="weekly-email"><div><p><b style="margin:0">Get a weekly email of our events.</b></p><p class="co-weekly-msg" role="status" aria-live="polite" hidden></p></div><form action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post" target="_blank" data-co-weekly><input type="email" id="co-weekly-email" aria-label="Email address" name="fields[email]" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="co-button primary" type="submit">Subscribe</button></form></div>
 <script>
 (function(){var f=document.querySelector('[data-co-weekly]');if(!f||!window.fetch)return;var m=f.parentNode.querySelector('.co-weekly-msg');
@@ -553,7 +557,7 @@ d.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:t
   <section class="co-tips co-dark" data-co-tips data-btcpay="https://pay.codeorange.app" hidden aria-label="Tip Code Orange in bitcoin"><div class="co-wrap"><div class="co-tips-box"><div><p><b>⚡ Tip us in bitcoin</b>Lightning, Ark or on-chain, one QR code. Self-hosted with BTCPay Server.</p></div><form method="POST" target="_blank"><input type="hidden" name="storeId" value="6JFFeBchc5GpbuN7C5xZPADhmJjQ4EeoVEeh7A8hHiNw"><input type="hidden" name="currency" value="SATS"><input type="hidden" name="checkoutDesc" value="Tip for Code Orange Dev School"><button type="button" data-sats="1000" aria-pressed="false">1k sats</button><button type="button" data-sats="5000" aria-pressed="true">5k</button><button type="button" data-sats="21000" aria-pressed="false">21k</button><input type="number" name="price" value="5000" min="1" step="1" aria-label="Tip amount in sats" required><button class="co-button primary" type="submit">Tip</button></form></div></div></section>
   <footer><div class="co-wrap">
     <div class="co-media-footer"><video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video><div><p class="co-eyebrow">Scenes from the school</p><h2>Hands-on Bitcoin education.</h2></div></div>
-    <div class="co-foot-grid"><div class="co-foot-brand"><img src="/assets/logo-dot-wordmark.svg" alt="Code Orange Dev School" loading="lazy"><p>Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p><a class="co-foot-mail" href="mailto:hello@codeorange.dev">hello@codeorange.dev</a><div class="co-socials"><a href="https://github.com/code-orange-dev" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a><a href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a><a href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a></div></div><nav class="co-foot-col" aria-label="School"><strong>School</strong><a href="/about">About</a><a href="/community">Community</a><a href="/fellowships">Fellowships</a><a href="/calendar">Calendar</a></nav><nav class="co-foot-col" aria-label="Learn"><strong>Learn</strong><a href="/programs">Programs</a><a href="/privacy-track">Privacy Track</a><a href="/decoding-bitcoin">Decoding Bitcoin</a><a href="/portal">Portal</a><a href="/articles">Articles</a><a href="/session-notes">Session notes</a><a href="/resources">Resources</a></nav><div class="co-foot-col co-foot-join"><strong>Join us</strong><p>Free of charge for everyone joining.</p><a class="co-button primary" href="/apply">Apply now</a><a class="co-button" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div></div><div class="co-foot-bottom"><span>© 2026 Code Orange Dev School</span><a href="#top">Back to top ↑</a></div>
+    <div class="co-foot-grid"><div class="co-foot-brand"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" loading="lazy"><p>Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p><a class="co-foot-mail" href="mailto:hello@codeorange.dev">hello@codeorange.dev</a><div class="co-socials"><a href="https://github.com/code-orange-dev" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a><a href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a><a href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a></div></div><nav class="co-foot-col" aria-label="School"><strong>School</strong><a href="/about">About</a><a href="/community">Community</a><a href="/fellowships">Fellowships</a><a href="/calendar">Calendar</a></nav><nav class="co-foot-col" aria-label="Learn"><strong>Learn</strong><a href="/programs">Programs</a><a href="/privacy-track">Privacy Track</a><a href="/decoding-bitcoin">Decoding Bitcoin</a><a href="/portal">Portal</a><a href="/articles">Articles</a><a href="/session-notes">Session notes</a><a href="/resources">Resources</a></nav><div class="co-foot-col co-foot-join"><strong>Join us</strong><p>Free of charge for everyone joining.</p><a class="co-button primary" href="/apply">Apply now</a><a class="co-button" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div></div><div class="co-foot-bottom"><span>© 2026 Code Orange Dev School</span><a href="#top">Back to top ↑</a></div>
   </div></footer>
 </main>
 <script src="/assets/pr-data.js?v=20261130a" defer></script>

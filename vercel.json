@@ -11,6 +11,16 @@
   },
   "redirects": [
     {
+      "source": "/go/boss",
+      "destination": "https://tally.so/r/X5589O?referrer=codeorange",
+      "permanent": false
+    },
+    {
+      "source": "/boss-challenge",
+      "destination": "/boss",
+      "permanent": false
+    },
+    {
       "source": "/builders/va-an",
       "destination": "/builders/vadim-anfv",
       "permanent": true

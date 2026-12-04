@@ -288,7 +288,7 @@ function pageShell({
 <meta name="twitter:title" content="${title} - Code Orange Dev School">
 <meta name="twitter:description" content="${description}">
 <meta name="twitter:image" content="https://codeorange.dev/assets/og-codeorange-2026.jpg">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon-co.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -300,7 +300,7 @@ ${styles()}
 <a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort starts Monday 16 November &middot; free, on Discord <span>Sign up &rarr;</span></a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-dot-wordmark.svg" alt="Code Orange Dev School"></a>
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
     <nav class="desktop-nav" aria-label="Primary">
       <a href="/programs">Programs</a>
       <a href="/consulting">Consulting</a>
@@ -589,7 +589,7 @@ function footer() {
   </div>
   <div class="footer-grid">
     <div>
-      <img src="/assets/logo-dot-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
       <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders from Bali into the wider Asian Bitcoin ecosystem.</p>
       <p><a href="${links.email}">${links.emailAddress}</a></p>
       <div class="cta-row" style="gap:10px;justify-content:flex-start">
@@ -654,7 +654,7 @@ function write(path, html) {
       },
     };
     output = output.replace(
-      /(<link rel="icon" type="image\/svg\+xml" href="\/assets\/favicon-co\.svg">\n)/,
+      /(<link rel="icon" type="image\/svg\+xml" href="\/assets\/favicon-v3\.svg">\n)/,
       (match) => `${match}<script type="application/ld+json">${JSON.stringify(structuredData)}</script>\n`
     );
   }
