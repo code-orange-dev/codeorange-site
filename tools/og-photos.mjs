@@ -35,7 +35,7 @@ const CARDS = {
 
 const root = process.cwd();
 const dataUri = (p, type) => `data:${type};base64,${fs.readFileSync(path.join(root, p)).toString('base64')}`;
-const logo = dataUri('assets/logo-dot-wordmark.svg', 'image/svg+xml');
+const logo = dataUri('assets/logo-v3-wordmark.svg', 'image/svg+xml');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const html = ([photo, eyebrow, white, accent, sub]) => `<!doctype html><html><head><meta charset="utf-8">
