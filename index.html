@@ -35,7 +35,7 @@
 <script src="/assets/co-calendar.js?v=20261201a" defer></script>
 <link rel="stylesheet" href="/assets/co-addcal.css?v=20261201a">
 <script src="/assets/co-addcal.js?v=20261201a" defer></script>
-<script src="/assets/site-menu.js?v=20261130a" defer></script>
+<script src="/assets/site-menu.js?v=20261204a" defer></script>
 <style>
     #static-homepage .co-upnext { padding: 34px 0 6px; }
     #static-homepage .co-upnext-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
@@ -128,6 +128,9 @@
     #static-homepage .co-mb-card em { font: 700 11px/1.3 "Plus Jakarta Sans", monospace; font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: #F7931A; }
     #static-homepage .co-mb-card b { font-size: 17px; line-height: 1.25; }
     #static-homepage .co-mb-card small { font-size: 13px; color: rgba(255,255,255,.62); }
+    #static-homepage .co-boss-card + .co-mb-card { margin-top: 12px; }
+    #static-homepage .co-mb-card .co-mb-icon-sm { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; font-size: 22px; line-height: 1; }
+    #static-homepage .co-mb-card .co-mb-icon-sm small { font-size: 10px; letter-spacing: .12em; color: #0a0a0a; font-weight: 800; }
     #static-homepage .co-mb-card i { margin-left: auto; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: #F7931A; color: #0a0a0a; font-style: normal; font-weight: 800; }
     #static-homepage .co-hero-sub { margin: 14px 0 0; font-size: 14px; color: #B8B8B8; }
     #static-homepage .co-hero-sub a { color: #F7931A; text-decoration: underline; text-underline-offset: 3px; }
@@ -417,6 +420,7 @@
         <p class="co-lead">Learn practical Bitcoin skills, become a capable builder, or bring hands-on Bitcoin education to your community.</p>
         <div class="co-actions"><a class="co-button primary co-xl" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord, it’s free</a></div>
         <p class="co-hero-sub">New here? <a href="/start">Start here</a> · <a href="#pathway">See the 6 steps</a></p>
+        <a class="co-mb-card co-boss-card" data-until="2027-01-01T00:00:00+08:00" href="https://tally.so/r/X5589O?referrer=codeorange" target="_blank" rel="noopener"><span class="co-mb-icon co-mb-icon-sm" aria-hidden="true">31<small>DEC</small></span><span><em>Apply by 31 Dec · free · with Chaincode Labs</em><b>BOSS Challenge 2027</b><small>6 weeks online, 11 Jan to 19 Feb. Learn Bitcoin and Lightning development, at your own pace.</small></span><i aria-hidden="true">→</i></a>
         <a class="co-mb-card" href="/decoding-bitcoin"><span class="co-mb-icon" aria-hidden="true">₿</span><span><em>New study cohort · free</em><b>Decoding Bitcoin: join anytime</b><small>10 weeks of interactive lessons, Mondays 7–8:30pm (UTC+8) on Discord</small></span><i aria-hidden="true">→</i></a>
       </div>
       <div class="co-terminal" aria-label="Code Orange developer pipeline">
