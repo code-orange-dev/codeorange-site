@@ -7,6 +7,22 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>What Is a UTXO? Bitcoin&#x27;s Coins Explained Simply</title>
+      <link>https://codeorange.dev/articles/what-is-a-utxo</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-utxo</guid>
+      <description>What is a UTXO? A plain-English guide to unspent transaction outputs: how Bitcoin tracks money without accounts, why your wallet holds many coins, and how UTXOs affect fees and privacy.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Bitcoin Transaction Stuck? How the Mempool and Fees Really Work</title>
+      <link>https://codeorange.dev/articles/bitcoin-transaction-stuck</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-transaction-stuck</guid>
+      <description>Bitcoin transaction stuck or unconfirmed? A plain-English guide to the mempool, fee rates in sat/vB, and the two ways to speed it up: Replace-By-Fee and Child-Pays-For-Parent.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Bitcoin Meetup Cebu: Free Monthly Bitcoin Meetup in Cebu City</title>
       <link>https://codeorange.dev/articles/bitcoin-meetup-cebu</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-meetup-cebu</guid>
