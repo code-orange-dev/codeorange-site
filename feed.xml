@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>The Open Source Hub: The Most Cypherpunk Corner of a Bitcoin Conference</title>
+      <link>https://codeorange.dev/articles/open-source-hub</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/open-source-hub</guid>
+      <description>At Bitcoin Amsterdam and Bitcoin Asia we skipped the big stages and spent our time at the Open Source Hub, a table covered in hardware wallets, nodes and seed plates. Here is what happens there and why it is our favourite place at any conference.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>How to Read a Bitcoin Block Explorer: A Beginner&#x27;s Guide</title>
       <link>https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</guid>
