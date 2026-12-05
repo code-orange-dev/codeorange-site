@@ -7,6 +7,22 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Bitcoin Meetup Cebu: Free Monthly Bitcoin Meetup in Cebu City</title>
+      <link>https://codeorange.dev/articles/bitcoin-meetup-cebu</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-meetup-cebu</guid>
+      <description>Bitcoin Meetup Cebu is a free monthly meetup every first Friday at Coffeebay, HM Tower, Cebu IT Park. Meet bitcoiners, ask questions and learn self-custody.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Bitcoin in Chiang Mai: Free Bitcoin Workshops and Where to Learn</title>
+      <link>https://codeorange.dev/articles/bitcoin-chiang-mai</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-chiang-mai</guid>
+      <description>Looking for Bitcoin in Chiang Mai? Code Orange runs free hands-on Bitcoin workshops in Chiang Mai: self-custody, privacy, nodes and more. See what we cover and how to join.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>We Rolled Dice to Make a Seed Phrase (Live, With a SeedSigner)</title>
       <link>https://codeorange.dev/articles/dice-seed-phrase</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/dice-seed-phrase</guid>

@@ -37,6 +37,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://codeorange.dev/articles/bitcoin-meetup-cebu</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codeorange.dev/articles/bitcoin-chiang-mai</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://codeorange.dev/articles/dice-seed-phrase</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
