@@ -154,10 +154,10 @@
     const S = state();
     const { me, month } = S;
     const first = me.nick || me.name.split(" ")[0];
-    $("#me-hello").textContent = `Hi ${first} 👋`;
+    $("#me-hello").textContent = `Hi ${first}`;
     $("#me-sub").innerHTML =
       month < 1 ? `Your fellowship on <strong>${esc(me.project)}</strong> starts on 1 ${ymLabel(me.startMonth)}. Set your milestones now.` :
-      month > me.months ? `You finished your ${me.months}-month fellowship on <strong>${esc(me.project)}</strong>. Thank you for building. 🧡` :
+      month > me.months ? `You finished your ${me.months}-month fellowship on <strong>${esc(me.project)}</strong>. Thank you for building.` :
       `Month <strong>${month} of ${me.months}</strong> on <strong>${esc(me.project)}</strong>${me.mentor ? ` · mentor: ${esc(me.mentor)}` : ""}`;
     app.innerHTML = [nextStep(S), glance(S), monthCard(S), standupCard(S), workCard(S), reportCard(S), planCard(S), grantCard(S), proofCard(S), payoutsCard(S), rhythmCard(S)].join("");
     wire(S);
@@ -198,7 +198,7 @@
         href = "#fw-proof"; label = "See my proof of work";
       }
     } else {
-      title = "Fellowship complete 🎓";
+      title = "Fellowship complete";
       text = `You finished your ${me.months}-month fellowship on ${me.project}. Your proof-of-work page stays up: share it with maintainers and anyone hiring.`;
       href = "#fw-proof"; label = "See my proof of work";
     }
@@ -332,7 +332,7 @@
   function pastStandups() {
     const old = D.standups.filter((s) => s.week !== D.thisWeek).slice(0, 6);
     if (!old.length) return "";
-    return `<p class="me-label fw-gap">Earlier check-ins</p><div class="fw-log">${old.map((s) => `<details><summary>Week of ${dayLabel(s.week)}${s.help ? '<span class="fw-badge due">asked for help</span>' : ""}</summary>${s.ticks && s.ticks.length ? `<p>${s.ticks.map((k) => `${k === "blocked" ? "⚠️" : "✓"} ${esc(tickLabel(k))}`).join("<br>")}</p>` : ""}${s.hours != null ? `<p><strong>Hours:</strong> ${esc(s.hours)}</p>` : ""}${s.did ? `<p><strong>Did:</strong> ${linkify(s.did)}</p>` : ""}${s.next ? `<p><strong>Next:</strong> ${linkify(s.next)}</p>` : ""}${s.blockers ? `<p><strong>Blocked:</strong> ${linkify(s.blockers)}</p>` : ""}${s.links ? `<p>${linkify(s.links)}</p>` : ""}</details>`).join("")}</div>`;
+    return `<p class="me-label fw-gap">Earlier check-ins</p><div class="fw-log">${old.map((s) => `<details><summary>Week of ${dayLabel(s.week)}${s.help ? '<span class="fw-badge due">asked for help</span>' : ""}</summary>${s.ticks && s.ticks.length ? `<p>${s.ticks.map((k) => `${k === "blocked" ? "!" : "✓"} ${esc(tickLabel(k))}`).join("<br>")}</p>` : ""}${s.hours != null ? `<p><strong>Hours:</strong> ${esc(s.hours)}</p>` : ""}${s.did ? `<p><strong>Did:</strong> ${linkify(s.did)}</p>` : ""}${s.next ? `<p><strong>Next:</strong> ${linkify(s.next)}</p>` : ""}${s.blockers ? `<p><strong>Blocked:</strong> ${linkify(s.blockers)}</p>` : ""}${s.links ? `<p>${linkify(s.links)}</p>` : ""}</details>`).join("")}</div>`;
   }
 
   // ── PRs to keep moving: from GitHub, so merged PRs leave and new ones arrive by themselves ──
@@ -552,7 +552,7 @@
       const p = li.querySelector('[data-cur="pin"]');
       const h = li.querySelector('[data-cur="hide"]');
       p.classList.toggle("on", pin.has(key));
-      p.textContent = pin.has(key) ? "📌 Pinned" : "Pin";
+      p.textContent = pin.has(key) ? "Pinned" : "Pin";
       p.setAttribute("aria-pressed", String(pin.has(key)));
       p.disabled = hidden;
       h.classList.toggle("on", hide.has(key) || repoHidden);
@@ -616,7 +616,7 @@
     const pays = D.payouts || [];
     if (!pays.length) {
       return `<section class="me-card" id="fw-pay"><p class="me-label">Payouts · private</p><h2>Your payments</h2>
-        <p class="fw-private">🔒 Only you and the organisers see this. Never shown publicly.</p>
+        <p class="fw-private">Only you and the organisers see this. Never shown publicly.</p>
         <p>No payments yet. Each month: send your report by the ${isEnd() ? "21st" : "5th"}, it gets approved, and you're paid <strong>$${fmt(D.stipendUsd)} in bitcoin</strong> ${isEnd() ? "before the month ends" : "by the 10th"}, at the Coinbase BTC-USD price when we send it.</p></section>`;
     }
     const usd = pays.reduce((n, p) => n + (p.usd || 0), 0);
@@ -624,7 +624,7 @@
     const satsTotal = pays.reduce((n, p) => n + (p.sats || 0), 0);
     const rows = pays.map((p) => `<tr><td data-l="For">Month ${p.month}<br><span class="me-small">${ymLabel(D.me.startMonth, p.month - 1)}</span></td><td data-l="Paid">${p.paidAt ? dayLabel(p.paidAt) : "–"}</td><td data-l="USD">$${fmt(p.usd)}${p.payments > 1 ? `<br><span class="me-small">${p.payments} payments</span>` : ""}</td><td data-l="Sats">${p.sats != null ? `${p.satsApprox ? "≈ " : ""}${fmt(p.sats)}` : '<span class="me-small">being recorded</span>'}</td><td data-l="BTC price">${p.rate ? `$${fmt(p.rate)}` : "–"}</td><td data-l="By">${esc(p.rail.split(" + ").map((r) => RAILS[r] || r).join(" + "))}</td></tr>`).join("");
     return `<section class="me-card" id="fw-pay"><p class="me-label">Payouts · private</p><h2>Your payments</h2>
-      <p class="fw-private">🔒 Only you and the organisers see this. Never shown publicly.</p>
+      <p class="fw-private">Only you and the organisers see this. Never shown publicly.</p>
       <div class="me-stats me-stats-3" style="grid-template-columns:repeat(3,1fr)"><span><strong>${pays.length}</strong>${pays.length === 1 ? "month paid" : "months paid"}</span><span><strong>$${fmt(usd)}</strong>received</span><span><strong>${missing.length ? "…" : fmt(satsTotal)}</strong>sats</span></div>
       <div class="fw-scroll"><table class="fw-pay"><thead><tr><th>For</th><th>Paid</th><th>USD</th><th>Sats</th><th>BTC price</th><th>By</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${missing.length ? `<p class="me-small" style="margin-top:10px">Sats for ${listWords(missing.map((p) => `month ${p.month}`))} aren't recorded yet. The organisers add them from the payment, so the total shows once they're in.</p>` : ""}
@@ -644,17 +644,21 @@
       month < me.months ? ["Now: draft your grant plan", "Write your 12-month plan and ask your mentor for a reference. Send us the draft."] :
       month === me.months ? ["Now: apply", "Send your application. We review it first, add our reference and make intros."] :
       ["Keep going", "Applied already? Keep shipping while you wait, and tell us what you hear back."];
+    const w = gw();
+    const done = Math.max(0, Math.min(month, me.months) - 1);
+    const rows = [
+      ["Months in one project", w ? `${w.stats.merged} merged, ${w.stats.reviews} reviewed so far` : "Merged PRs and real reviews, steady over time", !!w && w.stats.merged >= 2 && w.stats.reviews >= 4],
+      ["A maintainer who vouches", me.mentor ? `Mentor: ${me.mentor}. Ask for a reference in month ${Math.max(1, me.months - 1)}` : "No mentor yet. Ask a maintainer, we can help with the intro", !!me.mentor],
+      ["Work the project wants", "Tie each milestone to the roadmap or an open issue", null],
+      ["You can explain it", "A write-up or talk each month, plus your Code Review Club demo", null],
+      ["A clear 12-month plan", month >= me.months - 1 ? "Draft it now and send it to us" : `Draft it in month ${Math.max(1, me.months - 1)}`, null],
+      ["You show up", `${D.standups.length} check-ins, ${D.reports.length} ${D.reports.length === 1 ? "report" : "reports"} sent`, D.standups.length >= 4 * done && D.reports.length >= done && month >= 2],
+    ];
+    const mark = (ok) => ok === true ? '<span style="color:var(--orange);font-weight:700">On track</span>' : ok === false ? '<span style="color:var(--muted)">Building</span>' : "";
     return `<section class="me-card me-wide"><p class="me-label">The goal</p><h2>Your path to a full-time grant</h2>
-      <p style="margin:0 0 10px"><strong>${esc(now[0])}.</strong> ${esc(now[1])}</p>
-      <ol class="me-small" style="margin:0 0 10px;padding-left:20px;line-height:1.6">
-        <li><strong>Months in one project:</strong> merged PRs and real reviews, steady over time</li>
-        <li><strong>A maintainer who vouches:</strong> your mentor's reference</li>
-        <li><strong>Work the project wants:</strong> tied to its roadmap and open issues</li>
-        <li><strong>You can explain it:</strong> a write-up or talk each month</li>
-        <li><strong>A clear 12-month plan:</strong> what you ship, who it helps</li>
-        <li><strong>You show up:</strong> every check-in and report, on time</li>
-      </ol>
-      <p class="me-small" style="margin:0"><a href="/fellowships/guidelines#path">Read the full guide</a></p></section>`;
+      <p style="margin:0 0 12px"><strong>${esc(now[0])}.</strong> ${esc(now[1])}</p>
+      <ul class="fw-rhythm-list">${rows.map(([t, e, ok], i) => `<li><div><strong>${i + 1}. ${esc(t)}</strong>${esc(e)}${ok === null ? "" : `<br>${mark(ok)}`}</div></li>`).join("")}</ul>
+      <p class="me-small" style="margin:0">These are the six things grant reviewers check. <a href="/fellowships/guidelines#path">Read the full guide</a></p></section>`;
   }
 
   function rhythmCard() {
@@ -663,13 +667,13 @@
     const calls = [[3, "45 min"], [6, "1 hour"]].filter(([k]) => k <= n);
     return `<section class="me-card me-wide"><p class="me-label">Your rhythm</p><h2>Every week, every month</h2>
       <ul class="fw-rhythm-list">
-        <li><span>🗓️</span><div><strong>Monday</strong>Check-in here: tick what happened, add a line if you like</div></li>
-        <li><span>🔍</span><div><strong>Friday</strong>Review a PR by someone else: at least ${goal()} real reviews a month</div></li>
-        <li><span>🎤</span><div><strong>Code Review Club</strong>Join every session${present.length ? `. Present what you're building in ${present.length === 1 ? "month" : "months"} ${listWords(present.map(String))}` : ""}</div></li>
-        <li><span>🛡️</span><div><strong>Privacy Track</strong>1st &amp; 3rd Tuesday, 07:00 UTC · 15:00 UTC+8</div></li>
-        <li><span>✍️</span><div><strong>Learn in public</strong>Share one thing a month: a thread, a Nostr note or a session</div></li>
-        <li><span>📞</span><div><strong>Monthly</strong>30–60 min call with your mentor${D.me.mentor ? ` (${esc(D.me.mentor)})` : ""}${calls.length ? `, plus review calls at ${listWords(calls.map(([k, t]) => `month ${k} (${t})`))}` : ""}</div></li>
-        <li><span>🧾</span><div><strong>Monthly report</strong>${isEnd() ? "Report by the 21st, paid before the month ends" : "Report by the 5th of the next month, paid by the 10th"}</div></li>
+        <li><div><strong>Monday</strong>Check-in here: tick what happened, add a line if you like</div></li>
+        <li><div><strong>Friday</strong>Review a PR by someone else: at least ${goal()} real reviews a month</div></li>
+        <li><div><strong>Code Review Club</strong>Join every session${present.length ? `. Present what you're building in ${present.length === 1 ? "month" : "months"} ${listWords(present.map(String))}` : ""}</div></li>
+        <li><div><strong>Privacy Track</strong>1st &amp; 3rd Tuesday, 07:00 UTC · 15:00 UTC+8</div></li>
+        <li><div><strong>Learn in public</strong>Share one thing a month: a thread, a Nostr note or a session</div></li>
+        <li><div><strong>Monthly</strong>30–60 min call with your mentor${D.me.mentor ? ` (${esc(D.me.mentor)})` : ""}${calls.length ? `, plus review calls at ${listWords(calls.map(([k, t]) => `month ${k} (${t})`))}` : ""}</div></li>
+        <li><div><strong>Monthly report</strong>${isEnd() ? "Report by the 21st, paid before the month ends" : "Report by the 5th of the next month, paid by the 10th"}</div></li>
       </ul>
       <p class="me-small"><a href="/fellowships/guidelines">Guidelines</a> · <a href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">#fellowships on Discord</a> · <a href="/calendar">Calendar</a> · <a href="/privacy-track">Privacy Track</a></p>
       <details class="fw-fold"><summary>Signing in</summary>
