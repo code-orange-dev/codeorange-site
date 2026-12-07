@@ -447,7 +447,7 @@
         <label class="me-help"><input type="checkbox" name="help"${c.help ? " checked" : ""}> I'd like some help with this (an organiser will reach out on Discord)</label>
         <button class="button small" type="submit">${c.week ? "Update check-in" : "Save check-in"}</button>
       </form>
-      ${currentWeek >= 0 && tilWeek >= 1 ? `<p class="me-small me-til-hint">Got a "what clicked"? <a href="#til">Share it as your TIL</a>.</p>` : ""}
+      ${currentWeek >= 0 && tilWeek >= 1 ? `<p class="me-small me-til-hint">Got a "what clicked"? <a href="#til">Share it as your TIL (Today I Learned)</a>.</p>` : ""}
     </div>`;
   }
 
@@ -470,8 +470,8 @@
     const done = (() => { try { return localStorage.getItem(tilKey(wk) + "-posted") === "1"; } catch (e) { return false; } })();
     return `<div class="me-card me-wide me-til" id="til">
       <p class="me-label">Week ${wk} · Today I learned${done ? " · shared ✓" : ""}</p>
-      <h2>Share one thing you learned</h2>
-      <p class="me-small">One line is enough. It helps you remember it, and people notice builders who learn in public.</p>
+      <h2>Share your TIL (Today I Learned)</h2>
+      <p class="me-small">TIL means "Today I Learned": one thing you learned in this session, in one line. We add "TIL" for you. It helps you remember it, and people notice builders who learn in public.</p>
       <label class="me-field"><textarea id="til-text" aria-label="Your TIL" rows="2" maxlength="200" placeholder="e.g. a Bitcoin address is not stored on the blockchain, only scripts are">${esc(start.replace(/^TIL[:\s]*/i, ""))}</textarea></label>
       <p class="me-til-preview" id="til-preview">${esc(tilPost(start, wk) || "Your post will appear here.")}</p>
       <div class="me-row"><a class="button small" id="til-x" data-til="x" href="#" target="_blank" rel="noopener">Post on X</a><button type="button" class="ghost small" data-til="nostr">Copy for Nostr</button></div>
