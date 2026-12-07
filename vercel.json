@@ -73,6 +73,16 @@
       "source": "/impact/",
       "destination": "/community",
       "permanent": true
+    },
+    {
+      "source": "/programs/rawbit",
+      "destination": "/rawbit",
+      "permanent": true
+    },
+    {
+      "source": "/programs/privacy-track",
+      "destination": "/privacy-track",
+      "permanent": true
     }
   ],
   "headers": [
@@ -121,6 +131,33 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.ics",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/feed.xml",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
