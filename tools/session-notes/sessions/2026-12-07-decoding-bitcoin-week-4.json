@@ -8,7 +8,6 @@
   "host": "keypleb, Alex and Razor",
   "tag": "Bitcoin basics",
   "hero_photo": "/assets/hero/whiteboard.webp",
-  "video_pending": true,
   "summary": "Round three of the Decoding Bitcoin discussion: why Bitcoin writes numbers backwards, how a one-byte counter grows, what SegWit moved and why, nLockTime and a dead man's switch, the marker and flag bytes and a live soft fork puzzle, txid vs wtxid. Then the fee exercises live, and the man who paid 291 BTC to send a few dollars.",
   "share_text": "Decoding Bitcoin week 4: why Bitcoin writes numbers backwards, how SegWit fixed malleability, a dead man's switch with nLockTime, and the 291 BTC fee mistake. Notes and 6 mini-games from @CodeOrangeDevs",
   "minutes": 10,
@@ -369,5 +368,6 @@
       "a": 2,
       "w": "Fee = vsize × fee rate = 139 × 2 = 278 sats."
     }
-  ]
+  ],
+  "video": "fTcYIM-K1O8"
 }
