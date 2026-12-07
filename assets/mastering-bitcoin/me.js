@@ -447,17 +447,59 @@
         <label class="me-help"><input type="checkbox" name="help"${c.help ? " checked" : ""}> I'd like some help with this (an organiser will reach out on Discord)</label>
         <button class="button small" type="submit">${c.week ? "Update check-in" : "Save check-in"}</button>
       </form>
-      ${shareBox(c.week ? c.clicked : "")}
+      ${currentWeek >= 0 && tilWeek >= 1 ? `<p class="me-small me-til-hint">Got a "what clicked"? <a href="#til">Share it as your TIL</a>.</p>` : ""}
     </div>`;
   }
 
-  // Learning in public: turn "what clicked" into a post. Builders who share what they learn get noticed.
-  function shareBox(clicked) {
-    const text = state.shareText || clicked;
-    if (!text || text.length < 9) return "";
-    const post = `This week in #DecodingBitcoin I learned: ${text.slice(0, 200)}\n\nStudying with @CodeOrangeDevs, free 10-week cohort: https://codeorange.dev/decoding-bitcoin`;
-    return `<div class="me-share"><p><b>Learn in public.</b> Share what clicked: it helps you remember it, and people notice builders who share.</p>
-      <div class="me-row"><a class="ghost small" href="https://x.com/intent/post?text=${encodeURIComponent(post)}" target="_blank" rel="noopener">Post on X</a><button type="button" class="ghost small" data-copy="${esc(post)}" data-copy-msg="Copied. Paste it into your Nostr app.">Copy for Nostr</button></div></div>`;
+  // TIL: one learning after each session, posted on X or Nostr. Short on purpose: "TIL ..." is enough.
+  const TIL_URL = "https://codeorange.dev/decoding-bitcoin";
+  const tilWeek = sessionDates.filter((d) => now > d.getTime()).length; // sessions held so far
+  const tilPost = (text, wk) => {
+    let t = (text || "").trim().replace(/^TIL[:\s]*/i, "");
+    if (!t) return "";
+    return `TIL ${t.slice(0, 200)}\n\nWeek ${wk} of #DecodingBitcoin with @CodeOrangeDevs. Free, join anytime: ${TIL_URL}`;
+  };
+  const tilKey = (wk) => `mb-til-${wk}`;
+  function tilCard() {
+    if (tilWeek < 1) return "";
+    const wk = Math.min(tilWeek, C.weeks.length);
+    const c = state.data.checkins.find((x) => x.week === wk) || {};
+    let saved = "";
+    try { saved = localStorage.getItem(tilKey(wk)) || ""; } catch (e) {}
+    const start = saved || state.shareText || c.clicked || "";
+    const done = (() => { try { return localStorage.getItem(tilKey(wk) + "-posted") === "1"; } catch (e) { return false; } })();
+    return `<div class="me-card me-wide me-til" id="til">
+      <p class="me-label">Week ${wk} · Today I learned${done ? " · shared ✓" : ""}</p>
+      <h2>Share one thing you learned</h2>
+      <p class="me-small">One line is enough. It helps you remember it, and people notice builders who learn in public.</p>
+      <label class="me-field"><textarea id="til-text" aria-label="Your TIL" rows="2" maxlength="200" placeholder="e.g. a Bitcoin address is not stored on the blockchain, only scripts are">${esc(start.replace(/^TIL[:\s]*/i, ""))}</textarea></label>
+      <p class="me-til-preview" id="til-preview">${esc(tilPost(start, wk) || "Your post will appear here.")}</p>
+      <div class="me-row"><a class="button small" id="til-x" data-til="x" href="#" target="_blank" rel="noopener">Post on X</a><button type="button" class="ghost small" data-til="nostr">Copy for Nostr</button></div>
+    </div>`;
+  }
+  function tilBind(app) {
+    const ta = app.querySelector("#til-text");
+    if (!ta) return;
+    const wk = Math.min(tilWeek, C.weeks.length);
+    const x = app.querySelector("#til-x"), pv = app.querySelector("#til-preview");
+    const sync = () => {
+      const p = tilPost(ta.value, wk);
+      pv.textContent = p || "Your post will appear here.";
+      x.href = p ? `https://x.com/intent/post?text=${encodeURIComponent(p)}` : "#";
+      try { localStorage.setItem(tilKey(wk), ta.value); } catch (e) {}
+    };
+    ta.addEventListener("input", sync);
+    sync();
+    const posted = () => { try { localStorage.setItem(tilKey(wk) + "-posted", "1"); } catch (e) {} };
+    x.addEventListener("click", (e) => {
+      if (!tilPost(ta.value, wk)) { e.preventDefault(); ta.focus(); toast("Write your one line first."); return; }
+      posted();
+    });
+    app.querySelector('[data-til="nostr"]').addEventListener("click", () => {
+      const p = tilPost(ta.value, wk);
+      if (!p) { ta.focus(); toast("Write your one line first."); return; }
+      navigator.clipboard?.writeText(p).then(() => { posted(); toast("Copied. Paste it into your Nostr app."); }, () => toast("Couldn't copy. Select the text and copy it."));
+    });
   }
 
   function progressCard(s) {
@@ -696,7 +738,7 @@
         : `Week ${currentWeek + 1} of ${C.weeks.length}. ${s.streak >= 2 ? `${s.streak}-week streak, keep it going!` : "One step at a time."}`;
     const cards = currentWeek < 0
       ? [followupCard(), welcomeCard(), nextCardTop(s), goalsCard(), skillsCard(), checkCard(), thisWeekCard(), progressCard(s), buddyCard(), askCard(), nextCard(), linkCard()]
-      : [followupCard(), welcomeCard(), nextCardTop(s), thisWeekCard(), allQuestionsCard(),
+      : [followupCard(), welcomeCard(), nextCardTop(s), thisWeekCard(), tilCard(), allQuestionsCard(),
         fold("Study buddy", buddyCard()), fold("Certificate progress", certBox(s, true) + earlierWeeks(), `Certificate progress · ${certPct()}%`), fold("Weekly quiz", quizCard()), fold("Share your week", shareCard()),
         `<details class="me-more me-wide" id="more" data-fold="more"${foldOpen.has("more") ? " open" : ""}><summary>Progress, goals, skills</summary><div class="me-more-grid">`,
         progressCard(s), askCard(), projectCard(), checkCard(), goalsCard(), skillsCard(), nextCard(), linkCard(),
@@ -790,6 +832,7 @@
       state.data.followups = { ...(state.data.followups || {}), [followupMonths]: { ...f, share: !!f.share } };
       return "Thank you! We read every one.";
     }));
+    tilBind(app);
     app.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", (e) => {
       const el = e.currentTarget;
       navigator.clipboard?.writeText(el.dataset.copy).then(() => toast(el.dataset.copyMsg || "Link copied."), () => toast("Couldn't copy. Select the text and copy it."));
