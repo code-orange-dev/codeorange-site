@@ -1,0 +1,373 @@
+{
+  "game": true,
+  "slug": "2026-12-07-decoding-bitcoin-week-4",
+  "date": "2026-12-07",
+  "series": "Decoding Bitcoin",
+  "title": "Week 4: inside a transaction, byte by byte",
+  "image_title": "Week 4: SegWit, bytes|and a 291 BTC fee",
+  "host": "keypleb, Alex and Razor",
+  "tag": "Bitcoin basics",
+  "hero_photo": "/assets/hero/whiteboard.webp",
+  "video_pending": true,
+  "summary": "Round three of the Decoding Bitcoin discussion: why Bitcoin writes numbers backwards, how a one-byte counter grows, what SegWit moved and why, nLockTime and a dead man's switch, the marker and flag bytes and a live soft fork puzzle, txid vs wtxid. Then the fee exercises live, and the man who paid 291 BTC to send a few dollars.",
+  "share_text": "Decoding Bitcoin week 4: why Bitcoin writes numbers backwards, how SegWit fixed malleability, a dead man's switch with nLockTime, and the 291 BTC fee mistake. Notes and 6 mini-games from @CodeOrangeDevs",
+  "minutes": 10,
+  "duration": "about 82 min",
+  "journey": {
+    "label": "Decoding Bitcoin",
+    "unit": "Week",
+    "current": 4,
+    "steps": [
+      "Orientation and foundations",
+      "How a transaction lives",
+      "Inside a transaction, byte by byte",
+      "Building a transaction and paying the fee",
+      "Signing and the transaction exercises",
+      "Script basics",
+      "P2SH and multisig",
+      "Project: build your own Bitcoin stack",
+      "Taproot: keys and Schnorr",
+      "Taproot scripts and graduation"
+    ],
+    "link": "/decoding-bitcoin/curriculum",
+    "link_text": "Weekly plan",
+    "next": "Week 4 questions discussed Monday 14 December"
+  },
+  "tldr": [
+    "Bitcoin writes most numbers <strong>little-endian</strong>: smallest byte first. Explorers also show txids byte-reversed. Flip pairs of hex characters, not single characters.",
+    "<strong>SegWit</strong> moved signatures into a separate witness that the txid does not cover, so nobody can change a txid before it confirms. That is <em>malleability</em>, and it is not the same as forging a signature.",
+    "<strong>nLockTime</strong> says &ldquo;not before this block or time&rdquo;. Pre-sign a locked payment to your family, keep moving the coins while you are alive, and you have a dead man&rsquo;s switch.",
+    "Fee = fee rate &times; vsize. Our real example: 139 vB at 0.94 sat/vB = 131 sats. In 2016 someone mixed up the boxes and paid <strong>291 BTC</strong> in fees. There is no fee field to save you."
+  ],
+  "chapters": [
+    [
+      0,
+      "Welcome and the plan: six questions, three exercises"
+    ],
+    [
+      168,
+      "Fedimint and ecash: coming to the Privacy Track on 15 December"
+    ],
+    [
+      328,
+      "Why we are here: from study group to a Bitcoin job"
+    ],
+    [
+      470,
+      "Q1: what is little-endian?"
+    ],
+    [
+      624,
+      "Why should a developer care about byte order?"
+    ],
+    [
+      757,
+      "Why little-endian at all? Networks, chips and the even/odd trick"
+    ],
+    [
+      889,
+      "Razor: a txid is just bytes, not a number"
+    ],
+    [
+      935,
+      "Q2: CompactSize, the counter that grows"
+    ],
+    [
+      1059,
+      "Four bytes for a version number?"
+    ],
+    [
+      1200,
+      "Q3: what SegWit moved into the witness"
+    ],
+    [
+      1397,
+      "Other upgrades like SegWit: soft forks, quantum, covenants"
+    ],
+    [
+      1734,
+      "Razor: malleability vs forgeability"
+    ],
+    [
+      1803,
+      "Q4: nLockTime, CLTV and CSV"
+    ],
+    [
+      2123,
+      "A dead man's switch for inheritance"
+    ],
+    [
+      2410,
+      "Q5: the SegWit marker and flag bytes"
+    ],
+    [
+      2585,
+      "Razor's puzzle: how is this a soft fork?"
+    ],
+    [
+      3169,
+      "Q6: txid vs wtxid"
+    ],
+    [
+      3344,
+      "Exercise 1: fee and fee rate of a real transaction"
+    ],
+    [
+      3638,
+      "Exercise 2: vsize, and why wallets suggest high fees"
+    ],
+    [
+      3786,
+      "How to turn sat/vB into a fee"
+    ],
+    [
+      4229,
+      "Exercise 3: the fee market changes all day"
+    ],
+    [
+      4334,
+      "The 291 BTC fee mistake of 2016"
+    ],
+    [
+      4607,
+      "Next: quantum and Bitcoin on Wednesday"
+    ],
+    [
+      4755,
+      "Share one thing you learned: TIL"
+    ]
+  ],
+  "todo": {
+    "title": "Before next Monday",
+    "items": [
+      "Check your dashboard for your week 4 discussion question and prepare to explain it in your own words. <a href=\"/decoding-bitcoin/me\">Open my dashboard</a>",
+      "Read the week 4 lessons on Decoding Bitcoin: <a href=\"https://bitcoindevs.xyz/decoding/transaction-creation\" target=\"_blank\" rel=\"noopener\">Creating a Transaction</a> and <a href=\"https://bitcoindevs.xyz/decoding/fee-calculation\" target=\"_blank\" rel=\"noopener\">Fee Calculation</a>.",
+      "Do the three fee exercises yourself: work out the fee and fee rate of a real transaction on <a href=\"https://mempool.space\" target=\"_blank\" rel=\"noopener\">mempool.space</a>, estimate the vsize of a 1-input, 2-output P2WPKH payment, and check the fee estimates twice in one day.",
+      "Post one &ldquo;TIL&rdquo; (today I learned) from the new card on your <a href=\"/decoding-bitcoin/me\">dashboard</a>. One sentence is enough. Tag @CodeOrangeDevs.",
+      "Do the <a href=\"/decoding-bitcoin/check\">weekly check</a>: five questions, two minutes."
+    ]
+  },
+  "next": {
+    "title": "Week 5: Signing and the transaction exercises",
+    "when": "Monday 14 December, 7pm UTC+8 on Discord, discussing the week 4 questions. Before that: the Sovereign Bitcoiner Workshop on quantum and Bitcoin with Razor, Wednesday 9 December. After: Privacy Track on Fedimint and ecash, Tuesday 15 December, 07:00 UTC."
+  },
+  "resources": [
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 3 lesson: Compact Size",
+      "url": "https://bitcoindevs.xyz/decoding/compact-size",
+      "by": "The Bitcoin Dev Project",
+      "note": "the background for question 2: one byte for small counts, fd/fe/ff for bigger ones"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 3 lesson: Marker and Flag",
+      "url": "https://bitcoindevs.xyz/decoding/marker-flag",
+      "by": "The Bitcoin Dev Project",
+      "note": "the two bytes that tell a parser it is reading a SegWit transaction (question 5)"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 3 lesson: Version",
+      "url": "https://bitcoindevs.xyz/decoding/version",
+      "by": "The Bitcoin Dev Project",
+      "note": "why the version is 4 bytes, and what versions 1, 2 and 3 mean"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Tool: Transaction Decoder",
+      "url": "https://bitcoindevs.xyz/decoding/transaction-decoder",
+      "by": "The Bitcoin Dev Project",
+      "note": "Alex pasted a fresh mempool transaction here for exercise 1: 220 bytes, 139 vbytes"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 4 lesson: Fee Calculation",
+      "url": "https://bitcoindevs.xyz/decoding/fee-calculation",
+      "by": "The Bitcoin Dev Project",
+      "note": "weight units, vbytes and fee rates. Homework for next Monday"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 4 lesson: Creating a Transaction",
+      "url": "https://bitcoindevs.xyz/decoding/transaction-creation",
+      "by": "The Bitcoin Dev Project",
+      "note": "picking inputs, making outputs and change. Homework for next Monday"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 141: Segregated Witness",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+      "by": "Eric Lombrozo, Johnson Lau and Pieter Wuille",
+      "note": "the soft fork itself: witness, weight units, txid vs wtxid, and why old nodes still agree"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 144: SegWit peer services",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0144.mediawiki",
+      "by": "Eric Lombrozo and Pieter Wuille",
+      "note": "defines the marker and flag bytes, and how new nodes send old nodes transactions without the witness"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 65: OP_CHECKLOCKTIMEVERIFY",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0065.mediawiki",
+      "by": "Peter Todd",
+      "note": "CLTV: lock coins in the script until a block height or time (question 4)"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 68 and BIP 112: relative timelocks and CSV",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki",
+      "by": "BtcDrak, Mark Friedenbach and Eric Lombrozo",
+      "note": "nSequence and OP_CHECKSEQUENCEVERIFY: &ldquo;not until N blocks after this coin confirmed&rdquo;"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "Lost $136,000 in bitcoin? This mining pool is looking for you",
+      "url": "https://www.coindesk.com/markets/2016/04/27/lost-136000-in-bitcoin-this-mining-pool-is-looking-for-you",
+      "by": "CoinDesk, April 2016",
+      "note": "the 291 BTC fee from exercise 3, and BitClub's offer to give it back"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin network",
+      "title": "Bitcoin Core 29.1 release notes",
+      "url": "https://bitcoincore.org/en/releases/29.1/",
+      "by": "Bitcoin Core",
+      "note": "why mempool.space can show fees below 1 sat/vB: the default minimum relay fee dropped to 0.1 sat/vB"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "mempool.space",
+      "url": "https://mempool.space",
+      "note": "fee estimates, vsize and the live mempool. Alex checks its medium priority rate before every payment"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Liana",
+      "url": "https://wizardsardine.com/liana/",
+      "by": "Wizardsardine",
+      "note": "the closest thing to a dead man's switch you can use today: a recovery key that only works after a period of no activity"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Sparrow Wallet",
+      "url": "https://sparrowwallet.com",
+      "note": "keypleb showed its fee slider: pick a rate and see the total fee and how many blocks it might take"
+    },
+    {
+      "group": "What comes next",
+      "topic": "Privacy",
+      "title": "Fedimint",
+      "url": "https://fedimint.org",
+      "note": "federated ecash mints. The topic of the Privacy Track on 15 December, with guests"
+    },
+    {
+      "group": "What comes next",
+      "topic": "Learning paths",
+      "title": "BOSS Challenge: apply",
+      "url": "https://tally.so/r/X5589O?referrer=codeorange",
+      "by": "Chaincode Labs",
+      "note": "runs 11 January to 19 February 2027, apply by 31 December. Code Orange is a partner and will help you through it"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Student dashboard: the new TIL card",
+      "url": "/decoding-bitcoin/me",
+      "note": "write one thing you learned this week and post it to X or Nostr in one tap. Alex's idea, built the same day"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Weekly plan",
+      "url": "/decoding-bitcoin/curriculum",
+      "note": "all 10 weeks: lessons, discussion questions and exercises"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Privacy Track",
+      "url": "/privacy-track",
+      "note": "every 1st and 3rd Tuesday with Razor. Next: Fedimint and ecash on 15 December"
+    }
+  ],
+  "ideas": "Also on the call: quantum fears and the falling price came up twice; Razor takes it on at the Sovereign Bitcoiner Workshop on Wednesday (what a post-quantum upgrade could look like, and the talk of freezing coins). Alex, our new Payjoin fellow, asked everyone to share one thing they learned after each session, and the TIL card on the dashboard was built that afternoon. keypleb asked for feedback on the website: colours, fonts, games, anything. Open idea for a future session: a live dead man's switch demo, and a workshop on fee optimization.",
+  "quiz": [
+    {
+      "q": "A field holds the 4 bytes 02 00 00 00, little-endian. What number is it?",
+      "o": [
+        "2",
+        "33,554,432",
+        "200"
+      ],
+      "a": 0,
+      "w": "Little-endian means the smallest byte comes first. Read it backwards: 00 00 00 02 = 2. That is a version 2 transaction."
+    },
+    {
+      "q": "A transaction has 300 outputs. How is the output count written?",
+      "o": [
+        "One byte: 2c",
+        "fd 2c 01",
+        "Four bytes: 2c 01 00 00"
+      ],
+      "a": 1,
+      "w": "Anything above 252 needs the fd prefix and then 2 bytes, little-endian. 300 = 0x012c, so: fd 2c 01."
+    },
+    {
+      "q": "Someone changes a legacy transaction's signature to another valid one before it confirms. What happens?",
+      "o": [
+        "They steal the coins",
+        "The txid changes, but the payment still goes to the same place",
+        "The transaction becomes invalid"
+      ],
+      "a": 1,
+      "w": "That is malleability: annoying (anything that tracked the old txid breaks) but not theft. Forging a signature would be theft, and that is not possible."
+    },
+    {
+      "q": "Why doesn't SegWit's witness change the txid?",
+      "o": [
+        "The witness is encrypted",
+        "The txid is computed without the witness",
+        "Miners remove the witness"
+      ],
+      "a": 1,
+      "w": "The txid hashes the transaction without marker, flag and witness. The wtxid includes them."
+    },
+    {
+      "q": "Your transaction's nLockTime is a block height 100 blocks away. What happens if you broadcast it now?",
+      "o": [
+        "It waits in mempools for 100 blocks",
+        "Nodes reject it as not final yet",
+        "It confirms but the coins are frozen"
+      ],
+      "a": 1,
+      "w": "Nodes won't accept or relay a transaction before its locktime. You keep it and broadcast it when the time comes."
+    },
+    {
+      "q": "A transaction is 139 vbytes and you pay 2 sat/vB. What is the fee?",
+      "o": [
+        "2 sats",
+        "139 sats",
+        "278 sats"
+      ],
+      "a": 2,
+      "w": "Fee = vsize × fee rate = 139 × 2 = 278 sats."
+    }
+  ]
+}
