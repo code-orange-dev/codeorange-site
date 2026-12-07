@@ -287,3 +287,10 @@ html.me-light .me-v2 .me-bar { background: rgba(0,0,0,.1); }
 html.me-light .me-v2 .me-bar i { background: rgba(0,0,0,.45); }
 html.me-light .me-v2 .me-toast { background: #FFFFFF; color: #141414; border-color: rgba(180,90,0,.5); box-shadow: 0 12px 40px rgba(0,0,0,.18); }
 html.me-light body.me-v2 .site-header { background: #0A0A0A !important; backdrop-filter: none !important; }
+
+/* TIL: share one learning after each session */
+.me-til { border-color: rgba(247,147,26,.55); background: linear-gradient(120deg, rgba(247,147,26,.12), rgba(20,20,20,.9) 60%); }
+.me-til textarea { font-size: 16px; }
+.me-til-preview { white-space: pre-wrap; font-size: 13.5px; line-height: 1.5; color: var(--dim) !important; margin: 0 0 14px; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(0,0,0,.35); border-radius: 8px; }
+.me-til .me-row { justify-content: flex-start; gap: 10px; }
+.me-til-hint { margin-top: 14px; }
