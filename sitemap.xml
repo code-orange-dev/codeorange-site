@@ -175,6 +175,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://codeorange.dev/articles/quantum-computing-and-bitcoin</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://codeorange.dev/articles/bitcoin-private-key-vs-public-key</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>

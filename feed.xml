@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Quantum Computing and Bitcoin: Real Risk vs Headlines</title>
+      <link>https://codeorange.dev/articles/quantum-computing-and-bitcoin</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/quantum-computing-and-bitcoin</guid>
+      <description>Can quantum computers break Bitcoin? What is actually at risk (exposed public keys), what is not (mining, the 21 million cap), where the hardware stands, and what to do today.</description>
+      <dc:creator>Andy and keypleb</dc:creator>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Bitcoin Private Key vs Public Key vs Address: How Your Keys Really Work</title>
       <link>https://codeorange.dev/articles/bitcoin-private-key-vs-public-key</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-private-key-vs-public-key</guid>
