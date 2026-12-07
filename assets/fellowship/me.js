@@ -159,7 +159,7 @@
       month < 1 ? `Your fellowship on <strong>${esc(me.project)}</strong> starts on 1 ${ymLabel(me.startMonth)}. Set your milestones now.` :
       month > me.months ? `You finished your ${me.months}-month fellowship on <strong>${esc(me.project)}</strong>. Thank you for building. 🧡` :
       `Month <strong>${month} of ${me.months}</strong> on <strong>${esc(me.project)}</strong>${me.mentor ? ` · mentor: ${esc(me.mentor)}` : ""}`;
-    app.innerHTML = [nextStep(S), glance(S), monthCard(S), standupCard(S), workCard(S), reportCard(S), planCard(S), proofCard(S), payoutsCard(S), rhythmCard(S)].join("");
+    app.innerHTML = [nextStep(S), glance(S), monthCard(S), standupCard(S), workCard(S), reportCard(S), planCard(S), grantCard(S), proofCard(S), payoutsCard(S), rhythmCard(S)].join("");
     wire(S);
   }
 
@@ -633,6 +633,30 @@
   }
 
   // ── Rhythm and signing in ──
+  // ── Path to a full-time grant: where the fellow is on the way, and the six things reviewers check ──
+  function grantCard(S) {
+    const { me, month } = S;
+    const f = me.months ? month / me.months : 0;
+    const now =
+      month < 1 ? ["Before you start", "Agree a plan with your mentor that fits the project's roadmap."] :
+      f < 0.5 ? ["Now: build your track record", "Steady PRs and real reviews in one project. Keep your check-ins coming."] :
+      f < 0.8 ? ["Now: pick your grant programs", "Look at who funds work like yours. Ask us if you are not sure."] :
+      month < me.months ? ["Now: draft your grant plan", "Write your 12-month plan and ask your mentor for a reference. Send us the draft."] :
+      month === me.months ? ["Now: apply", "Send your application. We review it first, add our reference and make intros."] :
+      ["Keep going", "Applied already? Keep shipping while you wait, and tell us what you hear back."];
+    return `<section class="me-card me-wide"><p class="me-label">The goal</p><h2>Your path to a full-time grant</h2>
+      <p style="margin:0 0 10px"><strong>${esc(now[0])}.</strong> ${esc(now[1])}</p>
+      <ol class="me-small" style="margin:0 0 10px;padding-left:20px;line-height:1.6">
+        <li><strong>Months in one project:</strong> merged PRs and real reviews, steady over time</li>
+        <li><strong>A maintainer who vouches:</strong> your mentor's reference</li>
+        <li><strong>Work the project wants:</strong> tied to its roadmap and open issues</li>
+        <li><strong>You can explain it:</strong> a write-up or talk each month</li>
+        <li><strong>A clear 12-month plan:</strong> what you ship, who it helps</li>
+        <li><strong>You show up:</strong> every check-in and report, on time</li>
+      </ol>
+      <p class="me-small" style="margin:0"><a href="/fellowships/guidelines#path">Read the full guide</a></p></section>`;
+  }
+
   function rhythmCard() {
     const n = D.me.months;
     const present = [2, 4, 6].filter((k) => k <= n);
