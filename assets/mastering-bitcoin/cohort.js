@@ -46,9 +46,16 @@ window.MB_COHORT = {
     "w3-q4": ["Harithaa", "Ngineks", "phumpp11"],
     "w3-q5": ["Matthew", "Mwihoti", "Alex Xie"],
     "w3-q6": ["rfxx666", "stonepillar"],
+    // Week 4 questions, given out after the 7 Dec call (everyone who has joined a call so far), discussed on Mon 14 Dec.
+    "w4-q1": ["ankitajana21", "Matthew", "Ngineks"],
+    "w4-q2": ["Hao", "andywong31", "Mwihoti"],
+    "w4-q3": ["Harithaa", "Chaitika", "stonepillar"],
+    "w4-q4": ["rfxx666", "Aroso Emmanuel", "Prycee"],
+    "w4-q5": ["Alex Xie", "Maxima Freiman", "phumpp11"],
+    "w4-q6": ["Razor", "fittbold"],
   },
   // Week N's questions are discussed at week M's session, e.g. { 1: 2 }. Default: the same week.
-  discussAt: { 1: 2, 2: 3, 3: 4 },
+  discussAt: { 1: 2, 2: 3, 3: 4, 4: 5 },
   courseUrl: "https://bitcoindevs.xyz/decoding",
 
   // Socratic seminar roles, rotated through the roster each week (shown in this order).
