@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Bitcoin Private Key vs Public Key vs Address: How Your Keys Really Work</title>
+      <link>https://codeorange.dev/articles/bitcoin-private-key-vs-public-key</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-private-key-vs-public-key</guid>
+      <description>Bitcoin private key vs public key vs address, explained simply: what each one is, how they are made from each other, why it only works one way, and how a signature proves you own your coins.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>What Is a UTXO? Bitcoin&#x27;s Coins Explained Simply</title>
       <link>https://codeorange.dev/articles/what-is-a-utxo</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-utxo</guid>
