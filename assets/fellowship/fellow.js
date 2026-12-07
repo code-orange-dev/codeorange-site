@@ -38,7 +38,7 @@
           .map((f) => {
             const work = [f.merged ? `${f.merged} merged` : "", f.reviews ? plural(f.reviews, "review") : ""].filter(Boolean).join(" · ");
             return `<a class="fw-person" href="/fellowships/f/${encodeURIComponent(f.github)}"><img src="${avatar(f.github, 112)}" alt="" loading="lazy" width="56" height="56"><strong>${esc(f.name)}</strong><span>${esc(f.project)}</span>
-            <span>${f.graduated ? "Graduated 🎓" : f.month < 1 ? `Starts ${ymLabel(f.startMonth)}` : `Month ${progress(f)} of ${f.months}`} · ${f.milestonesDone}/${f.months} milestones${work ? ` · ${esc(work)}` : ""}</span>
+            <span>${f.graduated ? "Graduated" : f.month < 1 ? `Starts ${ymLabel(f.startMonth)}` : `Month ${progress(f)} of ${f.months}`} · ${f.milestonesDone}/${f.months} milestones${work ? ` · ${esc(work)}` : ""}</span>
             <div class="fw-bar"><i style="width:${Math.round((progress(f) / f.months) * 100)}%"></i></div></a>`;
           })
           .join("");
@@ -400,7 +400,7 @@
     document.title = `${f.name} · Code Orange developer fellow`;
     setHead(`https://codeorange.dev/fellowships/f/${encodeURIComponent(handle)}`, `${f.name} is building ${f.project} as a Code Orange developer fellow: public pull requests, code reviews and monthly reports.`);
     $("#me-hello").textContent = f.name;
-    $("#me-sub").innerHTML = `Code Orange developer fellow building <strong>${esc(f.project)}</strong> · ${f.graduated ? "Graduated 🎓" : f.month < 1 ? `starts ${ymLabel(f.startMonth)}` : f.month > f.months ? "Fellowship finished" : `month ${f.month} of ${f.months}`}`;
+    $("#me-sub").innerHTML = `Code Orange developer fellow building <strong>${esc(f.project)}</strong> · ${f.graduated ? "Graduated" : f.month < 1 ? `starts ${ymLabel(f.startMonth)}` : f.month > f.months ? "Fellowship finished" : `month ${f.month} of ${f.months}`}`;
     app.innerHTML = [profileCard(f, gh, d), highlightsCard(f, gh), prsCard(f, gh), reviewsCard(f, gh), milestonesCard(f), beforeCard(f, gh), reportsCard(f, d, gh), ctaCard()].join("");
     const url = location.origin + location.pathname;
     $("#fw-copy").addEventListener("click", async () => {

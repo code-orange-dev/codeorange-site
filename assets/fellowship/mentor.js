@@ -48,7 +48,7 @@
     const end = f.schedule === "end";
     const cur = Math.max(1, Math.min(f.month, f.months));
     const cal = f.calendar[cur - 1];
-    $("#me-hello").textContent = f.mentor ? `Hi ${f.mentor.split(" ")[0]} 👋` : "Hi 👋";
+    $("#me-hello").textContent = f.mentor ? `Hi ${f.mentor.split(" ")[0]}` : "Hi";
     $("#me-sub").innerHTML = `You're mentoring <strong>${esc(who)}</strong> on <strong>${esc(f.project)}</strong>, ${ymLabel(f.startMonth)} to ${ymLabel(f.startMonth, f.months - 1)}.`;
 
     const confirm = d.mentorOk
@@ -80,8 +80,8 @@
 
     const ticks = d.tickLabels || d.weekTicks || {};
     const checkins = `<section class="me-card me-wide"><p class="me-label">Monday check-ins</p><h2>Recent weeks</h2>
-      ${d.checkins.length ? `<div class="fw-log">${d.checkins.map((c, i) => `<details ${i === 0 ? "open" : ""}><summary>Week of ${dayLabel(c.week)}${c.hours ? ` · ${c.hours} h` : ""}${c.ticks.includes("blocked") ? " · ⚠️ blocked" : ""}</summary>
-        ${c.ticks.length ? `<p>${c.ticks.map((t) => `${t === "blocked" ? "⚠️" : "✓"} ${esc(ticks[t] || t)}`).join(" · ")}</p>` : ""}
+      ${d.checkins.length ? `<div class="fw-log">${d.checkins.map((c, i) => `<details ${i === 0 ? "open" : ""}><summary>Week of ${dayLabel(c.week)}${c.hours ? ` · ${c.hours} h` : ""}${c.ticks.includes("blocked") ? " · blocked" : ""}</summary>
+        ${c.ticks.length ? `<p>${c.ticks.map((t) => `${t === "blocked" ? "!" : "✓"} ${esc(ticks[t] || t)}`).join(" · ")}</p>` : ""}
         ${c.did ? `<p><strong>Did:</strong> ${esc(c.did)}</p>` : ""}${c.next ? `<p><strong>Next:</strong> ${esc(c.next)}</p>` : ""}${c.blockers ? `<p><strong>Blockers:</strong> ${esc(c.blockers)}</p>` : ""}</details>`).join("")}</div>`
         : `<p>No check-ins yet. ${esc(who)} posts one every Monday${f.month < 1 ? ` once the fellowship starts in ${ymLabel(f.startMonth)}` : ""}.</p>`}
       <p class="me-small" style="margin-top:14px">Public proof of work: <a href="/fellowships/f/${encodeURIComponent(f.github)}">codeorange.dev/fellowships/f/${esc(f.github)}</a> · <a href="/fellowships/guidelines">How the fellowship works</a></p>
