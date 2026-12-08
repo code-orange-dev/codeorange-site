@@ -39,6 +39,55 @@ const init = () =>
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`).catch((e) => { ready = null; throw e; }));
 
+const initLogins = () =>
+  (readyLogins ||= sql(`CREATE TABLE IF NOT EXISTS team_logins (
+    h TEXT PRIMARY KEY,
+    spk TEXT NOT NULL,
+    c44 TEXT NOT NULL,
+    c04 TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`).catch((e) => { readyLogins = null; throw e; }));
+let readyLogins;
+
+// Nostr logins. Each row holds the team key locked to one member's Nostr key
+// (NIP-44 and NIP-04), so only that member's signer can open it. Rows are looked up
+// by a hash of the public key; this server never sees the team key or who is who.
+const HEX64 = /^[0-9a-f]{64}$/;
+const MAX_LOGINS = 40;
+async function logins(req, res) {
+  await initLogins();
+  const q = new URL(req.url, "http://x").searchParams;
+  const h = String(q.get("h") || "");
+  if (req.method === "GET") {
+    if (!HEX64.test(h)) return res.status(400).json({ error: "Bad request." });
+    const rows = await sql("SELECT spk, c44, c04 FROM team_logins WHERE h = $1", [h]);
+    if (!rows.length) return res.status(200).json({ found: false });
+    return res.status(200).json({ found: true, spk: rows[0].spk, c44: rows[0].c44, c04: rows[0].c04 });
+  }
+  if (!authed(req)) return res.status(401).json({ error: "Team link needed." });
+  if (req.method === "PUT") {
+    const b = body(req);
+    const bh = String(b.h || ""), spk = String(b.spk || ""), c44 = String(b.c44 || ""), c04 = String(b.c04 || "");
+    if (!HEX64.test(bh) || !HEX64.test(spk) || !B64.test(c44) || c44.length > 600 || !/^[A-Za-z0-9+/=?]+$/.test(c04) || c04.length > 600)
+      return res.status(400).json({ error: "Bad request." });
+    const n = await sql("SELECT COUNT(*) AS n FROM team_logins WHERE h <> $1", [bh]);
+    if (Number(n[0].n) >= MAX_LOGINS) return res.status(400).json({ error: "Too many logins." });
+    await sql(
+      `INSERT INTO team_logins (h, spk, c44, c04) VALUES ($1, $2, $3, $4)
+       ON CONFLICT (h) DO UPDATE SET spk = $2, c44 = $3, c04 = $4, created_at = now()`,
+      [bh, spk, c44, c04]
+    );
+    return res.status(200).json({ ok: true });
+  }
+  if (req.method === "DELETE") {
+    if (!HEX64.test(h)) return res.status(400).json({ error: "Bad request." });
+    await sql("DELETE FROM team_logins WHERE h = $1", [h]);
+    return res.status(200).json({ ok: true });
+  }
+  res.setHeader("Allow", "GET, PUT, DELETE");
+  return res.status(405).json({ error: "Method not allowed." });
+}
+
 const hash = (v) => crypto.createHash("sha256").update(v).digest();
 function authed(req) {
   const given = String(req.headers["x-team-auth"] || "");
@@ -56,6 +105,7 @@ module.exports = async function handler(req, res) {
   res.setHeader("X-Robots-Tag", "noindex");
   if (!connectionString) return res.status(503).json({ error: "Storage is not set up." });
   try {
+    if (/[?&]logins=1/.test(String(req.url || ""))) return await logins(req, res);
     await init();
     if (req.method === "GET") {
       const rows = await sql("SELECT rev, iv, ct, saved_by, created_at FROM team_board ORDER BY rev DESC LIMIT 1");

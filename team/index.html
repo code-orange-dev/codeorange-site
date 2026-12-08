@@ -239,6 +239,13 @@ dialog::backdrop { background: var(--scrim); }
 .unlock { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .unlock input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 16px; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 8px; padding: 9px 12px; }
 .lock .err { color: var(--bad); font-size: 13.5px; margin: 10px 0 0; }
+.lock .or { margin: 14px 0 10px; color: var(--dim); font-size: 13px; }
+.btn.nostr { background: #6B3FA0; border-color: #6B3FA0; color: #fff; font-weight: 600; padding: 9px 14px; }
+.btn.nostr:hover { filter: brightness(1.1); color: #fff; background: #6B3FA0; }
+.nmsg { color: var(--bad); font-size: 13.5px; margin: 10px 0 0; overflow-wrap: anywhere; max-width: 60ch; }
+.addlogin { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; max-width: 720px; }
+.addlogin select, .addlogin input { font: inherit; font-size: 15px; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.addlogin input { flex: 1 1 240px; }
 </style>
 </head>
 <body>
@@ -250,6 +257,7 @@ dialog::backdrop { background: var(--scrim); }
       <button type="button" data-view="week"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Every week</button>
       <button type="button" data-view="contacts"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.500" y="2" width="11" height="12" rx="1.500"/><circle cx="8" cy="6.500" r="1.800"/><path d="M5 11.500c.5-1.500 1.700-2.200 3-2.200s2.500.7 3 2.200"/></svg>Contacts</button>
       <button type="button" data-view="notes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h6l3 3v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M5.500 7.500h5M5.500 10h5"/></svg>Notes</button>
+      <button type="button" data-view="logins" id="nav-logins" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="8" r="3"/><path d="M8.5 8h6M12 8v2.5M14.5 8v2"/></svg>Team logins</button>
     </nav>
     <div class="foot"><button type="button" class="me" id="me" hidden></button><span>Private. Keep the team link inside the core team.</span></div>
   </aside>
@@ -268,7 +276,7 @@ dialog::backdrop { background: var(--scrim); }
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 (function () {
-  var TITLES = { tree: "Who does what", week: "Every week", contacts: "Contacts", notes: "Notes" };
+  var TITLES = { tree: "Who does what", week: "Every week", contacts: "Contacts", notes: "Notes", logins: "Team logins" };
   var STAGES = [["lead", "To contact"], ["talking", "Talking"], ["confirmed", "Confirmed"], ["past", "Past"]];
   var query = "";
   var HUES = ["#B8621B", "#3D7A8C", "#6B5CA5", "#3F7D58", "#A34A6A", "#5F6B7A", "#8C6D1F"];
@@ -304,6 +312,10 @@ dialog::backdrop { background: var(--scrim); }
       if (!k) { err.textContent = "That does not look like the team link. It ends in #k= and a long code."; err.hidden = false; return; }
       store("co-team-key", k[1]); location.replace(location.pathname); };
     f.append(i, go); b.append(f, err);
+    var or = el("p", "or", "or"); var nb = el("button", "btn nostr", "Log in with Nostr"); nb.type = "button"; var nm = el("p", "nmsg"); nm.hidden = true;
+    var say = function (t) { nm.textContent = t; nm.hidden = false; nb.disabled = false; };
+    nb.onclick = function () { nb.disabled = true; nm.hidden = true; nostrLogin().then(function () { location.replace(location.pathname); }, function (e) { say(e && e.say ? e.say : "Nostr login did not work. Try again, or use the team link."); }); };
+    b.append(or, nb, nm);
     app.append(b);
   }
   function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
@@ -331,6 +343,8 @@ dialog::backdrop { background: var(--scrim); }
   function seed() { return fetch("/assets/team/board.enc.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(decrypt); }
   function show(data) { B = data; B.people = B.people || []; B.cards = B.cards || []; B.rhythm = B.rhythm || []; B.contacts = B.contacts || []; B.notes = B.notes || []; B.log = B.log || [];
     document.getElementById("updated").textContent = "Updated " + nice(B.updated) + (canEdit ? "" : " · view only");
+    B.logins = B.logins || []; document.getElementById("nav-logins").hidden = !canEdit;
+    if (!me && store("co-team-nostr")) { var mine = B.logins.filter(function (l) { return l.h === store("co-team-nostr"); })[0]; if (mine) { me = mine.name; store("co-team-me", me); } }
     var mb = document.getElementById("me"); mb.hidden = !canEdit; mb.textContent = me ? "You are " + me + " (change)" : "Say who you are";
     render(); }
 
@@ -441,11 +455,11 @@ dialog::backdrop { background: var(--scrim); }
     dialog("Who are you?", [field("Your name", o, "f-me"), el("div", "hint", "Only used to show who saved a change.")], function () { me = o.value; store("co-team-me", me); show(B); });
   };
   var MAKE = { week: editSlot, contacts: editContact, notes: editNote };
-  var VIEWS = { tree: tree, week: week, contacts: contacts, notes: notes };
+  var VIEWS = { tree: tree, week: week, contacts: contacts, notes: notes, logins: logins };
   document.getElementById("create").onclick = function () { (MAKE[view] || editCard)(); };
 
   function render() {
-    app.textContent = ""; var cb = document.getElementById("create"); cb.hidden = !canEdit; cb.disabled = saving;
+    app.textContent = ""; var cb = document.getElementById("create"); cb.hidden = !canEdit || view === "logins"; cb.disabled = saving;
     cb.textContent = { week: "Add session", contacts: "Add contact", notes: "New note" }[view] || "New task";
     VIEWS[view]();
     var h = el("div", "help");
@@ -472,6 +486,55 @@ dialog::backdrop { background: var(--scrim); }
     });
     if (!B.notes.length) t.append(el("div", "empty", "No notes yet. Write down decisions from the Wednesday call here."));
     app.append(t);
+  }
+
+  /* Nostr login. The team key is stored once per member, locked to that member's Nostr key.
+     Only their signer can unlock it, so the server still never sees the key. */
+  var NT = null;
+  function nostrLib() { if (NT) return Promise.resolve(NT); return new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = "/assets/team/nostr-tools-2.26.1.js"; sc.onload = function () { NT = window.NostrTools; ok(NT); }; sc.onerror = no; document.head.append(sc); }); }
+  function loginHash(pk) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode("co-team-login:" + pk)).then(hex); }
+  function fail(t) { return { say: t }; }
+  function nostrLogin() {
+    if (!window.nostr || !window.nostr.getPublicKey) return Promise.reject(fail("No Nostr signer found in this browser. On a computer, add a signer extension such as Alby or nos2x and reload. On a phone, use a browser with a Nostr signer, or the team link."));
+    var pk, h;
+    return Promise.resolve(window.nostr.getPublicKey()).then(function (p) { pk = String(p || "").toLowerCase(); if (!/^[0-9a-f]{64}$/.test(pk)) throw fail("Your signer did not give a Nostr key."); return loginHash(pk); })
+      .then(function (x) { h = x; return fetch("/api/team?logins=1&h=" + h, { cache: "no-store" }).then(function (r) { if (!r.ok) throw fail("Could not reach the board. Try again."); return r.json(); }); })
+      .then(function (d) {
+        if (!d.found) return nostrLib().then(function (N) { throw fail("This Nostr key is not on the team list yet. Send keypleb your npub: " + N.nip19.npubEncode(pk)); }, function (e) { throw e && e.say ? e : fail("This Nostr key is not on the team list yet. Ask keypleb to add your npub."); });
+        var n = window.nostr; var p44 = n.nip44 && n.nip44.decrypt ? Promise.resolve().then(function () { return n.nip44.decrypt(d.spk, d.c44); }) : Promise.reject();
+        return p44.catch(function () { if (n.nip04 && n.nip04.decrypt) return n.nip04.decrypt(d.spk, d.c04); throw fail("Your signer could not unlock the board. Allow it to decrypt, or use the team link."); });
+      }).then(function (k) { k = String(k || "").trim(); if (!/^[A-Za-z0-9_-]{40,}$/.test(k)) throw fail("Your signer could not unlock the board. Allow it to decrypt, or use the team link."); store("co-team-key", k); store("co-team-nostr", h); });
+  }
+  function addLogin(name, input) {
+    return nostrLib().then(function (N) {
+      var pk = input.trim().toLowerCase();
+      if (/^npub1/.test(pk)) { try { var d = N.nip19.decode(pk); if (d.type !== "npub") throw 0; pk = d.data; } catch (e) { throw fail("That npub is not valid. Check it was copied in full."); } }
+      if (!/^[0-9a-f]{64}$/.test(pk)) throw fail("Paste an npub (it starts with npub1).");
+      var sk = N.generateSecretKey(), spk = N.getPublicKey(sk), c44 = N.nip44.v2.encrypt(key, N.nip44.v2.utils.getConversationKey(sk, pk));
+      return Promise.all([loginHash(pk), N.nip04.encrypt(sk, pk, key)]).then(function (r) {
+        return fetch("/api/team?logins=1", { method: "PUT", headers: { "x-team-auth": auth, "Content-Type": "application/json" }, body: JSON.stringify({ h: r[0], spk: spk, c44: c44, c04: r[1] }) })
+          .then(function (x) { if (!x.ok) throw fail("Could not save the login. Try again."); B.logins = B.logins.filter(function (l) { return l.h !== r[0]; }); B.logins.push({ name: name, h: r[0], npub: N.nip19.npubEncode(pk), d: today() }); save("Login added", "added a Nostr login for " + name); });
+      });
+    });
+  }
+  function logins() {
+    var intro = el("p", "hello", "People on this list can open the board with “Log in with Nostr” instead of the team link. Add each person's npub once."); app.append(intro);
+    var f = el("form", "addlogin"); var who = select(names().map(function (x) { return [x, x]; }), me || names()[0]); who.setAttribute("aria-label", "Team member");
+    var np = input(""); np.placeholder = "npub1..."; np.setAttribute("aria-label", "npub"); np.autocomplete = "off"; np.spellcheck = false; np.required = true;
+    var add = el("button", "btn primary", "Add login"); add.type = "submit"; var msg = el("p", "nmsg"); msg.hidden = true;
+    f.onsubmit = function (e) { e.preventDefault(); add.disabled = true; msg.hidden = true; addLogin(who.value, np.value).catch(function (x) { msg.textContent = x && x.say ? x.say : "Could not add the login. Try again."; msg.hidden = false; add.disabled = false; }); };
+    f.append(who, np, add); app.append(f, msg);
+    var t = el("div", "table");
+    B.logins.forEach(function (l) {
+      var r = el("div", "item"); r.append(face(l.name, "span", "sm")); var x = el("span", "grow"); x.append(el("b", "", l.name)); x.append(el("small", "", String(l.npub || "").slice(0, 14) + "…" + String(l.npub || "").slice(-6) + " · added " + nice(l.d))); r.append(x);
+      var rm = el("button", "btn danger", "Remove"); rm.type = "button"; var armed = false;
+      rm.onclick = function () { if (!armed) { armed = true; rm.textContent = "Tap again to remove"; return; } rm.disabled = true;
+        fetch("/api/team?logins=1&h=" + l.h, { method: "DELETE", headers: { "x-team-auth": auth } }).then(function (q) { if (!q.ok) throw 0; B.logins = B.logins.filter(function (y) { return y !== l; }); save("Login removed", "removed the Nostr login of " + l.name); }).catch(function () { toast("Could not remove the login. Try again."); render(); }); };
+      r.append(rm); t.append(r);
+    });
+    if (!B.logins.length) t.append(el("div", "empty", "No Nostr logins yet. The team link still works for everyone."));
+    app.append(t);
+    app.append(el("p", "hint", "Removing a login stops new sign-ins with that key. A device that is already signed in keeps access, same as with the team link."));
   }
   function editBtn(fn) { var b = el("button", "btn", "Edit"); b.type = "button"; b.onclick = fn; return b; }
   var closed = (store("co-team-closed") || "").split("|").filter(Boolean), showDone = store("co-team-done") === "1";
