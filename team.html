@@ -246,6 +246,13 @@ dialog::backdrop { background: var(--scrim); }
 .addlogin { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; max-width: 720px; }
 .addlogin select, .addlogin input { font: inherit; font-size: 15px; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 10px; min-width: 0; }
 .addlogin input { flex: 1 1 240px; }
+.nmsg.ok { color: var(--ok); }
+.unlock.ask { margin-top: 10px; }
+.connect { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 14px; }
+.connect select, .item.req select { font: inherit; font-size: 15px; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 10px; }
+.rqh { font-size: 14px; margin: 4px 0 8px; }
+.requests .table { margin-bottom: 6px; border-color: var(--accent); }
+.item.req { flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -314,8 +321,11 @@ dialog::backdrop { background: var(--scrim); }
     f.append(i, go); b.append(f, err);
     var or = el("p", "or", "or"); var nb = el("button", "btn nostr", "Log in with Nostr"); nb.type = "button"; var nm = el("p", "nmsg"); nm.hidden = true;
     var say = function (t) { nm.textContent = t; nm.hidden = false; nb.disabled = false; };
-    nb.onclick = function () { nb.disabled = true; nm.hidden = true; nostrLogin().then(function () { location.replace(location.pathname); }, function (e) { say(e && e.say ? e.say : "Nostr login did not work. Try again, or use the team link."); }); };
-    b.append(or, nb, nm);
+    var af = el("form", "unlock ask"); af.hidden = true; var an = input(""); an.placeholder = "Your name"; an.setAttribute("aria-label", "Your name"); an.maxLength = 40; an.required = true; var ab = el("button", "btn primary", "Ask to join"); ab.type = "submit"; af.append(an, ab); var askPk = "";
+    af.onsubmit = function (e) { e.preventDefault(); ab.disabled = true;
+      fetch("/api/team?logins=1", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pk: askPk, name: an.value }) }).then(function (r) { if (!r.ok) throw 0; af.hidden = true; nm.classList.add("ok"); say("Request sent. When keypleb approves it, press “Log in with Nostr” again."); }).catch(function () { ab.disabled = false; say("Could not send the request. Try again."); }); };
+    nb.onclick = function () { nb.disabled = true; nm.hidden = true; af.hidden = true; nm.classList.remove("ok"); nostrLogin().then(function () { location.replace(location.pathname); }, function (e) { say(e && e.say ? e.say : "Nostr login did not work. Try again, or use the team link."); if (e && e.ask) { askPk = e.ask; af.hidden = false; ab.disabled = false; an.focus(); } }); };
+    b.append(or, nb, nm, af);
     app.append(b);
   }
   function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
@@ -500,7 +510,7 @@ dialog::backdrop { background: var(--scrim); }
     return Promise.resolve(window.nostr.getPublicKey()).then(function (p) { pk = String(p || "").toLowerCase(); if (!/^[0-9a-f]{64}$/.test(pk)) throw fail("Your signer did not give a Nostr key."); return loginHash(pk); })
       .then(function (x) { h = x; return fetch("/api/team?logins=1&h=" + h, { cache: "no-store" }).then(function (r) { if (!r.ok) throw fail("Could not reach the board. Try again."); return r.json(); }); })
       .then(function (d) {
-        if (!d.found) return nostrLib().then(function (N) { throw fail("This Nostr key is not on the team list yet. Send keypleb your npub: " + N.nip19.npubEncode(pk)); }, function (e) { throw e && e.say ? e : fail("This Nostr key is not on the team list yet. Ask keypleb to add your npub."); });
+        if (!d.found) throw { say: "This Nostr key is not on the team list yet. If you have the team link, open it and press “Connect my Nostr key”. Or type your name and ask to join.", ask: pk };
         var n = window.nostr; var p44 = n.nip44 && n.nip44.decrypt ? Promise.resolve().then(function () { return n.nip44.decrypt(d.spk, d.c44); }) : Promise.reject();
         return p44.catch(function () { if (n.nip04 && n.nip04.decrypt) return n.nip04.decrypt(d.spk, d.c04); throw fail("Your signer could not unlock the board. Allow it to decrypt, or use the team link."); });
       }).then(function (k) { k = String(k || "").trim(); if (!/^[A-Za-z0-9_-]{40,}$/.test(k)) throw fail("Your signer could not unlock the board. Allow it to decrypt, or use the team link."); store("co-team-key", k); store("co-team-nostr", h); });
@@ -518,12 +528,40 @@ dialog::backdrop { background: var(--scrim); }
     });
   }
   function logins() {
-    var intro = el("p", "hello", "People on this list can open the board with “Log in with Nostr” instead of the team link. Add each person's npub once."); app.append(intro);
+    var intro = el("p", "hello", "People on this list can open the board with “Log in with Nostr”. Got here with the team link? Press “Connect my Nostr key” once and you are on the list."); app.append(intro);
     var f = el("form", "addlogin"); var who = select(names().map(function (x) { return [x, x]; }), me || names()[0]); who.setAttribute("aria-label", "Team member");
     var np = input(""); np.placeholder = "npub1..."; np.setAttribute("aria-label", "npub"); np.autocomplete = "off"; np.spellcheck = false; np.required = true;
     var add = el("button", "btn primary", "Add login"); add.type = "submit"; var msg = el("p", "nmsg"); msg.hidden = true;
     f.onsubmit = function (e) { e.preventDefault(); add.disabled = true; msg.hidden = true; addLogin(who.value, np.value).catch(function (x) { msg.textContent = x && x.say ? x.say : "Could not add the login. Try again."; msg.hidden = false; add.disabled = false; }); };
     f.append(who, np, add); app.append(f, msg);
+    var cm = el("div", "connect"); var cb2 = el("button", "btn nostr", "Connect my Nostr key"); cb2.type = "button"; var cmsg = el("p", "nmsg"); cmsg.hidden = true;
+    var cwho = select(names().map(function (x) { return [x, x]; }), me || names()[0]); cwho.setAttribute("aria-label", "Who you are");
+    cb2.onclick = function () { cmsg.hidden = true;
+      if (!window.nostr || !window.nostr.getPublicKey) { cmsg.textContent = "No Nostr signer found in this browser. Add a signer extension such as Alby or nos2x, reload, and press this again."; cmsg.hidden = false; return; }
+      cb2.disabled = true;
+      Promise.resolve(window.nostr.getPublicKey()).then(function (pk) { return addLogin(cwho.value, String(pk || "")).then(function () { return loginHash(String(pk).toLowerCase()); }); }).then(function (h) { store("co-team-nostr", h); if (!me) { me = cwho.value; store("co-team-me", me); } render(); })
+        .catch(function (x) { cmsg.textContent = x && x.say ? x.say : "Could not connect your Nostr key. Try again."; cmsg.hidden = false; cb2.disabled = false; }); };
+    var mineH = store("co-team-nostr"); var has = mineH && B.logins.some(function (l) { return l.h === mineH; });
+    if (!has) { cm.append(el("b", "", "I am"), cwho, cb2); app.append(cm, cmsg); }
+    var rq = el("div", "requests"); app.append(rq);
+    fetch("/api/team?logins=1&requests=1", { headers: { "x-team-auth": auth }, cache: "no-store" }).then(function (r) { return r.ok ? r.json() : { requests: [] }; }).then(function (d) {
+      if (view !== "logins" || !rq.isConnected || !d.requests || !d.requests.length) return;
+      nostrLib().then(function (N) {
+        rq.append(el("h3", "rqh", "Asked to join"));
+        var rt = el("div", "table");
+        d.requests.forEach(function (q) {
+          var npub = N.nip19.npubEncode(q.pk); var r = el("div", "item req"); var x = el("span", "grow"); x.append(el("b", "", q.name)); x.append(el("small", "", npub)); r.append(x);
+          var match = names().filter(function (n) { return n.toLowerCase() === String(q.name).toLowerCase(); })[0];
+          var as = select(names().map(function (n) { return [n, n]; }), match || names()[0]); as.setAttribute("aria-label", "Team member");
+          var ok = el("button", "btn primary", "Approve"); ok.type = "button"; var no = el("button", "btn danger", "Decline"); no.type = "button";
+          var drop = function () { return fetch("/api/team?logins=1&req=" + q.pk, { method: "DELETE", headers: { "x-team-auth": auth } }).then(function (z) { if (!z.ok) throw 0; }); };
+          ok.onclick = function () { ok.disabled = no.disabled = true; drop().then(function () { return addLogin(as.value, q.pk); }).catch(function () { toast("Could not approve. Try again."); render(); }); };
+          no.onclick = function () { ok.disabled = no.disabled = true; drop().then(function () { toast("Request declined"); render(); }, function () { toast("Could not decline. Try again."); render(); }); };
+          r.append(as, ok, no); rt.append(r);
+        });
+        rq.append(rt, el("p", "hint", "Check the npub with the person (for example in your team chat) before you approve."));
+      });
+    }).catch(function () {});
     var t = el("div", "table");
     B.logins.forEach(function (l) {
       var r = el("div", "item"); r.append(face(l.name, "span", "sm")); var x = el("span", "grow"); x.append(el("b", "", l.name)); x.append(el("small", "", String(l.npub || "").slice(0, 14) + "…" + String(l.npub || "").slice(-6) + " · added " + nice(l.d))); r.append(x);

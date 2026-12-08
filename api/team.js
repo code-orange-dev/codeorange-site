@@ -48,6 +48,14 @@ const initLogins = () =>
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`).catch((e) => { readyLogins = null; throw e; }));
 let readyLogins;
+const initRequests = () =>
+  (readyRequests ||= sql(`CREATE TABLE IF NOT EXISTS team_requests (
+    pk TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`).catch((e) => { readyRequests = null; throw e; }));
+let readyRequests;
+const MAX_REQUESTS = 30;
 
 // Nostr logins. Each row holds the team key locked to one member's Nostr key
 // (NIP-44 and NIP-04), so only that member's signer can open it. Rows are looked up
@@ -58,6 +66,33 @@ async function logins(req, res) {
   await initLogins();
   const q = new URL(req.url, "http://x").searchParams;
   const h = String(q.get("h") || "");
+  // Ask to join: anyone may leave their public key and a name. A member approves it later.
+  if (req.method === "POST") {
+    await initRequests();
+    const b = body(req);
+    const pk = String(b.pk || ""), name = String(b.name || "").replace(/[^\p{L}\p{N} ._-]/gu, "").trim().slice(0, 40);
+    if (!HEX64.test(pk) || !name) return res.status(400).json({ error: "Bad request." });
+    const n = await sql("SELECT COUNT(*) AS n FROM team_requests WHERE pk <> $1", [pk]);
+    if (Number(n[0].n) >= MAX_REQUESTS) return res.status(429).json({ error: "Too many open requests." });
+    await sql(
+      `INSERT INTO team_requests (pk, name) VALUES ($1, $2)
+       ON CONFLICT (pk) DO UPDATE SET name = $2, created_at = now()`,
+      [pk, name]
+    );
+    return res.status(200).json({ ok: true });
+  }
+  if (q.get("requests") === "1" || q.get("req")) {
+    if (!authed(req)) return res.status(401).json({ error: "Team link needed." });
+    await initRequests();
+    if (req.method === "GET") {
+      const rows = await sql("SELECT pk, name, created_at FROM team_requests ORDER BY created_at LIMIT 30");
+      return res.status(200).json({ requests: rows });
+    }
+    const pk = String(q.get("req") || "");
+    if (req.method !== "DELETE" || !HEX64.test(pk)) return res.status(400).json({ error: "Bad request." });
+    await sql("DELETE FROM team_requests WHERE pk = $1", [pk]);
+    return res.status(200).json({ ok: true });
+  }
   if (req.method === "GET") {
     if (!HEX64.test(h)) return res.status(400).json({ error: "Bad request." });
     const rows = await sql("SELECT spk, c44, c04 FROM team_logins WHERE h = $1", [h]);
@@ -84,7 +119,7 @@ async function logins(req, res) {
     await sql("DELETE FROM team_logins WHERE h = $1", [h]);
     return res.status(200).json({ ok: true });
   }
-  res.setHeader("Allow", "GET, PUT, DELETE");
+  res.setHeader("Allow", "GET, POST, PUT, DELETE");
   return res.status(405).json({ error: "Method not allowed." });
 }
 
