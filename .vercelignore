@@ -20,3 +20,7 @@ assets/co-footer.mp4
 assets/co-footer-new.mp4
 assets/co-hero-720.mp4
 assets/mission-video.mp4
+
+# Unused 20 MB video and internal settings file (checked 2026-12-08).
+assets/co-hero-agentic.mp4
+vercel-project-settings.json

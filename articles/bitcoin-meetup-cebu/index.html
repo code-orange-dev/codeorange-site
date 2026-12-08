@@ -347,12 +347,14 @@ h3 { margin: 0; font-size: 26px; line-height: 1.15; }
     <p class="eyebrow">Newsletter</p>
     <h2 id="newsletter-title">Get new articles by email.</h2>
     <p>Practical Bitcoin self-custody and developer writing from Code Orange Dev School. No spam, unsubscribe anytime.</p>
-    <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/code_orange" method="post" target="_blank">
+    <form class="newsletter-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post" target="_blank">
       <label class="sr-only" for="newsletter-email">Email address</label>
-      <input type="email" name="email" id="newsletter-email" placeholder="you@example.com" autocomplete="email" required>
-      <input type="hidden" name="embed" value="1">
+      <input type="email" name="fields[email]" id="newsletter-email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
       <button class="button" type="submit">Subscribe</button>
     </form>
+    <p class="newsletter-msg" role="status" aria-live="polite" hidden></p>
+    <script>(function(){var f=document.querySelector('.newsletter-form');if(!f||!window.fetch)return;var m=f.parentNode.querySelector('.newsletter-msg');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){m.hidden=false;if(d&&d.success){m.textContent='Almost done: check your inbox and click the confirmation link.';f.reset();}else{m.textContent='That did not work. Please check the email address and try again.';}}).catch(function(){f.submit();}).then(function(){b.disabled=false;});});})();</script>
   </div>
 </section>
   <section class="section-inner final-cta">
