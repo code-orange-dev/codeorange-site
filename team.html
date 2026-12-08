@@ -174,7 +174,7 @@ dialog::backdrop { background: var(--scrim); }
 .acts .sp { margin-left: auto; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--page); border-radius: 6px; padding: 9px 14px; font-weight: 500; z-index: 20; max-width: calc(100vw - 32px); }
 @media (max-width: 860px) {
-  .shell { grid-template-columns: 1fr; }
+  .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .side { position: static; height: auto; flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
   .proj span, .side .foot { display: none; }
   .nav { display: flex; gap: 2px; margin-left: auto; }
@@ -236,6 +236,9 @@ dialog::backdrop { background: var(--scrim); }
 .tick input { width: 17px; height: 17px; accent-color: var(--accent); }
 .hist { max-width: 860px; margin-top: 14px; color: var(--sub); font-size: 13.5px; } .hist summary { cursor: pointer; padding: 6px 0; } .hist .hrow { padding: 3px 0; } .hist small { color: var(--dim); }
 @media (max-width: 560px) { .tree { padding: 14px 10px 10px; } .tree ul.branch { padding-left: 4px; } .tree ul.branch > li { padding-left: 15px; } .tree ul.branch > li::before { width: 11px; } }
+.unlock { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.unlock input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 16px; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 8px; padding: 9px 12px; }
+.lock .err { color: var(--bad); font-size: 13.5px; margin: 10px 0 0; }
 </style>
 </head>
 <body>
@@ -295,6 +298,12 @@ dialog::backdrop { background: var(--scrim); }
     app.textContent = ""; document.getElementById("create").hidden = true;
     var b = el("div", "lock"); b.append(el("h2", "", "This page is for the core team"));
     b.append(el("p", "", msg || "Open it with the team link (the one that ends in #k=...). Ask keypleb if you do not have it."));
+    var f = el("form", "unlock"); var i = el("input"); i.type = "text"; i.placeholder = "Paste the team link here"; i.setAttribute("aria-label", "Team link"); i.autocomplete = "off"; i.autocapitalize = "off"; i.spellcheck = false;
+    var go = el("button", "btn primary", "Open"); go.type = "submit"; var err = el("p", "err"); err.hidden = true;
+    f.onsubmit = function (e) { e.preventDefault(); var k = /(?:k=)?([A-Za-z0-9_-]{40,})\s*$/.exec(i.value.trim());
+      if (!k) { err.textContent = "That does not look like the team link. It ends in #k= and a long code."; err.hidden = false; return; }
+      store("co-team-key", k[1]); location.replace(location.pathname); };
+    f.append(i, go); b.append(f, err);
     app.append(b);
   }
   function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
