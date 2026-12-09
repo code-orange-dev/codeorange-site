@@ -1,0 +1,281 @@
+{
+  "game": true,
+  "slug": "2026-12-09-sovereign-bitcoiner-workshop",
+  "date": "2026-12-09",
+  "series": "Sovereign Bitcoiner Workshop",
+  "title": "Can quantum break Bitcoin?",
+  "image_title": "Can quantum|break Bitcoin?",
+  "host": "Razor",
+  "tag": "Security",
+  "hero_photo": "/assets/hero/whiteboard.webp",
+  "summary": "The NSA told everyone to move to post-quantum cryptography fast, and Bitcoin Twitter panicked. Razor walked us through what was actually said, which coins are exposed, the brand new upgrade design on Delving Bitcoin, and what you can do today. Plus a Q&amp;A, a fact check and three mini-games.",
+  "share_text": "Can quantum break Bitcoin? The NSA advisory, which coins are exposed, the new post-quantum upgrade design and what to do today, with 3 mini-games. Notes from the @CodeOrangeDevs Sovereign Bitcoiner Workshop",
+  "minutes": 9,
+  "duration": "about 86 min",
+  "tldr": [
+    "Nobody has shown a working attack on Bitcoin&rsquo;s keys. What changed is that the NSA (2 Dec 2026) told everyone to <strong>move to post-quantum cryptography as fast as possible</strong>, and its curve list leaves out Bitcoin&rsquo;s curve.",
+    "A quantum computer needs your <strong>public key</strong>. Most coins only show it when they are spent, so the exposed ones are P2PK, Taproot (P2TR) outputs, reused addresses and leaked xpubs.",
+    "What to do now: <strong>don&rsquo;t reuse addresses</strong>, avoid P2PK, prefer native SegWit (bc1q) over Taproot for long-term storage, and keep your xpub private.",
+    "The fix is being designed in the open: a new output type where every coin has a hash-based backup path (SHRINCS) and an optional <strong>tripwire</strong> that turns off the elliptic curve path if it ever breaks."
+  ],
+  "chapters": [
+    [
+      0,
+      "Opening poll: what do you think about quantum?"
+    ],
+    [
+      240,
+      "The rumours: lattice attack and the NSA advisory"
+    ],
+    [
+      600,
+      "The plan for the session"
+    ],
+    [
+      660,
+      "What post-quantum means, and why the date is unknown"
+    ],
+    [
+      840,
+      "How can you defend against a machine that doesn't exist yet?"
+    ],
+    [
+      1140,
+      "Is this Y2K all over again?"
+    ],
+    [
+      1320,
+      "The advisory does two things: post-quantum and curves"
+    ],
+    [
+      1440,
+      "Does the NSA say Bitcoin's curve is unsafe?"
+    ],
+    [
+      1800,
+      "The NIST post-quantum signatures"
+    ],
+    [
+      1920,
+      "Battle-tested vs new, and hybrid signatures"
+    ],
+    [
+      2220,
+      "Soft fork or hard fork?"
+    ],
+    [
+      2400,
+      "What you can do today"
+    ],
+    [
+      2520,
+      "xpubs, watch-only wallets and public servers"
+    ],
+    [
+      2880,
+      "Other deadlines: UK NCSC 2035"
+    ],
+    [
+      2940,
+      "What a broken curve means for websites and banks"
+    ],
+    [
+      3240,
+      "Can AI help or hurt?"
+    ],
+    [
+      3420,
+      "Single-sig, multisig and Taproot wallets"
+    ],
+    [
+      3480,
+      "Checking if your public key is exposed"
+    ],
+    [
+      3660,
+      "BIP 361: a readable intro"
+    ],
+    [
+      3720,
+      "The new proposal on Delving Bitcoin"
+    ],
+    [
+      4020,
+      "Pay-to-Merkle-Root explained"
+    ],
+    [
+      4140,
+      "The tripwire"
+    ],
+    [
+      4320,
+      "Advice for plebs"
+    ],
+    [
+      4440,
+      "Numbers, and experiments like Espresso"
+    ],
+    [
+      4620,
+      "BOSS Challenge, and Satoshi's coins"
+    ],
+    [
+      4860,
+      "Hourglass: rate-limiting old coins"
+    ],
+    [
+      5040,
+      "Wrap-up and what's next"
+    ]
+  ],
+  "todo": {
+    "title": "Try it before next time",
+    "items": [
+      "Open your wallet and check your receive address type. Does it start with <code>bc1q</code> (native SegWit), <code>bc1p</code> (Taproot) or <code>1</code>?",
+      "Check that your wallet gives you a new address every time you receive. If you have reused one, move those coins to a fresh address.",
+      "Never paste your xpub into a website or a public server. If your watch-only wallet needs one, point it at your own node.",
+      "Read the plain-language intro in <a href=\"https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki\" target=\"_blank\" rel=\"noopener\">BIP 361</a>, then skim the <a href=\"https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338\" target=\"_blank\" rel=\"noopener\">upgrade design on Delving Bitcoin</a> and form your own opinion."
+    ]
+  },
+  "next": {
+    "title": "Code Review Club: Floresta",
+    "when": "Thursday 10 December, 3pm WITA (07:00 UTC) on Discord. The next Sovereign Bitcoiner Workshop with Razor is on the second Wednesday of January."
+  },
+  "resources": [
+    {
+      "group": "Reading",
+      "topic": "Post-quantum",
+      "title": "Design for a Bitcoin cryptography upgrade",
+      "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+      "by": "Antoine Poinsot and others, Delving Bitcoin, Dec 2026",
+      "note": "the proposal Razor walked through: PQC and ECC leaves, SHRINCS, P-521 and the tripwire. Still changing by the hour"
+    },
+    {
+      "group": "Reading",
+      "topic": "Post-quantum",
+      "title": "BIP 361: Post Quantum Migration and Legacy Signature Sunset",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+      "by": "Jameson Lopp and others",
+      "note": "Razor's pick to start with: a readable framing of the quantum threat. Its migration plan (freezing unmoved coins) is controversial"
+    },
+    {
+      "group": "Reading",
+      "topic": "Post-quantum",
+      "title": "BIP 360: Pay-to-Merkle-Root (P2MR)",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+      "by": "Hunter Beast, Ethan Heilman, Isabel Foxen Duke",
+      "note": "Taproot without the key path, so no public key sits on chain. The base the new design builds on"
+    },
+    {
+      "group": "Reading",
+      "topic": "Post-quantum",
+      "title": "Is elliptic curve crypto broken?",
+      "url": "https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/",
+      "by": "Neil Madden, 4 Dec 2026",
+      "note": "a cryptographer reads the NSA advisory and its curve list"
+    },
+    {
+      "group": "Reading",
+      "topic": "Post-quantum",
+      "title": "FIPS 204: ML-DSA",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "by": "NIST, 2024",
+      "note": "the lattice-based post-quantum signature standard"
+    },
+    {
+      "group": "Reading",
+      "topic": "Post-quantum",
+      "title": "FIPS 205: SLH-DSA (SPHINCS+)",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "by": "NIST, 2024",
+      "note": "the hash-based standard. SHRINCS, the variant proposed for Bitcoin, is a smaller cousin"
+    },
+    {
+      "group": "Reading",
+      "topic": "Post-quantum",
+      "title": "Timelines for migration to post-quantum cryptography",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+      "by": "UK NCSC",
+      "note": "the UK's 2035 target, mentioned on the call"
+    },
+    {
+      "group": "Reading",
+      "topic": "Post-quantum",
+      "title": "Hourglass V2 Update",
+      "url": "https://groups.google.com/g/bitcoindev/c/0E1UyyQIUA0",
+      "by": "bitcoin-dev mailing list",
+      "note": "the idea of letting old P2PK coins move only slowly (about 1 BTC per block) instead of freezing them"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Learning paths",
+      "title": "BOSS Challenge 2027",
+      "url": "https://tally.so/r/X5589O?referrer=codeorange",
+      "by": "Chaincode Labs",
+      "note": "registration is open and it starts soon"
+    }
+  ],
+  "ideas": "Also on the call: whether the advisory might be aimed at Bitcoin on purpose (nobody knows, and Razor stayed out of guessing), whether AI makes a rushed migration safer or riskier, and the game theory of a quantum thief who quietly steals unknown coins instead of Satoshi&rsquo;s, so nobody notices.",
+  "quiz": [
+    {
+      "q": "What does a quantum computer need to steal coins from an address?",
+      "o": [
+        "The address",
+        "The public key",
+        "The transaction ID"
+      ],
+      "a": 1,
+      "w": "Shor's algorithm turns a public key into a private key. A plain bc1q address is a hash of the key, so the key stays hidden until you spend."
+    },
+    {
+      "q": "Which of these outputs shows its public key on chain before it is spent?",
+      "o": [
+        "Native SegWit (P2WPKH)",
+        "Taproot (P2TR)",
+        "Wrapped SegWit (P2SH)"
+      ],
+      "a": 1,
+      "w": "A Taproot output is the (tweaked) public key itself. That is why Razor suggested not using Taproot for long-term storage for now."
+    },
+    {
+      "q": "You received twice on the same bc1q address and spent the first coin. Is the second coin exposed?",
+      "o": [
+        "No, bc1q addresses are always safe",
+        "Yes, spending the first coin revealed the key both coins share"
+      ],
+      "a": 1,
+      "w": "Spending reveals the public key. Every other coin on that address now has a visible key. One address, one use."
+    },
+    {
+      "q": "Why do people like a hash-based signature such as SPHINCS+ or SHRINCS?",
+      "o": [
+        "Its signatures are tiny",
+        "It is only as weak as SHA-256, which Bitcoin already relies on",
+        "It needs no soft fork"
+      ],
+      "a": 1,
+      "w": "If SHA-256 breaks, Bitcoin has bigger problems anyway. The cost is size: about an order of magnitude bigger than today's signatures."
+    },
+    {
+      "q": "In the Delving proposal, what does the tripwire do if elliptic curves are broken?",
+      "o": [
+        "Freezes every old coin",
+        "Turns off the elliptic curve leaves, so new outputs must be spent with SHRINCS",
+        "Deletes Satoshi's coins"
+      ],
+      "a": 1,
+      "w": "It only touches the new output type, and only its ECC leaves. Every new output already has a SHRINCS leaf, so nothing gets frozen."
+    },
+    {
+      "q": "What is the NSA's new deadline to move to post-quantum, according to the call?",
+      "o": [
+        "2027",
+        "2031",
+        "2050"
+      ],
+      "a": 1,
+      "w": "The date shared was 31 December 2031, earlier than the 2035 target used before. The UK NCSC still says 2035."
+    }
+  ],
+  "video_pending": true
+}

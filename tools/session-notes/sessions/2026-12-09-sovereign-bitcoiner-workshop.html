@@ -1,0 +1,362 @@
+      <style>
+      .s2-card{margin:8px 0 36px;border:1px solid rgba(247,147,26,.35);border-radius:18px;background:radial-gradient(120% 90% at 0 0,rgba(247,147,26,.13),transparent 60%) #141414;padding:22px;position:relative}
+      .s2-eye{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px;font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+      .s2-eye span:last-child{color:var(--dim);letter-spacing:.06em}
+      .s2-card h3{margin:0 0 8px;font-size:22px;line-height:1.25;color:var(--text)}
+      .s2-card>p{margin:0 0 14px;font-size:15.5px;line-height:1.55}
+      .s2-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;padding:10px 18px;border-radius:99px;background:var(--orange);color:#0A0A0A;font:800 14px/1.2 "Inter",system-ui,sans-serif;text-align:center}
+      .s2-btn:hover{filter:brightness(1.1)}
+      .s2-btn:focus-visible,.s2-seg button:focus-visible,.s2-pick:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+      .s2-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--line);margin:0 0 14px;max-width:100%}
+      .s2-seg button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 14px;border-radius:10px;color:var(--muted);font:700 13px/1.2 "Inter",system-ui,sans-serif}
+      .s2-seg button.on{background:var(--orange);color:#0A0A0A}
+      .s2-seg button.right{background:#2f6b3a;color:#fff}
+      .s2-seg button.wrong{background:#6b2f2f;color:#fff}
+      .s2-out{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);color:var(--muted);font-size:15px;line-height:1.5;min-height:22px}
+      .s2-out b{color:var(--orange)}
+      .s2-done{display:none;color:var(--orange)}
+      .s2-card.won .s2-done{display:inline}
+      .s2-badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+      .prose a.s2-badge,.s2-badge{display:block;padding:12px 4px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);text-align:center;text-decoration:none;color:var(--dim);font:700 11px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.03em;transition:all .3s}
+      .s2-badge i{display:block;font-style:normal;font-size:26px;line-height:1;margin-bottom:8px;filter:grayscale(1);opacity:.45;transition:all .3s}
+      .prose a.s2-badge.got,.s2-badge.got{border:1px solid var(--orange);background:rgba(247,147,26,.14);color:var(--text);box-shadow:0 0 24px rgba(247,147,26,.18)}
+      .s2-badge.got i{filter:none;opacity:1;transform:scale(1.12)}
+      .s2-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+      .s2-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#FFB347);transition:width .6s ease}
+      .s2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);z-index:60;padding:12px 20px;border-radius:99px;background:var(--orange);color:#0A0A0A;font:800 14px/1.2 "Inter",system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .35s ease;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+      .s2-toast.go{opacity:1;transform:translate(-50%,0)}
+      .s2-mono{font:500 13px/1.5 "JetBrains Mono",ui-monospace,monospace}
+      /* new here + numbers */
+      .s2-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .s2-new p.eyebrow{margin:0 0 10px}
+      .s2-new ol{margin:0;padding-left:20px}
+      .s2-new li{margin:0 0 8px;line-height:1.5}
+      .s2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .s2-stats div{padding:14px 12px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+      .s2-stats b{display:block;font:800 26px/1.1 "Inter",system-ui,sans-serif;color:var(--orange);letter-spacing:-.02em}
+      .s2-stats span{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.4}
+      /* tx view */
+      .s2-tx{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:4px 0 14px}
+      .s2-io{display:flex;flex-direction:column;gap:6px}
+      .s2-io h4{margin:0 0 2px;font:700 11px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+      .s2-io span,.s2-pick{display:block;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.12);font:600 13.5px/1.35 "JetBrains Mono",ui-monospace,monospace;color:var(--text)}
+      .s2-io small,.s2-pick small{display:block;color:var(--dim);font:600 11.5px/1.3 "Inter",system-ui,sans-serif;margin-top:2px}
+      .s2-pick{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.12);font:600 13.5px/1.35 "JetBrains Mono",ui-monospace,monospace;color:var(--text);transition:all .2s}
+      .s2-pick:hover{border-color:var(--orange)}
+      .s2-pick.right{border-color:#4caf50;background:rgba(76,175,80,.14)}
+      .s2-pick.wrong{border-color:#e05a47;background:rgba(224,90,71,.12)}
+      .s2-arrow{color:var(--orange);font-size:22px;text-align:center;pointer-events:none}
+      .s2-ctrl{display:grid;gap:12px;margin:6px 0 4px}
+      .s2-ctrl label{display:block;color:var(--text);font-weight:600;font-size:14.5px}
+      .s2-ctrl input[type=range]{width:100%;accent-color:#F7931A}
+      .s2-flags{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+      .s2-flags li{padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.4;background:rgba(76,175,80,.12);color:#b6e3b8}
+      .s2-flags li.bad{background:rgba(224,90,71,.14);color:#ffb3a7}
+      .s2-score{display:flex;align-items:center;gap:12px;margin:12px 0 0}
+      .s2-score b{font:800 30px/1 "Inter",system-ui,sans-serif;color:var(--orange);min-width:66px}
+      .s2-score div{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+      .s2-score div i{display:block;height:100%;background:linear-gradient(90deg,#b4492f,#c9a227,#4caf50);transition:width .4s}
+      /* keys + pipeline */
+      .s2-keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .s2-keys div{padding:16px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.12)}
+      .s2-keys div.sk{border-color:rgba(247,147,26,.6)}
+      .s2-keys b{display:block;margin:0 0 6px;color:var(--text);font-size:17px}
+      .s2-keys span{color:var(--muted);font-size:14.5px;line-height:1.5}
+      .s2-pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-top:6px}
+      .s2-pipe>div{padding:12px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:13.5px;line-height:1.45;color:var(--muted)}
+      .s2-pipe>div b{display:block;color:var(--text);margin:0 0 4px;font-size:15px}
+      .s2-pipe>div em{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;font-style:normal;font:700 11px "Plus Jakarta Sans",monospace;letter-spacing:.04em;background:rgba(255,255,255,.08);color:var(--dim)}
+      .s2-pipe>div em.k{background:rgba(247,147,26,.18);color:var(--orange)}
+      .s2-pipe>i{align-self:center;font-style:normal;color:var(--orange);font-size:20px}
+      .s2-math{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#0d0d0d;border:1px solid var(--line);font:500 13.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--muted);overflow-x:auto}
+      .s2-math em{font-style:normal;color:var(--orange)}
+      /* tables */
+      .s2-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 0}
+      .s2-table th,.s2-table td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;line-height:1.45}
+      .s2-table th{color:var(--dim);font:700 11px "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .s2-table td:first-child{color:var(--text);font-weight:600}
+      .s2-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+      .s2-scroll table{min-width:560px}
+      /* setups game */
+      .s2-person{margin:0 0 12px;padding:14px;border-radius:12px;background:#0d0d0d;border:1px solid var(--line)}
+      .s2-person p{margin:0 0 10px;color:var(--text);font-size:15px;line-height:1.5}
+      .s2-person .s2-seg{margin:0}
+      /* map */
+      .s2-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+      .s2-map div{padding:14px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.1)}
+      .s2-map h4{margin:0 0 4px;color:var(--orange);font:700 12px "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase}
+      .s2-map p{margin:0 0 8px;color:var(--muted);font-size:13.5px;line-height:1.45}
+      .s2-map ul{margin:0;padding-left:18px;font-size:14px}
+      .s2-map li{margin:0 0 4px}
+      /* q&a, fact check, words */
+      .s2-qa details{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+      .s2-qa summary{cursor:pointer;padding:14px 16px;color:var(--text);font-weight:600;line-height:1.4;list-style:none}
+      .s2-qa summary::-webkit-details-marker{display:none}
+      .s2-qa summary::before{content:"Q";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:7px;background:rgba(247,147,26,.18);color:var(--orange);font:800 12px "Inter",sans-serif}
+      .s2-qa details[open] summary{border-bottom:1px solid var(--line)}
+      .s2-qa details>div{padding:12px 16px 14px;font-size:15px;line-height:1.55}
+      .s2-qa details>div p{margin:0 0 8px}
+      .s2-qa small{color:var(--dim)}
+      .s2-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .s2-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .s2-fact ul{margin:0;padding-left:20px}
+      .s2-fact li{margin:0 0 10px;line-height:1.5}
+      .s2-fact li b{color:var(--text)}
+      .s2-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .s2-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .s2-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.s2-badges{grid-template-columns:repeat(3,minmax(0,1fr))}.s2-stats{grid-template-columns:1fr 1fr}.s2-keys,.s2-map,.s2-words{grid-template-columns:1fr}.s2-pipe{grid-template-columns:1fr}.s2-pipe>i{transform:rotate(90deg);justify-self:center}.s2-tx{grid-template-columns:1fr}.s2-arrow{display:none}}
+      .s2-badges{grid-template-columns:repeat(5,minmax(0,1fr))}
+      .q-poll{display:grid;gap:10px}
+      .q-st{padding:14px;border-radius:12px;background:#0d0d0d;border:1px solid var(--line)}
+      .q-st p{margin:0 0 10px;color:var(--text);font-size:15px;line-height:1.5}
+      .q-st .s2-seg{margin:0}
+      .q-room{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+      .q-room b{color:var(--orange)}
+      .q-cases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .q-case{padding:14px;border-radius:12px;background:#0d0d0d;border:1px solid var(--line)}
+      .q-case p{margin:0 0 10px;color:var(--text);font-size:14.5px;line-height:1.5}
+      .q-case code{font-size:12.5px}
+      .q-case .s2-seg{margin:0}
+      .q-case small{display:block;margin-top:8px;color:var(--muted);font-size:13.5px;line-height:1.45}
+      .q-tree{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 12px}
+      .q-world{padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:var(--card)}
+      .q-world h4{margin:0 0 8px;font:700 12px "Plus Jakarta Sans",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+      .q-world.ecc h4{color:#9ab7ff}
+      .q-world.off{opacity:.45;border-style:dashed}
+      .q-leaf{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:0 0 6px;padding:9px 11px;border-radius:10px;background:#0d0d0d;border:1px solid rgba(255,255,255,.12);font:600 13px/1.35 "JetBrains Mono",ui-monospace,monospace;color:var(--text)}
+      .q-leaf:hover{border-color:var(--orange)}
+      .q-leaf:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+      .q-leaf.on{border-color:var(--orange);background:rgba(247,147,26,.12)}
+      .q-leaf small{display:block;color:var(--dim);font:600 11.5px/1.3 "Inter",system-ui,sans-serif;margin-top:2px}
+      .q-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+      .q-res div{padding:10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13px;color:var(--muted)}
+      .q-res b{display:block;font:800 18px/1.2 "Inter",system-ui,sans-serif;color:var(--text);margin-bottom:2px}
+      .q-res b.ok{color:#7fd38a}.q-res b.no{color:#ff8f7d}
+      .q-lab{display:block;margin:6px 0 4px;color:var(--dim);font:700 11px "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      @media (max-width:700px){.s2-badges{grid-template-columns:repeat(3,minmax(0,1fr))}.q-cases,.q-tree{grid-template-columns:1fr}.q-res{grid-template-columns:1fr}}
+      </style>
+
+      <div class="s2-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>Your bitcoin is locked by a key pair.</strong> The private key signs, the public key checks the signature. Today&rsquo;s computers can&rsquo;t work back from the public key to the private key.</li>
+          <li><strong>A big enough quantum computer could.</strong> Nobody has one, and nobody knows if or when one will exist. That uncertainty is the whole debate.</li>
+          <li><strong>Most addresses hide the public key</strong> until you spend from them. So the coins at risk are the ones whose key is already visible.</li>
+          <li><strong>&ldquo;Post-quantum&rdquo;</strong> means new signature types, running on normal computers, that a quantum computer can&rsquo;t break. Bitcoin developers are designing how to add one.</li>
+        </ol>
+      </div>
+
+      <div class="s2-stats" aria-label="The session in numbers">
+        <div><b>2031</b><span>the new US deadline shared on the call to move to post-quantum (it was 2035)</span></div>
+        <div><b>~8%</b><span>of bitcoin sits in old P2PK outputs, keys fully visible</span></div>
+        <div><b>~22,000</b><span>addresses thought to hold Satoshi&rsquo;s coins, each one cracked separately</span></div>
+        <div><b>~10x</b><span>bigger signatures with SHRINCS, the hash-based backup proposed for Bitcoin</span></div>
+      </div>
+
+      <div class="s2-card" id="s2-board">
+        <p class="s2-eye"><span>Mission board</span><span><span id="s2-xp">0</span> XP</span></p>
+        <h3>Five badges to get quantum-ready</h3>
+        <p>Three mini-games from the call, a try-it checklist and a final quiz. Each one lights up a badge. Progress stays on this device and adds XP to your <a href="/session-notes#passport">builder passport</a>.</p>
+        <div class="s2-badges">
+          <a class="s2-badge" href="#g-poll" data-b="poll"><i>&#128499;</i>Voter</a>
+          <a class="s2-badge" href="#g-exposed" data-b="exposed"><i>&#128270;</i>Key hider</a>
+          <a class="s2-badge" href="#g-trip" data-b="trip"><i>&#9889;</i>Tripwire</a>
+          <a class="s2-badge" href="#todo" data-b="todo"><i>&#9989;</i>Tried it</a>
+          <a class="s2-badge" href="#s2-quiz" data-b="quiz"><i>&#128737;</i>Post-quantum</a>
+        </div>
+        <div class="s2-bar"><i id="s2-prog"></i></div>
+      </div>
+      <div class="s2-toast" id="s2-toast" role="status" aria-live="polite"></div>
+
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>Razor asked the questions first</p>
+      <p><strong>Razor opened with a poll in the Discord chat</strong>: five statements, thumbs up or down. Nobody wanted a coin freeze. Everyone agreed that rushing the move to post-quantum raises the chance of mistakes. The rest split the room, which is a fair picture of the debate outside it too. Your turn:</p>
+
+      <div class="s2-card" id="g-poll">
+        <p class="s2-eye"><span>Mini-game 1 &middot; The opening poll</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Vote, then see how the room voted</h3>
+        <p>There is no right answer here. Vote on all five to earn the badge.</p>
+        <div class="q-poll" id="q-poll"></div>
+      </div>
+
+      <p class="part"><b>2</b>Why everyone is talking about this now</p>
+      <p><strong>Two things happened close together.</strong> First, a rumour in late November that RSA had been broken. A few days later it turned out to be a result in <em>lattice</em> cryptography, the maths behind some post-quantum schemes. It lowered an estimate (from about a million qubits to about 10,000), which is still far beyond any machine that exists.</p>
+      <p><strong>Then, on 2 December, the NSA told everyone to move to post-quantum &ldquo;as quickly as possible&rdquo;.</strong> It also said: if you must keep elliptic curves for now, use only P-384 or P-521. Bitcoin&rsquo;s curve, secp256k1, is not on that list, and neither are the P-256 and Ed25519 curves most of the internet uses. That second part is what set people off, because it reads less like a quantum warning and more like &ldquo;some curve might be weak&rdquo;. Which one, the advisory doesn&rsquo;t say. Rumours point at P-256 (also called secp256r1), which Bitcoin does not use.</p>
+      <p>The rest of the world is already moving. OpenSSH changed its defaults recently, and the UK&rsquo;s cyber agency wants systems migrated by 2035. Razor was clear that he is not a quantum expert, and that parts of this are educated guesses.</p>
+
+      <p class="part"><b>3</b>Post-quantum in five minutes</p>
+      <p><strong>&ldquo;How can you defend against a machine that doesn&rsquo;t exist?&rdquo;</strong> someone asked. Because the theory of quantum computers is settled. You can take a university course on it. What&rsquo;s missing is a machine big enough. So the defences are designed and proven on paper too, and run on normal computers.</p>
+      <p><strong>Nobody knows when.</strong> Going from 50 to 100 qubits is far easier than from 100 to 150. A risk estimate can say 2100, or 2035, or never. Security people prepare for all of it anyway: if a chain has ten links, you protect all ten, because you don&rsquo;t know which one breaks.</p>
+      <p><strong>The menu is short.</strong> NIST ran a competition and picked a few post-quantum signatures:</p>
+      <div class="s2-scroll"><table class="s2-table">
+        <tr><th>Signature</th><th>Based on</th><th>Size</th><th>For Bitcoin</th></tr>
+        <tr><td>Schnorr / ECDSA on secp256k1</td><td>elliptic curves (discrete log)</td><td>64 bytes</td><td>today, battle-tested, not quantum-safe</td></tr>
+        <tr><td>ML-DSA</td><td>lattices</td><td>a few KB</td><td>new maths, less proven</td></tr>
+        <tr><td>SLH-DSA (SPHINCS+)</td><td>only hash functions</td><td>8 to 50 KB</td><td>too big as is</td></tr>
+        <tr><td>SHRINCS</td><td>only hash functions (SHA-256)</td><td>about 0.5 to 6 KB</td><td>the one in the new proposal</td></tr>
+      </table></div>
+      <p>Why hashes? A hash-based signature is only as weak as SHA-256, and if SHA-256 breaks, Bitcoin has much bigger problems anyway. But new algorithms can still fail in their <em>implementation</em>, so the idea of <strong>hybrids</strong> is to combine an old, battle-tested signature with a new post-quantum one. Break one and the other still holds. The web already does this for encryption.</p>
+
+      <p class="part"><b>4</b>Which coins are actually at risk</p>
+      <p><strong>A quantum computer needs your public key.</strong> Most addresses are a <em>hash</em> of the key, so the key only appears when you spend. That leaves four ways to be exposed:</p>
+      <ul>
+        <li><strong>P2PK</strong>, the oldest output type, where the key is right there. About 8% of all bitcoin, including most of Satoshi&rsquo;s.</li>
+        <li><strong>Taproot (P2TR)</strong>: the output <em>is</em> a public key. Great for privacy, bad here. Multisig built on Taproot (MuSig2, FROST, wallets like Frostsnap) shares the problem if the key path is on.</li>
+        <li><strong>Reused addresses</strong>: spend once from an address and every other coin on it has a visible key.</li>
+        <li><strong>Leaked xpubs</strong>: not on chain, but anyone holding your xpub can work out all your public keys. Giving it to a website or a public server is a risk.</li>
+      </ul>
+      <p>A store-now, crack-later attacker can read the blockchain forever, so these are the <em>long-range</em> attacks, and the ones you can protect against today. Coins you already moved out of a Taproot address are fine: the risk is only for unspent outputs.</p>
+
+      <div class="s2-card" id="g-exposed">
+        <p class="s2-eye"><span>Mini-game 2 &middot; Is this coin exposed?</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Six coins. Which ones show their public key?</h3>
+        <p>Tap <em>Exposed</em> if a quantum computer could already go after it, <em>Hidden</em> if the key is still secret. Get all six right for the badge.</p>
+        <div class="q-cases" id="q-cases"></div>
+        <p class="s2-out" id="q-eout">Six to go.</p>
+      </div>
+
+      <p class="part"><b>5</b>The upgrade, posted days ago</p>
+      <p><strong>A soft fork, not a hard fork.</strong> Post-quantum signatures are much bigger, and today&rsquo;s SegWit has a 40-byte limit on the witness program, so the plan is a <em>new</em> SegWit version. The base is <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">BIP 360, Pay-to-Merkle-Root</a>: like Taproot, but with no key path. Only hashed leaves, so no public key sits on chain.</p>
+      <p><strong>Then Razor opened the <a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" target="_blank" rel="noopener">new design on Delving Bitcoin</a></strong> by Antoine Poinsot and others. It had been edited a few hours before the call, and the last comment was six minutes old. Each new output is a tree with two &ldquo;worlds&rdquo; of leaves, and you spend with just one leaf:</p>
+      <ul>
+        <li><strong>PQC world</strong>: SHRINCS alone, SHRINCS + P-521, or SHRINCS + P-521 + secp256k1. Every leaf contains SHRINCS.</li>
+        <li><strong>ECC world</strong>: elliptic curve leaves only, small and cheap, built around P-521.</li>
+        <li><strong>The tripwire</strong>: if elliptic curves ever break, a later soft fork switches off the ECC world. Your coins aren&rsquo;t frozen, you just have to spend with a SHRINCS leaf, which every output already has.</li>
+      </ul>
+      <p>The elephant in the room: there is no leaf with secp256k1 alone. An earlier draft had no secp256k1 at all; after complaints it was added, but only inside hybrids. And if the tripwire fires, every spend gets about ten times bigger, so blocks fit far fewer transactions. Razor&rsquo;s read: &ldquo;quite conservative&rdquo;, and it says nothing about freezing old coins.</p>
+
+      <div class="s2-card" id="g-trip">
+        <p class="s2-eye"><span>Mini-game 3 &middot; Pull the tripwire</span><span class="s2-done">&#10003; badge earned</span></p>
+        <h3>Spend from a post-quantum output</h3>
+        <p>Pick what breaks, then pick a leaf to spend with. For the badge: break elliptic curves, fire the tripwire, see an ECC leaf get rejected, then spend safely anyway.</p>
+        <span class="q-lab">What is broken?</span>
+        <div class="s2-seg" id="q-brk"><button type="button" class="on" data-b="none">Nothing</button><button type="button" data-b="secp">secp256k1</button><button type="button" data-b="ecc">All elliptic curves</button><button type="button" data-b="shr">SHRINCS</button></div>
+        <span class="q-lab">Tripwire</span>
+        <div class="s2-seg" id="q-tw"><button type="button" class="on" data-t="0">Off</button><button type="button" data-t="1">Fired</button></div>
+        <div class="q-tree">
+          <div class="q-world"><h4>PQC world</h4>
+            <button type="button" class="q-leaf" data-l="s">SHRINCS<small>hash-based only</small></button>
+            <button type="button" class="q-leaf" data-l="sp">SHRINCS + P-521<small>hybrid</small></button>
+            <button type="button" class="q-leaf" data-l="spk">SHRINCS + P-521 + secp256k1<small>triple hybrid</small></button>
+          </div>
+          <div class="q-world ecc" id="q-ecc"><h4>ECC world</h4>
+            <button type="button" class="q-leaf" data-l="p">P-521<small>elliptic curve</small></button>
+            <button type="button" class="q-leaf" data-l="pk">P-521 + secp256k1<small>elliptic curve hybrid</small></button>
+          </div>
+        </div>
+        <div class="q-res"><div><b id="q-ok">&ndash;</b>valid spend?</div><div><b id="q-safe">&ndash;</b>safe from theft?</div><div><b id="q-sz">&ndash;</b>signature size (rough)</div></div>
+        <p class="s2-out" id="q-tout">Pick a leaf.</p>
+      </div>
+
+      <p class="part"><b>6</b>Satoshi&rsquo;s coins and the freeze debate</p>
+      <p><strong>Someone asked the big one:</strong> what happens to Satoshi&rsquo;s coins? They sit in P2PK, so their keys are public. Freezing them was the least popular idea of the night (nobody voted for it in the poll), because &ldquo;if they can freeze Satoshi&rsquo;s coins, what&rsquo;s stopping them from freezing yours?&rdquo; Someone on the call pointed out they are spread over about 22,000 addresses, and each key has to be cracked on its own: a slow, expensive &ldquo;proof of work&rdquo;, not a snap of the fingers.</p>
+      <p>In between sits <strong>Hourglass</strong>: let old P2PK coins move only slowly, about one bitcoin per block, so nobody can dump them all at once. To some on the call it felt like a bank limiting your withdrawals. And Razor added a darker twist: a smart attacker would leave Satoshi&rsquo;s famous coins alone and quietly take coins nobody is watching. On chain, a theft looks like any other spend.</p>
+      <p><strong>Razor&rsquo;s advice for plebs:</strong> don&rsquo;t reuse addresses, don&rsquo;t use P2PK, preferably avoid Taproot for long-term savings, spend less time on Twitter and &ldquo;go touch some grass&rdquo;. Developers: read the Delving thread, form an opinion and join the debate. Then touch grass too.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>No public break, real pressure.</strong> Nothing shows Bitcoin&rsquo;s curve is broken, but governments now want everyone off elliptic curves by around 2031 to 2035.</li>
+        <li><strong>Your public key is the target.</strong> Keep it hidden: fresh address every time, no P2PK, no leaked xpub, native SegWit for long-term coins.</li>
+        <li><strong>The fix is a new output type</strong> with a hash-based backup in every coin and a tripwire for emergencies. It is a draft and still changing daily.</li>
+        <li><strong>Rushing has its own risk.</strong> The whole room agreed: a hurried migration can introduce bugs. That is why the proposal tries to be conservative.</li>
+      </ul>
+
+      <h2 id="qa">Questions from the call, answered</h2>
+      <div class="s2-qa">
+        <details><summary>Does the NSA letter say Bitcoin&rsquo;s curve is unsafe?</summary><div><p>Not by name. It says to move off elliptic curves other than P-384 and P-521, which by exclusion includes secp256k1, P-256, Ed25519 and most others. Why such a wide net, and whether one curve is actually weak, it doesn&rsquo;t say.</p></div></details>
+        <details><summary>Will this need a hard fork?</summary><div><p>The plan is a soft fork: a new SegWit version with its own rules, like Taproot was. Old coins and old nodes keep working.</p></div></details>
+        <details><summary>Is native SegWit with no address reuse enough for now?</summary><div><p>For long-range attacks, yes: your key stays hidden until you spend. Razor&rsquo;s summary: &ldquo;you should be fine for now&rdquo;. There is a short window while a spend sits in the mempool, which only a very fast quantum computer could use.</p></div></details>
+        <details><summary>Is a watch-only wallet risky?</summary><div><p>It depends where it gets its data. Your own node: fine. A public server: it may learn your xpub or your addresses. Electrum-style servers are asked about hashes of your scripts, not your xpub, but check what your wallet sends. <small>(Razor said he would look into this.)</small></p></div></details>
+        <details><summary>I used to have coins in a Taproot wallet and moved them to bc1q. Am I at risk?</summary><div><p>No. The risk is for unspent outputs. Once the Taproot coin is spent, there is nothing left there to steal.</p></div></details>
+        <details><summary>What would broken curves mean outside Bitcoin?</summary><div><p>Websites use these curves in TLS (the lock in your browser). Anyone on the path could read logins and messages, and traffic recorded today could be decrypted later. Bank cards rely on cryptography too, so cloning would get much easier.</p></div></details>
+      </div>
+
+      <div class="s2-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>The proposal&rsquo;s author</b> is Antoine Poinsot (the transcript heard &ldquo;Antoine Fonso&rdquo;), with several co-authors. News coverage on 8 December described a version <em>without</em> secp256k1; Razor showed a newer edit with a secp256k1 hybrid leaf. Check the thread for the current version.</li>
+          <li><b>Where 2031 comes from.</b> Reports tie the 31 December 2031 deadline (and the 27 October date) to NIST&rsquo;s final transition plan and US federal rules, not to the 2 December NSA statement itself. We could not read the primary documents from here.</li>
+          <li><b>secp256k1 and NIST.</b> NIST&rsquo;s curve guidance (SP 800-186) allows secp256k1 for blockchain use. Razor remembered 2021; the final version is from 2023.</li>
+          <li><b>SegWit versions.</b> Taproot is SegWit version 1, so a new output type would be version 2 or later, not 3.</li>
+          <li><b>The 8% in P2PK</b> is by value: roughly 1.7 million BTC. Estimates for all exposed coins (P2PK, Taproot, reused addresses) go up to a third of the supply.</li>
+          <li><b>&ldquo;Espresso&rdquo;</b>, the no-soft-fork scheme Razor mentioned, we could not find. Similar ideas exist and are expensive and experimental. Treat them as research, not as a place for your savings.</li>
+          <li><b>Bloom filters.</b> The vague memory was right: Bitcoin Core turned BIP 37 bloom filters off by default in 2019.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="s2-words">
+        <div><b>Quantum computer</b>A machine using qubits. Big enough, it could turn a public key into a private key (Shor&rsquo;s algorithm).</div>
+        <div><b>Post-quantum (PQC)</b>Cryptography that runs on normal computers and resists quantum attacks.</div>
+        <div><b>secp256k1</b>Bitcoin&rsquo;s elliptic curve. P-256, P-384 and P-521 are other curves.</div>
+        <div><b>P2PK</b>Pay-to-public-key, the oldest output type. The key is on chain from day one.</div>
+        <div><b>P2TR</b>Taproot. The output is a public key, so it is exposed too.</div>
+        <div><b>P2MR</b>Pay-to-Merkle-Root (BIP 360). Taproot without the key path.</div>
+        <div><b>SHRINCS</b>A compact hash-based signature, a cousin of SPHINCS+, proposed for Bitcoin.</div>
+        <div><b>Hybrid signature</b>Two or more signatures in one. Safe as long as one part is unbroken.</div>
+        <div><b>Tripwire</b>A later soft fork that switches off the elliptic curve leaves if curves break.</div>
+        <div><b>Hourglass</b>An idea to let old P2PK coins move only slowly instead of freezing them.</div>
+      </div>
+      <div id="s2-quiz"></div>
+
+      <script>
+      (function(){
+      var SLUG='2026-12-09-sovereign-bitcoiner-workshop',KEY='co-badges-'+SLUG,B={};
+      try{B=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+      function $(id){return document.getElementById(id);}
+      var ALL=['poll','exposed','trip','todo','quiz'],NAMES={poll:'Voter',exposed:'Key hider',trip:'Tripwire',todo:'Tried it',quiz:'Post-quantum'},CARD={poll:'g-poll',exposed:'g-exposed',trip:'g-trip'};
+      function draw(){var n=0;ALL.forEach(function(k){var el=document.querySelector('.s2-badge[data-b="'+k+'"]');if(B[k]){n++;el&&el.classList.add('got');if(CARD[k])$(CARD[k]).classList.add('won');}});$('s2-xp').textContent=n*100;$('s2-prog').style.width=(n/ALL.length*100)+'%';}
+      var tt;function toast(t){var e=$('s2-toast');e.textContent=t;e.classList.add('go');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('go');},2600);}
+      function award(k){if(B[k])return;B[k]=1;try{localStorage.setItem(KEY,JSON.stringify(B));}catch(e){}draw();toast('Badge unlocked: '+NAMES[k]+' (+100 XP)');}
+      draw();
+
+      /* 1. poll */
+      var PO=[['If one public key takes 1,000 years to break, I&rsquo;m OK using Bitcoin.','Split: some yes, some no.'],
+              ['I want a coin freeze.','<b>Nobody</b> wanted a coin freeze.'],
+              ['Bitcoin needs a post-quantum alternative.','Split, leaning yes.'],
+              ['Rushing the move to post-quantum increases the chance of mistakes.','<b>Everyone agreed.</b>'],
+              ['Bitcoin should have other signature types besides elliptic curves.','Split.']];
+      var voted={};
+      $('q-poll').innerHTML=PO.map(function(p,i){return '<div class="q-st"><p>'+p[0]+'</p><div class="s2-seg" data-i="'+i+'"><button type="button" data-v="1">&#128077; Agree</button><button type="button" data-v="0">&#128078; Disagree</button></div><p class="q-room" hidden>The room: '+p[1]+'</p></div>';}).join('');
+      document.querySelectorAll('#q-poll .s2-seg').forEach(function(seg){seg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});seg.nextElementSibling.hidden=false;voted[seg.dataset.i]=1;if(Object.keys(voted).length===PO.length)award('poll');});});});
+
+      /* 2. exposed */
+      var CA=[['An old coin in a <strong>P2PK</strong> output from 2010.',1,'The public key is written right in the output.'],
+              ['A coin on a fresh <code>bc1q</code> address you have never spent from.',0,'Only a hash of the key is on chain. Hidden until you spend.'],
+              ['A coin on a <code>bc1p</code> Taproot address, unspent.',1,'A Taproot output is a (tweaked) public key.'],
+              ['A second coin on a <code>bc1q</code> address you already spent from once.',1,'The first spend revealed the key, and the second coin shares it.'],
+              ['Coins on fresh addresses, but you pasted your <strong>xpub</strong> into a portfolio website.',1,'Anyone with your xpub can work out every public key in the wallet.'],
+              ['Coins you moved <em>out of</em> Taproot into a fresh <code>bc1q</code> address.',0,'The Taproot output is spent and empty. The new coin&rsquo;s key is hidden.']];
+      var right=0,done={};
+      $('q-cases').innerHTML=CA.map(function(c,i){return '<div class="q-case"><p>'+c[0]+'</p><div class="s2-seg" data-i="'+i+'"><button type="button" data-v="1">Exposed</button><button type="button" data-v="0">Hidden</button></div><small hidden></small></div>';}).join('');
+      document.querySelectorAll('#q-cases .s2-seg').forEach(function(seg){var c=CA[+seg.dataset.i];seg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(done[seg.dataset.i])return;var sm=seg.nextElementSibling;
+        if(+b.dataset.v===c[1]){b.className='right';done[seg.dataset.i]=1;right++;sm.hidden=false;sm.innerHTML=c[2];$('q-eout').innerHTML=right<6?(6-right)+' to go.':'<b>All six.</b> Fresh address every time, no P2PK, keep your xpub private, and native SegWit for long-term coins.';if(right===6)award('exposed');}
+        else{b.className='wrong';$('q-eout').textContent='Not quite. Ask yourself: is the public key itself visible anywhere?';}});});});
+
+      /* 3. tripwire */
+      var brk='none',tw=0,leaf='',sawReject=false;
+      var L={s:{p:['shr'],ecc:0,sz:'~0.5 to 6 KB'},sp:{p:['shr','p521'],ecc:0,sz:'~0.7 to 6 KB'},spk:{p:['shr','p521','secp'],ecc:0,sz:'~0.8 to 6 KB'},p:{p:['p521'],ecc:1,sz:'~130 bytes'},pk:{p:['p521','secp'],ecc:1,sz:'~200 bytes'}};
+      function broken(x){return brk==='ecc'?(x==='p521'||x==='secp'):brk===x;}
+      function upd(){$('q-ecc').classList.toggle('off',!!tw);if(!leaf){$('q-tout').textContent='Pick a leaf.';return;}
+        var l=L[leaf],ok=!(tw&&l.ecc),safe=l.p.some(function(x){return !broken(x);});
+        $('q-ok').textContent=ok?'Yes':'No';$('q-ok').className=ok?'ok':'no';
+        $('q-safe').textContent=ok?(safe?'Yes':'No'):'n/a';$('q-safe').className=ok?(safe?'ok':'no'):'';
+        $('q-sz').textContent=l.sz;
+        var m;if(!ok){m='<b>Rejected.</b> The tripwire has switched off the ECC world. Your coins are not frozen: spend with a leaf from the PQC world.';sawReject=true;}
+        else if(!safe){m='<b>Danger.</b> Every part of this leaf is broken, so anyone who can break it can steal the coin. '+(l.ecc?'This is exactly why the tripwire exists.':'');}
+        else if(l.p.length>1&&l.p.some(broken)){m='<b>Still safe.</b> One part of this hybrid is broken, but the other part holds. That is the point of hybrids.';}
+        else m=l.ecc?'Valid and cheap: the small ECC leaf is what you would normally use while curves are fine.':'Valid and safe, but about ten times bigger than today&rsquo;s signatures. If everyone had to do this, blocks would fit far fewer transactions.';
+        $('q-tout').innerHTML=m;
+        if(sawReject&&tw&&brk==='ecc'&&ok&&safe)award('trip');}
+      $('q-brk').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){brk=b.dataset.b;$('q-brk').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});upd();});});
+      $('q-tw').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){tw=+b.dataset.t;$('q-tw').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});upd();});});
+      document.querySelectorAll('.q-leaf').forEach(function(b){b.addEventListener('click',function(){leaf=b.dataset.l;document.querySelectorAll('.q-leaf').forEach(function(x){x.classList.toggle('on',x===b);});upd();});});
+
+      /* 4. todo + 5. quiz */
+      document.addEventListener('co-todo',function(e){if(e.detail&&e.detail.total&&e.detail.done===e.detail.total)award('todo');});
+      try{var td=JSON.parse(localStorage.getItem('co-todo-'+SLUG))||{},tn=0;for(var q in td)if(td[q])tn++;if(tn>=4)award('todo');}catch(e){}
+      function checkQuiz(){try{if((+localStorage.getItem('co-quiz-'+SLUG)||0)>=5)award('quiz');}catch(e){}}
+      checkQuiz();setInterval(checkQuiz,1500);
+      })();
+      </script>
