@@ -563,21 +563,22 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
         <p class="eyebrow">Programs / Decoding Bitcoin</p>
         <h1>Decoding Bitcoin. <span class="orange">Study cohort.</span></h1>
         <p class="lead">Learn how Bitcoin really works with the free <a href="https://bitcoindevs.xyz/decoding" target="_blank" rel="noopener"><em>Decoding Bitcoin</em></a> course, together. A few lessons a week, then we talk it through on Discord every Monday.</p>
-        <div class="meta" style="margin:0 0 30px">
+        <div class="meta" style="margin:0 0 22px">
           <span class="pill orange" data-mb-start>10 weeks</span>
-          <span class="pill">Mondays 7pm WITA · Discord</span>
+          <span class="pill" data-co-when>Mondays 7pm WITA · Discord</span>
           <span class="pill">Free</span>
         </div>
-        <p class="mb-intro" style="margin:0 0 24px;max-width:560px"><strong>The cohort is on, and you can still join.</strong> <a href="#catch-up">Catch up on week 1</a> in 15 minutes.</p>
+        <div class="cta-row">
+          <a class="button mb-cta" href="#signup"><span>Sign up free</span><svg class="mb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="ghost mb-cta" href="#try"><span>Try week 1 in 2 min</span></a>
+        </div>
+        <p class="co-proof" data-co-proof hidden></p>
+        <p class="mb-intro" style="margin:18px 0 20px;max-width:560px"><strong>The cohort is on, and you can still join.</strong> <a href="#catch-up">Watch the latest session</a>, then join us live.</p>
         <div class="mb-countdown" data-mb-countdown hidden aria-label="Time until the next session">
           <div><strong data-cd="d">00</strong><span>days</span></div>
           <div><strong data-cd="h">00</strong><span>hours</span></div>
           <div><strong data-cd="m">00</strong><span>mins</span></div>
           <div><strong data-cd="s">00</strong><span>secs</span></div>
-        </div>
-        <div class="cta-row">
-          <a class="button mb-cta" href="#signup"><span>Sign up free</span><svg class="mb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="ghost mb-cta" href="#try"><span>Try week 1 in 2 min</span></a>
         </div>
         <div class="mb-time" data-mb-cal>
           <p class="mb-time-main">Every Monday, <b>7–8:30pm WITA</b> (UTC+8) · 11:00 UTC · <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Decoding%20Bitcoin%20Cohort%20(Code%20Orange)&amp;dates=20261116T110000Z/20261116T123000Z&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DMO%3BUNTIL%3D20270118T235959Z&amp;ctz=Asia%2FMakassar&amp;details=Free%2010-week%20study%20cohort%20on%20Discord%3A%20https%3A%2F%2Fdiscord.gg%2F6XPJ96sCY4%3Fevent%3D1559048812654366771%0A%0ACourse%20page%3A%20https%3A%2F%2Fcodeorange.dev%2Fdecoding-bitcoin&amp;location=Discord" target="_blank" rel="noopener">add every Monday to my calendar</a></p>
@@ -614,32 +615,59 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
       .cu-steps b{display:block;color:var(--orange,#F7931A);font:700 12px "Plus Jakarta Sans",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
       .cu-steps a{color:inherit}
       .cu-steps small{display:block;color:var(--dim,#9a9a9a);margin-top:4px}
+      .cu-video{position:relative;display:block;max-width:480px;margin:20px 0 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);aspect-ratio:16/9;background:#000}
+      .cu-video[hidden]{display:none}
+      .cu-video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8}
+      .cu-video span{position:absolute;left:12px;bottom:12px;background:#F7931A;color:#0a0a0a;font-weight:700;font-size:15px;padding:9px 14px;border-radius:999px}
+      .co-proof{margin:14px 0 0;font-size:15px;color:var(--dim,#a8a8a8)}
+      .co-proof[hidden]{display:none}
+      .co-how-foot{margin:26px 0 0;text-align:center}
+      .co-how-foot .cta-row{justify-content:center}
       @media (max-width:760px){.cu-card{padding:20px}.cu-steps{grid-template-columns:1fr}}
     </style>
     <div class="cu-card">
       <p class="eyebrow">Just found us?</p>
-      <h2>Missed week 1? You're not late.</h2>
-      <p class="lead" style="margin:0">Week 1 was the intro, with no homework. Catch up in about 15 minutes, then join us live on <span data-cu-next>Monday</span>.</p>
+      <h2 data-cu-title>You're not late.</h2>
+      <p class="lead" style="margin:0">Watch the latest session, skim the notes, then join us live on <span data-cu-next>Monday</span>.</p>
+      <a class="cu-video" data-cu-video href="/session-notes" hidden><img alt="" loading="lazy" width="480" height="270" onerror="this.style.display='none'"><span>▶ Watch the latest session</span></a>
       <ol class="cu-steps">
-        <li><b>1 · Watch</b><a data-cu-rec href="/session-notes">The week 1 recording</a><small data-cu-rec-note>Goes up within a day of the session.</small></li>
-        <li><b>2 · Play</b><a href="#try">Week 1 in 2 minutes</a><small>Mine a tiny hash, answer 3 questions.</small></li>
+        <li><b>1 · Watch</b><a data-cu-rec href="/session-notes">The latest recording</a><small data-cu-rec-note>Goes up within a day of each session.</small></li>
+        <li><b>2 · Read</b><a data-cu-notes href="/session-notes">Notes for every session</a><small>Two minutes each, with links.</small></li>
         <li><b>3 · Join</b><a href="#signup">Sign up free</a><small>Your weekly plan unlocks the same day.</small></li>
       </ol>
     </div>
     <script>
     document.addEventListener("DOMContentLoaded", function(){
-      // Week 1 recording: comes from recordings[1].video in assets/mastering-bitcoin/cohort.js.
-      var R1 = (((window.MB_COHORT || {}).recordings || {})[1] || {}), REC = R1.video || "";
-      var first = Date.UTC(2026,10,16,12,30), last = Date.UTC(2027,0,18,12,30), now = Date.now();
-      if (now < first || now > last) return;
+      // Latest recording, session count and call count all come from assets/mastering-bitcoin/cohort.js.
+      var C = window.MB_COHORT || {}, RS = C.recordings || {};
+      var first = Date.UTC(2026,10,16,11,0), now = Date.now();
+      // Session time in the visitor's own time zone.
+      try {
+        var lt = new Date(first).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+        var ld = new Date(first).toLocaleDateString(undefined,{weekday:"long"});
+        var w = document.querySelector("[data-co-when]");
+        if (w && Intl.DateTimeFormat().resolvedOptions().timeZone !== "Asia/Makassar") w.textContent = "Mondays 7pm WITA · " + (ld === "Monday" || ld === new Date(first).toLocaleDateString(undefined,{weekday:"long",timeZone:"Asia/Makassar"}) ? "" : ld + " ") + lt + " your time";
+      } catch (e) {}
+      var nums = Object.keys(RS).map(Number).filter(function(n){ return RS[n] && (RS[n].video || RS[n].recap); }).sort(function(a,b){ return a-b; });
+      var done = nums.length, L = done ? RS[nums[done-1]] : null, wkL = done ? nums[done-1] : 0;
+      // Proof line: people who have been on a call (question owners) and recordings up.
+      var seen = {}; Object.keys(C.assigned || {}).forEach(function(k){ (C.assigned[k] || []).forEach(function(n){ seen[String(n).split("|")[0]] = 1; }); });
+      var people = Object.keys(seen).length, pr = document.querySelector("[data-co-proof]");
+      if (pr && people >= 5 && done) { pr.textContent = people + " people on the calls so far · " + done + (done === 1 ? " recording" : " recordings") + " up"; pr.hidden = false; }
+      if (now < first + 90*6e4 || now > Date.UTC(2027,0,18,12,30)) return;
       var s = document.getElementById("catch-up"); s.hidden = false;
-      var next = new Date(first); while (next.getTime() < now) next = new Date(next.getTime() + 7*864e5);
+      var next = new Date(first); while (next.getTime() + 90*6e4 < now) next = new Date(next.getTime() + 7*864e5);
       var wk = Math.round((next.getTime() - first)/(7*864e5)) + 1;
       s.querySelector("[data-cu-next]").textContent = "Monday " + next.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Singapore"}) + " (week " + wk + ")";
-      if (REC) { var a = s.querySelector("[data-cu-rec]"); a.href = REC; a.target = "_blank"; a.rel = "noopener"; s.querySelector("[data-cu-rec-note]").textContent = "The intro session, recorded."; }
-      else if (R1.recap) { var r = s.querySelector("[data-cu-rec]"); r.href = R1.recap; r.textContent = "The week 1 recap"; s.querySelector("[data-cu-rec-note]").textContent = "Notes and mini-games now. Recording coming soon."; }
-      var intro = document.querySelector(".mb-intro");
-      if (intro) intro.innerHTML = "<strong>The cohort is on, and you can still join.</strong> <a href=\"#catch-up\">Catch up on week 1</a> in 15 minutes.";
+      if (done) s.querySelector("[data-cu-title]").textContent = done + (done === 1 ? " session" : " sessions") + " done. You're not late.";
+      if (L) {
+        var a = s.querySelector("[data-cu-rec]"), note = s.querySelector("[data-cu-rec-note]");
+        if (L.video) { a.href = L.video; a.target = "_blank"; a.rel = "noopener"; a.textContent = "The week " + wkL + " recording"; note.textContent = "The most recent session."; }
+        else { a.href = L.recap; a.textContent = "The week " + wkL + " recap"; note.textContent = "Recording coming soon."; }
+        if (L.recap) { var n = s.querySelector("[data-cu-notes]"); n.href = L.recap; n.textContent = "Week " + wkL + " notes"; }
+        var id = (/(?:youtu\.be\/|v=)([\w-]{11})/.exec(L.video || "") || [])[1], v = s.querySelector("[data-cu-video]");
+        if (id && v) { v.href = L.video; v.target = "_blank"; v.rel = "noopener"; v.querySelector("img").src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; v.querySelector("span").textContent = "▶ Watch week " + wkL; v.hidden = false; }
+      }
     });
     </script>
   </section>
@@ -829,31 +857,20 @@ $('tw1-skip').addEventListener('click',quiz);
     </script>
   </section>
 
-  <section class="section-inner">
-    <div class="split"><div><p class="eyebrow">How it works</p><h2>Four steps a week.</h2></div><p class="lead">No accounts or passwords. Signing up emails you a personal link to your dashboard: bookmark it.</p></div>
+  <section id="seminar" class="section-inner" style="scroll-margin-top:96px">
+    <span id="discord" style="position:relative;top:-96px"></span>
+    <div class="split"><div><p class="eyebrow">How it works</p><h2>How a week works.</h2></div><p class="lead">Four steps. Signing up emails you a personal link to your dashboard. No password.</p></div>
     <div class="timeline mb-steps">
       <div class="timeline-item"><div><h3>Do the lessons</h3><p>2 to 4 short interactive lessons on Decoding Bitcoin.</p></div></div>
-      <div class="timeline-item"><div><h3>Do the exercises</h3><p>Also on Decoding Bitcoin. Required for the certificate.</p></div></div>
-      <div class="timeline-item"><div><h3>Prepare your question</h3><p>Given out after each session. Explain it in about 3 minutes.</p></div></div>
-      <div class="timeline-item"><div><h3>Meet on Monday</h3><p>90 minutes on Discord. Can't make it? Post your answers there and it counts.</p></div></div>
+      <div class="timeline-item"><div><h3>Do the exercises</h3><p>Hands-on, and required for the certificate.</p></div></div>
+      <div class="timeline-item"><div><h3>Prepare your question</h3><p>Yours to explain in about 3 minutes.</p></div></div>
+      <div class="timeline-item"><div><h3>Meet on Monday</h3><p>90 minutes live on Discord. Cameras off is fine. Can't make it? Post your answers and it counts.</p></div></div>
     </div>
-  </section>
-
-  <section id="course" class="band" style="scroll-margin-top:96px"><div class="section-inner">
-    <div class="split"><div><p class="eyebrow">The course</p><h2>Built on Decoding Bitcoin.</h2></div><p class="lead">A free, interactive course by <a href="https://bitcoindevs.xyz" target="_blank" rel="noopener">The Bitcoin Dev Project</a> (<a href="https://github.com/bitcoin-dev-project/decoding-bitcoin" target="_blank" rel="noopener">source</a>): their lessons, tools and exercises; our weekly plan and questions. You learn by decoding real transactions and writing code.</p></div>
-    <div class="grid three mb-modules">
-      <a class="card mb-module" href="https://bitcoindevs.xyz/decoding/transaction-lifecycle" target="_blank" rel="noopener"><span class="pill orange">Weeks 1–5</span><h3>Transactions</h3><p>How a transaction is built, paid for and signed.</p><b>Start the module ↗</b></a>
-      <a class="card mb-module" href="https://bitcoindevs.xyz/decoding/overview" target="_blank" rel="noopener"><span class="pill orange">Weeks 6–8</span><h3>Scripts</h3><p>How coins are locked and unlocked, up to multisig.</p><b>Start the module ↗</b></a>
-      <a class="card mb-module" href="https://bitcoindevs.xyz/decoding/introduction-taproot" target="_blank" rel="noopener"><span class="pill orange">Weeks 9–10</span><h3>Taproot</h3><p>Schnorr signatures and Bitcoin’s newest outputs.</p><b>Start the module ↗</b></a>
+    <div class="co-how-foot">
+      <p class="mb-when">Next session: <b data-mb-next>Monday, 7pm WITA</b> · 11:00 UTC</p>
+      <p class="mb-yourtime" data-mb-yourtime hidden></p>
+      <div class="cta-row" style="justify-content:center"><a class="button mb-cta" href="https://discord.gg/6XPJ96sCY4?event=1559048812654366771" target="_blank" rel="noopener"><span>Join the Discord event</span><svg class="mb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ghost" data-mb-gcal href="#" target="_blank" rel="noopener">+ Google Calendar</a><a class="ghost" href="/assets/mastering-bitcoin/sessions.ics?v=20261114b" download="decoding-bitcoin-sessions.ics">+ Apple / Outlook</a></div>
     </div>
-    <div class="mb-plan-cta"><a class="button mb-cta" href="/decoding-bitcoin/curriculum"><span>See the weekly plan</span><svg class="mb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ghost mb-cta" href="/decoding-bitcoin/check"><span>Take the weekly check</span></a><p>Lessons, questions and exercises unlock one week at a time. Each week ends with a 5-question check, answers explained.</p></div>
-    <details class="mb-more"><summary>5 free tools to play with</summary>
-    <div class="mb-toolgrid"><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/transaction-decoder" target="_blank" rel="noopener"><h3>Transaction Decoder</h3><p>See every field of a transaction.</p><b>Open ↗</b></a><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/hash-functions" target="_blank" rel="noopener"><h3>Hash Functions</h3><p>Try SHA-256 yourself.</p><b>Open ↗</b></a><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/reorg-calculator" target="_blank" rel="noopener"><h3>Reorg Calculator</h3><p>Why we wait for confirmations.</p><b>Open ↗</b></a><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/interactive-roadmap" target="_blank" rel="noopener"><h3>Developer Roadmap</h3><p>What to learn next.</p><b>Open ↗</b></a><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/transaction_exercises" target="_blank" rel="noopener"><h3>Coding Exercises</h3><p>Code that gets checked for you.</p><b>Open ↗</b></a></div>
-    </details>
-  </div></section>
-
-  <section id="seminar" class="section-inner" style="scroll-margin-top:96px">
-    <div class="split"><div><p class="eyebrow">The Monday session</p><h2>We talk it through.</h2></div><p class="lead">Each question owner explains their answer in about 3 minutes, then we discuss it together. Cameras off is fine, and nobody has to be an expert.</p></div>
     <details class="mb-more"><summary>How the 90 minutes run, and ground rules</summary>
     <div class="mb-agenda">
       <div>
@@ -877,7 +894,21 @@ $('tw1-skip').addEventListener('click',quiz);
       </div>
     </div>
     </details>
+    <details class="mb-more"><summary>Session time around the world</summary><p class="mb-fine">San Francisco 3am · New York 6am · London 11am · Berlin, Lagos 12pm · Nairobi 2pm · Dubai 3pm · Delhi 4:30pm · Jakarta 6pm · Bali, Manila, Singapore 7pm · Tokyo 8pm · Sydney 10pm</p></details>
   </section>
+
+  <section id="course" class="band" style="scroll-margin-top:96px"><div class="section-inner">
+    <div class="split"><div><p class="eyebrow">The course</p><h2>Built on Decoding Bitcoin.</h2></div><p class="lead">A free, interactive course by <a href="https://bitcoindevs.xyz" target="_blank" rel="noopener">The Bitcoin Dev Project</a> (<a href="https://github.com/bitcoin-dev-project/decoding-bitcoin" target="_blank" rel="noopener">source</a>): their lessons, tools and exercises; our weekly plan and questions. You learn by decoding real transactions and writing code.</p></div>
+    <div class="grid three mb-modules">
+      <a class="card mb-module" href="https://bitcoindevs.xyz/decoding/transaction-lifecycle" target="_blank" rel="noopener"><span class="pill orange">Weeks 1–5</span><h3>Transactions</h3><p>How a transaction is built, paid for and signed.</p><b>Start the module ↗</b></a>
+      <a class="card mb-module" href="https://bitcoindevs.xyz/decoding/overview" target="_blank" rel="noopener"><span class="pill orange">Weeks 6–8</span><h3>Scripts</h3><p>How coins are locked and unlocked, up to multisig.</p><b>Start the module ↗</b></a>
+      <a class="card mb-module" href="https://bitcoindevs.xyz/decoding/introduction-taproot" target="_blank" rel="noopener"><span class="pill orange">Weeks 9–10</span><h3>Taproot</h3><p>Schnorr signatures and Bitcoin’s newest outputs.</p><b>Start the module ↗</b></a>
+    </div>
+    <div class="mb-plan-cta"><a class="button mb-cta" href="/decoding-bitcoin/curriculum"><span>See the weekly plan</span><svg class="mb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ghost mb-cta" href="/decoding-bitcoin/check"><span>Take the weekly check</span></a><p>Lessons, questions and exercises unlock one week at a time. Each week ends with a 5-question check, answers explained.</p></div>
+    <details class="mb-more"><summary>5 free tools to play with</summary>
+    <div class="mb-toolgrid"><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/transaction-decoder" target="_blank" rel="noopener"><h3>Transaction Decoder</h3><p>See every field of a transaction.</p><b>Open ↗</b></a><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/hash-functions" target="_blank" rel="noopener"><h3>Hash Functions</h3><p>Try SHA-256 yourself.</p><b>Open ↗</b></a><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/reorg-calculator" target="_blank" rel="noopener"><h3>Reorg Calculator</h3><p>Why we wait for confirmations.</p><b>Open ↗</b></a><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/interactive-roadmap" target="_blank" rel="noopener"><h3>Developer Roadmap</h3><p>What to learn next.</p><b>Open ↗</b></a><a class="card mb-tool" href="https://bitcoindevs.xyz/decoding/transaction_exercises" target="_blank" rel="noopener"><h3>Coding Exercises</h3><p>Code that gets checked for you.</p><b>Open ↗</b></a></div>
+    </details>
+  </div></section>
 
   <section id="progress" class="section-inner" style="scroll-margin-top:96px" hidden>
     <div class="split"><div><p class="eyebrow">The cohort</p><h2>Who's in, and how it's going.</h2></div><p class="lead">How far the cohort has got. Names stay private: only yours is shown.</p></div>
@@ -885,17 +916,6 @@ $('tw1-skip').addEventListener('click',quiz);
   </section>
 
 
-  <section id="discord" class="section-inner" style="scroll-margin-top:96px">
-    <div class="mb-where">
-      <p class="eyebrow">Where we meet</p>
-      <h2>Every session is live on Discord.</h2>
-      <p class="mb-when">Next session: <b data-mb-next>Monday, 7pm WITA</b> · 11:00 UTC</p>
-      <p class="mb-yourtime" data-mb-yourtime hidden></p>
-      <div class="cta-row" style="justify-content:center"><a class="button mb-cta" href="https://discord.gg/6XPJ96sCY4?event=1559048812654366771" target="_blank" rel="noopener"><span>Join the Discord event</span><svg class="mb-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ghost" data-mb-gcal href="#" target="_blank" rel="noopener">+ Google Calendar</a><a class="ghost" href="/assets/mastering-bitcoin/sessions.ics?v=20261114b" download="decoding-bitcoin-sessions.ics">+ Apple / Outlook</a></div>
-      <p class="mb-fine mb-fine-c">Same time around the world: San Francisco 3am · New York 6am · London 11am · Berlin, Lagos 12pm · Nairobi 2pm · Dubai 3pm · Delhi 4:30pm · Jakarta 6pm · Bali, Manila, Singapore 7pm · Tokyo 8pm · Sydney 10pm</p>
-      <p class="mb-small">Tap <b>Interested</b> on the event and Discord will remind you when we start. No account yet? <a href="https://discord.com/register" target="_blank" rel="noopener">Make one free</a>.</p>
-    </div>
-  </section>
   <a class="mb-sticky" href="#signup" hidden>Sign up free →</a>
   <div id="mb-toast" class="mb-toast" role="status" hidden></div>
 </main>
