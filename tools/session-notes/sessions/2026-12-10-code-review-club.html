@@ -1,0 +1,87 @@
+      <style>
+      .fx-clip{margin:8px 0 34px;border:1px solid rgba(247,147,26,.3);border-radius:18px;background:#141414;overflow:hidden}
+      .fx-clip .fx-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px 12px;font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+      .fx-clip .fx-head span:last-child{color:var(--dim);letter-spacing:.06em}
+      .fx-clip .fx-v{position:relative;aspect-ratio:16/9;background:#0A0A0A;cursor:pointer}
+      .fx-clip video{display:block;width:100%;height:100%;object-fit:cover}
+      .fx-clip .fx-btn{position:absolute;right:12px;bottom:12px;padding:7px 12px;border-radius:99px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.2);color:#fff;font:700 12px/1 "Inter",system-ui,sans-serif;pointer-events:none}
+      .fx-clip figcaption{padding:12px 18px 16px;color:var(--muted);font-size:15px;line-height:1.5}
+      .fx-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .fx-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .fx-tbl th,.fx-tbl td{padding:12px 14px;text-align:left;border-top:1px solid rgba(255,255,255,.06)}
+      .fx-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .fx-tbl td:first-child{color:var(--text);font-weight:700}
+      .fx-tbl .y{color:#3fbf72}.fx-tbl .n{color:#e5484d}.fx-tbl .m{color:#F5B82E}
+      .fx-tbl tr.fl td{background:rgba(247,147,26,.08)}
+      @media (max-width:560px){.fx-tbl{font-size:13.5px}.fx-tbl th,.fx-tbl td{padding:10px 8px}.fx-tbl thead th{font-size:10.5px;letter-spacing:.04em}}
+      @media (prefers-reduced-motion: reduce){.fx-clip .fx-btn{display:none}}
+      </style>
+
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>Why your own node, and why it is heavy</p>
+      <p><strong>Verify, don&rsquo;t trust.</strong> stonepillar opened with the reasons to run a node: you check every rule yourself (signatures, no double spends, 21 million cap), you keep your privacy, and no server can cut you off or lie to you. The catch is weight. A full node carries every block since 2009 and the full list of unspent coins.</p>
+
+      <figure class="fx-clip" data-clip>
+        <p class="fx-head"><span>Explainer 1 of 3</span><span>12 s, no sound</span></p>
+        <div class="fx-v"><video src="/assets/session-notes/floresta/floresta-weight.mp4" poster="/assets/session-notes/floresta/floresta-weight.jpg" muted loop playsinline preload="metadata" aria-label="Animation: the blockchain is about 780 GB and can be pruned, the UTXO set is about 12 GB and cannot, and Utreexo replaces it with a few hashes under 1 KB"></video><span class="fx-btn">Tap to pause</span></div>
+        <figcaption>The blockchain is a cost you pay once at download, and a pruned node can drop old blocks. The coin list is checked on every transaction and can never be pruned. That is the part Utreexo goes after.</figcaption>
+      </figure>
+
+      <p>So most wallets ask someone else. An <strong>SPV wallet</strong> downloads only the 80-byte block headers (about 78 MB for all of them) and asks a server for its transactions. A wallet on an <strong>Electrum server</strong> asks a server sitting on someone else&rsquo;s node, which sees all your addresses and your IP, and can go offline, block you or hide a payment.</p>
+      <div class="fx-tbl-wrap"><table class="fx-tbl">
+        <thead><tr><th></th><th>Checks the rules</th><th>Private</th><th>Light</th></tr></thead>
+        <tbody>
+          <tr><td>Full node</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No, ~800 GB</td></tr>
+          <tr><td>SPV wallet</td><td class="m">Headers only</td><td class="m">Partly</td><td class="y">Yes</td></tr>
+          <tr><td>Electrum server wallet</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
+          <tr class="fl"><td>Floresta (Utreexo)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes, fits a phone</td></tr>
+        </tbody>
+      </table></div>
+
+      <p class="part"><b>2</b>Utreexo: keep the fingerprint, not the list</p>
+      <p><strong>12 GB down to under 1 KB.</strong> A hash is a short fingerprint of data: same input, same output, and you can&rsquo;t work backwards. Utreexo treats every unspent coin as a leaf, hashes pairs together level by level, and keeps only the roots. A few dozen roots at most, under one kilobyte for the whole coin list.</p>
+
+      <figure class="fx-clip" data-clip>
+        <p class="fx-head"><span>Explainer 2 of 3</span><span>13 s, no sound</span></p>
+        <div class="fx-v"><video src="/assets/session-notes/floresta/floresta-forest.mp4" poster="/assets/session-notes/floresta/floresta-forest.jpg" muted loop playsinline preload="metadata" aria-label="Animation: eight coins A to H are hashed in pairs into AB, CD, EF, GH, then ABCD and EFGH, then one root. Everything but the root is thrown away"></video><span class="fx-btn">Tap to pause</span></div>
+        <figcaption>Eight coins become one root. In real life there is one tree per power of two, so a node holds a handful of roots, never the coins.</figcaption>
+      </figure>
+
+      <p><strong>Spending a coin means bringing a proof.</strong> The node no longer has coin C, so C must be proven. The proof is just C&rsquo;s siblings on the way up: D, AB and EFGH. Your node hashes its way up and checks it lands on the root it already trusts. If any sibling is wrong, every hash above it changes, the root does not match, and you drop that peer.</p>
+
+      <figure class="fx-clip" data-clip>
+        <p class="fx-head"><span>Explainer 3 of 3</span><span>21 s, no sound</span></p>
+        <div class="fx-v"><video src="/assets/session-notes/floresta/floresta-proof.mp4" poster="/assets/session-notes/floresta/floresta-proof.jpg" muted loop playsinline preload="metadata" aria-label="Animation: a bridge node sends the sibling hashes D, AB and EFGH. Floresta hashes C upward and reaches the trusted root. Then a peer sends a wrong D, the hashes turn red and the root does not match"></video><span class="fx-btn">Tap to pause</span></div>
+        <figcaption>The siblings come from a <strong>bridge node</strong>: a full node running the Utreexo software that keeps the whole forest and can serve many phones. The checking still happens on your device.</figcaption>
+      </figure>
+
+      <p>The sharpest question of the night: <em>isn&rsquo;t a bridge node just Electrum again?</em> The difference is who checks. An Electrum server tells you the answer and you take its word. A bridge node only hands you hashes and blocks, and your own node does the math against roots it built itself. A lying bridge node gets caught. The follow-up, how a Floresta wallet finds your coins from only a seed, is answered at the bottom of this page.</p>
+
+      <p class="part"><b>3</b>The PR: no more hanging requests</p>
+      <p><strong>A real Floresta PR, read live.</strong> When you ask your node for something (a block, a transaction) and the peer it asked goes silent, the request used to sit in the queue forever. The old timeout check only cleaned up the node&rsquo;s own internal requests. <a href="https://github.com/getfloresta/Floresta/pull/1548" target="_blank" rel="noopener">PR #1548</a> adds a list of in-flight user requests and fails them on timeout, with tests in <code>floresta-wire</code>. If you want to see where the Utreexo math itself lives, start in <code>floresta-chain</code>.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>The coin list is the real weight.</strong> Old blocks can be pruned. The UTXO set cannot, and that is what Utreexo replaces with a few roots.</li>
+        <li><strong>Proofs move the trust back to you.</strong> Bridge nodes provide data, your node does the checking. That is the gap between Floresta and an Electrum server.</li>
+        <li><strong>A node on every phone opens doors.</strong> If Fedimint guardians could run on Floresta, many more people could run a mint without a Start9 or Umbrel box. stonepillar is working on exactly that.</li>
+        <li><strong>Product Review Club is born.</strong> From next month the club also reviews wallets and tools live: Floresta on a phone first, then ideas like Coconut, Zeus, Nunchuk, Aqua, Cashu.me and Ark wallets. Got a favorite? Drop it in Discord.</li>
+      </ul>
+
+      <blockquote class="quote"><p>&ldquo;Your keys, someone else&rsquo;s view of the blockchain.&rdquo;</p><cite>stonepillar&rsquo;s slide, on how most wallets work</cite></blockquote>
+
+      <p><strong>Want to build?</strong> Floresta has no iOS app yet, and Alex, a former iOS developer, raised his hand. If you know Swift or Rust, this is a great first contribution. Join the Code Review Club channel on Discord and say hi.</p>
+
+      <script>
+      (function(){
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelectorAll('[data-clip]').forEach(function(f){
+          var v = f.querySelector('video'), b = f.querySelector('.fx-btn'), user = false;
+          if (reduce) { v.controls = true; return; }
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function(es){ es.forEach(function(e){ if (user) return; if (e.isIntersecting) { v.play().catch(function(){}); } else { v.pause(); } }); }, {threshold: .4}).observe(v);
+          } else { v.autoplay = true; }
+          f.querySelector('.fx-v').addEventListener('click', function(){ user = true; if (v.paused) { v.play(); b.textContent = 'Tap to pause'; } else { v.pause(); b.textContent = 'Tap to play'; } });
+        });
+      })();
+      </script>

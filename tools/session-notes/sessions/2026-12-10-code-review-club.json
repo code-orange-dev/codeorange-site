@@ -1,0 +1,290 @@
+{
+  "slug": "2026-12-10-code-review-club",
+  "date": "2026-12-10",
+  "series": "Code Review Club",
+  "title": "A full node on your phone with Floresta",
+  "image_title": "A full node|on your phone",
+  "host": "stonepillar, with Razor and Alex",
+  "tag": "Bitcoin network",
+  "hero_photo": "/assets/hero/node-laptop.webp",
+  "summary": "Can a real Bitcoin full node fit on a phone? Our fellow stonepillar showed how Floresta does it with Utreexo, which swaps the 12 GB list of unspent coins for a few hashes under 1 KB. Then we read his Floresta PR together, and the call gave birth to a new Product Review Club. This time the notes come with three short animated explainers instead of games.",
+  "share_text": "12 GB to under 1 KB: how Floresta and Utreexo put a full Bitcoin node on your phone, with 3 animated explainers. Notes from the @CodeOrangeDevs Code Review Club",
+  "minutes": 7,
+  "duration": "about 77 min",
+  "tldr": [
+    "A full node carries two heavy things: the <strong>blockchain</strong> (~780 GB, can be pruned) and the <strong>UTXO set</strong> (~12 GB of unspent coins, cannot be pruned).",
+    "Most wallets skip this and ask someone else: SPV wallets trust headers plus a server, Electrum servers see every address you own.",
+    "<strong>Utreexo</strong> hashes the coin list into a forest and keeps only the roots, <strong>under 1 KB</strong>. To spend a coin you bring a proof: its sibling hashes, checked on your own device.",
+    "Floresta runs on that idea today, on Android via <strong>Mandacaru</strong>. iOS is open for a builder, and the Product Review Club starts next month."
+  ],
+  "chapters": [
+    [
+      0,
+      "Why run your own node?"
+    ],
+    [
+      151,
+      "Why full nodes are heavy"
+    ],
+    [
+      336,
+      "The two heavy parts: blockchain and UTXO set"
+    ],
+    [
+      392,
+      "Pruned nodes"
+    ],
+    [
+      482,
+      "How most wallets work: SPV and Electrum servers"
+    ],
+    [
+      665,
+      "Q&A: what does an SPV wallet download?"
+    ],
+    [
+      815,
+      "Compact block filters"
+    ],
+    [
+      900,
+      "Full node vs SPV vs Electrum"
+    ],
+    [
+      992,
+      "What if your node didn't store the UTXO set?"
+    ],
+    [
+      1085,
+      "Q&A: when can I run Floresta on my phone?"
+    ],
+    [
+      1205,
+      "Floresta as a Fedimint guardian backend"
+    ],
+    [
+      1433,
+      "Hashes as fingerprints"
+    ],
+    [
+      1530,
+      "Utreexo: building a forest of roots"
+    ],
+    [
+      1685,
+      "12 GB down to under 1 KB"
+    ],
+    [
+      1925,
+      "Interactive demo: how Utreexo works"
+    ],
+    [
+      2010,
+      "Spending a coin with an inclusion proof"
+    ],
+    [
+      2131,
+      "What if someone lies?"
+    ],
+    [
+      2163,
+      "Bridge nodes"
+    ],
+    [
+      2311,
+      "Q&A: is a bridge node just Electrum? Privacy"
+    ],
+    [
+      2400,
+      "Q&A: how do I find my own coins?"
+    ],
+    [
+      2703,
+      "How to get involved with Floresta"
+    ],
+    [
+      2767,
+      "Floresta on iOS?"
+    ],
+    [
+      2881,
+      "Where the Utreexo code lives: floresta-chain"
+    ],
+    [
+      3006,
+      "A Product Review Club is born"
+    ],
+    [
+      3211,
+      "Wallets to review: Coconut, Zeus, Nunchuk and more"
+    ],
+    [
+      3451,
+      "How a product review session would work"
+    ],
+    [
+      3605,
+      "Favorite apps: Aqua, Phoenix, Cashu.me"
+    ],
+    [
+      3854,
+      "Mandacaru: Floresta on Android"
+    ],
+    [
+      4001,
+      "Ark wallets: Arkade and Bark"
+    ],
+    [
+      4053,
+      "PR walkthrough: failing stale user requests on timeout"
+    ],
+    [
+      4267,
+      "What's next at Code Orange"
+    ],
+    [
+      4359,
+      "Discord alternatives: Armada and SimpleX"
+    ],
+    [
+      4567,
+      "Wrap-up"
+    ]
+  ],
+  "next": {
+    "title": "Privacy Track: Fedimint, with guests from Fedi",
+    "when": "Tuesday 15 December on Discord, hosted by Razor. Decoding Bitcoin with Alex is on Monday 14 December, 7pm WITA."
+  },
+  "resources": [
+    {
+      "group": "Tools",
+      "topic": "Bitcoin network",
+      "title": "Floresta",
+      "url": "https://github.com/getfloresta/Floresta",
+      "by": "getfloresta",
+      "note": "a lightweight, embeddable Bitcoin full node in Rust, built on Utreexo. The project stonepillar works on"
+    },
+    {
+      "group": "Tools",
+      "topic": "Bitcoin network",
+      "title": "Mandacaru",
+      "url": "https://github.com/jvsena42/mandacaru",
+      "by": "jvsena42",
+      "note": "Floresta as an Android app: your mobile Bitcoin node. No iOS version yet"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin network",
+      "title": "Utreexo: A dynamic hash-based accumulator optimized for the Bitcoin UTXO set",
+      "url": "https://eprint.iacr.org/2019/611",
+      "by": "Tadge Dryja, 2019",
+      "note": "the paper behind the forest of roots, proofs and bridge nodes"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin network",
+      "title": "BIP 157: Client Side Block Filtering",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0157.mediawiki",
+      "by": "Olaoluwa Osuntokun, Alex Akselrod, Jim Posen",
+      "note": "compact block filters, which came up for the &ldquo;how does a light wallet find its coins?&rdquo; question. Floresta added support recently"
+    },
+    {
+      "group": "Code",
+      "topic": "Code review",
+      "title": "floresta-wire: fail user requests on timeout (PR #1548)",
+      "url": "https://github.com/getfloresta/Floresta/pull/1548",
+      "by": "Floresta contributor",
+      "note": "the PR we read at the end: requests you make to your node no longer hang forever when a peer goes silent"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Fedimint",
+      "url": "https://fedimint.org",
+      "by": "Fedimint",
+      "note": "community-run ecash mints. Floresta as a guardian backend would let guardians skip the expensive full node"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Coconut Wallet and Coconut Vault",
+      "url": "https://apps.apple.com/us/app/coconut-wallet-bitcoin-wallet/id6745778545",
+      "by": "Coconut",
+      "note": "watch-only wallet plus an iPhone app that turns an old phone into an offline signer. A Product Review Club candidate"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Zeus",
+      "url": "https://zeusln.com",
+      "by": "Zeus",
+      "note": "self-custodial Lightning wallet, seen at Bitcoin Thailand"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Nunchuk",
+      "url": "https://nunchuk.io",
+      "by": "Nunchuk",
+      "note": "multisig wallet that works with hardware wallets"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Aqua",
+      "url": "https://aqua.net",
+      "by": "JAN3",
+      "note": "Bitcoin, Lightning and Liquid wallet with swaps"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Lightning",
+      "title": "Phoenix",
+      "url": "https://phoenix.acinq.co",
+      "by": "ACINQ",
+      "note": "simple self-custodial Lightning wallet"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Ecash",
+      "title": "Cashu.me",
+      "url": "https://cashu.me",
+      "by": "Cashu",
+      "note": "an ecash and Lightning wallet that is just a web page you install as an app (PWA)"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Lightning",
+      "title": "Arkade",
+      "url": "https://github.com/arkade-os",
+      "by": "Ark Labs",
+      "note": "Ark protocol wallet, also a PWA"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Lightning",
+      "title": "Bark",
+      "url": "https://second.tech",
+      "by": "Second",
+      "note": "another Ark implementation"
+    },
+    {
+      "group": "Tools",
+      "topic": "Messaging",
+      "title": "Armada",
+      "url": "https://soapbox.pub/blog/armada-open-source-encrypted-discord-alternative",
+      "by": "Soapbox",
+      "note": "an encrypted Discord alternative on Nostr. Worth checking in on now and then"
+    },
+    {
+      "group": "Tools",
+      "topic": "Messaging",
+      "title": "SimpleX Chat",
+      "url": "https://simplex.chat",
+      "by": "SimpleX",
+      "note": "messenger with no user IDs at all"
+    }
+  ],
+  "ideas": "Left open on the call: if a Floresta wallet keeps only roots, how does it find your coins from just a seed? We said we would look it up. Our short answer: Floresta keeps a watch-only wallet for the addresses or descriptors you give it and picks out matching transactions while it checks blocks, and for older history it can rescan with compact block filters. Also mentioned: Floresta&rsquo;s mempool work, Floresta as a backend for Lightning nodes, and periodically trying privacy tools like Armada and SimpleX even when the network effect keeps us on Discord.",
+  "video": "QBfNrqBVHGQ"
+}
