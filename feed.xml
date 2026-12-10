@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>How to Recover a Multisig Wallet (and Why You Must Back Up the Descriptor)</title>
+      <link>https://codeorange.dev/articles/how-to-recover-a-multisig-wallet</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/how-to-recover-a-multisig-wallet</guid>
+      <description>How to recover a multisig wallet step by step: why seed phrases alone are not enough, what an output descriptor is, how to restore in Sparrow or Bitcoin Core, and how to back up the descriptor safely.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Quantum Computing and Bitcoin: Real Risk vs Headlines</title>
       <link>https://codeorange.dev/articles/quantum-computing-and-bitcoin</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/quantum-computing-and-bitcoin</guid>
