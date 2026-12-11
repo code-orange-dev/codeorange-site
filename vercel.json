@@ -10,6 +10,12 @@
   },
   "redirects": [
     {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "www.codeorange.dev" }],
+      "destination": "https://codeorange.dev/:path",
+      "permanent": true
+    },
+    {
       "source": "/go/boss",
       "destination": "https://tally.so/r/X5589O?referrer=codeorange",
       "permanent": false
