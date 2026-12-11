@@ -1018,6 +1018,14 @@ const sitemapPages = [
   ...sessionNotePages,
   "fellowships/apply",
   "fellowships/guidelines",
+  // Static profile pages written by tools/builders/profile-pages.py
+  ...["builders", "fellowships/f"].flatMap((dir) => {
+    try {
+      return readdirSync(new URL(`${dir}/`, root)).filter((name) => name.endsWith(".html")).map((name) => `${dir}/${name.replace(/\.html$/, "")}`);
+    } catch {
+      return [];
+    }
+  }),
 ];
 const redirectSources = new Set(
   (JSON.parse(readFileSync(new URL("vercel.json", root), "utf8")).redirects || []).map((r) => r.source.replace(/\/$/, "") || "/")

@@ -387,7 +387,7 @@ def article_ld(n):
          "author": {"@type": "Organization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"},
          "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}}
     if n.get('video'):
-        d["video"] = {"@type": "VideoObject", "name": f"{n['series']}: {n['title']}", "description": strip_tags(n['summary']), "uploadDate": n['date'],
+        d["video"] = {"@type": "VideoObject", "name": f"{n['series']}: {n['title']}", "description": strip_tags(n['summary']), "uploadDate": n.get('uploaded') or f"{n['date']}T21:00:00+08:00",  # Google wants a time and zone; "uploaded" in the JSON overrides
                       "thumbnailUrl": f"https://codeorange.dev{n['img']}", "embedUrl": f"https://www.youtube-nocookie.com/embed/{n['video']}",
                       "contentUrl": f"https://www.youtube.com/watch?v={n['video']}"}
     return ld_json(d)
