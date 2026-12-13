@@ -177,7 +177,7 @@ window.MB_COHORT = {
         "Fees were very high in some periods and very low in others. What drives the fee market?",
       ],
       // Where the hands-on practice lives on Decoding Bitcoin (the source of truth for exercises).
-      practice: "https://bitcoindevs.xyz/decoding/transaction_exercises",
+      practice: "https://bitcoindevs.xyz/decoding/fee-calculation",
       exercises: [
         {"text": "Work out the fee and the fee rate (sat/vB) of a real transaction from its inputs, outputs and vsize. Check your answer on mempool.space.", "url": "https://mempool.space", "label": "mempool.space"},
         "Estimate the vsize of a 1-input, 2-output P2WPKH transaction, then check it against a real one.",
@@ -188,10 +188,9 @@ window.MB_COHORT = {
       title: "Signing and the transaction exercises",
       lessons: [
         { title: "Signing Transactions", slug: "transaction-signing" },
-        { title: "Exercises (GitHub Classroom)", slug: "transaction_exercises" },
       ],
       opening: "A signature proves something very specific. What exactly does it prove, and what doesn't it?",
-      summary: "How a transaction gets signed: the sighash, what each sighash flag commits to, and why the signature goes in the input. Then work through the GitHub Classroom exercises.",
+      summary: "How a transaction gets signed: the sighash, what each sighash flag commits to, and why the signature goes in the input. Then sign real transactions yourself in the week 5 signing lab.",
       questions: [
         "What is the sighash (the message that actually gets signed)? Why can't you just sign the whole raw transaction?",
         "Compare SIGHASH_ALL, SIGHASH_NONE and SIGHASH_SINGLE. When would anyone use ANYONECANPAY?",
@@ -201,9 +200,10 @@ window.MB_COHORT = {
         "How can a hardware wallet sign a transaction without ever showing the private key to your computer?",
       ],
       // Where the hands-on practice lives on Decoding Bitcoin (the source of truth for exercises).
-      practice: "https://bitcoindevs.xyz/decoding/transaction_exercises",
+      // The Decoding Bitcoin "Exercises (GitHub Classroom)" page is an empty placeholder upstream, so week 5 uses our own signing lab.
+      practice: "https://bitcoindevs.xyz/decoding/transaction-signing",
       exercises: [
-        {"text": "Complete the Decoding Bitcoin transaction exercises on GitHub Classroom.", "url": "https://bitcoindevs.xyz/decoding/transaction_exercises", "label": "Coding exercises"},
+        {"text": "Work through the week 5 signing lab on regtest: sign a transaction, try other sighash flags, and pass a PSBT between two wallets.", "url": "https://github.com/code-orange-dev/curriculum/blob/main/decoding-bitcoin/week-05/exercises/README.md#hands-on-lab-bitcoin-cli-regtest", "label": "Signing lab"},
         {"text": "Pair up with someone on Discord and review each other's exercise solutions. Note one thing you'd do differently.", "url": "https://discord.gg/ZtvA79paWa", "label": "Discord"},
         "Find a transaction that uses a sighash flag other than ALL (hint: search online for examples) and explain what it allowed.",
       ],
