@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Trust Your Hardware Wallet? How to Verify It</title>
+<meta name="description" content="Can you trust a hardware wallet? What can go wrong with a signing device, and seven simple checks to verify yours: where you buy it, the seed, the software, the screen, recovery tests and multisig.">
+<link rel="canonical" href="https://codeorange.dev/articles/can-you-trust-a-hardware-wallet">
+<link rel="alternate" type="application/rss+xml" title="Code Orange Dev School Articles" href="https://codeorange.dev/feed.xml">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/articles/can-you-trust-a-hardware-wallet">
+<meta property="og:title" content="Can You Trust Your Hardware Wallet? How to Verify It">
+<meta property="og:description" content="Can you trust a hardware wallet? What can go wrong with a signing device, and seven simple checks to verify yours: where you buy it, the seed, the software, the screen, recovery tests and multisig.">
+<meta property="og:image" content="https://codeorange.dev/assets/programs/hardware-privacy-kit.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/programs/hardware-privacy-kit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Several hardware wallets and signing devices laid out next to Bitcoin nodes at a Code Orange workshop">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta property="article:author" content="Andy">
+<meta name="author" content="Andy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodeOrangeDevs">
+<meta name="twitter:title" content="Can You Trust Your Hardware Wallet? How to Verify It">
+<meta name="twitter:description" content="Can you trust a hardware wallet? What can go wrong with a signing device, and seven simple checks to verify yours: where you buy it, the seed, the software, the screen, recovery tests and multisig.">
+<meta name="twitter:image" content="https://codeorange.dev/assets/programs/hardware-privacy-kit.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Can You Trust Your Hardware Wallet? How to Verify It", "description": "Can you trust a hardware wallet? What can go wrong with a signing device, and seven simple checks to verify yours: where you buy it, the seed, the software, the screen, recovery tests and multisig.", "image": ["https://codeorange.dev/assets/programs/hardware-privacy-kit.jpg"], "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "name": "Andy", "image": "https://codeorange.dev/assets/articles/andy.jpg"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev", "logo": {"@type": "ImageObject", "url": "https://codeorange.dev/assets/logo-v3-wordmark.svg"}, "email": "hello@codeorange.dev", "sameAs": ["https://github.com/code-orange-dev", "https://x.com/CodeOrangeDevs", "https://www.instagram.com/codeorangedevs", "https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0"]}, "mainEntityOfPage": "https://codeorange.dev/articles/can-you-trust-a-hardware-wallet", "keywords": "can you trust a hardware wallet, verify hardware wallet, hardware wallet security, signing device, seed phrase, reproducible builds, multisig", "wordCount": 1498}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you trust a hardware wallet?", "acceptedAnswer": {"@type": "Answer", "text": "You can trust a good one more than an exchange or a phone wallet, but you should still verify it. Buy from the maker, create your own seed, check addresses on the screen and test a recovery before adding real money."}}, {"@type": "Question", "name": "Can a hardware wallet be hacked?", "acceptedAnswer": {"@type": "Answer", "text": "It is possible, but rare, and usually needs physical access, a fake device or a fake app. Most losses come from scams, such as a pre-printed seed or a fake update, not from breaking the device itself."}}, {"@type": "Question", "name": "What if my hardware wallet company goes out of business?", "acceptedAnswer": {"@type": "Answer", "text": "Your bitcoin is not stored on the device or with the company. As long as you have your seed phrase, you can restore your wallet on another compatible device or app."}}, {"@type": "Question", "name": "Is it safe to buy a used hardware wallet?", "acceptedAnswer": {"@type": "Answer", "text": "It is not recommended. You cannot be sure what was done to it. Buy new, directly from the maker or one of its listed resellers."}}, {"@type": "Question", "name": "How do I know my seed phrase works?", "acceptedAnswer": {"@type": "Answer", "text": "Do a test recovery: note your first address, wipe or switch devices, restore from your written words and check that the same first address appears. Do this before you send real savings."}}, {"@type": "Question", "name": "Should I use multisig instead of one hardware wallet?", "acceptedAnswer": {"@type": "Answer", "text": "If you hold a large amount, a multisig with devices from different makers removes the need to trust any single device. For smaller amounts, one well-checked hardware wallet is fine."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://codeorange.dev/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://codeorange.dev/articles"}, {"@type": "ListItem", "position": 3, "name": "Can You Trust Your Hardware Wallet? How to Verify It", "item": "https://codeorange.dev/articles/can-you-trust-a-hardware-wallet"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+
+.article-hero .hero-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+.article-hero h1 { max-width: 900px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 32px 24px; }
+.article-figure { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.article-figure.inline { margin: 8px 0 32px; }
+.article-figure.inline img { aspect-ratio: auto; }
+.article-figure figcaption { padding: 12px 16px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.byline { align-items: center; }
+.byline-avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(247,147,26,.5); }
+.author-box { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.author-box img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--orange); flex: 0 0 auto; }
+.author-box strong { font-size: 18px; }
+.author-box p { margin: 2px 0 0; color: var(--dim); }
+.prose { color: var(--muted); font-size: 19px; line-height: 1.78; }
+.prose p, .prose ul, .prose ol { margin: 0 0 24px; }
+.prose h2 { margin: 52px 0 18px; font-size: clamp(28px, 2.8vw, 40px); }
+.prose strong { color: var(--text); }
+.prose a { color: var(--orange); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li { margin-bottom: 10px; padding-left: 4px; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose .pull { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 12px 12px 0; color: var(--text); font-size: 21px; }
+.prose .closing { color: var(--text); font-size: 21px; }
+.newsletter { max-width: 760px; margin: 24px auto 0; padding: 0 32px; }
+.newsletter-card { padding: 30px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; }
+.newsletter-card h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.newsletter-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,6,6,.6); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.newsletter-form input[type=email]:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.newsletter-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.article-list { display: grid; gap: 22px; }
+.article-card { display: grid; grid-template-columns: 320px 1fr; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); transition: transform .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.article-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.article-card p { color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) {
+  .article-wrap { padding: 40px 20px 16px; }
+  .newsletter { padding: 0 20px; }
+  .prose { font-size: 17px; }
+  .prose .pull, .prose .closing { font-size: 19px; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-card img { min-height: 200px; max-height: 240px; }
+}
+@media (max-width: 560px) {
+  .article-wrap { padding: 32px 18px 12px; }
+  .newsletter { padding: 0 18px; }
+  .newsletter-card { padding: 22px; }
+  .newsletter-form button { width: 100%; }
+}
+.table-wrap { overflow-x: auto; margin: 24px 0; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-wrap th, .table-wrap td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table-wrap th { color: var(--orange); font-weight: 600; }
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261204a">
+<script src="/assets/site-menu.js?v=20261204b" defer></script>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/community">Community</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/community">Community</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero article-hero" style="--hero-photo:url('/assets/programs/hardware-privacy-kit.jpg')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+    <div class="glow"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><a href="/articles" style="text-decoration:none">/Articles</a>/can-you-trust-a-hardware-wallet_</p>
+        <h1>Can You Trust Your Hardware Wallet? <span class="orange">How to Verify It.</span></h1>
+        <p class="lead">A hardware wallet is a box made by a company you have never met. What can go wrong with a signing device, and seven simple checks anyone can do to verify theirs.</p>
+        <p class="byline"><img class="byline-avatar" src="/assets/articles/andy.webp" alt="" width="34" height="34"><span class="pill orange">By Andy</span><span class="pill"><time datetime="2026-12-14">December 14, 2026</time></span><span class="pill">7 min read</span></p>
+      </div>
+    </div>
+  </section>
+  <article class="article-wrap">
+    <figure class="article-figure"><img src="/assets/programs/hardware-privacy-kit.jpg" alt="Several hardware wallets and signing devices laid out next to Bitcoin nodes at a Code Orange workshop" width="750" height="1000" style="max-width:560px;margin-left:auto;margin-right:auto"></figure>
+    <div class="prose">
+      <p>A hardware wallet keeps your private keys on a small device, away from your phone and laptop. That is a big step up from keeping bitcoin on an exchange. But it leaves one honest question: can you trust a hardware wallet, a box made by a company you have never met?</p>
+      <p>The short answer: trust it a little, and check the rest. This guide explains what can go wrong with a signing device and gives you simple checks anyone can do, no coding needed.</p>
+
+      <h2>What a hardware wallet actually does</h2>
+      <p>Your bitcoin is controlled by a private key. Whoever can use that key can spend. If you want a refresher, read <a href="/articles/bitcoin-private-key-vs-public-key">Bitcoin Private Key vs Public Key vs Address</a>.</p>
+      <p>A hardware wallet does three jobs:</p>
+      <ol>
+        <li><strong>It makes your keys.</strong> It creates a random <a href="/articles/what-is-a-seed-phrase">seed phrase</a>, the 12 or 24 words that all your keys come from.</li>
+        <li><strong>It keeps them offline.</strong> The keys never leave the device. Your computer only sees public keys and addresses.</li>
+        <li><strong>It signs.</strong> When you spend, your wallet app sends the transaction to the device. You check it on the device screen and press a button to sign.</li>
+      </ol>
+      <p>So the device sits in the middle of everything. If it lies to you, you may not notice. That is why it is worth checking.</p>
+
+      <h2>What can go wrong</h2>
+      <p>Most hardware wallets are honest and work well. But "most" is not a security plan. These are the real risks:</p>
+      <ul>
+        <li><strong>A tampered device.</strong> Someone changes the device before it reaches you, for example a reseller on a marketplace.</li>
+        <li><strong>A pre-made seed.</strong> The box arrives with a seed phrase already printed on a card. This is always a scam. Whoever printed it can take your coins.</li>
+        <li><strong>Fake software.</strong> A fake copy of the wallet app or a fake "update" that steals your seed. Phishing emails and lookalike websites push these.</li>
+        <li><strong>Bugs.</strong> Real firmware has real bugs. Good companies publish them openly. Ledger, for example, keeps a public list of its <a href="https://donjon.ledger.com/lsb/" target="_blank" rel="noopener">security bulletins</a>.</li>
+        <li><strong>A dishonest device.</strong> In theory, bad firmware could make weak keys, or hide pieces of your key inside the signatures it creates. The <a href="https://bitcoinops.org/en/topics/exfiltration-resistant-signing/" target="_blank" rel="noopener">Bitcoin Optech page on exfiltration-resistant signing</a> explains this risk and the defences against it.</li>
+      </ul>
+      <p>You cannot remove all of these risks. But each check below closes off one of them.</p>
+
+      <h2>Can you trust a hardware wallet? 7 checks that help</h2>
+      <h3>1. Buy it from the maker</h3>
+      <p>Order straight from the manufacturer&rsquo;s own website, or from a reseller the maker lists. Avoid second-hand devices and marketplace deals, even cheap ones. Seals and stickers help a little, but they can be faked, so the next checks matter more.</p>
+      <h3>2. Make your own seed on the device</h3>
+      <p>When you set up the device, it should create a brand-new seed phrase and show it to you on its own screen. Write it down by hand.</p>
+      <p>Never use a seed that came in the box, and never type your seed into a phone or computer. If you want extra assurance that the seed is truly random, some devices let you add your own dice rolls. We did this live in <a href="/articles/dice-seed-phrase">We Rolled Dice to Make a Seed Phrase</a>.</p>
+      <h3>3. Verify the software you download</h3>
+      <p>Your hardware wallet works with an app on your computer. Download it only from the official website, then check the file is genuine.</p>
+      <p>Most good wallet apps publish a signed list of file hashes, so you can confirm your download matches what the developer released. Sparrow&rsquo;s <a href="https://sparrowwallet.com/download/" target="_blank" rel="noopener">download page</a> shows how, and newer versions can check the files for you. It takes five minutes and stops the most common attack: a fake app.</p>
+      <p>Update the device&rsquo;s firmware only through the maker&rsquo;s official app, never from a link in an email or a message.</p>
+      <h3>4. Check the address on the device screen</h3>
+      <p>When you want to receive bitcoin, the address shown in your app should also appear on the hardware wallet&rsquo;s screen. Check that they match, at least the first and last few characters.</p>
+      <p>Do the same when you spend. Read the amount and the destination address on the device itself before you press sign. The device screen is the one display your computer cannot change.</p>
+      <h3>5. Test a recovery before you add real money</h3>
+      <p>This is the most important check, and the one most people skip.</p>
+      <ol>
+        <li>Set up the device and write down your seed.</li>
+        <li>Note the first receive address.</li>
+        <li>Wipe the device, or use a second device or another trusted wallet.</li>
+        <li>Restore from your written seed.</li>
+        <li>Check that the first address is exactly the same.</li>
+      </ol>
+      <p>If it matches, your backup works and your seed is a normal, standard seed. Now send a small amount, spend it back out, and only then move your savings.</p>
+      <figure class="article-figure inline"><img src="/assets/workshop-gallery/optimized/workshop-qr-signer.jpg" alt="A student checking a small signing device while a wallet app shows a QR code on the laptop at a Code Orange workshop" width="675" height="900" loading="lazy"></figure>
+      <h3>6. Prefer open source you can check</h3>
+      <p>Some hardware wallets publish their firmware code, and a few go further with <strong>reproducible builds</strong>: anyone can rebuild the code and confirm it matches the firmware the company ships. You do not have to do this yourself. Sites like <a href="https://walletscrutiny.com/" target="_blank" rel="noopener">WalletScrutiny</a> track which wallets are open source and whether their builds can be reproduced.</p>
+      <p>Some devices also add protection against hidden key leaks during signing. Optech mentions anti-exfiltration in the BitBox02 and Jade, for example. If this matters to you, look for it when you compare devices.</p>
+      <h3>7. Don&rsquo;t trust any single device</h3>
+      <p>The strongest answer to "can I trust my hardware wallet?" is: don&rsquo;t put all your trust in one.</p>
+      <p>With a <strong>multisig</strong> wallet, you need several keys to spend, for example any 2 of 3. Put each key on a device from a <strong>different company</strong>. If one device has a bug, a backdoor or a bad update, it still cannot move your coins alone.</p>
+      <p>Multisig adds work, so it is not for everyone. <a href="/articles/multisig-vs-hardware-wallet">Multisig vs Hardware Wallet</a> helps you decide. If you go that way, read <a href="/articles/how-to-recover-a-multisig-wallet">How to Recover a Multisig Wallet</a> too, because multisig needs one extra backup most people forget.</p>
+
+      <h2 id="checklist">Your hardware wallet checklist</h2>
+      <p>Go through this before you put real savings on a device. Every box should be ticked.</p>
+      <ul class="checklist"><li style="list-style:none;margin-left:-1.2em">&#9744; Bought from the maker or a reseller it lists</li><li style="list-style:none;margin-left:-1.2em">&#9744; Seed made on the device, written by hand, never typed into a phone or computer</li><li style="list-style:none;margin-left:-1.2em">&#9744; Wallet app downloaded from the official site and its file checked</li><li style="list-style:none;margin-left:-1.2em">&#9744; First receive address matches on the app and the device screen</li><li style="list-style:none;margin-left:-1.2em">&#9744; Recovery tested: wiped, restored from the written seed, same first address</li><li style="list-style:none;margin-left:-1.2em">&#9744; Small test amount sent in and spent back out</li><li style="list-style:none;margin-left:-1.2em">&#9744; Firmware updated only through the maker&rsquo;s official app</li><li style="list-style:none;margin-left:-1.2em">&#9744; Seed stored offline, and nobody else has seen it</li></ul>
+
+      <h2>A simple routine to keep</h2>
+      <ul>
+        <li>Keep the device&rsquo;s firmware and your wallet app up to date, from official sources only.</li>
+        <li>Read the maker&rsquo;s security news once in a while.</li>
+        <li>Check addresses on the device screen every time.</li>
+        <li>Repeat a recovery test once a year, or whenever you change devices.</li>
+        <li>Keep your seed offline and private. Nobody, including support staff, will ever need it.</li>
+      </ul>
+      <p>We practise all of this with real devices in our <a href="/programs/sovereign-bitcoiner">Sovereign Bitcoiner</a> training: set up a signing device, verify it, wipe it and bring it back.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Can you trust a hardware wallet?</h3>
+      <p>You can trust a good one more than an exchange or a phone wallet, but you should still verify it. Buy from the maker, create your own seed, check addresses on the screen and test a recovery before adding real money.</p>
+      <h3>Can a hardware wallet be hacked?</h3>
+      <p>It is possible, but rare, and usually needs physical access, a fake device or a fake app. Most losses come from scams, such as a pre-printed seed or a fake update, not from breaking the device itself.</p>
+      <h3>What if my hardware wallet company goes out of business?</h3>
+      <p>Your bitcoin is not stored on the device or with the company. As long as you have your seed phrase, you can restore your wallet on another compatible device or app.</p>
+      <h3>Is it safe to buy a used hardware wallet?</h3>
+      <p>It is not recommended. You cannot be sure what was done to it. Buy new, directly from the maker or one of its listed resellers.</p>
+      <h3>How do I know my seed phrase works?</h3>
+      <p>Do a test recovery: note your first address, wipe or switch devices, restore from your written words and check that the same first address appears. Do this before you send real savings.</p>
+      <h3>Should I use multisig instead of one hardware wallet?</h3>
+      <p>If you hold a large amount, a multisig with devices from different makers removes the need to trust any single device. For smaller amounts, one well-checked hardware wallet is fine.</p>
+      <p><strong>The easiest next step: <a href="https://discord.gg/6XPJ96sCY4" target="_blank" rel="noopener">join the Code Orange Discord</a></strong> and bring your questions to our next Sovereign Bitcoiner session, where we set up and verify hardware wallets together. It&rsquo;s free.</p>
+    </div>
+    <div class="prose" id="keep-reading"><h2>Keep reading</h2><ul><li><a href="/articles/multisig-vs-hardware-wallet">Multisig vs Hardware Wallet: Choosing Your Bitcoin Self-Custody Setup</a></li><li><a href="/articles/how-to-recover-a-multisig-wallet">How to Recover a Multisig Wallet (and Why You Must Back Up the Descriptor)</a></li><li><a href="/articles/dice-seed-phrase">We Rolled Dice to Make a Seed Phrase (Live, With a SeedSigner)</a></li></ul></div>
+    <aside class="author-box" aria-label="About the author">
+      <img src="/assets/articles/andy.webp" alt="Andy" width="72" height="72" loading="lazy">
+      <div><p class="eyebrow" style="margin:0 0 4px">Written by</p><strong>Andy</strong><p>Code Orange Dev School</p></div>
+    </aside>
+  </article>
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-card">
+    <p class="eyebrow">Newsletter</p>
+    <h2 id="newsletter-title">Get new articles by email.</h2>
+    <p>Practical Bitcoin self-custody and developer writing from Code Orange Dev School. No spam, unsubscribe anytime.</p>
+    <form class="newsletter-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post" target="_blank">
+      <label class="sr-only" for="newsletter-email">Email address</label>
+      <input type="email" name="fields[email]" id="newsletter-email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+      <button class="button" type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-msg" role="status" aria-live="polite" hidden></p>
+    <script>(function(){var f=document.querySelector('.newsletter-form');if(!f||!window.fetch)return;var m=f.parentNode.querySelector('.newsletter-msg');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){m.hidden=false;if(d&&d.success){m.textContent='Almost done: check your inbox and click the confirmation link.';f.reset();}else{m.textContent='That did not work. Please check the email address and try again.';}}).catch(function(){f.submit();}).then(function(){b.disabled=false;});});})();</script>
+  </div>
+</section>
+  <section class="section-inner final-cta">
+  <p class="eyebrow">Bitcoin Only</p>
+  <h2>Ready to become a Bitcoin builder?</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Start with Decoding Bitcoin, our free study cohort on Discord. Mondays 7pm WITA, join anytime. Sign-up takes 30 seconds.</p>
+  <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join the free Decoding Bitcoin cohort</a><a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+  <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Real workshops. Real devices. Real Bitcoin builders.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
