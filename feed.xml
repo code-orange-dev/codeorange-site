@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>What It Actually Means to Be a Sovereign Bitcoiner</title>
+      <link>https://codeorange.dev/articles/what-is-a-sovereign-bitcoiner</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-sovereign-bitcoiner</guid>
+      <description>Bitcoin sovereignty without the slogans: hold your own keys, verify with your own full node, protect your privacy and practice recovery. A step-by-step path from custodian to sovereign.</description>
+      <dc:creator>keypleb</dc:creator>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Fedimint for the Debanked: Private Chat, Private Money and Shared Custody</title>
       <link>https://codeorange.dev/articles/fedimint-for-the-debanked</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/fedimint-for-the-debanked</guid>
