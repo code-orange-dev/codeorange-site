@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Fedimint for the Debanked: Private Chat, Private Money and Shared Custody</title>
+      <link>https://codeorange.dev/articles/fedimint-for-the-debanked</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/fedimint-for-the-debanked</guid>
+      <description>We spent over a year teaching Fedimint and the Fedi app at our workshops, then ran our own federation on an Umbrel. Here is what a federation is, why it matters for people without banks, and what we learned.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Can You Trust Your Hardware Wallet? How to Verify It</title>
       <link>https://codeorange.dev/articles/can-you-trust-a-hardware-wallet</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/can-you-trust-a-hardware-wallet</guid>

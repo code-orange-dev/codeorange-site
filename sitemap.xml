@@ -49,6 +49,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://codeorange.dev/articles/fedimint-for-the-debanked</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://codeorange.dev/articles/dice-seed-phrase</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
