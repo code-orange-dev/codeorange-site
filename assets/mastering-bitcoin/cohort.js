@@ -21,6 +21,7 @@ window.MB_COHORT = {
     2: { video: "https://youtu.be/W9FdrPt1aAY", recap: "/session-notes/2026-11-23-decoding-bitcoin-week-2" },
     3: { video: "https://youtu.be/uO9IdDEhZf8", recap: "/session-notes/2026-11-30-decoding-bitcoin-week-3" },
     4: { video: "https://youtu.be/fTcYIM-K1O8", recap: "/session-notes/2026-12-07-decoding-bitcoin-week-4" },
+    5: { video: "https://youtu.be/bwoP5_TqHLY" },
   },
   // Discussion question owners. Picked by hand after each session from who was on the call
   // (Discord names; add "|Sign-up name" if it differs). Two names = a pair sharing a question.
@@ -54,9 +55,16 @@ window.MB_COHORT = {
     "w4-q4": ["rfxx666", "Aroso Emmanuel", "Prycee"],
     "w4-q5": ["Alex Xie", "Maxima Freiman", "phumpp11"],
     "w4-q6": ["Razor", "fittbold"],
+    // Week 5 questions, given out after the 14 Dec call (everyone who has joined a call so far), discussed on Mon 21 Dec.
+    "w5-q1": ["Alex Xie", "Chaitika", "Prycee"],
+    "w5-q2": ["andywong31", "Maxima Freiman", "stonepillar"],
+    "w5-q3": ["ankitajana21", "Ngineks", "Razor"],
+    "w5-q4": ["Hao", "rfxx666", "phumpp11"],
+    "w5-q5": ["ipy", "Harithaa", "Aroso Emmanuel"],
+    "w5-q6": ["Matthew", "Mwihoti", "fittbold"],
   },
   // Week N's questions are discussed at week M's session, e.g. { 1: 2 }. Default: the same week.
-  discussAt: { 1: 2, 2: 3, 3: 4, 4: 5 },
+  discussAt: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6 },
   courseUrl: "https://bitcoindevs.xyz/decoding",
 
   // Socratic seminar roles, rotated through the roster each week (shown in this order).
