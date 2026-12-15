@@ -282,5 +282,6 @@
       "note": "The previous Privacy Track session"
     }
   ],
-  "ideas": "Also on the call: a federated Nostr account whose posts need sign-off from enough guardians; a mining pool idea that pays out through a Fedimint module; Eric&rsquo;s weekend prototype of a post-quantum on-chain wallet for Fedimint; and Obi&rsquo;s view that Bitcoin is one of the easiest systems to move to post-quantum keys, and single mint ecash easier than federations."
+  "ideas": "Also on the call: a federated Nostr account whose posts need sign-off from enough guardians; a mining pool idea that pays out through a Fedimint module; Eric&rsquo;s weekend prototype of a post-quantum on-chain wallet for Fedimint; and Obi&rsquo;s view that Bitcoin is one of the easiest systems to move to post-quantum keys, and single mint ecash easier than federations.",
+  "image": "/assets/session-notes/2026-12-15-privacy-track-fedimint-v2.jpg"
 }

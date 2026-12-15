@@ -391,7 +391,7 @@ def load_sessions():
         n = json.loads(jf.read_text())
         n['body'] = jf.with_suffix('.html').read_text()
         n['url'] = f"/session-notes/{n['slug']}"
-        n['img'] = f"/assets/session-notes/{n['slug']}.jpg"
+        n['img'] = n.get('image') or f"/assets/session-notes/{n['slug']}.jpg"  # optional "image": new filename when a share image changes (assets are cached a year)
         out.append(n)
     return sorted(out, key=lambda n: n['date'], reverse=True)
 
