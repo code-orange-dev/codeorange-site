@@ -192,7 +192,23 @@ hero_fx = re.search(r'<div class="co-fx".*?</div>\n', after_style, re.S).group(0
 final_cta = after_style[after_style.index('  <section class="section-inner final-cta">'):]
 fonts = src[src.index('<link rel="preconnect"'):src.index('<style>')]
 
+def meta_desc(d, limit=155):
+    """Search snippets show about 155 characters: end on a full sentence if one fits, else on a word."""
+    if len(_html.unescape(d)) <= limit: return d
+    plain = _html.unescape(d)
+    cut = plain[:limit + 1]
+    end = max(cut.rfind('. '), cut.rfind('? '), cut.rfind('! '))
+    out = cut[:end + 1] if end >= 80 else cut[:cut.rstrip().rfind(' ')].rstrip(' ,;:-') + '…'
+    return _html.escape(out, quote=True)
+
+def page_title(*options, limit=60):
+    """First option that fits in a Google result title (about 60 characters), else the shortest."""
+    for t in options:
+        if len(_html.unescape(t)) <= limit: return t
+    return min(options, key=len)
+
 def head(title, desc, url, og_type='website', extra='', img='/assets/og-codeorange-2026.jpg', img_alt='Code Orange Dev School: learn to build on Bitcoin'):
+    desc = meta_desc(desc)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -413,7 +429,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 (function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>'''
 
 def recap_page(n, sessions=()):
-    url, title = n['url'], f"{n['series']}: {n['title']} - Session Notes"
+    url, title = n['url'], page_title(f"{n['series']}: {n['title']} - Session Notes", f"{n['series']}: {n['title']}", f"{n['title']} | {n['series']}", f"{n['title']} | Code Orange", n['title'])
     words = n['title'].rsplit(' ', 1)
     h1 = f'{words[0]} <span class="orange">{words[1]}.</span>' if len(words) == 2 else f'<span class="orange">{words[0]}.</span>'
     pills = [f'<a class="pill orange" href="/session-notes/{n["cat"]["id"]}" style="text-decoration:none" title="See the whole playlist">{n["series"]} &middot; #{n["ep"]}</a>', f'<span class="pill"><time datetime="{n["date"]}">{human_date(n["date"])}</time></span>']
