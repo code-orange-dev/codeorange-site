@@ -1018,6 +1018,8 @@ const sitemapPages = [
   ...sessionNotePages,
   "fellowships/apply",
   "fellowships/guidelines",
+  "decoding-bitcoin/curriculum",
+  "decoding-bitcoin/check",
   // Static profile pages written by tools/builders/profile-pages.py
   ...["builders", "fellowships/f"].flatMap((dir) => {
     try {
