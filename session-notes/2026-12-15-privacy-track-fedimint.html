@@ -489,7 +489,7 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
           <div class="layer"><strong>Lightning</strong><p>Fast and cheap, but you manage channels and liquidity.</p><span>Payments between wallets and federations</span></div>
           <div class="layer"><strong>On-chain</strong><p>Fees and waiting, but you trust only the chain.</p><span>Cold storage &middot; savings</span></div>
         </div>
-        <p class="viz-fix"><b>Razor&rsquo;s rule of thumb:</b> keep savings on-chain and top up your ecash once a month, like pocket money. Obi&rsquo;s note: Fedimint holds real on-chain bitcoin, not Lightning, and the federation model makes it reasonable to hold more than pocket money.</p>
+        <p class="viz-fix"><b>Razor&rsquo;s rule of thumb:</b> keep savings on-chain and top up your ecash once a month, like pocket money. The guests&rsquo; correction: Fedimint holds real on-chain bitcoin and only talks to Lightning, and because no single mint holds the keys, it is comfortable for larger amounts too.</p>
       </div>
       <p><strong>The carbon paper envelope.</strong> Eric Sirion explained the privacy with an old trick. Write a note that says &ldquo;the federation owes the bearer one bitcoin&rdquo;, add a random serial number, and seal it in an envelope lined with carbon paper. Hand the mint one bitcoin and the envelope. The mint signs the outside without seeing the serial, and the signature prints through onto the note. That is a <em>blind signature</em>. Later, when the note comes back, the mint knows its signature is real but can&rsquo;t link it to the envelope it signed.</p>
       <div class="viz" role="figure" aria-label="The life of an ecash note">
@@ -525,11 +525,21 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
         <p class="eyebrow">Manifold: two ways to start a federation</p>
         <div class="q-grid">
           <div class="q"><b>Bring your own guardians</b><span>Launched the day before the session. Your family, club or community picks the guardians, each running the Manifold app on a Start9 or Umbrel box. Good for a small, private federation.</span></div>
-          <div class="q"><b>Fedi verified guardians</b><span>Pick guardians at random from people vetted (&ldquo;peer badged&rdquo;) by Fedi for years of community work, spread across five continents. Nobody, not even you, learns who they are. Setup takes minutes and costs about 20 to 30 dollars in sats.</span></div>
+          <div class="q"><b>Fedi verified guardians</b><span>Pick guardians from people vetted (&ldquo;peer badged&rdquo;) by Fedi for years of community work, spread across five regions: Asia, Africa, Latin America, Europe and the US. Nobody, not even you, learns who they are. Setup takes minutes and costs about 20 to 30 dollars in sats.</span></div>
         </div>
         <p class="viz-fix"><b>Unreliable guardian?</b> The federation&rsquo;s ambassador can pay to swap them out from the app. Guardians earn fees, so they have a reason to keep their box online and up to date.</p>
       </div>
-      <p><strong>Internet first.</strong> In parts of Africa there is no money app without internet. In Kibera, Kenya, Afribit used grant funding to bring in one satellite or cable connection and share it as Wi-Fi, sold as vouchers paid in bitcoin. The profits go to the community&rsquo;s group wallet, it already makes more than it spends, and it is growing from about a hundred people to over a thousand. Bitcoin Ekasi is doing the same in Mossel Bay, South Africa.</p>
+      <p><strong>Internet first.</strong> In parts of Africa there is no money app without internet. Communities use grant funding to bring in one satellite or cable connection and share it as Wi-Fi, sold as vouchers paid in bitcoin. Afribit already runs this in Kibera, Kenya. The profits go to the community&rsquo;s group wallet, it already makes more than it spends, and it is growing from about a hundred people to over a thousand. Bitcoin Ekasi is doing the same in Mossel Bay, South Africa.</p>
+
+      <p class="part"><b>4</b>In their words</p>
+      <p>Straight from the recording. Times come from the transcript and may be a few seconds off.</p>
+      <blockquote class="quote"><p>&ldquo;Normally it would be totally crazy to do that. Why would I sign something that I don&rsquo;t know what I&rsquo;m signing?&rdquo;</p><cite>Eric Sirion on blind signatures, 14:20</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;If we can find a community that we can trust, then we can have some jointly held Bitcoin. We can give it any rules we want.&rdquo;</p><cite>Eric Sirion, 20:04</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;You do not want to be public about the fact that you&rsquo;re holding a large amount of value. [...] So privacy is not a nice to have.&rdquo;</p><cite>Obi Nwosu, on running a KYC exchange, 48:37</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;It is not a good idea to put all your eggs in one basket.&rdquo;</p><cite>Obi Nwosu, 36:10</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;So I want to make being trustworthy pay.&rdquo;</p><cite>Obi Nwosu, on Fedi&rsquo;s network of trusted community leaders, 1:18:34</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;We&rsquo;re not doing any of the custody. We have no ability to KYC them.&rdquo;</p><cite>Obi Nwosu, asked what happens if a government demands KYC, 1:23:12</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;It&rsquo;s so easy by now to build Fedimint wallets.&rdquo;</p><cite>Eric Sirion, who built a desktop wallet in roughly 4 hours of hacking, 1:25:33</cite></blockquote>
 
       <h2>Key takeaways</h2>
       <p><strong>1. Ecash privacy comes from the swap.</strong> Blind signatures mean the mint signs notes it can&rsquo;t recognise later, so every reissue breaks the trail.</p>
