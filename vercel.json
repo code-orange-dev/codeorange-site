@@ -46,6 +46,11 @@
       "permanent": true
     },
     {
+      "source": "/programs/rawbit",
+      "destination": "/rawbit",
+      "permanent": true
+    },
+    {
       "source": "/programs/openclaw",
       "destination": "/programs/agentic-engineering",
       "permanent": true
