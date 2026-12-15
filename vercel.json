@@ -5,7 +5,7 @@
   "outputDirectory": ".",
   "git": {
     "deploymentEnabled": {
-      "claude/project-thread-bmoidb": true
+      "claude/**": false
     }
   },
   "redirects": [
