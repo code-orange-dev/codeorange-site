@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>How Chain Analysis Finds Your Change (and How to Hide It)</title>
+      <link>https://codeorange.dev/articles/how-chain-analysis-finds-your-change</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/how-chain-analysis-finds-your-change</guid>
+      <description>Chain analysis spots your change with a few simple rules: round amounts, the bigger output and linked inputs. A real transaction from our Privacy Track, and three habits that make your payments harder to read.</description>
+      <dc:creator>keypleb</dc:creator>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>What It Actually Means to Be a Sovereign Bitcoiner</title>
       <link>https://codeorange.dev/articles/what-is-a-sovereign-bitcoiner</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-sovereign-bitcoiner</guid>
