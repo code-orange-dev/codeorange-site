@@ -5,7 +5,6 @@
   "outputDirectory": ".",
   "git": {
     "deploymentEnabled": {
-      "claude/**": false,
       "claude/project-thread-bmoidb": true
     }
   },
