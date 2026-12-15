@@ -23,6 +23,7 @@ const CARDS = {
   rawbit:      ['hero/mining-laptop', 'Study cohort', 'rawBit.', 'Bitcoin protocol, raw.', 'A 10-week Bitcoin protocol cohort.'],
   resources:   ['hero/ecash-session', 'Resource library', 'Every link', 'we have shared.', 'Searchable Bitcoin learning resources from our sessions.'],
   'session-notes': ['hero/projector', 'Session notes', 'What we learned', 'this week.', 'Recaps of every workshop and call, with recordings.'],
+  'year-in-review-2026': ['hero/community-circle', '2026 in review', 'A year of', 'showing up.', '113 merged PRs, 3 study cohorts and our first developer fellows.'],
   start:       ['hero/bitcoin-house', 'Start here', 'Where do you', 'want to start?', 'Pick a free path and follow three steps.'],
   'programs-accountability-sessions': ['hero/roundtable', 'Accountability sessions', 'Ship a little', 'every week.', 'Weekly check-ins for Bitcoin builders.'],
   'programs-agentic-engineering': ['hero/site-screen', 'Workshop', 'Agentic engineering', 'for Bitcoiners.', 'Use AI coding tools to build on Bitcoin.'],

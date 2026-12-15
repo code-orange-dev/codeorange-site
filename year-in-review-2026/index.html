@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 at Code Orange: A Year in Review</title>
+<meta name="description" content="113 merged pull requests, three study cohorts, our first developer fellows and a new Privacy Track. Here is what the Code Orange community built in 2026.">
+<link rel="canonical" href="https://codeorange.dev/year-in-review-2026">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/year-in-review-2026">
+<meta property="og:title" content="2026 at Code Orange: A Year in Review">
+<meta property="og:description" content="113 merged pull requests, three study cohorts, our first developer fellows and a new Privacy Track. Here is what the Code Orange community built in 2026.">
+<meta property="og:image" content="https://codeorange.dev/assets/og/year-in-review-2026.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/og/year-in-review-2026.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Code Orange 2026 in review: a year of showing up">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 at Code Orange: A Year in Review">
+<meta name="twitter:description" content="113 merged pull requests, three study cohorts, our first developer fellows and a new Privacy Track. Here is what the Code Orange community built in 2026.">
+<meta name="twitter:image" content="https://codeorange.dev/assets/og/year-in-review-2026.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"2026 at Code Orange: A Year in Review","description":"113 merged pull requests, three study cohorts, our first developer fellows and a new Privacy Track. Here is what the Code Orange community built in 2026.","url":"https://codeorange.dev/year-in-review-2026","isPartOf":{"@type":"WebSite","name":"Code Orange Dev School","url":"https://codeorange.dev"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261204a">
+<script src="/assets/site-menu.js?v=20261204b" defer></script>
+<style>
+.yir-hero { grid-template-columns: minmax(0,1fr) !important; max-width: 900px; }
+.yir-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.yir-stat { padding: 26px 22px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); backdrop-filter: blur(10px); }
+.yir-stat strong { display: block; color: var(--orange); font: 800 46px/1 "Inter", sans-serif; margin-bottom: 12px; }
+.yir-stat span { color: var(--muted); line-height: 1.5; font-size: 15px; }
+.yir-note { margin: 24px 0 0; max-width: 780px; color: var(--dim); line-height: 1.7; font-size: 15px; }
+.yir-note a, .yir-timeline a, .yir-cards p a { color: var(--orange); }
+.yir-timeline { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 14px; }
+.yir-timeline li { display: grid; grid-template-columns: 76px 1fr; gap: 22px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.03); backdrop-filter: blur(10px); }
+.yir-timeline li > b { color: var(--orange); font: 800 15px/1.4 "Plus Jakarta Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; padding-top: 3px; }
+.yir-timeline h3 { margin: 0 0 8px; font-size: 19px; }
+.yir-timeline p { margin: 0; color: var(--muted); line-height: 1.65; }
+.yir-bars { display: grid; gap: 12px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.03); }
+.yir-bar { display: grid; grid-template-columns: 130px 1fr 36px; align-items: center; gap: 14px; font-size: 14px; }
+.yir-bar span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yir-bar i { display: block; height: 12px; border-radius: 99px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
+.yir-bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 99px; background: linear-gradient(90deg, #C2620A, #F7931A); }
+.yir-bar em { font-style: normal; font-weight: 700; text-align: right; }
+.yir-cards { margin-top: 30px; }
+.yir-cards a.card { text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+.yir-cards a.card:hover { border-color: rgba(247,147,26,.6); transform: translateY(-2px); }
+@media (max-width: 960px) { .yir-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) {
+  .yir-stat strong { font-size: 36px; }
+  .yir-timeline li { grid-template-columns: 1fr; gap: 6px; padding: 18px; }
+  .yir-bar { grid-template-columns: 100px 1fr 30px; }
+}
+</style>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/community">Community</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/community">Community</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main class="yir">
+  <section class="hero" style="--hero-photo:url('/assets/hero/community-circle.webp')">
+    <div class="hero-grid yir-hero">
+      <div>
+        <p class="eyebrow">/2026_in_review_</p>
+        <h1>A year of <span class="orange">showing up.</span></h1>
+        <p class="lead">In 2026 we kept it simple: meet every week, learn by doing, and help people make their first real contribution to Bitcoin. Here is what the community built this year.</p>
+        <div class="cta-row">
+          <a class="button" href="#numbers">See the numbers</a>
+          <a class="ghost" href="#timeline">Month by month</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-inner" id="numbers">
+    <p class="eyebrow">By the numbers</p>
+    <h2>2026 in one screen.</h2>
+    <div class="yir-stats">
+      <div class="yir-stat"><strong data-yr="merged">113</strong><span>pull requests merged into Bitcoin open source by our builders</span></div>
+      <div class="yir-stat"><strong data-yr="builders">11</strong><span>builders with merged work this year</span></div>
+      <div class="yir-stat"><strong data-yr="projects">27</strong><span>open-source projects, from Floresta to rust-payjoin</span></div>
+      <div class="yir-stat"><strong data-yr="reviews">101</strong><span>code reviews on other people's pull requests</span></div>
+      <div class="yir-stat"><strong>3</strong><span>study cohorts: Bitcoin Dojo, rawBit and Decoding Bitcoin</span></div>
+      <div class="yir-stat"><strong>37</strong><span>articles published on codeorange.dev</span></div>
+      <div class="yir-stat"><strong>18</strong><span>public session recaps since October, each with the recording</span></div>
+      <div class="yir-stat"><strong>2</strong><span>developer fellows, on Floresta and Payjoin</span></div>
+    </div>
+    <p class="yir-note">PR and review counts come live from our <a href="/dashboard">PR dashboard</a> (2026 only, work from before someone joined is left out). Every PR is the developer's own work. We do not take credit for it. We just give people a place to learn and a group to belong to.</p>
+  </section>
+
+  <section class="band" id="timeline"><div class="section-inner">
+    <p class="eyebrow">Month by month</p>
+    <h2>How the year went.</h2>
+    <ol class="yir-timeline">
+      <li><b>Jan</b><div><h3>A federation, and vibe coding on Nostr</h3><p>Our community Fedimint federation went live. Vibe coding workshops showed bitcoiners how to build Nostr apps with AI tools. Movie nights and meetups kept going at Bitcoin House Bali and in Ubud.</p></div></li>
+      <li><b>Feb</b><div><h3>Bitcoin Dojo</h3><p>A 7-week build cohort with Chaincode Labs: keys, hashing, secp256k1, ECDSA and addresses. 49 people registered. We also started Talk-a-Bit, a free-flowing online meetup.</p></div></li>
+      <li><b>Mar</b><div><h3>AI assistants and advanced self-custody</h3><p>OpenClaw workshops on running an AI assistant next to a Bitcoin node. An advanced self-custody night covered SeedSigner, passphrases and multisig.</p></div></li>
+      <li><b>Apr</b><div><h3>eCash in the room</h3><p>A hands-on Fedi workshop at Bitcoin House Bali, private chat, mini-apps and federated custody included. Bitcoin Dojo wrapped up and pointed people to the next step.</p></div></li>
+      <li><b>May</b><div><h3>Fellowships and raw transactions</h3><p>We announced the developer and educator fellowship. Our first 10-week <a href="/rawbit">rawBit</a> cohort started, with 16 people on the intro call building raw transactions from scratch.</p></div></li>
+      <li><b>Jun</b><div><h3>AI + Bitcoin, every two weeks</h3><p>Agents with Bitcoin wallets: Alby Hub and Nunchuk agent skills on Umbrel. Node running nights and an honest Core vs Knots discussion.</p></div></li>
+      <li><b>Jul</b><div><h3>First graduates</h3><p>Andy and Gradale finished every week of rawBit. Self-custody nights tried timelocks with SeedSigner and Sparrow, and we started teaching defence against $5 wrench attacks.</p></div></li>
+      <li><b>Aug</b><div><h3>Open Source Hub in Hong Kong</h3><p>We ran an Open Source Hub at Bitcoin Asia and shared the developer pipeline: workshops, study cohorts, code review clubs, fellowships, then full-time open source. Back home we rolled dice to make seed phrases.</p></div></li>
+      <li><b>Sep</b><div><h3>Educators and a new city</h3><p>Alex, Razor and Andy started as educator fellows. A monthly meetup began in Cebu, Philippines. Our YouTube channel went up so every session can be watched later.</p></div></li>
+      <li><b>Oct</b><div><h3>Privacy Track and Code Review Club</h3><p>The <a href="/privacy-track">Privacy Track</a> started with Payjoin, hosted by Razor. The first Code Review Club met two days later. We open-sourced our Bitcoin Basics slides and began publishing <a href="/session-notes">session notes</a> for every call.</p></div></li>
+      <li><b>Nov</b><div><h3>Decoding Bitcoin and our first developer fellow</h3><p>The 10-week <a href="/decoding-bitcoin">Decoding Bitcoin</a> cohort started on 16 November. Our first developer fellow, stonepillar, merged two Floresta PRs that shipped in Floresta v0.10.0. We ran a workshop in Chiang Mai and joined a Bitcoin education panel at the Bitcoin Thailand Conference in Bangkok.</p></div></li>
+      <li><b>Dec</b><div><h3>Payjoin fellowship and a node on your phone</h3><p>Alex Xie started a six-month Payjoin developer fellowship. At Code Review Club, stonepillar showed how Floresta runs a full node on a phone. Decoding Bitcoin keeps going every Monday.</p></div></li>
+    </ol>
+  </div></section>
+
+  <section class="section-inner" id="builders">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Where the code went</p>
+        <h2>Real projects, real reviews.</h2>
+        <p class="lead">Our builders do not work on toy repos. Their merged work this year landed in projects people run every day.</p>
+        <div class="cta-row"><a class="button" href="/builders">Meet the builders</a><a class="ghost" href="/dashboard">Every merged PR</a></div>
+      </div>
+      <div class="yir-bars" id="yir-bars">
+        <div class="yir-bar"><span>kernel-node</span><i style="--w:100%"></i><em>30</em></div>
+        <div class="yir-bar"><span>Floresta</span><i style="--w:43%"></i><em>13</em></div>
+        <div class="yir-bar"><span>rust-payjoin</span><i style="--w:33%"></i><em>10</em></div>
+        <div class="yir-bar"><span>rust-bitcoin</span><i style="--w:30%"></i><em>9</em></div>
+        <div class="yir-bar"><span>bdk-cli</span><i style="--w:23%"></i><em>7</em></div>
+        <div class="yir-bar"><span>bdk_wallet</span><i style="--w:17%"></i><em>5</em></div>
+        <div class="yir-bar"><span>peer-observer</span><i style="--w:13%"></i><em>4</em></div>
+        <div class="yir-bar"><span>Bitcoin Core</span><i style="--w:10%"></i><em>3</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="fellows"><div class="section-inner">
+    <p class="eyebrow">Fellows</p>
+    <h2>From first PR to full time.</h2>
+    <div class="grid three yir-cards">
+      <div class="card"><div class="card-body"><h3>stonepillar &middot; Floresta</h3><p>Developer fellow since November. Merged JSON-RPC auth and logging to a file, both shipped in Floresta v0.10.0, and joined the review rotation. <a href="/articles/fellowship-month-1-floresta">Read his first month</a>.</p></div></div>
+      <div class="card"><div class="card-body"><h3>Alex Xie &middot; Payjoin</h3><p>Started in December. It began when Privacy Track sessions hit Payjoin errors and Alex took them straight to the Payjoin team. Now he is building on it.</p></div></div>
+      <div class="card"><div class="card-body"><h3>Educator fellows</h3><p>Alex hosts the Reading Club and Decoding Bitcoin, Razor leads the Privacy Track and Code Review Club, and Andy runs self-custody and the Cebu meetup.</p></div></div>
+    </div>
+    <p class="yir-note">Two community members now work full time on Bitcoin open source: Razor on peer-observer and Vaan on bdk-cli. That is the whole point of the pipeline.</p>
+  </div></section>
+
+  <section class="section-inner" id="open">
+    <p class="eyebrow">Learning in the open</p>
+    <h2>Everything we teach, you can reuse.</h2>
+    <div class="grid three yir-cards">
+      <a class="card" href="/session-notes"><div class="card-body"><h3>Session notes</h3><p>A recap, recording and quiz for every call since October.</p></div></a>
+      <a class="card" href="https://github.com/code-orange-dev/curriculum" target="_blank" rel="noopener"><div class="card-body"><h3>Open curriculum</h3><p>Slides, notes, exercises and solutions for all 10 Decoding Bitcoin weeks. Free to copy.</p></div></a>
+      <a class="card" href="/articles"><div class="card-body"><h3>Articles</h3><p>37 guides, from seed phrases and UTXOs to Payjoin, Silent Payments and Ark.</p></div></a>
+    </div>
+  </section>
+
+  <section class="band"><div class="section-inner">
+    <p class="eyebrow">Thank you</p>
+    <h2>To everyone who showed up.</h2>
+    <p class="lead">To every host, guest speaker, maintainer and mentor who gave their time, to Bitcoin House Bali for the room, and to everyone who joined a call at an odd hour. See you in 2027.</p>
+  </div></section>
+
+  <section class="section-inner final-cta">
+    <p class="eyebrow">2027</p>
+    <h2>Start the year with us.</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Decoding Bitcoin runs every Monday at 7pm WITA on Discord until 18 January. Free, and you can join anytime.</p>
+    <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join Decoding Bitcoin</a><a class="ghost" href="/calendar">See the calendar</a></div>
+    <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Hands-on Bitcoin education.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+// Live 2026 numbers from the PR dashboard (same source as /dashboard); printed numbers stay if this fails.
+(function () {
+  var RAW = "https://raw.githubusercontent.com/code-orange-dev/PR-tracking-dashboard/main/data/prs.json";
+  function y(m) { return /2026$/.test(String(m || "")); }
+  function load(url) { return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  load("/api/pr-data").catch(function () { return load(RAW); }).then(function (d) {
+    if (!d || !d.prs) return;
+    var m = d.prs.filter(function (p) { return p.status === "merged" && y(p.month) && !p.beforeJoining; });
+    var rev = (d.reviews || []).filter(function (r) { return y(r.month); });
+    var uniq = function (a, k) { var s = {}; a.forEach(function (x) { s[String(x[k]).toLowerCase()] = 1; }); return Object.keys(s).length; };
+    var v = { merged: m.length, builders: uniq(m, "github"), projects: uniq(m, "repo"), reviews: rev.length };
+    document.querySelectorAll("[data-yr]").forEach(function (el) { var n = v[el.getAttribute("data-yr")]; if (n) el.textContent = n; });
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
