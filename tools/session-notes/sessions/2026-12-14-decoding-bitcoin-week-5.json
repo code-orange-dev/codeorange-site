@@ -1,0 +1,377 @@
+{
+  "slug": "2026-12-14-decoding-bitcoin-week-5",
+  "date": "2026-12-14",
+  "series": "Decoding Bitcoin",
+  "title": "Week 5: fees, coin selection, RBF and a regtest lab",
+  "image_title": "Week 5: fees, coins|and a live RBF",
+  "host": "keypleb and Alex",
+  "tag": "Bitcoin basics",
+  "hero_photo": "/assets/hero/whiteboard.webp",
+  "summary": "Round four of the Decoding Bitcoin discussion: where the fee hides in a transaction, weight units and virtual bytes, how a wallet picks which coins to spend and what goes wrong when it picks badly, dust, RBF and CPFP, and what drives the fee market. keypleb tried each idea live in Sparrow, including a fee bump, and Alex started the bitcoin-cli lab on regtest.",
+  "share_text": "Decoding Bitcoin week 5: the fee has no field, why witness bytes are cheaper, dust attacks and address poisoning, and a live RBF fee bump in Sparrow. Notes from @CodeOrangeDevs",
+  "minutes": 8,
+  "duration": "about 79 min",
+  "journey": {
+    "label": "Decoding Bitcoin",
+    "unit": "Week",
+    "current": 5,
+    "steps": [
+      "Orientation and foundations",
+      "How a transaction lives",
+      "Inside a transaction, byte by byte",
+      "Building a transaction and paying the fee",
+      "Signing and the transaction exercises",
+      "Script basics",
+      "P2SH and multisig",
+      "Project: build your own Bitcoin stack",
+      "Taproot: keys and Schnorr",
+      "Taproot scripts and graduation"
+    ],
+    "link": "/decoding-bitcoin/curriculum",
+    "link_text": "Weekly plan",
+    "next": "Week 5 questions discussed Monday 21 December"
+  },
+  "tldr": [
+    "A transaction has <strong>no fee field</strong>. The fee is inputs minus outputs, so a missing change output becomes the miner&rsquo;s tip.",
+    "Fees are paid per <strong>virtual byte</strong>: normal bytes weigh 4, witness bytes weigh 1, and vbytes = weight / 4. That is the SegWit discount.",
+    "Your wallet picks which coins (UTXOs) to spend. Pick badly and you overpay, or you link coins you wanted to keep apart. <strong>Label your coins and use coin control.</strong>",
+    "Stuck payment? The <strong>sender</strong> can replace it with a higher fee (RBF). The <strong>receiver</strong> can spend it with a high-fee child (CPFP). We did an RBF live in Sparrow and watched mempool.space mark the old one as replaced."
+  ],
+  "chapters": [
+    [
+      0,
+      "Q1: where is the fee? Inputs minus outputs"
+    ],
+    [
+      113,
+      "The 291 BTC fee, and do miners ever give one back?"
+    ],
+    [
+      345,
+      "Q2: weight units and virtual bytes"
+    ],
+    [
+      471,
+      "Why witness bytes get a discount"
+    ],
+    [
+      541,
+      "Can a node delete old witness data?"
+    ],
+    [
+      737,
+      "SegWit as a soft fork: more room per block"
+    ],
+    [
+      855,
+      "The plan for today"
+    ],
+    [
+      968,
+      "Q3: how a wallet picks UTXOs"
+    ],
+    [
+      1112,
+      "Sparrow demo: choosing your own coins"
+    ],
+    [
+      1190,
+      "What goes wrong: many small coins, high fees"
+    ],
+    [
+      1259,
+      "Dust attacks: a few sats that link your coins"
+    ],
+    [
+      1353,
+      "Address poisoning: the test payment trap"
+    ],
+    [
+      1560,
+      "One wallet, many addresses, many UTXOs"
+    ],
+    [
+      1935,
+      "Labels: keep KYC and non-KYC coins apart"
+    ],
+    [
+      2028,
+      "Andy: a second account in Sparrow"
+    ],
+    [
+      2173,
+      "Is an account real? Derivation paths"
+    ],
+    [
+      2332,
+      "Self Custody Academy"
+    ],
+    [
+      2437,
+      "Sparrow flags a possible dust attack"
+    ],
+    [
+      2570,
+      "Q4: what is dust, and why nodes don&rsquo;t relay it"
+    ],
+    [
+      2740,
+      "Q5: RBF and CPFP"
+    ],
+    [
+      2941,
+      "Who can bump the fee: sender or receiver?"
+    ],
+    [
+      3172,
+      "Live: bumping a fee with RBF in Sparrow"
+    ],
+    [
+      3335,
+      "How does the mempool know it is a replacement?"
+    ],
+    [
+      3515,
+      "Q6: what drives the fee market"
+    ],
+    [
+      3589,
+      "Alex: RBF is mempool policy, not consensus"
+    ],
+    [
+      3701,
+      "Exercises: bitcoin-cli on regtest"
+    ],
+    [
+      3904,
+      "Why 101 blocks? Coinbase maturity"
+    ],
+    [
+      4082,
+      "Why the balance is 50"
+    ],
+    [
+      4156,
+      "Sending 1 BTC to Alice and mining a block"
+    ],
+    [
+      4350,
+      "Next: Fedimint with Obi and Eric, Agentic Engineering"
+    ],
+    [
+      4575,
+      "Wrap-up"
+    ]
+  ],
+  "todo": {
+    "title": "Before next Monday",
+    "items": [
+      "Check your dashboard for your week 5 discussion question (signing) and prepare to explain it in your own words. <a href=\"/decoding-bitcoin/me\">Open my dashboard</a>",
+      "Read the week 5 lesson on Decoding Bitcoin: <a href=\"https://bitcoindevs.xyz/decoding/transaction-signing\" target=\"_blank\" rel=\"noopener\">Signing Transactions</a>.",
+      "Run the regtest lab from the call: start bitcoind in regtest, create the miner, Alice and Bob wallets, mine 101 blocks, send 1 BTC. <a href=\"https://github.com/code-orange-dev/curriculum/tree/main/decoding-bitcoin/week-05/exercises\" target=\"_blank\" rel=\"noopener\">Week 5 exercises</a>",
+      "In Sparrow (testnet or a tiny amount): send with a low fee, then bump it with RBF and watch it on <a href=\"https://mempool.space\" target=\"_blank\" rel=\"noopener\">mempool.space</a>.",
+      "Post one &ldquo;TIL&rdquo; from your <a href=\"/decoding-bitcoin/me\">dashboard</a> and do the <a href=\"/decoding-bitcoin/check\">weekly check</a>."
+    ]
+  },
+  "next": {
+    "title": "Week 6: discussing the week 5 questions on signing",
+    "when": "Monday 21 December, 7pm UTC+8 on Discord. Before that: Privacy Track on Fedimint with Obi and Eric from Fedi, Tuesday 15 December, 07:00 UTC. Agentic Engineering workshop, Wednesday 16 December, 12:00 UTC. Self Custody Workshop with Andy, Friday 18 December, 07:00 UTC."
+  },
+  "resources": [
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 4 lesson: Creating a Transaction",
+      "url": "https://bitcoindevs.xyz/decoding/transaction-creation",
+      "by": "The Bitcoin Dev Project",
+      "note": "inputs, outputs and change, the background for this week's questions"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 4 lesson: Fee Calculation",
+      "url": "https://bitcoindevs.xyz/decoding/fee-calculation",
+      "by": "The Bitcoin Dev Project",
+      "note": "weight, vbytes and fee rates"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 5 lesson: Signing Transactions",
+      "url": "https://bitcoindevs.xyz/decoding/transaction-signing",
+      "by": "The Bitcoin Dev Project",
+      "note": "homework for next Monday"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 5 exercises: bitcoin-cli on regtest",
+      "url": "https://github.com/code-orange-dev/curriculum/tree/main/decoding-bitcoin/week-05/exercises",
+      "by": "Code Orange",
+      "note": "the lab Alex started on the call"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 141: Segregated Witness",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+      "by": "Eric Lombrozo, Johnson Lau and Pieter Wuille",
+      "note": "weight units and the witness discount"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin network",
+      "title": "BIP 125: Opt-in Full Replace-by-Fee Signaling",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0125.mediawiki",
+      "by": "David A. Harding and Peter Todd",
+      "note": "the original RBF rules"
+    },
+    {
+      "group": "Reading",
+      "topic": "Self-custody",
+      "title": "BIP 44: accounts in the derivation path",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki",
+      "by": "Marek Palatinus and Pavol Rusnak",
+      "note": "why a second account has its own addresses"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "mempool.space",
+      "url": "https://mempool.space",
+      "note": "fee estimates, the queue, and the \"replaced by\" view after an RBF"
+    },
+    {
+      "group": "Tools",
+      "topic": "Bitcoin network",
+      "title": "Bitcoin Core",
+      "url": "https://bitcoincore.org",
+      "note": "bitcoind and bitcoin-cli, used for the regtest lab"
+    },
+    {
+      "group": "Tools",
+      "topic": "Bitcoin Core",
+      "title": "jq",
+      "url": "https://jqlang.org",
+      "note": "pulls single values out of bitcoin-cli's JSON answers"
+    },
+    {
+      "group": "Tools",
+      "topic": "Self-hosting",
+      "title": "Omarchy",
+      "url": "https://omarchy.org",
+      "note": "a Linux setup suggested as a demo for the Agentic Engineering workshop"
+    },
+    {
+      "group": "Tools",
+      "topic": "Learning paths",
+      "title": "MIT Digital Currency Initiative",
+      "url": "https://dci.mit.edu",
+      "note": "mentioned at the end for its open call to present"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Sparrow",
+      "url": "https://sparrowwallet.com",
+      "by": "Craig Raw",
+      "note": "coin control, labels, accounts, dust attack warning and fee bumping, all used live"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Hardware wallets",
+      "title": "Coldcard Q",
+      "url": "https://coldcard.com",
+      "note": "hardware wallet with coin control"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Hardware wallets",
+      "title": "Trezor",
+      "url": "https://trezor.io",
+      "note": "coin control in Trezor Suite"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Hardware wallets",
+      "title": "Ledger",
+      "url": "https://www.ledger.com",
+      "note": "Ledger Live shows each account separately"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Student dashboard",
+      "url": "/decoding-bitcoin/me",
+      "note": "your question for next week and the TIL card"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Weekly plan",
+      "url": "/decoding-bitcoin/curriculum",
+      "note": "all 10 weeks"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Privacy Track",
+      "url": "https://codeorange.dev/privacy-track",
+      "note": "Fedimint with Obi and Eric on 15 December"
+    }
+  ],
+  "ideas": "Also on the call: Andy showed the new lesson and self-custody game on his Self Custody Academy site (link in the Discord chat). The original GitHub Classroom exercises were not available to us, so keypleb built a week 5 lab with bitcoin-cli on regtest instead. Idea for Wednesday's Agentic Engineering workshop: a demo of Omarchy. Open question for a future session: Taproot and hardware wallet safety, which came up but was not covered.",
+  "quiz": [
+    {
+      "q": "You spend a 1 BTC coin, pay 0.4 BTC and add no change output. What is the fee?",
+      "o": [
+        "0 BTC",
+        "0.6 BTC",
+        "Whatever your wallet suggested"
+      ],
+      "a": 1,
+      "w": "There is no fee field. Everything the outputs do not claim goes to the miner: 1 - 0.4 = 0.6 BTC."
+    },
+    {
+      "q": "A transaction has 400 weight units of normal data and 200 of witness. What is its vsize?",
+      "o": [
+        "600 vbytes",
+        "150 vbytes",
+        "250 vbytes"
+      ],
+      "a": 1,
+      "w": "vbytes = total weight / 4, so (400 + 200) / 4 = 150."
+    },
+    {
+      "q": "Someone sends 600 sats to one of your addresses. What is the safest thing to do?",
+      "o": [
+        "Spend it with your other coins",
+        "Freeze it and never spend it with other coins",
+        "Send it back"
+      ],
+      "a": 1,
+      "w": "Spending it together with another coin shows both have the same owner. Freeze it, as Sparrow suggests."
+    },
+    {
+      "q": "A payment to you is stuck with a very low fee. What can you, the receiver, do?",
+      "o": [
+        "RBF it",
+        "CPFP: spend it with a high-fee child",
+        "Nothing"
+      ],
+      "a": 1,
+      "w": "Only the sender can replace a transaction. The receiver can spend the unconfirmed output with a high fee so miners take both."
+    },
+    {
+      "q": "On regtest you mine 101 blocks. Why can you spend only 50 BTC?",
+      "o": [
+        "Regtest pays one reward only",
+        "A block reward needs 100 confirmations",
+        "The wallet is locked"
+      ],
+      "a": 1,
+      "w": "Coinbase maturity: after 101 blocks only the first block's 50 BTC has 100 confirmations."
+    }
+  ],
+  "video": "bwoP5_TqHLY"
+}

@@ -1,0 +1,162 @@
+      <style>
+      .w5-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .w5-new p.eyebrow{margin:0 0 10px}
+      .w5-new ol{margin:0;padding-left:20px}
+      .w5-new li{margin:0 0 8px;line-height:1.5}
+      .w5-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .w5-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .w5-tbl th,.w5-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);line-height:1.45}
+      .w5-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w5-tbl td:first-child{color:var(--text);font-weight:700}
+      .w5-term{margin:8px 0 34px;border:1px solid var(--line);border-radius:16px;background:#0d0d0d;overflow:hidden}
+      .w5-term p{margin:0;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w5-term pre{margin:0;padding:14px 16px;overflow-x:auto;font:500 13.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--text);white-space:pre}
+      .w5-term pre i{color:var(--dim);font-style:normal}
+      .w5-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .w5-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .w5-fact ul{margin:0;padding-left:20px}
+      .w5-fact li{margin:0 0 10px;line-height:1.5}
+      .w5-fact li b{color:var(--text)}
+      .w5-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .w5-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .w5-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.w5-words{grid-template-columns:1fr}.w5-tbl{font-size:13.5px}.w5-tbl th,.w5-tbl td{padding:10px 8px}.w5-term pre{font-size:12px}}
+      </style>
+
+      <div class="w5-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>Every bitcoin you own is a UTXO,</strong> like a banknote. You spend it whole and get change back.</li>
+          <li>This week the group discussed six questions about building a payment and paying for it.</li>
+          <li>keypleb tried each idea live in Sparrow Wallet, and Alex ran the first commands of the regtest lab.</li>
+        </ol>
+      </div>
+
+      <h2>Highlights</h2>
+      <div class="viz" role="figure" aria-label="The six questions discussed">
+        <p class="eyebrow">Six questions on the table</p>
+        <div class="q-grid">
+          <div class="q"><b>Q1</b><span>Where is the fee in a transaction, and who works it out?</span></div>
+          <div class="q"><b>Q2</b><span>What are weight units and virtual bytes, and why does a witness byte count less?</span></div>
+          <div class="q"><b>Q3</b><span>How does a wallet choose which UTXOs to spend? What goes wrong if it chooses badly?</span></div>
+          <div class="q"><b>Q4</b><span>What is dust, and why do nodes refuse to relay dust outputs?</span></div>
+          <div class="q"><b>Q5</b><span>Explain RBF and CPFP. When would you use each to speed up a stuck payment?</span></div>
+          <div class="q"><b>Q6</b><span>Fees were very high in some periods and very low in others. What drives the fee market?</span></div>
+        </div>
+      </div>
+
+      <p class="part"><b>1</b>The fee is what is left over</p>
+      <p><strong>There is no fee field.</strong> You state what you send and what comes back to you as change. Whatever the outputs do not claim goes to the miner. Forget the change output and all of it is fee.</p>
+      <div class="viz" role="figure" aria-label="How the fee is worked out">
+        <p class="eyebrow">Inputs minus outputs</p>
+        <div class="flow">
+          <div class="flow-step">Input<small>1 coin, spent whole</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Payment<small>What you send</small></div><span class="flow-hop"><i>+</i></span>
+          <div class="flow-step">Change<small>Back to you</small></div><span class="flow-hop"><i>+</i></span>
+          <div class="flow-step">Fee<small>The rest, to the miner</small></div>
+        </div>
+        <p class="viz-fix"><b>Check your change.</b> In 2016 someone paid 291 BTC in fees. keypleb looked up a newer case on screen: about 83 BTC paid to AntPool in 2023.</p>
+      </div>
+      <p>Wallets now estimate the fee for you and warn about silly ones, but the rule in the protocol has not changed.</p>
+
+      <p class="part"><b>2</b>Weight units and virtual bytes</p>
+      <p><strong>Andy took question 2.</strong> Fees are not paid per raw byte. Each byte gets a weight, depending on where it sits.</p>
+      <div class="w5-tbl-wrap"><table class="w5-tbl">
+        <thead><tr><th>Part of the transaction</th><th>Weight per byte</th></tr></thead>
+        <tbody>
+          <tr><td>Version, inputs, outputs, locktime</td><td>4 weight units</td></tr>
+          <tr><td>Witness (signatures, public keys)</td><td>1 weight unit</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>vbytes = weight / 4.</strong> A block holds up to 4,000,000 weight units, which is 1,000,000 vbytes.</p>
+      <p><strong>Why the discount?</strong> Signatures are checked once and are not needed to know who owns what. Outputs stay in every node&rsquo;s UTXO set until they are spent. The discount makes spending coins cheaper compared with creating new ones, lets blocks carry more data, and lowers fees for SegWit users. Alex added the history: SegWit did this as a soft fork, so old nodes still see blocks under 1 MB while upgraded nodes see the witness as well.</p>
+
+      <p class="part"><b>3</b>Coin selection: which UTXOs does the wallet spend?</p>
+      <p><strong>Hot wallets choose for you</strong> (oldest first, biggest first or smallest first). Sparrow, Coldcard and Trezor let you choose yourself. That is <strong>coin control</strong>. keypleb tried it live in Sparrow: open the UTXOs tab, select the coins, click &ldquo;Send Selected&rdquo;.</p>
+      <div class="viz" role="figure" aria-label="What goes wrong with bad coin selection">
+        <p class="eyebrow">Four ways it goes wrong</p>
+        <div class="anatomy">
+          <code>Too many small coins</code><span>Every input adds bytes. Ten coins of 1,000 sats cost far more to spend than one coin of 10,000. <em>Consolidate when fees are low.</em></span>
+          <code>Dust attack</code><span>Someone sends you a few sats and hopes your wallet spends them with a bigger coin. Two coins in one transaction show the same owner. <em>Freeze it.</em></span>
+          <code>Address poisoning</code><span>After your test payment, a tiny payment arrives from a look-alike address. Copy the &ldquo;last address&rdquo; from your history and you pay the attacker. <em>Check the whole address.</em></span>
+          <code>Mixing KYC and non-KYC</code><span>Spend an exchange coin together with a non-KYC coin and both are tied to your identity. <em>Label your coins.</em></span>
+        </div>
+      </div>
+      <p><strong>Sparrow caught one live.</strong> keypleb sent himself 5,000 sats as a test. Sparrow marked it as a possible dust attack and offered to freeze the coin.</p>
+      <p><strong>The address poisoning story</strong> came from a participant&rsquo;s friend. He sent a small test payment before a larger one, and within seconds a tiny payment came back from an address that looked almost the same. Someone was watching the chain for test payments.</p>
+      <p><strong>Andy&rsquo;s tip for keeping coins apart:</strong> in Sparrow, go to Settings and click &ldquo;Add Account&rdquo;. You get a second account under the same seed phrase, with its own addresses and its own UTXOs. Name one &ldquo;KYC&rdquo; and one &ldquo;non-KYC&rdquo;. Sparrow does not spend from two accounts in one transaction. A participant asked whether one wallet really has many addresses and one address many UTXOs. Yes to both, and the best way to see it is to install a wallet and click around.</p>
+
+      <p class="part"><b>4</b>Dust</p>
+      <p><strong>Dust is an output so small that spending it costs about as much as it is worth.</strong> If you hold $2 and need $10 of fees to move it, you never will. Nodes refuse to relay transactions that create such outputs, because they would sit in the UTXO set forever. The limit is a few hundred sats, so 5,000 sats is not dust by that rule.</p>
+
+      <p class="part"><b>5</b>RBF and CPFP: two ways to speed up a stuck payment</p>
+      <div class="w5-tbl-wrap"><table class="w5-tbl">
+        <thead><tr><th></th><th>RBF: replace by fee</th><th>CPFP: child pays for parent</th></tr></thead>
+        <tbody>
+          <tr><td>What you do</td><td>Sign a new version of the same payment with a higher fee</td><td>Spend an unconfirmed output with a new high-fee transaction</td></tr>
+          <tr><td>Who can do it</td><td>Only the sender, who holds the keys to the inputs</td><td>Anyone who owns an output: the receiver, or the sender through the change</td></tr>
+          <tr><td>What miners see</td><td>The old one is dropped, the new one takes its place</td><td>Parent and child are mined together because the pair pays well</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Then we did it live.</strong> keypleb sent a payment with a fee far down the queue, about an hour from confirming. In Sparrow he clicked the fee-bump icon on the unconfirmed transaction, raised the fee and broadcast. mempool.space showed &ldquo;this transaction has been replaced by&rdquo; with a link to the new one. Since it is a new transaction, you can change the amount too.</p>
+      <div class="viz" role="figure" aria-label="A replace-by-fee bump">
+        <p class="eyebrow">The live fee bump</p>
+        <div class="flow">
+          <div class="flow-step">Low fee<small>About 1 hour away</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Bump in Sparrow<small>Same input, higher fee</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Broadcast<small>Nodes drop the old one</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Replaced<small>Shown on mempool.space</small></div>
+        </div>
+        <p class="viz-fix"><b>How does the mempool know?</b> The new transaction does not point to the old one. Both spend the same input, so they conflict, and a node keeps the one that pays more. Alex: this is mempool policy, not a consensus rule.</p>
+      </div>
+
+      <p class="part"><b>6</b>The fee market</p>
+      <p><strong>Supply and demand for block space.</strong> Space is fixed, so when many people want in, as during the inscription rush of 2023 and 2024, fees rise. Today blocks are less full and fees are low. That is a good time to consolidate small coins.</p>
+
+      <p class="part"><b>7</b>The lab: bitcoin-cli on regtest</p>
+      <p><strong>Regtest is a private chain on your own computer</strong> where you mine blocks on demand. The GitHub Classroom exercises were not available to us, so keypleb built a lab and Alex ran the first steps.</p>
+      <div class="w5-term"><p>The first steps of the lab</p><pre>bitcoind -regtest -daemon
+bitcoin-cli -regtest createwallet miner
+bitcoin-cli -regtest createwallet alice
+bitcoin-cli -regtest createwallet bob
+bitcoin-cli -regtest -rpcwallet=miner -generate 101
+bitcoin-cli -regtest -rpcwallet=miner getbalance   <i># 50</i>
+bitcoin-cli -regtest -rpcwallet=miner -named sendtoaddress \
+  address=&lt;alice&gt; amount=1 fee_rate=2
+bitcoin-cli -regtest -rpcwallet=miner -generate 1</pre></div>
+      <p><strong>Why 101 blocks?</strong> A block reward cannot be spent until it has 100 confirmations, in case the block is reorganised away. After 101 blocks only the first reward is spendable. <strong>Why 50?</strong> The first blocks pay 50 BTC each, as on mainnet in 2009. The lab also uses <code>jq</code> to pull single values (txid, vout) out of the JSON answers.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>Check your change.</strong> The fee is inputs minus outputs. Nobody can undo it.</li>
+        <li><strong>Choose your coins on purpose.</strong> Label them, keep KYC and non-KYC apart, and never spend a coin you did not expect together with your savings.</li>
+        <li><strong>A low fee is not final.</strong> The sender can RBF, the receiver can CPFP.</li>
+      </ul>
+
+      <div class="w5-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>&ldquo;Full nodes may delete old witness data, archive nodes keep it.&rdquo;</b> Bitcoin Core has no setting that deletes only witnesses. A normal full node keeps every block in full. A <em>pruned</em> node deletes old blocks whole, witness included, after checking them, and keeps the UTXO set. &ldquo;Archive node&rdquo; is not a Bitcoin Core term.</li>
+          <li><b>&ldquo;Blocks are close to 4 megabytes now.&rdquo;</b> The limit is 4 million weight units. A block only gets near 4 MB if it is almost all witness data. Typical blocks are 1.5 to 2 MB.</li>
+          <li><b>&ldquo;The new transaction must say it is an RBF.&rdquo;</b> Historically the <em>original</em> had to signal that it could be replaced (BIP 125). Since Bitcoin Core 28 (2024), nodes accept replacements whether the original signalled or not. This is called full RBF.</li>
+          <li><b>&ldquo;A Sparrow account is just a label.&rdquo;</b> It is more than that: each account is its own branch of the derivation path (the third number, as in <code>m/84'/0'/1'</code>). Another wallet restores it only if it also scans that account number. Andy&rsquo;s description was right.</li>
+          <li><b>&ldquo;The sender can also CPFP.&rdquo;</b> Yes, but only through their own change output. With no change, only the receiver can.</li>
+          <li><b>The 83 BTC fee.</b> Paid in November 2023 and mined by AntPool. As read out on the call, AntPool said it would return it to the owner. We did not verify how it ended.</li>
+          <li><b>Not verified:</b> the story about a Liquid exploit where white-hat hackers kept part of the funds, and a mention of Taproot addresses being hacked on Ledger. Treat both as unconfirmed.</li>
+          <li><b>&ldquo;Satoshi&rsquo;s coins cannot be moved.&rdquo;</b> Only the 50 BTC of the genesis block are unspendable by design. Other early coins could move if someone had the keys.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="w5-words">
+        <div><b>Change</b>The output that sends the rest of a spent coin back to you.</div>
+        <div><b>Weight unit / vbyte</b>How size is counted for fees. Witness bytes count a quarter.</div>
+        <div><b>Coin control</b>Choosing yourself which UTXOs a payment spends.</div>
+        <div><b>Dust</b>An output too small to be worth spending.</div>
+        <div><b>Dust attack</b>Tiny unsolicited coins meant to link your addresses.</div>
+        <div><b>Address poisoning</b>A look-alike address planted in your history.</div>
+        <div><b>RBF</b>Replace an unconfirmed payment with a higher-fee version.</div>
+        <div><b>CPFP</b>Spend an unconfirmed output with a high fee so both confirm.</div>
+        <div><b>Regtest</b>A private test chain where you mine blocks yourself.</div>
+        <div><b>Coinbase maturity</b>A block reward needs 100 confirmations before it can be spent.</div>
+      </div>
