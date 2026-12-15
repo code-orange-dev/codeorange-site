@@ -591,7 +591,7 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
             <p class="mb-course-name">Silent Payments</p>
             <p class="mb-course-sub">Build a BIP352 sender in plain Python, graded against the official test vectors</p>
             <ul><li><b>01</b>Send</li><li><b>02</b>Scan</li><li><b>03</b>Review Core</li></ul>
-            <code>$ python3 run_vectors.py send · 28/28 passing ✓</code>
+            <code>$ python3 run_vectors.py send · 31/31 passing ✓</code>
           </div>
         </div>
         <span class="mb-book-tag">Free and open source · try it now →</span>
@@ -712,7 +712,7 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
   </section>
 
   <section id="sessions" class="section-inner mb-bg mb-bg-right" style="--mb-bg:url(/assets/programs/privacy-workshop-roundtable.webp);scroll-margin-top:96px">
-    <div class="split"><div><p class="eyebrow">Season one</p><h2>12 sessions, one at a time.</h2></div><p class="lead">Each session stands alone, so you can drop in anywhere. Tap one to learn the idea, try it yourself, and see what we do live.</p></div>
+    <div class="split"><div><p class="eyebrow">Season one</p><h2>12 sessions, one at a time.</h2></div><p class="lead">Each session stands alone, so you can drop in anywhere. Tap one to learn the idea, try it yourself, and see what we do live. A bonus session on collaborative transactions and the Fungi protocol follows S12.</p></div>
     <div class="mb-weeks">
         <details id="s1" class="mb-week" data-week="0">
           <summary>
@@ -726,11 +726,11 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
             <div class="mb-opening"><p class="mb-label">The analogy</p><p>Paint mixing. The sender mixes their secret colour (their input keys) with your public colour (your scan key). Only you can remake that exact mix from your side, so only you recognise the result.</p></div>
             <div class="mb-chapters" style="margin-top:20px"><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/silent-payments" target="_blank" rel="noopener">Silent Payments lab ↗</a><a href="https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki" target="_blank" rel="noopener">BIP352 ↗</a><a href="https://bitcoinops.org/en/topics/silent-payments/" target="_blank" rel="noopener">Optech: Silent Payments ↗</a></div>
             <div class="mb-cols">
-              <div><h3>Try it yourself</h3><p class="mb-hint">You leave with: Your own Silent Payments sender, passing the 28 official BIP352 test vectors.</p><ol class="mb-list"><li><span class="mb-num">1</span><div><p>Build the sender: 5 small functions in <a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/silent-payments" target="_blank" rel="noopener">send.py</a>, graded against the official vectors. Race to 28/28.</p></div></li><li><span class="mb-num">2</span><div><p>Look up a public donation address on <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a> and see every payment it ever received. That's what address reuse gives away.</p></div></li></ol></div>
+              <div><h3>Try it yourself</h3><p class="mb-hint">You leave with: Your own Silent Payments sender, passing the 31 official BIP352 test vectors.</p><ol class="mb-list"><li><span class="mb-num">1</span><div><p>Build the sender: 5 small functions in <a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/silent-payments" target="_blank" rel="noopener">send.py</a>, graded against the official vectors. Race to 28/28.</p></div></li><li><span class="mb-num">2</span><div><p>Look up a public donation address on <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a> and see every payment it ever received. That's what address reuse gives away.</p></div></li></ol></div>
               <div><h3>In the session</h3><p class="mb-hint">Every session reads a real open PR and argues about a primary text.</p><ol class="mb-list">
                 <li><span class="mb-num">PR</span><div><p><a href="https://github.com/bitcoin/bitcoin/pull/36338" target="_blank" rel="noopener">bitcoin/bitcoin#36338</a>: a small fix to how a sender reads a P2PKH public key. What did the old code do, and what if sender and receiver disagree?</p></div></li>
                 <li><span class="mb-num">📜</span><div><p>BIP352 "Motivation": does Silent Payments make the reuse problem go away, or just move it somewhere else?</p></div></li>
-                <li><span class="mb-num">🎯</span><div><p><strong>Proof of work:</strong> Finish the lab to 28/28, or test a Silent Payments wallet on signet and file one well-documented bug.</p></div></li>
+                <li><span class="mb-num">🎯</span><div><p><strong>Proof of work:</strong> Finish the lab to 31/31, or test a Silent Payments wallet on signet and file one well-documented bug.</p></div></li>
               </ol></div>
             </div>
           </div>
@@ -966,6 +966,27 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
             </div>
           </div>
         </details>
+        <details id="bonus" class="mb-week" data-week="12">
+          <summary>
+            <span class="mb-wk">Bonus</span>
+            <span class="mb-title">Collaborative transactions: Fungi <span class="pt-tag">Privacy is a property of the graph</span></span>
+            <span class="mb-date">Any time</span>
+          </summary>
+          <div class="mb-week-body">
+            <p class="mb-label">The idea in plain words</p>
+            <p class="mb-summary">One CoinJoin doesn't keep you private. An analyst cuts a transaction into smaller pieces that each belong to one owner, and later spends remove the ways it can be cut. Fungi is a suite of protocols for collaborative Bitcoin transactions that is being designed in the open, from payments between people who know each other to market-based CoinJoins between strangers. It is still a draft: its docs say "work in progress", so we study it as a design under review, not as a tool you can use today.</p>
+            <div class="mb-opening"><p class="mb-label">The analogy</p><p>Settling up after a group trip: everyone pays or receives one net amount, and an outsider can't rebuild who owed whom. But the friends still know.</p></div>
+            <div class="mb-chapters" style="margin-top:20px"><a href="https://fungi-protocol.github.io/docs/" target="_blank" rel="noopener">Fungi docs ↗</a><a href="https://github.com/fungi-protocol/docs/blob/main/docs/bip-drafts/scrubber.md" target="_blank" rel="noopener">PSBT Scrubber draft ↗</a><a href="https://github.com/code-orange-dev/curriculum/blob/main/privacy-track/SESSIONS.md#bonus--collaborative-transactions-privacy-is-a-property-of-the-graph" target="_blank" rel="noopener">Full session plan ↗</a></div>
+            <div class="mb-cols">
+              <div><h3>Try it yourself</h3><p class="mb-hint">You leave with: A count of how many ways a transaction can be read, and a reason why one CoinJoin isn't enough.</p><ol class="mb-list"><li><span class="mb-num">1</span><div><p>Run the <a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/collaborative-transactions" target="_blank" rel="noopener">collaborative transactions lab</a>: count the readings of a payment, a payjoin and a CoinJoin.</p></div></li><li><span class="mb-num">2</span><div><p>Become one of the CoinJoin participants and count again. How much privacy do you have from the others?</p></div></li></ol></div>
+              <div><h3>In the session</h3><p class="mb-hint">This time we review a spec instead of code.</p><ol class="mb-list">
+                <li><span class="mb-num">PR</span><div><p>The <a href="https://github.com/fungi-protocol/docs/blob/main/docs/bip-drafts/scrubber.md" target="_blank" rel="noopener">PSBT Scrubber draft</a>, or an open <a href="https://github.com/fungi-protocol/docs/pulls" target="_blank" rel="noopener">Fungi docs PR</a>, read as a first-time reader.</p></div></li>
+                <li><span class="mb-num">📜</span><div><p>Debate: is it on privacy tools to show they resist attacks, or on critics to break them?</p></div></li>
+                <li><span class="mb-num">🎯</span><div><p><strong>Proof of work:</strong> All lab checks green with written answers, or a clear question or docs fix on a Fungi draft.</p></div></li>
+              </ol></div>
+            </div>
+          </div>
+        </details>
     </div>
   </section>
 
@@ -993,14 +1014,15 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
   <span class="no">✗</span>   8 Single recipient: taproot only with mixed even/odd y-values
         Exercise 2: a_sum is wrong (did you negate odd-y taproot keys?)
 
-21/28 vectors passing</pre>
+24/31 vectors passing</pre>
     <table class="pt-labs">
-      <tr><td><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/silent-payments" target="_blank" rel="noopener">Silent Payments ↗</a></td><td>S1–S2</td><td>A BIP352 sender and scanner, graded against the 28 official test vectors, plus a scanning benchmark</td></tr>
+      <tr><td><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/silent-payments" target="_blank" rel="noopener">Silent Payments ↗</a></td><td>S1–S2</td><td>A BIP352 sender and scanner, graded against the 31 official test vectors, plus a scanning benchmark</td></tr>
       <tr><td><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/chain-analysis" target="_blank" rel="noopener">Chain analysis ↗</a></td><td>S4</td><td>The core heuristics (common inputs, change detection, clustering) on sample transactions</td></tr>
       <tr><td><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/coin-selection" target="_blank" rel="noopener">Coin selection ↗</a></td><td>S5</td><td>Four selection algorithms, scored on fees versus privacy</td></tr>
       <tr><td><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/payjoin" target="_blank" rel="noopener">Payjoin ↗</a></td><td>S6</td><td>An async payjoin on regtest, then catch the common-input heuristic lying (needs Docker and Rust)</td></tr>
       <tr><td><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/compact-block-filters" target="_blank" rel="noopener">Compact block filters ↗</a></td><td>S7</td><td>A simplified BIP158 filter: Golomb-Rice coding, matching, false positives</td></tr>
       <tr><td><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/network-privacy" target="_blank" rel="noopener">Network privacy ↗</a></td><td>S8</td><td>BIP324 in Wireshark, private broadcast and ASmap peer diversity (needs Bitcoin Core 31 and Tor)</td></tr>
+      <tr><td><a href="https://github.com/code-orange-dev/curriculum/tree/main/privacy-track/labs/collaborative-transactions" target="_blank" rel="noopener">Collaborative transactions ↗</a></td><td>Bonus</td><td>Count how many ways an analyst can read a payment, a payjoin and a CoinJoin, then count again as an insider</td></tr>
     </table>
   </section>
 
@@ -1098,7 +1120,7 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
   };
   tick(); setInterval(tick, 1000);
 })();
-// Open a session when its link (#s1 ... #s12) is followed.
+// Open a session when its link (#s1 ... #s12, #bonus) is followed.
 (() => {
   const open = () => { const d = location.hash && document.querySelector("details" + location.hash); if (d) d.open = true; };
   addEventListener("hashchange", open); open();
