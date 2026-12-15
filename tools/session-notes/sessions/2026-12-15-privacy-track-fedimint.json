@@ -283,5 +283,65 @@
     }
   ],
   "ideas": "Also on the call: a federated Nostr account whose posts need sign-off from enough guardians; a mining pool idea that pays out through a Fedimint module; Eric&rsquo;s weekend prototype of a post-quantum on-chain wallet for Fedimint; and Obi&rsquo;s view that Bitcoin is one of the easiest systems to move to post-quantum keys, and single mint ecash easier than federations.",
-  "image": "/assets/session-notes/2026-12-15-privacy-track-fedimint-v2.jpg"
+  "image": "/assets/session-notes/2026-12-15-privacy-track-fedimint-v2.jpg",
+  "host_html": "Hosted by <a href=\"https://x.com/Razor_gh\" target=\"_blank\" rel=\"noopener\" title=\"Razor on X\">Razor</a>, with guests <a href=\"https://x.com/EricSirion\" target=\"_blank\" rel=\"noopener\" title=\"Eric Sirion on X\">Eric Sirion</a> (<a href=\"https://fedimint.org\" target=\"_blank\" rel=\"noopener\">Fedimint</a>) and <a href=\"https://x.com/obi\" target=\"_blank\" rel=\"noopener\" title=\"Obi Nwosu on X\">Obi Nwosu</a> (<a href=\"https://www.fedi.xyz\" target=\"_blank\" rel=\"noopener\">Fedi</a>)",
+  "seo_title": "Fedimint &amp; Ecash Explained: Community Custody | Code Orange",
+  "seo_description": "Fedimint explained by its builders: ecash, blind signatures, guardians and community custody, with Eric Sirion (Fedimint) and Obi Nwosu (Fedi).",
+  "keywords": [
+    "Fedimint",
+    "Fedi",
+    "ecash",
+    "Chaumian ecash",
+    "blind signatures",
+    "federated mint",
+    "guardians",
+    "community custody",
+    "Bitcoin privacy",
+    "Lightning gateway",
+    "Manifold",
+    "Cashu",
+    "Bitcoin Privacy Track"
+  ],
+  "about": [
+    [
+      "Fedimint",
+      "https://fedimint.org"
+    ],
+    [
+      "Fedi",
+      "https://www.fedi.xyz"
+    ],
+    [
+      "Ecash",
+      "https://en.wikipedia.org/wiki/Ecash"
+    ],
+    [
+      "Blind signature",
+      "https://en.wikipedia.org/wiki/Blind_signature"
+    ]
+  ],
+  "people": [
+    {
+      "name": "Eric Sirion",
+      "role": "Fedimint",
+      "links": [
+        "https://x.com/EricSirion",
+        "https://github.com/elsirion"
+      ]
+    },
+    {
+      "name": "Obi Nwosu",
+      "role": "Fedi",
+      "links": [
+        "https://x.com/obi"
+      ]
+    },
+    {
+      "name": "Razor",
+      "role": "Privacy Track host, Code Orange",
+      "links": [
+        "https://x.com/Razor_gh"
+      ]
+    }
+  ]
 }

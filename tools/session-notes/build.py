@@ -402,6 +402,9 @@ def article_ld(n):
          "datePublished": n['date'], "url": f"https://codeorange.dev{n['url']}", "image": f"https://codeorange.dev{n['img']}",
          "author": {"@type": "Organization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"},
          "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}}
+    if n.get('keywords'): d["keywords"] = ', '.join(n['keywords'])
+    if n.get('about'): d["about"] = [{"@type": "Thing", "name": t[0], "sameAs": t[1]} for t in n['about']]
+    if n.get('people'): d["mentions"] = [{"@type": "Person", "name": p['name'], "jobTitle": p.get('role', ''), "sameAs": p['links']} for p in n['people']]
     if n.get('video'):
         d["video"] = {"@type": "VideoObject", "name": f"{n['series']}: {n['title']}", "description": strip_tags(n['summary']), "uploadDate": n.get('uploaded') or f"{n['date']}T21:00:00+08:00",  # Google wants a time and zone; "uploaded" in the JSON overrides
                       "thumbnailUrl": f"https://codeorange.dev{n['img']}", "embedUrl": f"https://www.youtube-nocookie.com/embed/{n['video']}",
@@ -429,14 +432,15 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener(
 (function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>'''
 
 def recap_page(n, sessions=()):
-    url, title = n['url'], page_title(f"{n['series']}: {n['title']} - Session Notes", f"{n['series']}: {n['title']}", f"{n['title']} | {n['series']}", f"{n['title']} | Code Orange", n['title'])
+    url, title = n['url'], n.get('seo_title') or page_title(f"{n['series']}: {n['title']} - Session Notes", f"{n['series']}: {n['title']}", f"{n['title']} | {n['series']}", f"{n['title']} | Code Orange", n['title'])
     words = n['title'].rsplit(' ', 1)
     h1 = f'{words[0]} <span class="orange">{words[1]}.</span>' if len(words) == 2 else f'<span class="orange">{words[0]}.</span>'
     pills = [f'<a class="pill orange" href="/session-notes/{n["cat"]["id"]}" style="text-decoration:none" title="See the whole playlist">{n["series"]} &middot; #{n["ep"]}</a>', f'<span class="pill"><time datetime="{n["date"]}">{human_date(n["date"])}</time></span>']
-    if n.get('host'): pills.append(f'<span class="pill">Hosted by {n["host"]}</span>')
+    if n.get('host_html'): pills.append(f'<span class="pill">{n["host_html"]}</span>')  # optional: host line with links (e.g. X profiles)
+    elif n.get('host'): pills.append(f'<span class="pill">Hosted by {n["host"]}</span>')
     if n.get('minutes'): pills.append(f'<span class="pill">{n["minutes"]} min read</span>')
     if n.get('video'): pills.append('<a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a>')
-    page = head(title, esc(strip_tags(n['summary'])), url, 'article',
+    page = head(title, n.get('seo_description') or esc(strip_tags(n['summary'])), url, 'article',
                 f'<meta property="article:published_time" content="{n["date"]}">\n' + article_ld(n), n['img'], esc(f"{n['series']}: {n['title']}"))
     page += hero(f'<a href="/session-notes" style="text-decoration:none">/Session-notes</a>/{n["date"]}_', h1, n['summary'],
                  '\n        <p class="note-meta">' + ''.join(pills) + '</p>', n.get('hero_photo', ''))
