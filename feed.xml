@@ -10,71 +10,63 @@
       <title>How Chain Analysis Finds Your Change (and How to Hide It)</title>
       <link>https://codeorange.dev/articles/how-chain-analysis-finds-your-change</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/how-chain-analysis-finds-your-change</guid>
-      <description>Chain analysis spots your change with a few simple rules: round amounts, the bigger output and linked inputs. A real transaction from our Privacy Track, and three habits that make your payments harder to read.</description>
+      <description>Chain analysis spots your change with simple rules: round amounts, the bigger output, linked inputs. Three habits make your payments harder to read.</description>
       <dc:creator>keypleb</dc:creator>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>What It Actually Means to Be a Sovereign Bitcoiner</title>
-      <link>https://codeorange.dev/articles/what-is-a-sovereign-bitcoiner</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-sovereign-bitcoiner</guid>
-      <description>Bitcoin sovereignty without the slogans: hold your own keys, verify with your own full node, protect your privacy and practice recovery. A step-by-step path from custodian to sovereign.</description>
-      <dc:creator>keypleb</dc:creator>
+      <title>Can You Trust Your Hardware Wallet? How to Verify It</title>
+      <link>https://codeorange.dev/articles/can-you-trust-a-hardware-wallet</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/can-you-trust-a-hardware-wallet</guid>
+      <description>Can you trust a hardware wallet? What can go wrong with a signing device, and seven simple checks to verify yours, from purchase to recovery tests.</description>
+      <dc:creator>Andy</dc:creator>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Fedimint for the Debanked: Private Chat, Private Money and Shared Custody</title>
       <link>https://codeorange.dev/articles/fedimint-for-the-debanked</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/fedimint-for-the-debanked</guid>
-      <description>We spent over a year teaching Fedimint and the Fedi app at our workshops, then ran our own federation on an Umbrel. Here is what a federation is, why it matters for people without banks, and what we learned.</description>
+      <description>A year of teaching Fedimint and the Fedi app, then running our own federation: what a federation is and why it matters for people without banks.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Can You Trust Your Hardware Wallet? How to Verify It</title>
-      <link>https://codeorange.dev/articles/can-you-trust-a-hardware-wallet</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/can-you-trust-a-hardware-wallet</guid>
-      <description>Can you trust a hardware wallet? What can go wrong with a signing device, and seven simple checks to verify yours: where you buy it, the seed, the software, the screen, recovery tests and multisig.</description>
-      <dc:creator>Andy</dc:creator>
+      <title>What It Actually Means to Be a Sovereign Bitcoiner</title>
+      <link>https://codeorange.dev/articles/what-is-a-sovereign-bitcoiner</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-sovereign-bitcoiner</guid>
+      <description>Bitcoin sovereignty without slogans: hold your own keys, verify with your own node, protect your privacy and practise recovery. A step-by-step path.</description>
+      <dc:creator>keypleb</dc:creator>
       <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>How to Recover a Multisig Wallet (and Why You Must Back Up the Descriptor)</title>
       <link>https://codeorange.dev/articles/how-to-recover-a-multisig-wallet</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/how-to-recover-a-multisig-wallet</guid>
-      <description>How to recover a multisig wallet step by step: why seed phrases alone are not enough, what an output descriptor is, how to restore in Sparrow or Bitcoin Core, and how to back up the descriptor safely.</description>
+      <description>Recover a multisig wallet step by step: why seed phrases alone are not enough, what an output descriptor is, and how to restore in Sparrow or Core.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Quantum Computing and Bitcoin: Real Risk vs Headlines</title>
-      <link>https://codeorange.dev/articles/quantum-computing-and-bitcoin</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/quantum-computing-and-bitcoin</guid>
-      <description>Can quantum computers break Bitcoin? What is actually at risk (exposed public keys), what is not (mining, the 21 million cap), where the hardware stands, and what to do today.</description>
-      <dc:creator>Andy and keypleb</dc:creator>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Bitcoin Private Key vs Public Key vs Address: How Your Keys Really Work</title>
       <link>https://codeorange.dev/articles/bitcoin-private-key-vs-public-key</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-private-key-vs-public-key</guid>
-      <description>Bitcoin private key vs public key vs address, explained simply: what each one is, how they are made from each other, why it only works one way, and how a signature proves you own your coins.</description>
+      <description>Private key vs public key vs address, explained simply: what each one is, how one is made from the other, and how a signature proves you own coins.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>What Is a UTXO? Bitcoin&#x27;s Coins Explained Simply</title>
-      <link>https://codeorange.dev/articles/what-is-a-utxo</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-utxo</guid>
-      <description>What is a UTXO? A plain-English guide to unspent transaction outputs: how Bitcoin tracks money without accounts, why your wallet holds many coins, and how UTXOs affect fees and privacy.</description>
-      <dc:creator>Andy</dc:creator>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <title>Quantum Computing and Bitcoin: Real Risk vs Headlines</title>
+      <link>https://codeorange.dev/articles/quantum-computing-and-bitcoin</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/quantum-computing-and-bitcoin</guid>
+      <description>Can quantum computers break Bitcoin? What is at risk (exposed public keys), what is not (mining, the 21M cap), and what to do today.</description>
+      <dc:creator>Andy and keypleb</dc:creator>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Bitcoin Transaction Stuck? How the Mempool and Fees Really Work</title>
-      <link>https://codeorange.dev/articles/bitcoin-transaction-stuck</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-transaction-stuck</guid>
-      <description>Bitcoin transaction stuck or unconfirmed? A plain-English guide to the mempool, fee rates in sat/vB, and the two ways to speed it up: Replace-By-Fee and Child-Pays-For-Parent.</description>
+      <title>Bitcoin in Chiang Mai: Free Bitcoin Workshops and Where to Learn</title>
+      <link>https://codeorange.dev/articles/bitcoin-chiang-mai</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-chiang-mai</guid>
+      <description>Free hands-on Bitcoin workshops in Chiang Mai from Code Orange: self-custody, privacy, nodes and more. See what we cover and how to join.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
     </item>
@@ -87,10 +79,10 @@
       <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Bitcoin in Chiang Mai: Free Bitcoin Workshops and Where to Learn</title>
-      <link>https://codeorange.dev/articles/bitcoin-chiang-mai</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-chiang-mai</guid>
-      <description>Looking for Bitcoin in Chiang Mai? Code Orange runs free hands-on Bitcoin workshops in Chiang Mai: self-custody, privacy, nodes and more. See what we cover and how to join.</description>
+      <title>Bitcoin Transaction Stuck? How the Mempool and Fees Really Work</title>
+      <link>https://codeorange.dev/articles/bitcoin-transaction-stuck</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-transaction-stuck</guid>
+      <description>Bitcoin transaction stuck? A plain-English guide to the mempool, fee rates in sat/vB, and two ways to speed it up: Replace-By-Fee and CPFP.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
     </item>
@@ -98,7 +90,7 @@
       <title>We Rolled Dice to Make a Seed Phrase (Live, With a SeedSigner)</title>
       <link>https://codeorange.dev/articles/dice-seed-phrase</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/dice-seed-phrase</guid>
-      <description>At our online self-custody workshop we rolled real dice to create a Bitcoin seed phrase on a SeedSigner. Here is why randomness matters, what entropy failure means, and how dice let you check your wallet's work.</description>
+      <description>We rolled real dice to create a Bitcoin seed phrase on a SeedSigner. Why randomness matters and how dice let you check your wallet's work.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
     </item>
@@ -106,25 +98,25 @@
       <title>The Open Source Hub: The Most Cypherpunk Corner of a Bitcoin Conference</title>
       <link>https://codeorange.dev/articles/open-source-hub</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/open-source-hub</guid>
-      <description>At Bitcoin Amsterdam and Bitcoin Asia we skipped the big stages and spent our time at the Open Source Hub, a table covered in hardware wallets, nodes and seed plates. Here is what happens there and why it is our favourite place at any conference.</description>
+      <description>At Bitcoin Amsterdam and Bitcoin Asia we skipped the big stages for the Open Source Hub: hardware wallets, nodes and seed plates. Here is why.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>How to Read a Bitcoin Block Explorer: A Beginner&#x27;s Guide</title>
-      <link>https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</guid>
-      <description>Learn how to read a Bitcoin block explorer like mempool.space: TXIDs, inputs and outputs, change, fee rates, confirmations, RBF, and how to check your own coins privately.</description>
+      <title>What Is a UTXO? Bitcoin's Coins Explained Simply</title>
+      <link>https://codeorange.dev/articles/what-is-a-utxo</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-utxo</guid>
+      <description>What is a UTXO? How Bitcoin tracks money without accounts, why your wallet holds many coins, and how UTXOs affect fees and privacy.</description>
       <dc:creator>Andy</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</title>
-      <link>https://codeorange.dev/articles/what-is-a-seed-phrase</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-seed-phrase</guid>
-      <description>What is a seed phrase? A plain-English guide to the 12 or 24 words that control your bitcoin: how they work, how to back them up safely, and the mistakes that cost people their coins.</description>
+      <title>How to Read a Bitcoin Block Explorer: A Beginner's Guide</title>
+      <link>https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/how-to-read-a-bitcoin-block-explorer</guid>
+      <description>Learn to read a block explorer like mempool.space: TXIDs, inputs and outputs, change, fee rates, confirmations, RBF and checking coins privately.</description>
       <dc:creator>Andy</dc:creator>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>How Does a Bitcoin Transaction Work? A Step-by-Step Guide</title>
@@ -135,10 +127,18 @@
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</title>
+      <link>https://codeorange.dev/articles/what-is-a-seed-phrase</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-seed-phrase</guid>
+      <description>What is a seed phrase? A plain-English guide to the 12 or 24 words that control your bitcoin, how to back them up, and mistakes that cost coins.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>The Unglamorous Work That Makes a Bitcoin Node Safe to Run</title>
       <link>https://codeorange.dev/articles/fellowship-month-1-floresta</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/fellowship-month-1-floresta</guid>
-      <description>In his first month, our developer fellow stonepillar got two pull requests merged into Floresta: a login for the node's control interface and a log file by default.</description>
+      <description>In his first month, our developer fellow stonepillar got two pull requests merged into Floresta: a login for the node's control panel and a default log file.</description>
       <dc:creator>keypleb</dc:creator>
       <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -146,7 +146,7 @@
       <title>Can You Trace a Lightning Payment? What Our Privacy Workshops Found</title>
       <link>https://codeorange.dev/articles/trace-a-lightning-payment</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/trace-a-lightning-payment</guid>
-      <description>We passed sats between Lightning wallets at our privacy workshops and tried to follow the money. Here is what other people can see, what wallet companies can see, and where ecash fits in.</description>
+      <description>We passed sats between Lightning wallets and tried to follow the money: what other people can see, what wallet companies see, and where ecash fits.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -154,7 +154,7 @@
       <title>What Is a Bitcoin Educator? Teaching Verification, Not Hype</title>
       <link>https://codeorange.dev/articles/what-is-a-bitcoin-educator</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/what-is-a-bitcoin-educator</guid>
-      <description>A Bitcoin educator is not a price commentator. Learn what real Bitcoin education looks like: verifying software, understanding transactions, recovery drills and running a node.</description>
+      <description>A Bitcoin educator is not a price commentator. Real Bitcoin education: verifying software, understanding transactions, recovery drills, running a node.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -162,9 +162,17 @@
       <title>What Is Ark? The Bitcoin Ark Protocol Explained Simply</title>
       <link>https://codeorange.dev/articles/bitcoin-ark-protocol</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-ark-protocol</guid>
-      <description>The Bitcoin Ark protocol, explained simply: how Ark lets you send cheap, fast bitcoin payments without opening Lightning channels, what the trade-offs are, and how to try it.</description>
+      <description>The Bitcoin Ark protocol, explained simply: cheap, fast bitcoin payments without opening Lightning channels, the trade-offs, and how to try it.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Bitcoin Developer Grants and Fellowships in 2026: Who Funds Open-Source Work</title>
+      <link>https://codeorange.dev/articles/bitcoin-developer-grants</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-developer-grants</guid>
+      <description>A plain-English guide to Bitcoin developer grants and fellowships in 2026: who funds open-source Bitcoin work and how to write a strong application.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Testnet vs. Mainnet: Where to Practice Bitcoin Without Risk</title>
@@ -175,18 +183,10 @@
       <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Bitcoin Developer Grants and Fellowships in 2026: Who Funds Open-Source Work</title>
-      <link>https://codeorange.dev/articles/bitcoin-developer-grants</link>
-      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-developer-grants</guid>
-      <description>A plain-English guide to Bitcoin developer grants and fellowships in 2026: who funds open-source Bitcoin work, who each program is for, and how to build an application that gets accepted.</description>
-      <dc:creator>Andy</dc:creator>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Bitchat: Messaging Without the Internet, Tested at Our Workshops</title>
       <link>https://codeorange.dev/articles/bitchat-workshops</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/bitchat-workshops</guid>
-      <description>We put Bitchat on everyone's phone at a Bitcoin House Bali meetup and messaged each other with no internet at all. Here is what Bitchat is, why it matters for censorship resistance, and what it felt like to try it.</description>
+      <description>We put Bitchat on everyone's phone at a Bitcoin House Bali meetup and messaged with no internet at all. What Bitchat is and why it matters.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -194,7 +194,7 @@
       <title>How to Defend Against a $5 Wrench Attack</title>
       <link>https://codeorange.dev/articles/five-dollar-wrench-attack</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/five-dollar-wrench-attack</guid>
-      <description>Physical attacks on bitcoiners are rising, including in Bali. Here is the layered defence we teach at our self-custody workshops: good opsec, decoy wallets, passphrases, multisig and timelocks.</description>
+      <description>Physical attacks on bitcoiners are rising. The layered defence we teach: good opsec, decoy wallets, passphrases, multisig and timelocks.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -202,7 +202,7 @@
       <title>How to Make Your First Contribution to Bitcoin Core</title>
       <link>https://codeorange.dev/articles/contribute-to-bitcoin-core</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/contribute-to-bitcoin-core</guid>
-      <description>How to contribute to Bitcoin Core for the first time: build it, run the tests, review and test pull requests, and open your first small PR, step by step and in plain English.</description>
+      <description>How to contribute to Bitcoin Core for the first time: build it, run the tests, review and test pull requests, and open your first small PR.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -210,7 +210,7 @@
       <title>Silent Payments Explained Simply: One Bitcoin Address, No Trail</title>
       <link>https://codeorange.dev/articles/silent-payments-bitcoin</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/silent-payments-bitcoin</guid>
-      <description>Silent payments in Bitcoin, explained simply: how one reusable address can receive many payments that nobody can link together, what the catch is, and how to try it.</description>
+      <description>Silent payments, explained simply: how one reusable Bitcoin address receives many payments nobody can link together, the catch, and how to try it.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -218,7 +218,7 @@
       <title>Why Bitcoin Needs Educators</title>
       <link>https://codeorange.dev/articles/why-bitcoin-needs-educators</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/why-bitcoin-needs-educators</guid>
-      <description>Code on GitHub changes nothing until people know how to use it safely. Why teaching, writing guides and running study groups are real open-source contributions to Bitcoin.</description>
+      <description>Code on GitHub changes nothing until people can use it safely. Why teaching, guides and study groups are real open-source contributions to Bitcoin.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -242,7 +242,7 @@
       <title>How to Run a Bitcoin Node: A Beginner Guide (2026)</title>
       <link>https://codeorange.dev/articles/how-to-run-a-bitcoin-node</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/how-to-run-a-bitcoin-node</guid>
-      <description>How to run a Bitcoin node in plain English: why it matters, what hardware you need, the four easiest setups (laptop, node box, Raspberry Pi, light node), and how to connect your wallet to it.</description>
+      <description>How to run a Bitcoin node in plain English: why it matters, the hardware you need, the four easiest setups, and how to connect your wallet.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -258,7 +258,7 @@
       <title>What Is PayJoin? A Plain-English Guide (We Tested It Live)</title>
       <link>https://codeorange.dev/articles/what-is-payjoin</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/what-is-payjoin</guid>
-      <description>What is PayJoin? A plain-English guide to the Bitcoin privacy trick that hides your payment amount, how PayJoin v2 works, which wallets support it, and what broke when we tested it live.</description>
+      <description>What is PayJoin? The Bitcoin privacy trick that hides your payment amount, how PayJoin v2 works, which wallets support it, and what broke live.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -266,7 +266,7 @@
       <title>Why Our AI + Bitcoin Meetups Bring 3x More People</title>
       <link>https://codeorange.dev/articles/ai-bitcoin-meetups</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/ai-bitcoin-meetups</guid>
-      <description>People come to our meetups to vibe code with AI and leave with a Lightning wallet, a node and an agent that can earn sats. Here is what we learned running AI + Bitcoin workshops in Bali and on Discord.</description>
+      <description>People come to our meetups to vibe code with AI and leave with a Lightning wallet, a node and an agent that earns sats. What we learned.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -274,7 +274,7 @@
       <title>We Tried to Mine a Bitcoin Block With a BitAxe</title>
       <link>https://codeorange.dev/articles/bitaxe-mining-workshop</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/bitaxe-mining-workshop</guid>
-      <description>At our Bitcoin mining workshop we plugged in a BitAxe and agreed to split the 3.125 BTC reward if we found a block. Here is what a tiny home miner teaches you about proof of work, pools, energy and 51% attacks.</description>
+      <description>We plugged in a BitAxe and agreed to split the block reward if we found one. What a tiny home miner teaches about proof of work, pools and energy.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
     </item>
@@ -282,7 +282,7 @@
       <title>Privacy Isn't About Hiding. It's About Protection.</title>
       <link>https://codeorange.dev/articles/privacy-is-protection</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/privacy-is-protection</guid>
-      <description>Bitcoin is pseudonymous, not anonymous. Here is how your balance, spending and IP address can leak, and the simple habits (fresh addresses, your own node, PayJoin, Silent Payments) that protect you.</description>
+      <description>Bitcoin is pseudonymous, not anonymous. How your balance, spending and IP leak, and simple habits that protect you: fresh addresses, PayJoin, your own node.</description>
       <dc:creator>Andy</dc:creator>
       <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
     </item>
