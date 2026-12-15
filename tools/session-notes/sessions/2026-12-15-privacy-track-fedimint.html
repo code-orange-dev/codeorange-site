@@ -1,0 +1,58 @@
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>Ecash in one picture</p>
+      <p><strong>Our first privacy tool that lives off the chain.</strong> PayJoin and Silent Payments fix leaks on the blockchain. Ecash takes a different route: a mint holds the bitcoin and hands out signed notes. You pay by passing notes, almost instantly and with almost no fees. To stop a note being spent twice, the receiver hands it back to the mint, which checks it was never seen before and swaps it for a fresh one.</p>
+      <div class="viz" role="figure" aria-label="Where ecash sits next to Bitcoin and Lightning">
+        <p class="eyebrow">Three layers, three trade-offs</p>
+        <div class="layers">
+          <div class="layer top"><strong>Ecash (Fedimint)</strong><p>Almost no fees, instant, private. You trust the mint, or a threshold of guardians.</p><span>Pocket money &middot; daily spending</span></div>
+          <div class="layer"><strong>Lightning</strong><p>Fast and cheap, but you manage channels and liquidity.</p><span>Payments between wallets and federations</span></div>
+          <div class="layer"><strong>On-chain</strong><p>Fees and waiting, but you trust only the chain.</p><span>Cold storage &middot; savings</span></div>
+        </div>
+        <p class="viz-fix"><b>Razor&rsquo;s rule of thumb:</b> keep savings on-chain and top up your ecash once a month, like pocket money. Obi&rsquo;s note: Fedimint holds real on-chain bitcoin, not Lightning, and the federation model makes it reasonable to hold more than pocket money.</p>
+      </div>
+      <p><strong>The carbon paper envelope.</strong> Eric Sirion explained the privacy with an old trick. Write a note that says &ldquo;the federation owes the bearer one bitcoin&rdquo;, add a random serial number, and seal it in an envelope lined with carbon paper. Hand the mint one bitcoin and the envelope. The mint signs the outside without seeing the serial, and the signature prints through onto the note. That is a <em>blind signature</em>. Later, when the note comes back, the mint knows its signature is real but can&rsquo;t link it to the envelope it signed.</p>
+      <div class="viz" role="figure" aria-label="The life of an ecash note">
+        <p class="eyebrow">The life of a note</p>
+        <div class="flow">
+          <div class="flow-step">Deposit<small>bitcoin + a sealed note</small></div><span class="flow-hop">blind <i>&rarr;</i></span>
+          <div class="flow-step">Mint signs<small>without seeing the serial</small></div><span class="flow-hop">bearer note <i>&rarr;</i></span>
+          <div class="flow-step">Pass it on<small>chat, QR, even paper</small></div><span class="flow-hop">swap <i>&rarr;</i></span>
+          <div class="flow-step">Redeem<small>fresh note or bitcoin out</small></div>
+        </div>
+        <p class="viz-fix"><b>Every swap breaks the trail.</b> The mint can&rsquo;t tell where a note came from, and the next receiver can&rsquo;t either. Like an old bank check, a note is only final once it goes back to the mint.</p>
+      </div>
+
+      <p class="part"><b>2</b>From one mint to a federation</p>
+      <p><strong>Remove the single point of failure.</strong> A single mint can disappear with everyone&rsquo;s bitcoin. Eric&rsquo;s idea, from his work on Liquid, was to put ecash on top of a threshold wallet. A group of guardians holds the bitcoin together, and rules make sure you can never withdraw more than you put in. Today&rsquo;s default is 10 guardians, some federations have 13, and three can be offline without anyone noticing. Each guardian runs on a home box, not a data centre, yet the federation as a whole stays up.</p>
+      <div class="viz" role="figure" aria-label="Four kinds of custody">
+        <p class="eyebrow">Four kinds of custody (Obi)</p>
+        <div class="q-grid">
+          <div class="q"><b>01 Self custody</b><span>You hold the keys. Most people do it as a single point of failure, and under 2% use multisig.</span></div>
+          <div class="q"><b>02 Third party</b><span>A regulated exchange holds the keys. You may not always be allowed to withdraw.</span></div>
+          <div class="q"><b>03 Collaborative</b><span>A company holds one key of your multisig. Lose both of yours and they can&rsquo;t help.</span></div>
+          <div class="q"><b>04 Community</b><span>Guardians from your community hold a threshold multisig. No single custodian, no single point of failure.</span></div>
+        </div>
+      </div>
+      <p><strong>Lightning without trusting the gateway.</strong> Fedimint reaches Lightning through a <em>gateway</em>. When you pay an invoice, your ecash is locked in a contract inside the federation (like an HTLC). The gateway only gets it if it proves it paid. If it doesn&rsquo;t, you get the ecash back when the time lock runs out. A gateway can refuse to serve you, but it can&rsquo;t steal, and you can always withdraw on-chain.</p>
+      <p><strong>More than ecash.</strong> Fedimint is a platform for modules. Fedi built group wallets on it (a shared wallet inside a chat), someone built an escrow module for peer-to-peer trading, and one experiment gave a federation its own Nostr account that only posts when enough guardians sign. Eric&rsquo;s tip: AI agents now pick up the code base in minutes, so writing your own module or wallet has never been easier.</p>
+      <blockquote class="quote"><p>&ldquo;It allows us to innovate on top of Bitcoin without changing Bitcoin.&rdquo;</p><cite>Eric Sirion, Fedimint</cite></blockquote>
+
+      <p class="part"><b>3</b>Fedi and community custody</p>
+      <p><strong>Privacy is not a nice to have.</strong> Obi Nwosu ran the UK&rsquo;s longest running Bitcoin exchange, with full KYC. He told of customers held at gunpoint in their homes, only because a company had to keep a database about them. A two-year US study by Cornell, the Bitcoin Policy Institute and Fedi found about two in three people want their financial data collected only with consent, with almost no gap between political parties. People want privacy. They need a tool that is close enough to the convenience they are used to.</p>
+      <p><strong>Spread your sats.</strong> The question from the call: which federation should I join? Obi&rsquo;s answer is to stop thinking of one perfect basket. Hold sats in several federations, all from one app. Receiving a tip already joins you to the sender&rsquo;s federation, so your money spreads out on its own.</p>
+      <div class="viz" role="figure" aria-label="Two ways to set up a federation with Manifold">
+        <p class="eyebrow">Manifold: two ways to start a federation</p>
+        <div class="q-grid">
+          <div class="q"><b>Bring your own guardians</b><span>Launched the day before the session. Your family, club or community picks the guardians, each running the Manifold app on a Start9 or Umbrel box. Good for a small, private federation.</span></div>
+          <div class="q"><b>Fedi verified guardians</b><span>Pick guardians at random from people vetted (&ldquo;peer badged&rdquo;) by Fedi for years of community work, spread across five continents. Nobody, not even you, learns who they are. Setup takes minutes and costs about 20 to 30 dollars in sats.</span></div>
+        </div>
+        <p class="viz-fix"><b>Unreliable guardian?</b> The federation&rsquo;s ambassador can pay to swap them out from the app. Guardians earn fees, so they have a reason to keep their box online and up to date.</p>
+      </div>
+      <p><strong>Internet first.</strong> In parts of Africa there is no money app without internet. In Kibera, Kenya, Afribit used grant funding to bring in one satellite or cable connection and share it as Wi-Fi, sold as vouchers paid in bitcoin. The profits go to the community&rsquo;s group wallet, it already makes more than it spends, and it is growing from about a hundred people to over a thousand. Bitcoin Ekasi is doing the same in Mossel Bay, South Africa.</p>
+
+      <h2>Key takeaways</h2>
+      <p><strong>1. Ecash privacy comes from the swap.</strong> Blind signatures mean the mint signs notes it can&rsquo;t recognise later, so every reissue breaks the trail.</p>
+      <p><strong>2. A federation trades one point of trust for a threshold.</strong> Not trustless, but trust-reduced: a majority of guardians would have to collude, and a few going offline doesn&rsquo;t matter.</p>
+      <p><strong>3. Your exit doesn&rsquo;t depend on anyone but the guardians.</strong> Gateways can say no but can&rsquo;t steal, and on-chain withdrawals always work.</p>
+      <p><strong>4. Open source is the answer to &ldquo;what if they force KYC?&rdquo;</strong> Fedi holds no funds, so it has no one to KYC. If a version added it, people would spot it in the code and use the old one, or fork it. Obi&rsquo;s advice: have your AI watch the code of the wallets you use.</p>
+      <p><strong>5. Post-quantum: be ready, don&rsquo;t rush.</strong> Eric already has a post-quantum on-chain wallet prototype for Fedimint. Ecash notes would get bigger, so the plan is to have it ready and only switch when there is a real threat.</p>

@@ -1,0 +1,286 @@
+{
+  "slug": "2026-12-15-privacy-track-fedimint",
+  "date": "2026-12-15",
+  "series": "Privacy Track",
+  "title": "Fedimint: ecash, guardians and community custody",
+  "image_title": "Fedimint with Fedi:|community custody",
+  "host": "Razor, with guests Eric Sirion (Fedimint) and Obi Nwosu (Fedi)",
+  "tag": "Privacy",
+  "hero_photo": "/assets/hero/ecash-session.webp",
+  "summary": "Our first off-chain privacy tool, explained by the people who build it. Razor set up ecash, Eric Sirion of Fedimint showed how blind signatures and a group of guardians replace a single mint, and Obi Nwosu of Fedi covered community custody, Manifold guardians, privacy research and what to build next.",
+  "share_text": "Ecash, blind signatures and community custody, with Eric Sirion (Fedimint) and Obi Nwosu (Fedi). Notes from the @CodeOrangeDevs Privacy Track",
+  "minutes": 7,
+  "duration": "about 93 min",
+  "tldr": [
+    "Ecash is a bearer note signed by a mint. Every time a note goes back to the mint it is swapped for a fresh one, so the mint can&rsquo;t follow the money. That is where the privacy comes from.",
+    "Fedimint replaces the single mint with a <strong>federation</strong>: a group of guardians holding a threshold multisig. The system keeps working even if a few go offline, and no single one can run off with the bitcoin.",
+    "Fedimint holds real on-chain bitcoin. Lightning is reached through <strong>gateways</strong> that can refuse service but can&rsquo;t steal, and you can always withdraw on-chain.",
+    "Don&rsquo;t put all your eggs in one basket: spread your sats over several federations. Fedi&rsquo;s new <strong>Manifold</strong> lets a community bring its own guardians, or pick vetted guardians spread around the world."
+  ],
+  "chapters": [
+    [
+      0,
+      "Welcome: Fedimint vs PayJoin and Silent Payments"
+    ],
+    [
+      182,
+      "Double spending without a blockchain: the mint"
+    ],
+    [
+      304,
+      "Coin, token or note?"
+    ],
+    [
+      360,
+      "Where the privacy comes from"
+    ],
+    [
+      422,
+      "Bitcoin, Lightning, ecash: the stack"
+    ],
+    [
+      543,
+      "Minting, melting and the trade-offs"
+    ],
+    [
+      661,
+      "Ecash as pocket money"
+    ],
+    [
+      724,
+      "Eric: the carbon paper envelope (blind signatures)"
+    ],
+    [
+      900,
+      "A bearer note, like a paper check"
+    ],
+    [
+      1020,
+      "From one mint to a federation of guardians"
+    ],
+    [
+      1080,
+      "More than ecash: modules, group wallets, a federated Nostr account"
+    ],
+    [
+      1204,
+      "Cashu vs Fedimint"
+    ],
+    [
+      1268,
+      "The Lightning gateway"
+    ],
+    [
+      1380,
+      "Q&amp;A: what stops a gateway from running off?"
+    ],
+    [
+      1560,
+      "A community custody platform, and modules built with AI agents"
+    ],
+    [
+      1685,
+      "Why trust a threshold, not one person"
+    ],
+    [
+      1806,
+      "Q&amp;A: which federation should I join?"
+    ],
+    [
+      1980,
+      "Obi: don&rsquo;t put all your eggs in one basket"
+    ],
+    [
+      2226,
+      "How receiving a tip joins you to a federation"
+    ],
+    [
+      2341,
+      "10 and 13 guardian federations: uptime from home servers"
+    ],
+    [
+      2520,
+      "Q&amp;A: how do I know a federation is trustworthy?"
+    ],
+    [
+      2643,
+      "Obi: why Fedi exists, four kinds of custody"
+    ],
+    [
+      2881,
+      "Privacy is not a nice to have: lessons from running an exchange"
+    ],
+    [
+      2941,
+      "The US financial privacy survey"
+    ],
+    [
+      3181,
+      "Inside the Fedi app: money, chat, mini apps"
+    ],
+    [
+      3600,
+      "Solving internet first: community Wi-Fi in Kibera"
+    ],
+    [
+      3781,
+      "What is protected, and what you trust"
+    ],
+    [
+      3841,
+      "Communities using Fedimint around the world"
+    ],
+    [
+      3960,
+      "Manifold: bring your own guardians"
+    ],
+    [
+      4080,
+      "Fedi verified guardians and peer badges"
+    ],
+    [
+      4380,
+      "Federation ambassadors and swapping a guardian"
+    ],
+    [
+      4447,
+      "What&rsquo;s next: a network of trust"
+    ],
+    [
+      4741,
+      "Q&amp;A: what if a government demands KYC?"
+    ],
+    [
+      5100,
+      "Build your own Fedimint wallet with AI and the SDK"
+    ],
+    [
+      5220,
+      "Q&amp;A: post-quantum and Fedimint"
+    ],
+    [
+      5523,
+      "Wrap-up and next session"
+    ]
+  ],
+  "todo": {
+    "title": "Try it before next time",
+    "items": [
+      "Download the <a href=\"https://www.fedi.xyz\" target=\"_blank\" rel=\"noopener\">Fedi app</a> (or another wallet from <a href=\"https://fedimint.org/wallets\" target=\"_blank\" rel=\"noopener\">fedimint.org/wallets</a>), join a federation and send a few sats to a friend.",
+      "Look at where your own sats sit today. How many baskets is that?",
+      "Ask your AI agent to read the <a href=\"https://github.com/fedimint/fedimint\" target=\"_blank\" rel=\"noopener\">Fedimint code</a> and explain what a module is.",
+      "Try a tiny wallet or tool with the <a href=\"https://sdk.fedimint.org\" target=\"_blank\" rel=\"noopener\">Fedimint SDK</a>, then bring it to the next session."
+    ]
+  },
+  "next": {
+    "title": "Privacy Track: building on Fedimint",
+    "when": "In two weeks on Discord, 07:00 UTC: building clients on top of Fedimint. Before that: the Agentic Engineering workshop on Wednesday 16 December."
+  },
+  "resources": [
+    {
+      "group": "Reading",
+      "topic": "Ecash",
+      "title": "Fedimint.org",
+      "url": "https://fedimint.org",
+      "by": "Fedimint",
+      "note": "The high-level guide to Fedimint: federations, guardians, ecash and modules"
+    },
+    {
+      "group": "Reading",
+      "topic": "Ecash",
+      "title": "Digital trust without surrender or surveillance",
+      "url": "https://www.fedi.xyz/blog/digital-trust-without-surrender-or-surveillance",
+      "by": "Fedi",
+      "note": "Fedi&rsquo;s trust network on the ground, the idea behind Manifold&rsquo;s vetted guardians"
+    },
+    {
+      "group": "Reading",
+      "topic": "Privacy",
+      "title": "Financial privacy study (Cornell, Bitcoin Policy Institute and Fedi)",
+      "url": "https://publicpolicy.cornell.edu/uncategorized/tech-policy-institute-collaborates-with-bitcoin-policy-institute-and-fedi-to-launch-new-2-year-study/",
+      "by": "Cornell Brooks Tech Policy Institute",
+      "note": "Two-year US survey. First report (July 2026): about two in three people want their financial data collected only with consent, across party lines. Next report due early 2027"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Fedimint source code",
+      "url": "https://github.com/fedimint/fedimint",
+      "by": "Fedimint",
+      "note": "Eric&rsquo;s tip: give the code base to your AI agent and ask it anything"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Fedimint SDK",
+      "url": "https://sdk.fedimint.org",
+      "by": "Fedimint",
+      "note": "Build your own Fedimint wallet (web and React Native). Agent friendly; Eric built a desktop wallet in about 4 hours"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Manifold Fedimint Guardian",
+      "url": "https://apps.umbrel.com/app/manifold-fedimint-guardian",
+      "by": "Fedi",
+      "note": "Run a guardian from a Start9 or Umbrel box. Bring your own guardians, or use Fedi verified ones"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Fedimint Discord",
+      "url": "https://chat.fedimint.org",
+      "by": "Fedimint",
+      "note": "Developer chat and community calls. Bring your low-level questions"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Ecash",
+      "title": "Fedi",
+      "url": "https://www.fedi.xyz",
+      "by": "Fedi",
+      "note": "Community app: ecash wallet, private chats, group wallets and about 80 mini apps. Open source"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Ecash",
+      "title": "Fedi source code",
+      "url": "https://github.com/fedixyz/fedi",
+      "by": "Fedi",
+      "note": "Fork it as the base for your own app"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Ecash",
+      "title": "Fedimint wallets",
+      "url": "https://fedimint.org/wallets",
+      "by": "Fedimint",
+      "note": "Other Fedimint wallets, for when you want something simpler than Fedi"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Ecash",
+      "title": "Cashu",
+      "url": "https://cashu.space",
+      "by": "Cashu",
+      "note": "Single-mint ecash on Lightning, compared with Fedimint on the call"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Privacy Track",
+      "url": "/privacy-track",
+      "by": "Code Orange",
+      "note": "Every 1st and 3rd Tuesday. PayJoin, Silent Payments, and now ecash"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Silent Payments part 2 recap",
+      "url": "/session-notes/2026-12-01-privacy-track-silent-payments-part-2",
+      "by": "Code Orange",
+      "note": "The previous Privacy Track session"
+    }
+  ],
+  "ideas": "Also on the call: a federated Nostr account whose posts need sign-off from enough guardians; a mining pool idea that pays out through a Fedimint module; Eric&rsquo;s weekend prototype of a post-quantum on-chain wallet for Fedimint; and Obi&rsquo;s view that Bitcoin is one of the easiest systems to move to post-quantum keys, and single mint ecash easier than federations."
+}
