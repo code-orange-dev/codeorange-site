@@ -693,6 +693,45 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
         </details>
       </div></div>
     </div>
+    <div id="next-cohort" class="co-wait" style="scroll-margin-top:96px">
+      <div><h3>Rather start from week 1?</h3><p>Leave your email. You get one email when the next cohort opens.</p></div>
+      <form id="co-wait-form" class="co-wait-form">
+        <label class="co-wait-sr" for="co-wait-email">Email</label>
+        <input id="co-wait-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com">
+        <label class="mb-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="ghost" type="submit">Join the next cohort</button>
+      </form>
+      <p id="co-wait-note" class="co-wait-note" role="status"></p>
+    </div>
+    <style>
+    .co-wait{margin-top:28px;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(10,10,10,.82);display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:center}
+    .co-wait h3{margin:0 0 4px;font-size:18px}
+    .co-wait p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+    .co-wait-form{display:flex;gap:10px;flex-wrap:wrap}
+    .co-wait-form input[type=email]{min-height:46px;min-width:0;width:240px;flex:1 1 200px;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.5);color:var(--text);font:16px "Inter",sans-serif}
+    .co-wait-form input[type=email]:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(247,147,26,.2)}
+    .co-wait-form button{min-height:46px;white-space:nowrap}
+    .co-wait-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    .co-wait-note{grid-column:1/-1}
+    .co-wait-form[hidden],.co-wait-note:empty{display:none}
+    @media (max-width:760px){.co-wait{grid-template-columns:1fr}.co-wait-form button{flex:1 1 100%}}
+    </style>
+    <script>
+    (function(){
+      var form=document.getElementById("co-wait-form"),note=document.getElementById("co-wait-note");
+      if(!form)return;
+      form.addEventListener("submit",function(ev){
+        ev.preventDefault();
+        var b=form.querySelector("button"),f=new FormData(form);
+        b.disabled=true;note.textContent="";
+        fetch("/api/mastering-bitcoin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"waitlist",email:f.get("email"),website:f.get("website")})})
+          .then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(!r.ok)throw new Error(d.error||"That didn't work. Please try again.");});})
+          .then(function(){form.hidden=true;note.textContent="You are on the list. We will email you once, when the next cohort opens.";})
+          .catch(function(e){note.textContent=e.message||"That didn't work. Please try again.";})
+          .then(function(){b.disabled=false;});
+      });
+    })();
+    </script>
   </div></section>
 
   <section id="try" class="section-inner tw1" style="scroll-margin-top:96px">

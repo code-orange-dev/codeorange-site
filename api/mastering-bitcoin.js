@@ -17,6 +17,7 @@
 //   POST /api/mastering-bitcoin {action:"email-link", email}  email the personal link
 //   POST /api/mastering-bitcoin {action:"nostr", event}  sign in with a signed Nostr event
 //   POST /api/mastering-bitcoin {action:"done", token, item, done}
+//   POST /api/mastering-bitcoin {action:"waitlist", email}  one email when the next cohort opens
 //   POST /api/mastering-bitcoin {action:"admin-hide", id, hidden}  (X-MB-Admin: key)
 //   POST /api/mastering-bitcoin {action:"admin-mailerlite"}  add everyone to MailerLite (X-MB-Admin: key)
 //
@@ -98,6 +99,15 @@ function ensureTables() {
       { query: "ALTER TABLE mb_students ADD COLUMN IF NOT EXISTS link_sent_at timestamptz", params: [] },
       // Where the sign-up came from, e.g. "week2" from a student's shared image (November 2026).
       { query: "ALTER TABLE mb_students ADD COLUMN IF NOT EXISTS ref text", params: [] },
+      // "Join the next cohort" waitlist (December 2026). Emails only; shown on the organiser page.
+      {
+        query: `CREATE TABLE IF NOT EXISTS mb_waitlist (
+          email text PRIMARY KEY,
+          ip_hash text,
+          created_at timestamptz NOT NULL DEFAULT now()
+        )`,
+        params: [],
+      },
       {
         query: `CREATE TABLE IF NOT EXISTS mb_done (
           student_id integer NOT NULL REFERENCES mb_students(id) ON DELETE CASCADE,
@@ -249,6 +259,24 @@ async function signup(body, req) {
   return { status: 200, data: { ok: true, token, me: { id: Number(row.id), name: shown, discord }, emailed: mail.emailOn() } };
 }
 
+// "Join the next cohort": keeps the email, sends nothing. The answer is the same whether or
+// not the email was already on the list.
+async function waitlist(body, req) {
+  if (body.website) return { status: 400, error: "That didn't work." }; // honeypot field
+  const email = clean(body.email, 120).toLowerCase();
+  if (!EMAIL_RE.test(email)) return { status: 400, error: email ? "That email doesn't look right." : "Please enter your email." };
+  const ip = ipHash(req);
+  await sql(
+    `INSERT INTO mb_waitlist (email, ip_hash)
+     SELECT $1, $2
+      WHERE (SELECT count(*) FROM mb_waitlist WHERE ip_hash = $2 AND created_at > now() - interval '1 hour') < ${SIGNUPS_PER_IP_HOUR}
+        AND (SELECT count(*) FROM mb_waitlist WHERE created_at > now() - interval '10 minutes') < ${SIGNUPS_PER_10_MIN}
+     ON CONFLICT (email) DO NOTHING`,
+    [email, ip]
+  );
+  return { status: 200, data: { ok: true } };
+}
+
 // "Email me my link": the same answer whether or not the email is signed up, and at most
 // one email per person every 5 minutes.
 async function emailLink(body) {
@@ -298,15 +326,17 @@ async function adminList() {
         params: [COHORT],
       },
       { query: "SELECT d.student_id, count(*) AS n FROM mb_done d JOIN mb_students s ON s.id = d.student_id WHERE s.cohort = $1 GROUP BY 1", params: [COHORT] },
+      { query: "SELECT email, created_at FROM mb_waitlist ORDER BY created_at", params: [] },
     ],
   });
-  const [students, done] = results.map((r) => r.rows);
+  const [students, done, waiting] = results.map((r) => r.rows);
   const ticks = new Map(done.map((d) => [d.student_id, Number(d.n)]));
   return {
     rosterPublic: ROSTER_PUBLIC,
     email: mail.emailOn(),
     mailerlite: mail.mailerliteOn(),
     max: MAX_STUDENTS,
+    waitlist: waiting.map((w) => ({ email: w.email, joined: w.created_at })),
     students: students.map((s) => ({
       id: Number(s.id),
       name: s.name,
@@ -396,6 +426,7 @@ module.exports = async function handler(req, res) {
         signup: () => signup(body, req),
         nostr: () => nostrSignIn(body, req),
         done: () => tick(body),
+        waitlist: () => waitlist(body, req),
         "email-link": () => emailLink(body),
         "admin-hide": () => (isAdmin(req) ? adminHide(body) : { status: 401, error: "Wrong admin key." }),
         "admin-mailerlite": () => (isAdmin(req) ? adminMailerLite() : { status: 401, error: "Wrong admin key." }),

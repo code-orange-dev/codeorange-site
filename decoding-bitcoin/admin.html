@@ -78,6 +78,10 @@ details.st dd { margin: 0; white-space: pre-wrap; }
       <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Discord</th><th>Nostr</th><th>Signed up</th><th>Ticks</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
+    <h2>Next cohort waitlist</h2>
+    <p><span id="wl-count">0</span> people asked for one email when the next cohort opens. Nothing is sent to them automatically.</p>
+    <div class="tools"><button type="button" id="wl-copy">Copy waitlist emails</button></div>
+    <div class="wrap"><table><thead><tr><th>Email</th><th>Joined</th></tr></thead><tbody id="wl-rows"></tbody></table></div>
   </section>
   <section id="dash2" hidden>
     <h2>Student dashboards</h2>
@@ -163,6 +167,13 @@ details.st dd { margin: 0; white-space: pre-wrap; }
       : "The class list is private: only signed-in students see names and progress, visitors see no names and no count.";
     $("#public-state").textContent += ` Welcome and link emails: ${data.email ? "on" : "off (add RESEND_API_KEY in Vercel)"}. MailerLite: ${data.mailerlite ? "on" : "off (add MAILERLITE_API_KEY in Vercel)"}.`;
     $("#ml-sync").hidden = !data.mailerlite;
+    const wl = data.waitlist || [];
+    $("#wl-count").textContent = wl.length;
+    $("#wl-rows").replaceChildren(...wl.map((w) => {
+      const tr = document.createElement("tr");
+      for (const v of [w.email, new Date(w.joined).toLocaleDateString()]) tr.appendChild(document.createElement("td")).textContent = v;
+      return tr;
+    }));
     $("#stats").innerHTML = [
       [active.length, `signed up (of ${data.max} places)`],
       [active.filter((s) => new Date(s.joined) > week).length, "in the last 7 days"],
@@ -212,6 +223,10 @@ details.st dd { margin: 0; white-space: pre-wrap; }
   $("#copy-emails").addEventListener("click", async () => {
     const list = data.students.filter((s) => !s.hidden && s.email).map((s) => s.email).join(", ");
     try { await navigator.clipboard.writeText(list); $("#note").textContent = "Emails copied."; } catch { $("#note").textContent = list; }
+  });
+  $("#wl-copy").addEventListener("click", async () => {
+    const list = (data.waitlist || []).map((w) => w.email).join(", ");
+    try { await navigator.clipboard.writeText(list); $("#note").textContent = "Waitlist emails copied."; } catch { $("#note").textContent = list; }
   });
   $("#csv").addEventListener("click", () => {
     const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
