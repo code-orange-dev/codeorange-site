@@ -190,7 +190,7 @@ tail_from = after_style.index('<link rel="stylesheet" href="/assets/theme.css')
 header_to_main = after_style[tail_from:after_style.index('<main>')+len('<main>')]
 hero_fx = re.search(r'<div class="co-fx".*?</div>\n', after_style, re.S).group(0)
 final_cta = after_style[after_style.index('  <section class="section-inner final-cta">'):]
-fonts = src[src.index('<link rel="preconnect"'):src.index('<style>')]
+fonts = src[src.index('<link rel="preload" href="/assets/fonts/'):src.index('<style>')]
 
 def meta_desc(d, limit=155):
     """Search snippets show about 155 characters: end on a full sentence if one fits, else on a word."""

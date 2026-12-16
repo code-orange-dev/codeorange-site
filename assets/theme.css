@@ -11,6 +11,7 @@
   --co-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --co-label: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --co-serif: "Instrument Serif", Georgia, serif;
+  --co-on-accent: #0A0A0A;
   --co-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -50,7 +51,7 @@ h1 .orange, h2 .orange, h1 span[style*="F7931A"], h1 span[style*="f7931a"] {
   font-family: var(--co-sans) !important; font-weight: 700 !important; font-size: 13px !important;
 }
 #static-homepage .co-button.co-xl { font-size: 15px !important; padding: 18px 34px !important; }
-.button, #static-homepage .co-button.primary { background: var(--co-accent) !important; border-color: var(--co-accent) !important; color: var(--co-bg) !important; }
+.button, #static-homepage .co-button.primary { background: var(--co-accent) !important; border-color: var(--co-accent) !important; color: var(--co-on-accent) !important; }
 .button:hover, #static-homepage .co-button.primary:hover { background: var(--co-accent-2) !important; box-shadow: 0 10px 30px rgba(247,147,26, .3); }
 .ghost, #static-homepage .co-button:not(.primary) { background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .18) !important; color: var(--co-text) !important; backdrop-filter: blur(4px); }
 .ghost:hover, #static-homepage .co-button:not(.primary):hover { border-color: var(--co-accent) !important; color: var(--co-accent) !important; }
@@ -148,7 +149,7 @@ html.co-has-menu .mobile-nav, html.co-has-menu #static-homepage .co-mobile-menu 
 .co-menu-actions { display: grid; gap: 12px; margin-top: auto; }
 .co-menu-actions a { display: flex !important; width: 100% !important; justify-content: center; text-align: center; min-height: 50px; align-items: center; padding: 14px 20px !important; border-radius: 999px !important; text-decoration: none; text-transform: uppercase; font: 700 14px var(--co-sans) !important; letter-spacing: .04em; }
 .co-menu-actions a:not(.primary):not(.button) { border: 1px solid rgba(255, 255, 255, .18); color: #fff; }
-.co-menu-actions a.primary, .co-menu-actions a.button { background: var(--co-accent); color: var(--co-bg) !important; }
+.co-menu-actions a.primary, .co-menu-actions a.button { background: var(--co-accent); color: var(--co-on-accent) !important; }
 html.co-menu-open, html.co-menu-open body { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .co-menu { transition: none; } }
@@ -161,7 +162,7 @@ html.co-menu-open, html.co-menu-open body { overflow: hidden; }
   #static-homepage .co-hero .co-actions { flex-wrap: wrap !important; }
 }
 .brand { flex: 0 0 auto; }
-.desktop-nav { gap: clamp(12px, 1.6vw, 28px) !important; }
+.desktop-nav { gap: clamp(12px, 1.4vw, 26px) !important; }
 .desktop-nav a { padding-inline: 2px !important; }
 @media (prefers-reduced-motion: reduce) {
   #static-homepage .co-hero:before { display: block !important; background: url("/assets/new-workshops/workshop-nodes-miners.webp") center / cover no-repeat !important; opacity: .7 !important; }
@@ -191,7 +192,7 @@ html.co-menu-open, html.co-menu-open body { overflow: hidden; }
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, .14), 0 0 0 1px rgba(247, 147, 26, .55), 0 18px 40px rgba(247, 147, 26, .14) !important;
 }
 #static-homepage .co-person:hover b a { color: var(--co-accent) !important; }
-#static-homepage .co-person:hover::after { background: var(--co-accent); color: var(--co-bg); transform: translateY(-50%) rotate(45deg); }
+#static-homepage .co-person:hover::after { background: var(--co-accent); color: var(--co-on-accent); transform: translateY(-50%) rotate(45deg); }
 #static-homepage .co-person:focus-within { box-shadow: 0 0 0 2px var(--co-accent) !important; }
 #static-homepage .co-person b a:focus-visible { outline: none; }
 #static-homepage .co-people-toggle { border-radius: 999px !important; }
@@ -262,7 +263,7 @@ html.no-site-bg::before, html.no-site-bg::after { content: none; }
 /* Keep nav labels on one line (e.g. "Start here"). */
 .desktop-nav a, #static-homepage .co-links a { white-space: nowrap; }
 /* With "Start here" added the menu needs more room: switch to the burger menu below 1200px. */
-@media (max-width: 1199px) { .desktop-nav, #static-homepage .co-links { display: none !important; } }
+@media (max-width: 1319px) { .desktop-nav, #static-homepage .co-links { display: none !important; } }
 
 /* ── Footer social buttons: platform logo in an orange chip, lift + glow on hover ── */
 footer .cta-row:has(> a.ghost.small[href*="CodeOrangeDevs"]), #static-homepage .co-socials { gap: 10px !important; flex-wrap: wrap; }
@@ -313,3 +314,113 @@ html::before, html::after { content: none !important; }
 .co-boss-strip .co-boss-go { margin-left: auto; flex: none; padding: 11px 18px; border-radius: 999px; background: #F7931A; color: #0A0A0A; font-weight: 800; font-size: 14px; white-space: nowrap; }
 @media (max-width: 700px) { .co-boss-strip { margin: 20px 16px; flex-wrap: wrap; } .co-boss-strip .co-boss-go { margin-left: 0; width: 100%; text-align: center; } }
 @media (max-width: 640px) { a.announce { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 6px !important; padding: 8px 14px !important; font-size: 12px !important; line-height: 1.35 !important; } }
+
+/* ═══════════ Light mode + polish (2026-12-16) ═══════════
+   assets/co-theme.js builds the light colours for each page automatically.
+   Rules below that mention [data-theme] are hand-tuned on top of that and are not touched by the script. */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; --co-paper: #FAF7F2; }
+html[data-theme="light"] ::selection { background: rgba(247,147,26, .28); color: #141414; }
+
+/* Theme switch: round button in the header, same size as the menu button. */
+.co-theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 36px; height: 36px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; background: rgba(255, 255, 255, .04); color: #F5F5F5;
+  cursor: pointer; transition: border-color .15s ease, color .15s ease, transform .3s cubic-bezier(.3,1.4,.5,1);
+}
+.co-theme-toggle:hover { border-color: var(--co-accent); color: var(--co-accent); }
+.co-theme-toggle:active { transform: scale(.92) rotate(-20deg); }
+.co-theme-toggle svg { width: 17px; height: 17px; }
+.co-theme-float { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 46px; height: 46px; background: rgba(10,10,10, .8); backdrop-filter: blur(10px); }
+html[data-theme="light"] .co-theme-toggle { border-color: rgba(20, 14, 6, .16); background: rgba(255, 255, 255, .7); color: #141414; }
+html[data-theme="light"] .co-theme-toggle:hover { border-color: var(--co-accent); color: #B45F06; }
+.co-menu-actions .co-theme-row {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; width: 100%; padding: 14px 20px;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; background: transparent; color: #F5F5F5; cursor: pointer;
+  font: 700 14px var(--co-sans); letter-spacing: .04em; text-transform: uppercase;
+}
+.co-menu-actions .co-theme-row svg { width: 18px; height: 18px; }
+html[data-theme="light"] .co-menu-actions .co-theme-row { border-color: rgba(20, 14, 6, .18); color: #141414; }
+@media (max-width: 420px) { .co-theme-toggle { width: 36px; height: 36px; } .co-theme-toggle svg { width: 16px; height: 16px; } }
+
+/* Switching theme: the new look grows out of the button as a circle. */
+html.co-theme-switching::view-transition-old(root), html.co-theme-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.co-theme-switching::view-transition-new(root) { animation: co-theme-reveal .6s cubic-bezier(.4, 0, .2, 1); }
+@keyframes co-theme-reveal { from { clip-path: circle(0 at var(--co-tx, 50%) var(--co-ty, 0)); } to { clip-path: circle(150vmax at var(--co-tx, 50%) var(--co-ty, 0)); } }
+
+/* Light mode: glass cards become white paper cards with a hairline and a soft shadow. */
+html[data-theme="light"] :is(#static-homepage .co-terminal, #static-homepage .co-card, #static-homepage .co-proof-card, #static-homepage .co-event-preview a,
+#static-homepage .co-host, #static-homepage .co-list article, #static-homepage .co-path a, #static-homepage .co-calendar-subscribe,
+.terminal-card, .card, .program-card, .stat, .repo-card, .feature-panel, .booking-panel, .article-card, .newsletter-card, .author-box, .timeline-item):not([data-theme-keep], [data-theme-keep] *) {
+  background: rgba(255, 255, 255, .78) !important;
+  box-shadow: 0 0 0 1px rgba(40, 28, 12, .08), 0 1px 2px rgba(40, 28, 12, .05), 0 18px 44px rgba(60, 40, 10, .07) !important;
+}
+html[data-theme="light"] :is(#static-homepage .co-terminal, #static-homepage .co-card, #static-homepage .co-proof-card, #static-homepage .co-event-preview a,
+#static-homepage .co-host, #static-homepage .co-person, #static-homepage .co-list article, #static-homepage .co-path a, #static-homepage .co-calendar-subscribe,
+.terminal-card, .card, .program-card, .stat, .repo-card, .feature-panel, .booking-panel, .article-card, .newsletter-card, .author-box):not([data-theme-keep], [data-theme-keep] *)::before { display: none; }
+html[data-theme="light"] :is(#static-homepage .co-card, #static-homepage .co-proof-card, #static-homepage .co-event-preview a, #static-homepage .co-path a, .program-card, .repo-card):not([data-theme-keep], [data-theme-keep] *):hover {
+  box-shadow: 0 0 0 1px rgba(247, 147, 26, .55), 0 22px 50px rgba(120, 70, 10, .12) !important;
+}
+html[data-theme="light"] #static-homepage .co-person { background: #fff !important; box-shadow: 0 0 0 1px rgba(40, 28, 12, .1), 0 10px 26px rgba(60, 40, 10, .06) !important; }
+html[data-theme="light"] #static-homepage .co-person:hover { background: linear-gradient(180deg, rgba(247,147,26,.12), rgba(247,147,26,.03)) #fff !important; }
+html[data-theme="light"] #static-homepage .co-person::after { color: #B45F06; }
+html[data-theme="light"] .site-header, html[data-theme="light"] #static-homepage header.co-band { background: rgba(250, 247, 242, .8) !important; }
+html[data-theme="light"] .eyebrow, html[data-theme="light"] #static-homepage .co-eyebrow { color: #B45F06 !important; }
+html[data-theme="light"] .button:hover, html[data-theme="light"] #static-homepage .co-button.primary:hover { box-shadow: 0 10px 26px rgba(247,147,26, .35); }
+html[data-theme="light"] :is(.ghost, #static-homepage .co-button:not(.primary)):not([data-theme-keep] *) { background: rgba(255, 255, 255, .6); }
+html[data-theme="light"] :is(.ghost, #static-homepage .co-button:not(.primary)):not([data-theme-keep] *):hover { color: #B45F06 !important; }
+html[data-theme="light"] .desktop-nav a:hover, html[data-theme="light"] #static-homepage .co-links a:hover,
+html[data-theme="light"] .co-menu-links a:hover { color: #B45F06 !important; }
+html[data-theme="light"] .co-burger, html[data-theme="light"] .co-menu-close { border-color: rgba(20, 14, 6, .16); background: rgba(255, 255, 255, .7); color: #141414; }
+html[data-theme="light"] .co-menu { background: rgba(250, 247, 242, .98); }
+html[data-theme="light"] .co-menu-links a { color: #141414; }
+
+/* Footer social buttons keep their orange chips; dark text on light. */
+html[data-theme="light"] :is(footer .cta-row > a.ghost.small, #static-homepage .co-socials a) { background: #fff !important; border-color: rgba(40, 28, 12, .12) !important; color: #141414 !important; }
+html[data-theme="light"] :is(footer .cta-row > a.ghost.small, #static-homepage .co-socials a):hover { color: #141414 !important; background: linear-gradient(180deg, rgba(247,147,26,.16), rgba(247,147,26,.05)) #fff !important; }
+html[data-theme="light"] :is(footer .cta-row > a.ghost.small, #static-homepage .co-socials a):hover::after { background: #fff; }
+
+/* Footer: warm paper with the orange glow and the outlined CODE ORANGE wordmark. */
+html[data-theme="light"] .footer, html[data-theme="light"] #static-homepage footer { background: radial-gradient(60% 50% at 50% 100%, rgba(247, 147, 26, .14), transparent 70%), #F3EEE6 !important; }
+html[data-theme="light"] :is(.footer, #static-homepage footer)::after { -webkit-text-stroke: 1px rgba(196, 104, 8, .3); background: linear-gradient(180deg, rgba(247, 147, 26, .2), rgba(247, 147, 26, 0) 85%); -webkit-background-clip: text; background-clip: text; }
+
+/* Faded workshop photos behind each page: printed into the paper instead of glowing out of the dark. */
+html[data-theme="light"]::before, html[data-theme="light"]::after { mix-blend-mode: multiply; opacity: .07; filter: grayscale(.4) sepia(.2); }
+
+/* Photos and videos: a touch of contrast so they don't look washed out on paper. */
+html[data-theme="light"] #static-homepage .co-hero-video { opacity: .9 !important; }
+
+/* ── Polish, both modes ── */
+/* Smooth fade between pages (Chrome, Edge, Safari 18+; others just load as before). */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+/* Clear keyboard focus ring in Bitcoin orange. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--co-accent); outline-offset: 3px; border-radius: 6px; }
+/* Jump links land below the sticky header. */
+:target, [id] { scroll-margin-top: 96px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Nicer line breaks in body text, no lonely last words. */
+p, li, blockquote, figcaption { text-wrap: pretty; }
+/* Slim scrollbars in the site colours. */
+html { scrollbar-color: rgba(247,147,26, .45) transparent; }
+html[data-theme="light"] { scrollbar-color: rgba(180, 95, 6, .45) transparent; }
+/* Header: soft shadow once you scroll. */
+.site-header, #static-homepage header.co-band { transition: box-shadow .25s ease, background-color .25s ease; }
+.site-header.co-scrolled, #static-homepage header.co-band.co-scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+html[data-theme="light"] .site-header.co-scrolled, html[data-theme="light"] #static-homepage header.co-band.co-scrolled { box-shadow: 0 8px 26px rgba(60, 40, 10, .08); }
+/* Reading progress line on articles and session notes. */
+.co-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 2147483100; height: 3px; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, #F7931A, #FFB347); pointer-events: none; }
+@media print { .co-progress, .co-theme-toggle, .co-theme-float { display: none !important; } }
+/* Light mode homepage hero: a stronger paper wash so the text reads well over the video. */
+html[data-theme="light"] #static-homepage .co-hero:after {
+  background: linear-gradient(90deg, rgba(250,247,242, .95) 0%, rgba(250,247,242, .8) 40%, rgba(250,247,242, .08) 74%),
+              linear-gradient(0deg, #FAF7F2 0%, rgba(250,247,242, 0) 28%) !important;
+}
+@media (max-width: 760px) {
+  html[data-theme="light"] #static-homepage .co-hero:after { background: linear-gradient(0deg, #FAF7F2 0%, rgba(250,247,242, .88) 42%, rgba(250,247,242, .74) 100%) !important; }
+}
+@media (max-width: 760px) { html[data-theme="light"]::before, html[data-theme="light"]::after { display: none; } }
+/* Photo sections kept dark in light mode (see co-theme.js) need their own dark backing. */
+html[data-theme="light"] [data-theme-keep="bg"] { background-color: #0A0A0A; }
+/* When the burger menu shows, keep the header buttons on the right, next to it (not floating in the middle). */
+:is(.header-actions, #static-homepage .co-nav .co-actions):has(~ .co-burger:not([hidden])) { margin-left: auto; }
