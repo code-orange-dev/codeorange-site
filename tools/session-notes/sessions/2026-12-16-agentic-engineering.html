@@ -1,0 +1,141 @@
+      <div class="viz" role="figure" aria-label="New here? Start with this">
+        <p class="eyebrow">New here? Read this first</p>
+        <p class="viz-fix"><b>Four words you will see on this page.</b> A <em>chatbot</em> talks with you. An <em>AI agent</em> does work on your computer: it reads files, runs commands and tests its own changes. An <em>operating system</em> runs your computer (Windows, macOS, Linux). <a href="https://omarchy.org" target="_blank" rel="noopener"><em>Omarchy</em></a> is a ready-made Linux setup by <a href="https://x.com/dhh" target="_blank" rel="noopener">DHH</a>, the creator of Ruby on Rails. It is not an AI. It is the computer setup the AI works in. This was the third <a href="/session-notes/ai-and-vibe-coding">Agentic Engineering workshop</a>, this time with a guest who lives in this setup every day.</p>
+      </div>
+
+      <div class="viz" role="figure" aria-label="The session in numbers">
+        <p class="eyebrow">By the numbers</p>
+        <div class="q-grid">
+          <div class="q"><b>99%</b><span>of his computer time Otis now spends in Omarchy, on two machines (one is an Apple Silicon Mac)</span></div>
+          <div class="q"><b>3 to 4 days</b><span>his learning curve after 20 to 25 years on a Mac</span></div>
+          <div class="q"><b>About 10 GB</b><span>the footprint of the pruned Bitcoin node he suggests as a first project</span></div>
+          <div class="q"><b>5 minutes</b><span>how long his agent needed to give him a Nostr relay</span></div>
+        </div>
+      </div>
+
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>The basics, in six slides</p>
+      <p><strong>Chatbot, agent, operating system.</strong> <a href="https://x.com/keypleb" target="_blank" rel="noopener">keypleb</a> opened with the question most beginners have: is Omarchy an AI? No. A chatbot is &ldquo;just like a Google search&rdquo;: it talks, you copy and paste. An agent has the same brain but also has hands. It works in your files, runs commands and passes tests, and you approve. The operating system is the layer under all of it, and <a href="https://omarchy.org" target="_blank" rel="noopener">Omarchy</a> is one flavour of it, built on Linux.</p>
+      <div class="viz" role="figure" aria-label="The four layers of Omarchy">
+        <p class="eyebrow">What you get in one install</p>
+        <div class="layers">
+          <div class="layer top"><strong>AI agents</strong><p><a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a>, Claude Code, Codex, Gemini. They plug into everything below.</p><span>You ask &middot; the model plans &middot; the agent acts &middot; you check</span></div>
+          <div class="layer"><strong>Developer tools</strong><p>Terminal, <a href="https://neovim.io" target="_blank" rel="noopener">Neovim</a>, Docker, Git.</p><span>Ready on first boot</span></div>
+          <div class="layer"><strong>Hyprland desktop</strong><p><a href="https://hypr.land" target="_blank" rel="noopener">Hyprland</a> is a tiling window manager: windows you drive with the keyboard.</p><span>The &ldquo;cool hacker effect&rdquo;, as Otis put it</span></div>
+          <div class="layer"><strong>Arch Linux</strong><p><a href="https://archlinux.org" target="_blank" rel="noopener">Arch Linux</a> is the operating system underneath. Open source, light, close to the hardware.</p><span>Runs on old laptops too</span></div>
+        </div>
+        <p class="viz-fix"><b>keypleb&rsquo;s own setup:</b> Omarchy running as a virtual machine on an <a href="https://umbrel.com/umbrel-home" target="_blank" rel="noopener">Umbrel Home</a>, opened in a browser tab. And the homework he pasted in the chat: <a href="https://try.omarchy.org" target="_blank" rel="noopener">try.omarchy.org</a>.</p>
+      </div>
+
+      <p class="part"><b>2</b>Why Otis switched: play the long game</p>
+      <p><strong>You win however the world goes.</strong> <a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a> started with philosophy, not a demo. If the world goes bad and surveillance becomes the default, an open system that no company controls gives you freedom. If the world goes well, you have a computer that turns into whatever you ask for. He called it a bet that pays in both directions, and said those come along about once a generation.</p>
+      <div class="viz" role="figure" aria-label="How we talk to computers changed four times">
+        <p class="eyebrow">Every reset changed who leads (Otis)</p>
+        <div class="flow">
+          <div class="flow-step">Typing<small>IBM</small></div><span class="flow-hop">then <i>&rarr;</i></span>
+          <div class="flow-step">Clicking<small>Apple, Microsoft</small></div><span class="flow-hop">then <i>&rarr;</i></span>
+          <div class="flow-step">Tapping<small>Google, Apple</small></div><span class="flow-hop">now <i>&rarr;</i></span>
+          <div class="flow-step">Talking<small>open?</small></div>
+        </div>
+        <p class="viz-fix"><b>His point:</b> you can use agents on Windows and macOS too, but there you are &ldquo;effectively fighting the computer&rdquo;, because it tries to protect you. He compared it to &ldquo;not your keys, not your coin&rdquo;: freedom includes the freedom to lose, and once you have felt it, it is hard to go back.</p>
+      </div>
+      <p><strong>AI removed the old reasons to stay away from Linux.</strong> Otis does creative work and needed Adobe. What changed his mind was <a href="https://getartcraft.com" target="_blank" rel="noopener">ArtCraft</a>, a set of open source creative apps built with Claude that run natively on Linux. They are &ldquo;only okay&rdquo; today, he said, but they showed him that small groups can now build commercial-grade software, and that most of it will run on Linux because it is written in Rust. The things people usually praise about Linux (light, fast, yours, runs on old machines) are &ldquo;just the cherries on top&rdquo;.</p>
+      <p><strong>Why Omarchy and not Ubuntu or Mint?</strong> Because most other Linux flavours treat AI as something to keep away from, while Omarchy is built around it. So people who build AI tools will ship for Omarchy first. Two examples he named: <a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">herdr</a>, which he uses every day to run many agents side by side, and <a href="https://github.com/malik-na/hypr-computer" target="_blank" rel="noopener">Hypr Computer</a>, by the developer behind <a href="https://github.com/omacom/omarchy-mac" target="_blank" rel="noopener">Omarchy on the Mac</a>, which gives each agent a screen of its own so it can test your website in the background while you keep working.</p>
+      <blockquote class="quote"><p>&ldquo;It&rsquo;s like freedom tech, but also it&rsquo;s like bleeding edge tech for worlds that don&rsquo;t yet exist.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 1:25:49</cite></blockquote>
+      <p><strong>The honest part.</strong> Day to day, nothing looks like a revolution. Otis still uses Claude Code and Codex the same way. He has spent more time fixing and diagnosing things than before, always through an agent (&ldquo;why did this thing crash? Why is this thing using too much memory?&rdquo;). His advice: if you hate tinkering, this is not yet a daily driver. Wait six to nine months and you lose only a little of the head start.</p>
+
+      <p class="part"><b>3</b>The practical kit</p>
+      <p><strong>Carry your setup with chezmoi.</strong> The best question of the night came from a student: if I customise Omarchy, how do I bring that to another machine? Otis&rsquo;s answer is <a href="https://github.com/twpayne/chezmoi" target="_blank" rel="noopener">chezmoi</a>, a tool that keeps your <em>dotfiles</em> (the small text files that hold your settings) in a Git repo. He made one agent skill for it, one of the very few skills he uses: whenever he asks for a customisation, the agent also records it in chezmoi.</p>
+      <div class="viz" role="figure" aria-label="How Otis syncs two machines">
+        <p class="eyebrow">One sentence to the agent, four steps</p>
+        <div class="flow">
+          <div class="flow-step">Customise<small>font, shortcut, theme</small></div><span class="flow-hop">add <i>&rarr;</i></span>
+          <div class="flow-step">chezmoi repo<small>a few kilobytes of text</small></div><span class="flow-hop">push <i>&rarr;</i></span>
+          <div class="flow-step">Forgejo<small>his own Git server</small></div><span class="flow-hop">SSH <i>&rarr;</i></span>
+          <div class="flow-step">Machine two<small>pull, then chezmoi apply</small></div>
+        </div>
+        <p class="viz-fix"><b>Setup takes about an hour, getting used to it a week or two.</b> After that you can take any generic computer and make it yours in minutes, with no iCloud or OneDrive in between. <a href="https://forgejo.org" target="_blank" rel="noopener">Forgejo</a> is optional: any private Git repo works. Otis flagged that letting an agent SSH into your other machine has security implications, so decide that for yourself.</p>
+      </div>
+      <p><strong>Self-hosting got easy.</strong> Accounting, scheduling and other business apps run in Docker containers on Linux, a private <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a> network connects your machines, and the agent does the setup. &ldquo;If it doesn&rsquo;t work, you say it&rsquo;s not working and it will fix it.&rdquo; On the machine he was speaking from, Otis runs a <a href="https://nostr.com" target="_blank" rel="noopener">Nostr</a> relay, a <a href="https://github.com/hzrd149/blossom" target="_blank" rel="noopener">Blossom</a> media server and a <a href="https://github.com/block/buzz" target="_blank" rel="noopener">Buzz</a> relay.</p>
+      <div class="term" role="figure" aria-label="What Otis would ask an agent for">
+        <div class="term-bar"><i></i><i></i><i></i><span>the Bitcoiner&rsquo;s first project, in Otis&rsquo;s words</span></div>
+<pre><span class="p">&gt;</span> I want to run the smallest BTCPay Server pruned node
+  I can possibly run.
+<span class="p">&gt;</span> I want to do it over a Cloudflare Tunnel, so people
+  can reach it from the internet, as safely as possible.
+<span class="c"># a pruned node can be as small as about 10 GB</span>
+<span class="c"># no open port, no static IP needed</span>
+<span class="c"># read every change before you say yes</span></pre>
+      </div>
+      <p><strong>For Bitcoiners.</strong> keypleb asked how to connect the two worlds. Otis&rsquo;s opinionated list: start with a pruned node and <a href="https://btcpayserver.org" target="_blank" rel="noopener">BTCPay Server</a>, never open a port (&ldquo;opening a port on your computer in 2026 is super dangerous&rdquo;), use a <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/" target="_blank" rel="noopener">Cloudflare Tunnel</a> instead, and skip running your own Lightning node because of the liquidity work. For Lightning payments he pointed to BTCPay plugins such as <a href="https://github.com/rockstardev/SamRockProtocol" target="_blank" rel="noopener">SamRock</a> with the <a href="https://aqua.net" target="_blank" rel="noopener">Aqua</a> wallet. If he had to pick one thing to try first, it would be a Nostr relay. Compare this with our own <a href="/session-notes/2026-11-18-agentic-engineering">agents that pay in bitcoin</a> session and the <a href="/session-notes/2026-12-15-privacy-track-fedimint">Fedimint session</a> for other ways to hold and move sats.</p>
+
+      <p class="part"><b>4</b>Questions from the call</p>
+      <div class="viz" role="figure" aria-label="Questions and answers">
+        <p class="eyebrow">Q&amp;A</p>
+        <div class="q-grid">
+          <div class="q"><b>Can I take part in Omarchy with my AI?</b><span>Yes, and this was the answer Otis cared about most. He began with small plugins (air quality, lights). On a new platform your agent can fix a bug and send the fix to the project, and suddenly you solved it for everyone.</span></div>
+          <div class="q"><b>How does this help me run a business?</b><span>At first, not much changes. The gain is being first when something new ships: you plug it in and ask the agent to make it work. Self-hosting your business apps is the quick win.</span></div>
+          <div class="q"><b>Should I buy a cheap ThinkPad?</b><span>&ldquo;The answer to every question is yes.&rdquo; Dual boot your gaming PC or Mac, or buy an old laptop for $100 to $200. With cloud models, raw power matters less.</span></div>
+          <div class="q"><b>Do most apps run on Omarchy?</b><span>Not all, as a student noted in the chat. The gap closed a lot in recent months, and new apps written in Rust build for Linux as easily as for Mac and Windows.</span></div>
+          <div class="q"><b>Are you on it every day?</b><span>About 99% of the time, on both machines. Going back now feels like using an old system with a company in the middle.</span></div>
+          <div class="q"><b>Do I need a static IP for the tunnel?</b><span>No. Otis hedged, but he was right: the tunnel connects outward from your machine, so visitors only ever reach Cloudflare.</span></div>
+        </div>
+      </div>
+
+      <p class="part"><b>5</b>In their words</p>
+      <p>Straight from the recording. Times come from the transcript and may be a few seconds off.</p>
+      <blockquote class="quote"><p>&ldquo;Playing the long game, you win however the world goes.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 6:09</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;If the world goes horribly, this is a good thing to get involved with. If the world goes amazingly, this is a wonderful thing to get involved with.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 7:03</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;There&rsquo;s nothing to buy. There&rsquo;s nothing to sell. There&rsquo;s nothing even to invest in, you know, other than maybe like a GPU and an old laptop or something.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 47:11</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;And now this feeling of, like, dude, no, there&rsquo;s nobody. It&rsquo;s just us.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, on leaving Apple after 20 to 25 years, 48:27</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;And now you have in your control the customizations to take any generic computer and make it your own instantly.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, on chezmoi, 1:03:37</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;Opening a port on your computer in 2026 is super dangerous.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 1:10:50</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;If you can just do those two things, you can effectively do everything.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, on using an AI agent and installing Linux, 1:17:27</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;We always wrap up on time because time is more scarce than Bitcoin.&rdquo;</p><cite><a href="https://x.com/keypleb" target="_blank" rel="noopener">keypleb</a>, 1:27:15</cite></blockquote>
+
+      <p class="part"><b>6</b>Fact check</p>
+      <p>Otis spoke from memory for 85 minutes. We checked what he said against public sources. Most of it holds. Here is what needs a note.</p>
+      <div class="viz" role="figure" aria-label="Fact check">
+        <div class="anatomy">
+          <code>Foundation money</code><span>Otis said the Omarchy foundation has about $25 million. Public reports put pledges and donations between about $15.5 and $23.5 million, most often $18.5 million. Jack Dorsey is listed as one of twelve founding patrons at $1 million each, as Otis said. The foundation sponsors <a href="https://hypr.land" target="_blank" rel="noopener">Hyprland</a>, whose creator is known as Vaxry.</span>
+          <code>ArtCraft</code><span>Otis counted 19 apps &ldquo;reverse engineered&rdquo; from Adobe. Press counts range from 7 to 13 apps, and its developer calls the work a clean-room rebuild, not reverse engineering. All agree it is early alpha.</span>
+          <code>Microsoft .NET</code><span>He said .NET is &ldquo;effectively not even something that exists anymore&rdquo;. It is still widely used and has itself been open source for years. MySpace did run on it and Facebook did grow on Linux and PHP; MySpace peaked at roughly 100 million users, not 500 million (he said he was not sure).</span>
+          <code>Agents and Bitcoin</code><span>We could not find the post by Chris Burniske he mentioned. A Bitcoin Policy Institute study did find AI models pick bitcoin and stablecoins over fiat when asked, but the agent payment systems in use today mostly run on dollar stablecoins.</span>
+          <code>Hypr Computer</code><span>The project is real: <a href="https://github.com/malik-na/hypr-computer" target="_blank" rel="noopener">malik-na/hypr-computer</a>, by Naeem Malik, creator of Omarchy Mac. The &ldquo;up to four agents&rdquo; detail is not in its README, and Otis had not tried it yet.</span>
+          <code>Forgejo</code><span>Its real home is <a href="https://codeberg.org/forgejo/forgejo" target="_blank" rel="noopener">Codeberg</a>. The GitHub page pasted in the chat is only a pointer to it.</span>
+        </div>
+      </div>
+
+      <p class="part"><b>7</b>Word bank and project map</p>
+      <div class="viz" role="figure" aria-label="Word bank">
+        <p class="eyebrow">Word bank</p>
+        <div class="anatomy">
+          <code>agent</code><span>An AI model with hands: it reads files, runs commands and checks its work</span>
+          <code>harness</code><span>The app you run an agent in, such as OpenCode, Claude Code or Codex</span>
+          <code>dotfiles</code><span>Small text files that hold your settings. Their names start with a dot</span>
+          <code>dual boot</code><span>Two operating systems on one computer. You pick one at startup</span>
+          <code>bare metal</code><span>Close to the hardware, with nothing in between that you cannot change</span>
+          <code>pruned node</code><span>A Bitcoin node that checks everything but keeps only recent blocks</span>
+          <code>tunnel</code><span>A connection your machine opens outward, so visitors can reach it without an open port</span>
+          <code>SSH</code><span>A way to connect from one computer to another</span>
+          <code>self-hosting</code><span>Running a service on your own machine, not renting it from a company</span>
+        </div>
+      </div>
+      <div class="viz" role="figure" aria-label="Project map">
+        <p class="eyebrow">Project map: what does what</p>
+        <div class="q-grid">
+          <div class="q"><b>The system</b><span><a href="https://omarchy.org" target="_blank" rel="noopener">Omarchy</a> &middot; <a href="https://archlinux.org" target="_blank" rel="noopener">Arch Linux</a> &middot; <a href="https://hypr.land" target="_blank" rel="noopener">Hyprland</a> &middot; <a href="https://try.omarchy.org" target="_blank" rel="noopener">Try Omarchy</a></span></div>
+          <div class="q"><b>The agents</b><span><a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a> &middot; <a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">herdr</a> &middot; <a href="https://github.com/malik-na/hypr-computer" target="_blank" rel="noopener">Hypr Computer</a></span></div>
+          <div class="q"><b>Your setup</b><span><a href="https://github.com/twpayne/chezmoi" target="_blank" rel="noopener">chezmoi</a> &middot; <a href="https://forgejo.org" target="_blank" rel="noopener">Forgejo</a> &middot; <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a></span></div>
+          <div class="q"><b>Bitcoin and Nostr</b><span><a href="https://btcpayserver.org" target="_blank" rel="noopener">BTCPay Server</a> &middot; <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/" target="_blank" rel="noopener">Cloudflare Tunnel</a> &middot; <a href="https://github.com/hzrd149/blossom" target="_blank" rel="noopener">Blossom</a> &middot; <a href="https://github.com/block/buzz" target="_blank" rel="noopener">Buzz</a></span></div>
+        </div>
+      </div>
+
+      <h2>Key takeaways</h2>
+      <p><strong>1. Omarchy is the room, the agent is the worker.</strong> Keep the three ideas apart: chatbot, agent, operating system.</p>
+      <p><strong>2. The value is agency.</strong> Plugins and apps stop being things you download and become things you make. Otis&rsquo;s path: small plugins, then fixes sent to a big project, then bigger ambitions.</p>
+      <p><strong>3. Try before you switch.</strong> <a href="https://try.omarchy.org" target="_blank" rel="noopener">try.omarchy.org</a> costs nothing. Dual boot when you are ready for a few days of learning.</p>
+      <p><strong>4. Your settings are a few kilobytes.</strong> Keep them in Git with chezmoi and no machine is special any more.</p>
+      <p><strong>5. Never open a port.</strong> Use a tunnel, and know it adds a third party.</p>
+      <p><strong>6. There is no shortcut to practice.</strong> You can start for free: <a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a> has free models. And as keypleb&rsquo;s slide said: agents make mistakes, so read every change before you say yes.</p>
+      <p>More from this series: <a href="/session-notes/2026-10-21-agentic-engineering">agentic engineering and vibe coding</a> (October), <a href="/session-notes/2026-11-18-agentic-engineering">AI agents that pay in bitcoin</a> (November), the whole <a href="/session-notes/ai-and-vibe-coding">AI &amp; vibe coding playlist</a>, and <a href="/resources">every link from every session</a>.</p>
