@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Fedimint Explained by Its Builders: Ecash, Guardians and Community Custody</title>
+      <link>https://codeorange.dev/articles/fedimint-explained-by-its-builders</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/fedimint-explained-by-its-builders</guid>
+      <description>Eric Sirion (Fedimint) and Obi Nwosu (Fedi) on our Privacy Track: blind signatures, guardians, Lightning gateways, Manifold and why privacy is not a nice to have.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>How Chain Analysis Finds Your Change (and How to Hide It)</title>
       <link>https://codeorange.dev/articles/how-chain-analysis-finds-your-change</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/how-chain-analysis-finds-your-change</guid>
