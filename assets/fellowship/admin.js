@@ -14,7 +14,8 @@
   const app = $("#fw-admin");
   const STATUSES = ["new", "shortlisted", "interview", "waitlist", "accepted", "declined"];
   const FSTATUS = ["green", "yellow", "red", "paused", "graduated", "ended"];
-  const READY = { learned: "Finished a course", pr: "Has a PR or review on the project", builds: "Builds and runs tests", time: "10-15 h/week", plan: "Monthly goals", public: "OK with public page", reviews: "Has reviewed PRs", vouch: "Maintainer knows them", privacy: "Privacy project", community: "Shows up", clubs: "Code Review Club + Privacy Track" };
+  const READY = { learned: "Finished a course", pr: "Has a PR or review on the project", builds: "Builds and runs tests", time: "10-15 h/week", plan: "Monthly goals", public: "OK with public page", reviews: "Has reviewed PRs", vouch: "Maintainer knows them", privacy: "Privacy project", community: "Shows up", clubs: "Code Review Club + Privacy Track",
+    discord: "Active on Discord", attended: "Joined sessions", known: "Team knows them", taught: "Has taught before", course: "Took a course", hands: "Teaches hands-on", group: "Has a group to teach", open: "Shares materials openly" };
   let D;
   let filter = "open";
 
@@ -76,11 +77,11 @@
     next.setUTCMonth(next.getUTCMonth() + 1);
     const ym = `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, "0")}`;
     return `<article class="fw-app" data-app="${a.id}">
-      <h3>${esc(a.name)} <span class="fw-badge">${esc(a.status)}</span></h3>
+      <h3>${esc(a.name)} <span class="fw-badge">${esc(a.status)}</span>${a.track === "educator" ? ' <span class="fw-badge due">educator</span>' : ""}</h3>
       <p class="me-small">#${a.id} · ${esc(a.project)} · applied ${a.createdAt.slice(0, 10)} · ready check ${yes}/${ready.length}</p>
       <dl>
         <dt>Contact</dt><dd>${esc(a.email || "")}${a.discord ? ` · Discord ${esc(a.discord)}` : ""}${a.nostr ? ` · ${esc(a.nostr)}` : ""}</dd>
-        <dt>GitHub</dt><dd><a href="https://github.com/${esc(a.github)}" target="_blank" rel="noopener">@${esc(a.github)}</a> · <a href="https://github.com/search?q=author%3A${esc(a.github)}+is%3Apr&type=pullrequests" target="_blank" rel="noopener">their PRs</a></dd>
+        <dt>GitHub</dt><dd>${a.github ? `<a href="https://github.com/${esc(a.github)}" target="_blank" rel="noopener">@${esc(a.github)}</a> · <a href="https://github.com/search?q=author%3A${esc(a.github)}+is%3Apr&type=pullrequests" target="_blank" rel="noopener">their PRs</a>` : "<em>none given</em>"}</dd>
         <dt>Region / hours</dt><dd>${esc(a.region)} · ${esc(a.hours)}</dd>
         <dt>Project</dt><dd>${esc(a.project)} ${a.projectUrl ? linkify(a.projectUrl) : ""}</dd>
         <dt>Proof of work</dt><dd>${linkify(a.proof) || "<em>none given</em>"}</dd>
