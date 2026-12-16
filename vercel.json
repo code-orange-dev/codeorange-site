@@ -16,6 +16,12 @@
       "permanent": true
     },
     {
+      "source": "/apply",
+      "has": [{ "type": "query", "key": "program", "value": "fellowship-educator" }],
+      "destination": "/fellowships/educator",
+      "permanent": false
+    },
+    {
       "source": "/go/boss",
       "destination": "https://tally.so/r/X5589O?referrer=codeorange",
       "permanent": false

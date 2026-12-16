@@ -356,29 +356,46 @@ const READY_LABELS = {
   privacy: "Project is on the Privacy Track list",
   community: "Shows up at sessions and on Discord",
 };
+const EDU_READY_LABELS = {
+  discord: "In the Discord and talks there",
+  attended: "Has joined workshops or study cohort sessions",
+  known: "The founders or a fellow know them",
+  taught: "Has taught Bitcoin before",
+  time: "Can give 10–15 hours a week for 6 months",
+  plan: "Knows what they want to run",
+  course: "Finished or taking Decoding Bitcoin or similar",
+  hands: "Can teach hands-on (node, wallet, transaction)",
+  group: "Has a group to teach",
+  open: "Happy to share slides and recaps openly",
+};
 
 // The confirmation every applicant gets, with a full copy of what they sent.
 function sendCopy(a, opts = {}) {
-  const ready = Object.entries(a.ready || {}).filter(([, v]) => v).map(([k]) => READY_LABELS[k] || k);
+  const edu = a.track === "educator";
+  const ready = Object.entries(a.ready || {}).filter(([, v]) => v).map(([k]) => (edu ? EDU_READY_LABELS[k] : READY_LABELS[k]) || k);
   return mail.sendTo(
     a.email,
-    "Your Code Orange fellowship application",
+    `Your Code Orange ${edu ? "educator " : ""}fellowship application`,
     [
-      `Hey ${mail.esc(a.name)}, thanks for applying for the Code Orange developer fellowship. 🧡`,
+      `Hey ${mail.esc(a.name)}, thanks for applying for the Code Orange ${edu ? "educator" : "developer"} fellowship. 🧡`,
       "We'll get in touch with you directly within 2 weeks.",
-      "While you wait, keep building: open or review a PR on your project, and share what you're doing in #fellowships on Discord. That's the best thing you can add to your application.",
-      `<p>Guidelines: <a href="${SITE}/fellowships/guidelines" style="color:#d97706">codeorange.dev/fellowships/guidelines</a></p>`,
+      edu
+        ? "While you wait, keep showing up: join the next workshop or cohort session, help others in Discord, and share what you teach. Fellowship spots open when there is budget, and we pick from the people we know from the community."
+        : "While you wait, keep building: open or review a PR on your project, and share what you're doing in #fellowships on Discord. That's the best thing you can add to your application.",
+      edu
+        ? `<p>The educator path: <a href="${SITE}/fellowships/educator" style="color:#d97706">codeorange.dev/fellowships/educator</a> · This week's sessions: <a href="${SITE}/calendar" style="color:#d97706">codeorange.dev/calendar</a></p>`
+        : `<p>Guidelines: <a href="${SITE}/fellowships/guidelines" style="color:#d97706">codeorange.dev/fellowships/guidelines</a></p>`,
       `<div style="margin-top:22px;padding:16px 18px;border:1px solid #eee;border-radius:12px;background:#fafafa"><p style="margin:0 0 10px;font-weight:700">Your application</p>${[
         box("Name", a.name),
         box("GitHub", a.github ? `github.com/${a.github}` : ""),
         box("Discord", a.discord),
         box("Nostr", a.nostr),
         box("Region", a.region),
-        box("Project", [a.project, a.project_url].filter(Boolean).join(" · ")),
+        box(edu ? "Wants to run" : "Project", [a.project, a.project_url].filter(Boolean).join(" · ")),
         box("Hours you can give", a.hours),
         box("Proof of work", a.proof),
         box("6-month plan", a.plan),
-        box("Why this project", a.why),
+        box(edu ? "Why you teach" : "Why this project", a.why),
         box("Mentor / vouch", a.mentor),
         box("Ready check (what you ticked)", ready.length ? ready.map((r) => `✓ ${r}`).join("\n") : "Nothing ticked"),
       ].join("")}</div>`,
@@ -400,7 +417,10 @@ async function adminCopy(body) {
 // ---------- Applications ----------
 async function apply(body, req) {
   if (body.website) return { status: 400, error: "Application failed." }; // honeypot
+  const track = body.track === "educator" ? "educator" : "developer";
+  const edu = track === "educator";
   const a = {
+    track,
     name: clean(body.name, 80),
     email: clean(body.email, 120).toLowerCase(),
     discord: clean(body.discord, 40).replace(/^@/, ""),
@@ -417,10 +437,13 @@ async function apply(body, req) {
   };
   if (a.name.length < 2) return { status: 400, error: "Please add your name (a nym is fine)." };
   if (!EMAIL_RE.test(a.email)) return { status: 400, error: "That email doesn't look right." };
-  if (!GITHUB_RE.test(a.github)) return { status: 400, error: "Please add your GitHub username." };
-  if (a.project.length < 2) return { status: 400, error: "Which project do you want to work on?" };
+  if (edu) {
+    if (a.github && !GITHUB_RE.test(a.github)) return { status: 400, error: "That GitHub username doesn't look right (or leave it empty)." };
+    if (a.discord.length < 2) return { status: 400, error: "Please add your Discord username, so we can find you in the community." };
+  } else if (!GITHUB_RE.test(a.github)) return { status: 400, error: "Please add your GitHub username." };
+  if (a.project.length < 2) return { status: 400, error: edu ? "What do you want to run?" : "Which project do you want to work on?" };
   if (a.plan.length < 200) return { status: 400, error: "Your 6-month plan is a bit short. Give each month a goal (200 characters at least)." };
-  if (!body.agree) return { status: 400, error: "Please tick that you've read the guidelines." };
+  if (!body.agree) return { status: 400, error: edu ? "Please tick the box at the end." : "Please tick that you've read the guidelines." };
   const readyIn = body.ready && typeof body.ready === "object" ? body.ready : {};
   const readyOut = {};
   for (const k of Object.keys(readyIn).slice(0, 12)) readyOut[clean(k, 30)] = !!readyIn[k];
@@ -434,11 +457,11 @@ async function apply(body, req) {
       queries: [
         q("SELECT pg_advisory_xact_lock(hashtext('fw_apply'))::text AS locked"),
         q(
-          `INSERT INTO fw_applications (name, email, discord, github, nostr, region, hours, project, project_url, proof, plan, why, mentor, ready, ip_hash)
-           SELECT $2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$1 FROM (${limits}) c
+          `INSERT INTO fw_applications (name, email, discord, github, nostr, region, hours, project, project_url, proof, plan, why, mentor, ready, ip_hash, track)
+           SELECT $2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$1,$16 FROM (${limits}) c
             WHERE c.mine < 3 AND c.recent < 20 AND c.total < 2000
            RETURNING id`,
-          [ip, a.name, a.email, a.discord || null, a.github, a.nostr || null, a.region || null, a.hours || null, a.project, a.project_url || null, a.proof || null, a.plan, a.why || null, a.mentor || null, JSON.stringify(readyOut)],
+          [ip, a.name, a.email, a.discord || null, a.github, a.nostr || null, a.region || null, a.hours || null, a.project, a.project_url || null, a.proof || null, a.plan, a.why || null, a.mentor || null, JSON.stringify(readyOut), track],
         ),
       ],
     }));
@@ -449,12 +472,12 @@ async function apply(body, req) {
   if (!results[1].rows.length) return { status: 429, error: "Too many applications right now. Please try again in an hour." };
   const id = Number(results[1].rows[0].id);
   const readyCount = Object.values(readyOut).filter(Boolean).length;
-  await alert(`New fellowship application: ${a.name} (${a.project})`, [
-    `<p><strong>${mail.esc(a.name)}</strong> applied for the developer fellowship. Ready check: ${readyCount}/${Object.keys(readyOut).length}.</p>`,
+  await alert(`New ${edu ? "educator " : ""}fellowship application: ${a.name} (${a.project})`, [
+    `<p><strong>${mail.esc(a.name)}</strong> applied for the ${track} fellowship. Ready check: ${readyCount}/${Object.keys(readyOut).length}.</p>`,
     box("Applicant's email (just hit Reply)", a.email),
     box("Discord", a.discord),
-    box("GitHub", `https://github.com/${a.github}`),
-    box("Project", `${a.project} ${a.project_url}`),
+    box("GitHub", a.github ? `https://github.com/${a.github}` : ""),
+    box(edu ? "Wants to run" : "Project", `${a.project} ${a.project_url}`),
     box("Proof of work", a.proof),
     box("6-month plan", a.plan),
     box("Why", a.why),
@@ -1426,6 +1449,7 @@ async function overview(withPrivate) {
     tickLabels: TICK_LABELS,
     applications: apps.map((a) => ({
       id: Number(a.id),
+      track: a.track || "developer",
       name: a.name,
       ...(withPrivate ? { email: a.email } : {}),
       discord: a.discord || "",
