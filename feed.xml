@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Pay for an API with Lightning: How L402 Works</title>
+      <link>https://codeorange.dev/articles/pay-for-an-api-with-lightning-l402</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/pay-for-an-api-with-lightning-l402</guid>
+      <description>L402 lets you pay for an API call with a Lightning invoice instead of an API key. How the 402 flow works, what the macaroon does, and a demo to try.</description>
+      <dc:creator>keypleb</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Fedimint Explained by Its Builders: Ecash, Guardians and Community Custody</title>
       <link>https://codeorange.dev/articles/fedimint-explained-by-its-builders</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/fedimint-explained-by-its-builders</guid>
