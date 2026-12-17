@@ -10,7 +10,7 @@
   "summary": "What Omarchy is, why our guest Otis moved 99% of his computing to it, and how to start. keypleb explained chatbot, agent and operating system in six slides. Otis made the case for an open system you can talk to, then got practical: try it first, sync your setup with chezmoi, self-host with an agent, run a pruned Bitcoin node and a Nostr relay.",
   "share_text": "Omarchy, the Linux setup built for AI agents: why switch, how to start and what to self-host. Notes from the @CodeOrangeDevs Agentic Engineering workshop with @otis5d",
   "minutes": 8,
-  "duration": "about 90 min",
+  "duration": "1h 30m",
   "tldr": [
     "<strong>Omarchy is not an AI.</strong> It is a ready-made Linux setup (Arch Linux, the Hyprland desktop, developer tools and AI agents) that installs in one go. The agent works inside it.",
     "Otis&rsquo;s case: <strong>play the long game</strong>. If the world goes bad, an open system gives you freedom. If it goes well, a computer you can talk to and change gives you a head start.",
@@ -540,5 +540,5 @@
       ]
     }
   ],
-  "video_pending": true
+  "video": "gafPm5CTXNY"
 }
