@@ -1009,6 +1009,26 @@ for (const path of sessionNotePages) {
   mirrorCleanUrl(path);
 }
 
+// Google flags a VideoObject without contentUrl or embedUrl ("Videos structured data
+// issues" in Search Console). Stop the build before such a page ships.
+const videoProblems = [...articlePages, ...sessionNotePages].flatMap((path) => {
+  const html = readFileSync(new URL(`${path}.html`, root), "utf8");
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const videos = [];
+  const walk = (node) => {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (node && typeof node === "object") {
+      if (node["@type"] === "VideoObject") videos.push(node);
+      Object.values(node).forEach(walk);
+    }
+  };
+  blocks.forEach((block) => walk(JSON.parse(block[1])));
+  return videos.filter((video) => !video.contentUrl && !video.embedUrl).map(() => path);
+});
+if (videoProblems.length) {
+  throw new Error(`VideoObject needs embedUrl or contentUrl in: ${[...new Set(videoProblems)].join(", ")}`);
+}
+
 // Sitemap: every page on disk whose canonical URL is itself. Alias pages (e.g. the
 // old /programs/openclaw, which points at /programs/agentic-engineering) are left out.
 const sitemapPages = [
