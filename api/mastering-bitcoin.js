@@ -17,6 +17,7 @@
 //   POST /api/mastering-bitcoin {action:"email-link", email}  email the personal link
 //   POST /api/mastering-bitcoin {action:"nostr", event}  sign in with a signed Nostr event
 //   POST /api/mastering-bitcoin {action:"done", token, item, done}
+//   POST /api/mastering-bitcoin {action:"feedback", helps, change, pace}  anonymous halfway feedback
 //   POST /api/mastering-bitcoin {action:"waitlist", email}  one email when the next cohort opens
 //   POST /api/mastering-bitcoin {action:"admin-hide", id, hidden}  (X-MB-Admin: key)
 //   POST /api/mastering-bitcoin {action:"admin-mailerlite"}  add everyone to MailerLite (X-MB-Admin: key)
@@ -99,6 +100,19 @@ function ensureTables() {
       { query: "ALTER TABLE mb_students ADD COLUMN IF NOT EXISTS link_sent_at timestamptz", params: [] },
       // Where the sign-up came from, e.g. "week2" from a student's shared image (November 2026).
       { query: "ALTER TABLE mb_students ADD COLUMN IF NOT EXISTS ref text", params: [] },
+      // Anonymous halfway feedback (December 2026): three answers, no name or email.
+      {
+        query: `CREATE TABLE IF NOT EXISTS mb_feedback (
+          id serial PRIMARY KEY,
+          cohort text NOT NULL,
+          helps text NOT NULL DEFAULT '',
+          change text NOT NULL DEFAULT '',
+          pace text NOT NULL DEFAULT '',
+          ip_hash text,
+          created_at timestamptz NOT NULL DEFAULT now()
+        )`,
+        params: [],
+      },
       // "Join the next cohort" waitlist (December 2026). Emails only; shown on the organiser page.
       {
         query: `CREATE TABLE IF NOT EXISTS mb_waitlist (
@@ -259,6 +273,26 @@ async function signup(body, req) {
   return { status: 200, data: { ok: true, token, me: { id: Number(row.id), name: shown, discord }, emailed: mail.emailOn() } };
 }
 
+// Halfway feedback: anonymous, at most 3 per network per day.
+const PACES = ["too slow", "about right", "too fast"];
+async function feedback(body, req) {
+  if (body.website) return { status: 400, error: "That didn't work." }; // honeypot field
+  const text = (v) => (typeof v === "string" ? v : "").replace(/[\u0000-\u0008\u000b-\u001f\u007f<>]/g, "").trim().slice(0, 1500);
+  const helps = text(body.helps);
+  const change = text(body.change);
+  const pace = PACES.includes(body.pace) ? body.pace : "";
+  if (!helps && !change && !pace) return { status: 400, error: "Please answer at least one question." };
+  const rows = await sql(
+    `INSERT INTO mb_feedback (cohort, helps, change, pace, ip_hash)
+     SELECT $1, $2, $3, $4, $5
+      WHERE (SELECT count(*) FROM mb_feedback WHERE ip_hash = $5 AND created_at > now() - interval '1 day') < 3
+     RETURNING id`,
+    [COHORT, helps, change, pace, ipHash(req)]
+  );
+  if (!rows.length) return { status: 429, error: "We already have your feedback. Thank you." };
+  return { status: 200, data: { ok: true } };
+}
+
 // "Join the next cohort": keeps the email, sends nothing. The answer is the same whether or
 // not the email was already on the list.
 async function waitlist(body, req) {
@@ -327,15 +361,17 @@ async function adminList() {
       },
       { query: "SELECT d.student_id, count(*) AS n FROM mb_done d JOIN mb_students s ON s.id = d.student_id WHERE s.cohort = $1 GROUP BY 1", params: [COHORT] },
       { query: "SELECT email, created_at FROM mb_waitlist ORDER BY created_at", params: [] },
+      { query: "SELECT helps, change, pace, created_at FROM mb_feedback WHERE cohort = $1 ORDER BY created_at", params: [COHORT] },
     ],
   });
-  const [students, done, waiting] = results.map((r) => r.rows);
+  const [students, done, waiting, fb] = results.map((r) => r.rows);
   const ticks = new Map(done.map((d) => [d.student_id, Number(d.n)]));
   return {
     rosterPublic: ROSTER_PUBLIC,
     email: mail.emailOn(),
     mailerlite: mail.mailerliteOn(),
     max: MAX_STUDENTS,
+    feedback: fb.map((f) => ({ helps: f.helps, change: f.change, pace: f.pace, at: f.created_at })),
     waitlist: waiting.map((w) => ({ email: w.email, joined: w.created_at })),
     students: students.map((s) => ({
       id: Number(s.id),
@@ -427,6 +463,7 @@ module.exports = async function handler(req, res) {
         nostr: () => nostrSignIn(body, req),
         done: () => tick(body),
         waitlist: () => waitlist(body, req),
+        feedback: () => feedback(body, req),
         "email-link": () => emailLink(body),
         "admin-hide": () => (isAdmin(req) ? adminHide(body) : { status: 401, error: "Wrong admin key." }),
         "admin-mailerlite": () => (isAdmin(req) ? adminMailerLite() : { status: 401, error: "Wrong admin key." }),
