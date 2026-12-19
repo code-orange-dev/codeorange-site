@@ -1,0 +1,384 @@
+{
+ "slug": "2026-12-18-self-custody-workshop",
+ "date": "2026-12-18",
+ "series": "Self-Custody Workshop",
+ "title": "Beat the $5 wrench with a time-delay vault",
+ "image_title": "Beat the $5 wrench|with a time-delay vault",
+ "host": "Andy, with guests Marco Giorgetti and Riccardo Biffi (BitVault)",
+ "host_html": "Hosted by <a href=\"https://x.com/andywong311\" target=\"_blank\" rel=\"noopener\">Andy</a>, with guests <a href=\"https://x.com/midimarcus\" target=\"_blank\" rel=\"noopener\">Marco Giorgetti</a> and <a href=\"https://x.com/RiccardoBiffi91\" target=\"_blank\" rel=\"noopener\">Riccardo Biffi</a> (<a href=\"https://www.bitvault.sv\" target=\"_blank\" rel=\"noopener\">BitVault</a>)",
+ "tag": "Self-custody",
+ "hero_photo": "/assets/hero/node-laptop.webp",
+ "summary": "Wrench attacks on bitcoiners keep rising, and keys alone don't stop someone at your door. Marco Giorgetti and Riccardo Biffi of BitVault showed how a vault with a time delay you can't change turns a robbery into a long wait, walked through their simulator and iPhone app, and answered questions on outages, open source, backups and hardware wallets.",
+ "share_text": "Beat the $5 wrench: time-delay vaults with Marco Giorgetti and Riccardo Biffi of BitVault. Notes from the @CodeOrangeDevs Self-Custody Workshop",
+ "minutes": 7,
+ "video": "FWQj6k_cr8I",
+ "duration": "about 75 min",
+ "uploaded": "2026-12-19T11:07:00+08:00",
+ "seo_title": "Beat the $5 Wrench: Time-Delay Bitcoin Vaults | Code Orange",
+ "seo_description": "How a Bitcoin vault with a time delay stops wrench attacks: multisig, timelocks, spending paths and a live BitVault demo, with Marco Giorgetti and Riccardo Biffi.",
+ "keywords": [
+  "wrench attack",
+  "$5 wrench attack",
+  "Bitcoin self-custody",
+  "time-delay vault",
+  "Bitcoin vault",
+  "multisig",
+  "timelock",
+  "CSV",
+  "miniscript",
+  "spending paths",
+  "BitVault",
+  "Jade Plus",
+  "Keystone 3 Pro",
+  "Self-Custody Workshop"
+ ],
+ "about": [
+  [
+   "BitVault",
+   "https://www.bitvault.sv"
+  ],
+  [
+   "Multisignature",
+   "https://en.bitcoin.it/wiki/Multi-signature"
+  ],
+  [
+   "Timelock",
+   "https://en.bitcoin.it/wiki/Timelock"
+  ],
+  [
+   "Miniscript",
+   "https://bitcoin.sipa.be/miniscript/"
+  ]
+ ],
+ "people": [
+  {
+   "name": "Marco Giorgetti",
+   "role": "Advisor and CMO, BitVault",
+   "links": [
+    "https://x.com/midimarcus"
+   ]
+  },
+  {
+   "name": "Riccardo Biffi",
+   "role": "Lead developer, BitVault",
+   "links": [
+    "https://x.com/RiccardoBiffi91"
+   ]
+  },
+  {
+   "name": "Andy",
+   "role": "Self-Custody Workshop host, Code Orange",
+   "links": [
+    "https://x.com/andywong311"
+   ]
+  }
+ ],
+ "tldr": [
+  "Wrench attacks are real and growing: <a href=\"https://www.certik.com/blog/skynet-wrench-attacks-report\" target=\"_blank\" rel=\"noopener\">CertiK counted 75% more</a> in 2025 than in 2024. Under threat you will open any lock you can, so the fix is a lock <strong>you</strong> can't open quickly either.",
+  "Three Bitcoin building blocks do the job: <strong>locks</strong> (keys and quorums), <strong>time</strong> (absolute and relative timelocks) and <strong>spending paths</strong> (more than one way into the same safe).",
+  "BitVault is a 2-of-3 multisig on two hardware wallets plus a cosigner. Every spend waits through a delay you pick when you make the vault (from an hour up to about two weeks), and you can cancel it during the wait.",
+  "If BitVault goes away, a second path lets you move your coins with your own keys after one year. The delay is written into the wallet's descriptor, so Bitcoin nodes enforce it."
+ ],
+ "chapters": [
+  [
+   0,
+   "Welcome: Marco and Riccardo of BitVault"
+  ],
+  [
+   49,
+   "What self-custody means, and its three problems"
+  ],
+  [
+   295,
+   "Wrench attacks are real: from memes to the news"
+  ],
+  [
+   389,
+   "Physical attacks up 75% in 2025"
+  ],
+  [
+   538,
+   "Q&amp;A: should famous bitcoiners say they use multisig?"
+  ],
+  [
+   640,
+   "Why keys alone fail under coercion: the bank robbery lesson"
+  ],
+  [
+   785,
+   "A delay that a thief can check for himself"
+  ],
+  [
+   990,
+   "Riccardo: Bitcoin's building blocks for self-custody"
+  ],
+  [
+   1040,
+   "Locks: keys and quorums"
+  ],
+  [
+   1092,
+   "Time: absolute and relative timelocks"
+  ],
+  [
+   1143,
+   "Spending paths: more than one door"
+  ],
+  [
+   1242,
+   "Burglars: from one key to two"
+  ],
+  [
+   1293,
+   "Robberies: add a timer to the safe"
+  ],
+  [
+   1391,
+   "Lost keys: a one-year recovery path"
+  ],
+  [
+   1482,
+   "People are the weakest link"
+  ],
+  [
+   1533,
+   "Bank timers and the sticker on the window"
+  ],
+  [
+   1584,
+   "A delay that can't be changed"
+  ],
+  [
+   1633,
+   "The BitVault app, live on iPhone since July"
+  ],
+  [
+   1685,
+   "Pick a delay for each vault"
+  ],
+  [
+   1770,
+   "2-of-3: two hardware wallets plus a cosigner"
+  ],
+  [
+   1830,
+   "Jade Plus and Keystone 3 Pro"
+  ],
+  [
+   1880,
+   "Secret notifications on Telegram"
+  ],
+  [
+   2027,
+   "Q&amp;A: what if BitVault's server goes down?"
+  ],
+  [
+   2072,
+   "The one-year fallback. Is a year too long?"
+  ],
+  [
+   2318,
+   "The vault simulator"
+  ],
+  [
+   2416,
+   "Creating a vault in the simulator"
+  ],
+  [
+   2465,
+   "Keys A, B and C"
+  ],
+  [
+   2511,
+   "Green, yellow, red, gray"
+  ],
+  [
+   2606,
+   "Spend, get notified, cancel"
+  ],
+  [
+   2757,
+   "Q&amp;A: can BitVault cancel or block a spend?"
+  ],
+  [
+   2946,
+   "If BitVault is down or hacked"
+  ],
+  [
+   2991,
+   "Q&amp;A: can we trust you with our data? Is it open source?"
+  ],
+  [
+   3138,
+   "Why the code is closed for now"
+  ],
+  [
+   3242,
+   "Q&amp;A: why Jade Plus over the original Jade?"
+  ],
+  [
+   3336,
+   "Q&amp;A: do I need to back up a wallet file?"
+  ],
+  [
+   3436,
+   "Keystone, miniscript and a backup standard"
+  ],
+  [
+   3532,
+   "Q&amp;A: SeedSigner and Android?"
+  ],
+  [
+   3628,
+   "An old iPhone as a dedicated vault device"
+  ],
+  [
+   3805,
+   "Mainnet needs two hardware wallets"
+  ],
+  [
+   3903,
+   "Q&amp;A: how is the delay enforced?"
+  ],
+  [
+   4054,
+   "How cancelling works"
+  ],
+  [
+   4159,
+   "Q&amp;A: can I import it into Sparrow or Nunchuk?"
+  ],
+  [
+   4260,
+   "Wrap-up and what's next"
+  ]
+ ],
+ "todo": {
+  "title": "Try it before next time",
+  "items": [
+   "Write down where your keys sit today. Could someone who walked into your home open the safe, today, without you?",
+   "Read <a href=\"https://www.certik.com/blog/skynet-wrench-attacks-report\" target=\"_blank\" rel=\"noopener\">CertiK's wrench attacks report</a> and look at the cases near you.",
+   "Try <a href=\"https://apps.apple.com/app/bitvaultapp/id6748312756\" target=\"_blank\" rel=\"noopener\">BitVault</a> on an iPhone with one key on the phone: it then runs on testnet, so you can play with delays and cancelling for free.",
+   "Paste a policy like <code>or(and(pk(A),and(pk(C),older(432))),and(pk(A),and(pk(B),older(52560))))</code> into the <a href=\"https://bitcoin.sipa.be/miniscript/\" target=\"_blank\" rel=\"noopener\">miniscript</a> page and work out who can spend, and when (432 blocks is about 3 days, 52,560 about a year)."
+  ]
+ },
+ "next": {
+  "title": "Self-Custody Workshop, January",
+  "when": "Friday 15 January 2027 on Discord, every 3rd Friday. Andy plans a hands-on multisig session with BitVault in the coming months. Before that: Decoding Bitcoin on Monday."
+ },
+ "ideas": "Also on the call: why a published multisig spread over three continents can't be checked by a thief, while a time delay can be once a vault has spent; BitVault working with other wallet builders on a standard for portable multisig and miniscript backups; and the plan to publish the cosigner's code so you can run your own.",
+ "resources": [
+  {
+   "group": "Reading",
+   "topic": "Security",
+   "title": "Skynet Wrench Attacks Report",
+   "url": "https://www.certik.com/blog/skynet-wrench-attacks-report",
+   "by": "CertiK",
+   "note": "75% more verified wrench attacks in 2025 than in 2024, and more than $40 million in losses"
+  },
+  {
+   "group": "Reading",
+   "topic": "Security",
+   "title": "Ledger co-founder freed after being kidnapped for crypto ransom",
+   "url": "https://decrypt.co/302430/ledger-co-founder-kidnapped-crypto-ransom",
+   "by": "Decrypt (January 2025)",
+   "note": "The case Marco opened with"
+  },
+  {
+   "group": "Reading",
+   "topic": "Self-custody",
+   "title": "Miniscript",
+   "url": "https://bitcoin.sipa.be/miniscript/",
+   "by": "Pieter Wuille, Andrew Poelstra, Sanket Kanjalkar",
+   "note": "The policy language behind wallets that mix keys, timelocks and spending paths"
+  },
+  {
+   "group": "Reading",
+   "topic": "Self-custody",
+   "title": "BIP 68: relative lock-time",
+   "url": "https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki",
+   "by": "Mark Friedenbach, BtcDrak, Nicolas Dorier, kinoshitajona (2015)",
+   "note": "The rule that lets a coin wait a number of blocks after it lands in a vault"
+  },
+  {
+   "group": "Reading",
+   "topic": "Self-custody",
+   "title": "BIP 112: CHECKSEQUENCEVERIFY",
+   "url": "https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki",
+   "by": "BtcDrak, Mark Friedenbach, Eric Lombrozo (2015)",
+   "note": "The opcode that puts a relative delay into a script"
+  },
+  {
+   "group": "Wallets",
+   "topic": "Self-custody",
+   "title": "BitVault",
+   "url": "https://www.bitvault.sv",
+   "by": "BitVault",
+   "note": "Time-delay multisig vault for iPhone: two hardware wallets plus a cosigner, cancel during the delay, one-year fallback"
+  },
+  {
+   "group": "Wallets",
+   "topic": "Self-custody",
+   "title": "BitVault for iPhone",
+   "url": "https://apps.apple.com/app/bitvaultapp/id6748312756",
+   "by": "BitVault",
+   "note": "With one key on the phone it runs on testnet, so you can try it for free. Android is on the backlog"
+  },
+  {
+   "group": "Wallets",
+   "topic": "Hardware wallets",
+   "title": "Blockstream Jade Plus",
+   "url": "https://blockstream.com/jade/",
+   "by": "Blockstream",
+   "note": "Supported by BitVault. Recommended over the original Jade for its better camera"
+  },
+  {
+   "group": "Wallets",
+   "topic": "Hardware wallets",
+   "title": "Keystone 3 Pro",
+   "url": "https://keyst.one/",
+   "by": "Keystone",
+   "note": "Supported by BitVault (Bitcoin-only firmware). Big touch screen, supports the miniscript the vault needs"
+  },
+  {
+   "group": "Wallets",
+   "topic": "Hardware wallets",
+   "title": "SeedSigner",
+   "url": "https://seedsigner.com",
+   "by": "SeedSigner",
+   "note": "Asked about on the call. BitVault is testing more signers"
+  },
+  {
+   "group": "Wallets",
+   "topic": "Wallets",
+   "title": "Sparrow Wallet",
+   "url": "https://sparrowwallet.com",
+   "by": "Craig Raw",
+   "note": "Can't import a BitVault vault yet, as far as the guests knew: it doesn't handle the time delays and extra spending path"
+  },
+  {
+   "group": "Tools",
+   "topic": "Self-custody",
+   "title": "BitVault on GitHub",
+   "url": "https://github.com/BitVaulty",
+   "by": "BitVault",
+   "note": "The code was built in the open for two years and is now private. Ask the team for access"
+  },
+  {
+   "group": "Code Orange",
+   "topic": "Code Orange",
+   "title": "Build a multi-vendor multisig",
+   "url": "/session-notes/2026-10-16-self-custody-workshop",
+   "by": "Code Orange",
+   "note": "The previous Self-Custody Workshop: a 2-of-3 in Sparrow with three vendors"
+  },
+  {
+   "group": "Code Orange",
+   "topic": "Code Orange",
+   "title": "Decoding Bitcoin",
+   "url": "/decoding-bitcoin",
+   "by": "Code Orange",
+   "note": "Our 10-week cohort, every Monday. Timelocks and scripts come up there too"
+  }
+ ]
+}

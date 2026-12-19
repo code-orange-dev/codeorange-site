@@ -27,9 +27,8 @@
 <meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-10-08-code-review-club.jpg">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261216a">
 <script src="/assets/lazy-video.js?v=20261117a" defer></script>
 <style>
 :root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
@@ -417,7 +416,8 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
 .res-empty { color: var(--dim); }
 @media (max-width: 700px) { .res-grid { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="/assets/theme.css?v=20261204a">
+<link rel="stylesheet" href="/assets/theme.css?v=20261216a">
+<script src="/assets/co-theme.js?v=20261216a"></script>
 <script src="/assets/site-menu.js?v=20261204b" defer></script>
 </head>
 <body>
@@ -456,7 +456,7 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
         <p class="eyebrow"><a href="/session-notes" style="text-decoration:none">/Session-notes</a>/2026-10-08_</p>
         <h1>Your First Code <span class="orange">Review.</span></h1>
         <p class="lead">Our first Code Review Club: a Nostr identity in one command, then a real Bitcoin pull request reviewed live, step by step.</p>
-        <p class="note-meta"><a class="pill orange" href="/session-notes/code-review-club" style="text-decoration:none" title="See the whole playlist">Code Review Club &middot; #1</a><span class="pill"><time datetime="2026-10-08">October 8, 2026</time></span><span class="pill">Hosted by Alex and Razor</span><span class="pill">5 min read</span><a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a></p>
+        <p class="note-meta"><a class="pill orange" href="/session-notes/code-review-club" style="text-decoration:none" title="See the whole playlist">Code Review Club &middot; #1</a><span class="pill"><time datetime="2026-10-08">October 8, 2026</time></span><span class="pill">Hosted by Alex and Razor</span><span class="pill">5 min read</span><a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a><a class="pill" href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-10-08-code-review-club.md" target="_blank" rel="noopener" style="text-decoration:none" title="These notes on GitHub">On GitHub &rarr;</a></p>
       </div>
     </div>
   </section>
@@ -656,6 +656,7 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
         <li><a href="/decoding-bitcoin">Decoding Bitcoin cohort</a>: 10-week study cohort starting Monday 16 November (announced on the call as Mastering Bitcoin)</li>
       </ul>
       <p>Ideas from the call: a monthly Nostr workshop (several people asked for it), and one topic per Code Review Club instead of two.</p>
+      <p><strong>Our guides on this:</strong> <a href="/articles/how-to-run-a-bitcoin-node">How to Run a Bitcoin Node: A Beginner Guide (2026)</a> &middot; <a href="/articles/run-bitcoin-node-cheap-computer">Run a Bitcoin Node on a Cheap Computer with Floresta</a> &middot; <a href="/articles/testnet-vs-mainnet">Testnet vs. Mainnet: Where to Practice Bitcoin Without Risk</a> &middot; <a href="/articles/contribute-to-bitcoin-core">How to Make Your First Contribution to Bitcoin Core</a></p>
       <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
     </div>
     <aside class="next-card nx" data-next data-match="code review club">
@@ -672,7 +673,7 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
     <div class="rp" aria-hidden="true"></div><script>(function(){var b=document.querySelector('.rp');if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}addEventListener('scroll',u,{passive:true});u();})();
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Link copied';});});});
 (function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>
-    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-10-08-code-review-club" data-total="20"></script>
+    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-10-08-code-review-club" data-total="22"></script>
     <p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/code-review-club" style="text-decoration:none">&#9776; Code Review Club playlist: all 3 sessions &rarr;</a></p><nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-10-06-privacy-track"><small>&larr; Earlier session</small>Privacy Track: How PayJoin Works</a><a class="newer" href="/session-notes/2026-10-14-sovereign-bitcoiner-workshop"><small>Later session &rarr;</small>Sovereign Bitcoiner Workshop: Why Privacy Matters</a></nav>
     <p class="source-box">These notes are also on GitHub: <a href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-10-08-code-review-club.md" target="_blank" rel="noopener">code-orange-dev/session-notes</a>. Free to share and reuse (CC0).</p>
   </article>

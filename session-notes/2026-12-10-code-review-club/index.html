@@ -27,9 +27,8 @@
 <meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-12-10-code-review-club.jpg">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261216a">
 <script src="/assets/lazy-video.js?v=20261117a" defer></script>
 <style>
 :root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
@@ -417,7 +416,8 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
 .res-empty { color: var(--dim); }
 @media (max-width: 700px) { .res-grid { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="/assets/theme.css?v=20261204a">
+<link rel="stylesheet" href="/assets/theme.css?v=20261216a">
+<script src="/assets/co-theme.js?v=20261216a"></script>
 <script src="/assets/site-menu.js?v=20261204b" defer></script>
 </head>
 <body>
@@ -456,7 +456,7 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
         <p class="eyebrow"><a href="/session-notes" style="text-decoration:none">/Session-notes</a>/2026-12-10_</p>
         <h1>A full node on your phone with <span class="orange">Floresta.</span></h1>
         <p class="lead">Can a real Bitcoin full node fit on a phone? Our fellow stonepillar showed how Floresta does it with Utreexo, which swaps the 12 GB list of unspent coins for a few hashes under 1 KB. Then we read his Floresta PR together, and the call gave birth to a new Product Review Club. This time the notes come with three short animated explainers instead of games.</p>
-        <p class="note-meta"><a class="pill orange" href="/session-notes/code-review-club" style="text-decoration:none" title="See the whole playlist">Code Review Club &middot; #3</a><span class="pill"><time datetime="2026-12-10">December 10, 2026</time></span><span class="pill">Hosted by stonepillar, with Razor and Alex</span><span class="pill">7 min read</span><a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a></p>
+        <p class="note-meta"><a class="pill orange" href="/session-notes/code-review-club" style="text-decoration:none" title="See the whole playlist">Code Review Club &middot; #3</a><span class="pill"><time datetime="2026-12-10">December 10, 2026</time></span><span class="pill">Hosted by stonepillar, with Razor and Alex</span><span class="pill">7 min read</span><a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a><a class="pill" href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-10-code-review-club.md" target="_blank" rel="noopener" style="text-decoration:none" title="These notes on GitHub">On GitHub &rarr;</a></p>
       </div>
     </div>
   </section>
@@ -593,6 +593,7 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
         <li><a href="https://second.tech" target="_blank" rel="noopener">Bark</a>, Second: another Ark implementation</li>
       </ul>
       <p>Left open on the call: if a Floresta wallet keeps only roots, how does it find your coins from just a seed? We said we would look it up. Our short answer: Floresta keeps a watch-only wallet for the addresses or descriptors you give it and picks out matching transactions while it checks blocks, and for older history it can rescan with compact block filters. Also mentioned: Floresta&rsquo;s mempool work, Floresta as a backend for Lightning nodes, and periodically trying privacy tools like Armada and SimpleX even when the network effect keeps us on Discord.</p>
+      <p><strong>Our guides on this:</strong> <a href="/articles/how-to-run-a-bitcoin-node">How to Run a Bitcoin Node: A Beginner Guide (2026)</a> &middot; <a href="/articles/run-bitcoin-node-cheap-computer">Run a Bitcoin Node on a Cheap Computer with Floresta</a> &middot; <a href="/articles/testnet-vs-mainnet">Testnet vs. Mainnet: Where to Practice Bitcoin Without Risk</a> &middot; <a href="/articles/what-is-a-seed-phrase">What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</a></p>
       <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
     </div>
     <aside class="next-card nx" data-next data-match="code review club">
@@ -609,7 +610,7 @@ a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
     <div class="rp" aria-hidden="true"></div><script>(function(){var b=document.querySelector('.rp');if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}addEventListener('scroll',u,{passive:true});u();})();
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Link copied';});});});
 (function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>
-    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-12-10-code-review-club" data-total="20"></script>
+    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-12-10-code-review-club" data-total="22"></script>
     <p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/code-review-club" style="text-decoration:none">&#9776; Code Review Club playlist: all 3 sessions &rarr;</a></p><nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-12-09-sovereign-bitcoiner-workshop"><small>&larr; Earlier session</small>Sovereign Bitcoiner Workshop: Can quantum break Bitcoin?</a><a class="newer" href="/session-notes/2026-12-14-decoding-bitcoin-week-5"><small>Later session &rarr;</small>Decoding Bitcoin: Week 5: fees, coin selection, RBF and a regtest lab</a></nav>
     <p class="source-box">These notes are also on GitHub: <a href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-10-code-review-club.md" target="_blank" rel="noopener">code-orange-dev/session-notes</a>. Free to share and reuse (CC0).</p>
   </article>

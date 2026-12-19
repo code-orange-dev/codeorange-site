@@ -7,6 +7,22 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Run a Bitcoin Node on a Cheap Computer with Floresta</title>
+      <link>https://codeorange.dev/articles/run-bitcoin-node-cheap-computer</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/run-bitcoin-node-cheap-computer</guid>
+      <description>Run a Bitcoin node on a cheap computer with Floresta, a light Utreexo node that needs under 1 GB of disk and RAM. What it checks and how to set it up.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Pay for an API with Lightning: How L402 Works</title>
+      <link>https://codeorange.dev/articles/pay-for-an-api-with-lightning-l402</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/pay-for-an-api-with-lightning-l402</guid>
+      <description>L402 lets you pay for an API call with a Lightning invoice instead of an API key. How the 402 flow works, what the macaroon does, and a demo to try.</description>
+      <dc:creator>keypleb</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Fedimint Explained by Its Builders: Ecash, Guardians and Community Custody</title>
       <link>https://codeorange.dev/articles/fedimint-explained-by-its-builders</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/fedimint-explained-by-its-builders</guid>

@@ -78,6 +78,9 @@ details.st dd { margin: 0; white-space: pre-wrap; }
       <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Discord</th><th>Nostr</th><th>Signed up</th><th>Ticks</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
+    <h2>Halfway feedback</h2>
+    <p><span id="fb-count">0</span> anonymous answers from <a href="/decoding-bitcoin/feedback">/decoding-bitcoin/feedback</a>. Pace: <span id="fb-pace">no answers yet</span>.</p>
+    <div class="wrap"><table><thead><tr><th>What helps</th><th>What to change</th><th>Pace</th><th>Date</th></tr></thead><tbody id="fb-rows"></tbody></table></div>
     <h2>Next cohort waitlist</h2>
     <p><span id="wl-count">0</span> people asked for one email when the next cohort opens. Nothing is sent to them automatically.</p>
     <div class="tools"><button type="button" id="wl-copy">Copy waitlist emails</button></div>
@@ -167,6 +170,16 @@ details.st dd { margin: 0; white-space: pre-wrap; }
       : "The class list is private: only signed-in students see names and progress, visitors see no names and no count.";
     $("#public-state").textContent += ` Welcome and link emails: ${data.email ? "on" : "off (add RESEND_API_KEY in Vercel)"}. MailerLite: ${data.mailerlite ? "on" : "off (add MAILERLITE_API_KEY in Vercel)"}.`;
     $("#ml-sync").hidden = !data.mailerlite;
+    const fb = data.feedback || [];
+    $("#fb-count").textContent = fb.length;
+    const paces = {};
+    for (const f of fb) if (f.pace) paces[f.pace] = (paces[f.pace] || 0) + 1;
+    $("#fb-pace").textContent = Object.keys(paces).map((k) => `${k} ${paces[k]}`).join(", ") || "no answers yet";
+    $("#fb-rows").replaceChildren(...fb.map((f) => {
+      const tr = document.createElement("tr");
+      for (const v of [f.helps, f.change, f.pace, new Date(f.at).toLocaleDateString()]) tr.appendChild(document.createElement("td")).textContent = v;
+      return tr;
+    }));
     const wl = data.waitlist || [];
     $("#wl-count").textContent = wl.length;
     $("#wl-rows").replaceChildren(...wl.map((w) => {

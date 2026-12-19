@@ -1,0 +1,544 @@
+{
+  "slug": "2026-12-16-agentic-engineering",
+  "date": "2026-12-16",
+  "series": "Agentic Engineering & Vibe Coding Workshop",
+  "title": "Omarchy: the Linux setup built for AI agents",
+  "image_title": "Omarchy with Otis:|Linux for AI agents",
+  "host": "keypleb, with guest Otis",
+  "tag": "AI agents",
+  "hero_photo": "/assets/hero/builder-roundtable.webp",
+  "summary": "What Omarchy is, why our guest Otis moved 99% of his computing to it, and how to start. keypleb explained chatbot, agent and operating system in six slides. Otis made the case for an open system you can talk to, then got practical: try it first, sync your setup with chezmoi, self-host with an agent, run a pruned Bitcoin node and a Nostr relay.",
+  "share_text": "Omarchy, the Linux setup built for AI agents: why switch, how to start and what to self-host. Notes from the @CodeOrangeDevs Agentic Engineering workshop with @otis5d",
+  "minutes": 8,
+  "duration": "1h 30m",
+  "tldr": [
+    "<strong>Omarchy is not an AI.</strong> It is a ready-made Linux setup (Arch Linux, the Hyprland desktop, developer tools and AI agents) that installs in one go. The agent works inside it.",
+    "Otis&rsquo;s case: <strong>play the long game</strong>. If the world goes bad, an open system gives you freedom. If it goes well, a computer you can talk to and change gives you a head start.",
+    "Be honest about the cost: his learning curve was 3 to 4 days, and he spends more time fixing things than before. Not ready for that? Run <a href=\"https://try.omarchy.org\" target=\"_blank\" rel=\"noopener\">try.omarchy.org</a> like an app and wait.",
+    "The practical kit: <strong>chezmoi</strong> to carry your setup between machines, <strong>Forgejo</strong> for your own Git, <strong>herdr</strong> to run many agents, and for Bitcoiners a pruned node with BTCPay Server behind a Cloudflare Tunnel, plus a Nostr relay."
+  ],
+  "chapters": [
+    [
+      0,
+      "Chatbot, AI agent, operating system: three different things"
+    ],
+    [
+      51,
+      "The stack: hardware, operating system, apps"
+    ],
+    [
+      90,
+      "The four layers of Omarchy"
+    ],
+    [
+      163,
+      "Why learn this, and the homework: try.omarchy.org"
+    ],
+    [
+      208,
+      "Omarchy running on an Umbrel Home"
+    ],
+    [
+      260,
+      "Otis: why this is about the future"
+    ],
+    [
+      366,
+      "Play the long game: you win however the world goes"
+    ],
+    [
+      447,
+      "If the world goes bad: surveillance is the default"
+    ],
+    [
+      496,
+      "If the world goes well: typing, clicking, tapping, talking"
+    ],
+    [
+      553,
+      "Fighting the computer, or a computer with no rules"
+    ],
+    [
+      648,
+      "AI is removing the downsides of Linux"
+    ],
+    [
+      756,
+      "The usual Linux benefits are the cherries on top"
+    ],
+    [
+      900,
+      "Day to day it is subtle: privacy and small annoyances"
+    ],
+    [
+      1086,
+      "Open source outran Microsoft before: .NET, Apache and PHP"
+    ],
+    [
+      1185,
+      "The Tesla that stepped aside"
+    ],
+    [
+      1362,
+      "Why Omarchy and not Ubuntu or Mint"
+    ],
+    [
+      1506,
+      "Q&A: how do I use this to run a business?"
+    ],
+    [
+      1564,
+      "Q&A: can I take part in Omarchy with my AI?"
+    ],
+    [
+      1729,
+      "Business answer: stay on the bleeding edge"
+    ],
+    [
+      2032,
+      "MySpace and Facebook: who can fix their own stack"
+    ],
+    [
+      2149,
+      "xQc builds a game live with Codex"
+    ],
+    [
+      2272,
+      "Q&A: should I buy a cheap ThinkPad?"
+    ],
+    [
+      2331,
+      "Ben Thompson&rsquo;s Raspberry Pi setup (Stratechery)"
+    ],
+    [
+      2445,
+      "3D printing: agents reach the physical world"
+    ],
+    [
+      2550,
+      "Q&A: do most apps run on Omarchy? ArtCraft"
+    ],
+    [
+      2700,
+      "Why the inflection point is now"
+    ],
+    [
+      2786,
+      "Nothing to buy, nothing to sell"
+    ],
+    [
+      2998,
+      "Q&A: are you on Omarchy every day?"
+    ],
+    [
+      3114,
+      "The honest part: more time fixing things"
+    ],
+    [
+      3250,
+      "try.omarchy.org: run it like an app first"
+    ],
+    [
+      3364,
+      "A Nostr relay, Blossom and Buzz on one machine"
+    ],
+    [
+      3432,
+      "Self-hosting business apps with Docker and Tailscale"
+    ],
+    [
+      3515,
+      "Q&A: how do I move my customisations? chezmoi"
+    ],
+    [
+      3653,
+      "A self-hosted Git forge with Forgejo"
+    ],
+    [
+      3817,
+      "A few kilobytes that make any computer yours"
+    ],
+    [
+      3936,
+      "No lock-in, Hyprland and the foundation"
+    ],
+    [
+      4128,
+      "Q&A: Bitcoin node and Lightning on Omarchy?"
+    ],
+    [
+      4250,
+      "Cloudflare Tunnel instead of an open port"
+    ],
+    [
+      4406,
+      "Skip your own Lightning, start with a Nostr relay"
+    ],
+    [
+      4693,
+      "herdr: many agents in one terminal"
+    ],
+    [
+      4824,
+      "Hypr Computer: agents with a screen of their own"
+    ],
+    [
+      4986,
+      "The agentic economy and Bitcoin"
+    ],
+    [
+      5156,
+      "Paul Graham: live in the future"
+    ],
+    [
+      5235,
+      "Wrap-up and homework"
+    ],
+    [
+      5300,
+      "Bonus tip: OpenCode has free models"
+    ]
+  ],
+  "todo": {
+    "title": "Homework before 20 January",
+    "items": [
+      "Open <a href=\"https://try.omarchy.org\" target=\"_blank\" rel=\"noopener\">try.omarchy.org</a> and play with Omarchy for 30 minutes. Nothing gets installed over your system.",
+      "Start one coding agent in a terminal (<a href=\"https://opencode.ai\" target=\"_blank\" rel=\"noopener\">OpenCode</a> has free models) and ask it: explain this project to me like I&rsquo;m new.",
+      "Ask your agent to set something up for you: a Nostr relay, or a small pruned Bitcoin node with <a href=\"https://btcpayserver.org\" target=\"_blank\" rel=\"noopener\">BTCPay Server</a>. Read every change before you say yes.",
+      "If you change settings on Linux or Mac, put them in <a href=\"https://github.com/twpayne/chezmoi\" target=\"_blank\" rel=\"noopener\">chezmoi</a> so the next machine takes minutes."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Is Omarchy an AI?",
+      "o": [
+        "Yes, it is a chatbot",
+        "No, it is a ready-made Linux setup that AI agents work in",
+        "It is a Bitcoin wallet"
+      ],
+      "a": 1,
+      "w": "Omarchy is Arch Linux plus the Hyprland desktop, developer tools and agents, set up in one install."
+    },
+    {
+      "q": "What is the difference between a chatbot and an agent?",
+      "o": [
+        "An agent is a bigger model",
+        "A chatbot talks and you do the work. An agent acts and you approve",
+        "There is none"
+      ],
+      "a": 1,
+      "w": "Same brain. The agent also has hands: files, commands, tests."
+    },
+    {
+      "q": "What does Otis use to carry his customisations to a second machine?",
+      "o": [
+        "iCloud",
+        "chezmoi, with the files in his own Git repo",
+        "A USB stick"
+      ],
+      "a": 1,
+      "w": "Dotfiles are a few kilobytes of text. chezmoi keeps them in Git and applies them on the other machine."
+    },
+    {
+      "q": "How does Otis let the internet reach a service at home?",
+      "o": [
+        "He opens a port on his router",
+        "Through a Cloudflare Tunnel, with no open port",
+        "He does not, it is impossible"
+      ],
+      "a": 1,
+      "w": "The tunnel connects outward from your machine, so you need no open port and no static IP. It does add a third party."
+    },
+    {
+      "q": "You are not sure you want to switch. What did Otis suggest?",
+      "o": [
+        "Wipe your laptop tonight",
+        "Run try.omarchy.org for 30 minutes, then wait",
+        "Buy a new gaming PC"
+      ],
+      "a": 1,
+      "w": "If you dislike fixing things, wait six to nine months. Trying it costs nothing."
+    },
+    {
+      "q": "Which Lightning setup did Otis recommend running yourself?",
+      "o": [
+        "A big routing node",
+        "None. He would start with a Nostr relay instead",
+        "Three nodes for redundancy"
+      ],
+      "a": 1,
+      "w": "His personal view: liquidity makes your own Lightning node hard work. Others on the call may disagree."
+    }
+  ],
+  "next": {
+    "title": "Agentic Engineering workshop",
+    "when": "Wednesday 20 January 2027 on Discord. Before that: Decoding Bitcoin continues every Monday, 7pm UTC+8."
+  },
+  "resources": [
+    {
+      "group": "Reading",
+      "topic": "Omarchy and Linux",
+      "title": "The Omarchy Manual",
+      "url": "https://learn.omacom.io/2/the-omarchy-manual",
+      "by": "Omacom",
+      "note": "The official guide: install, hotkeys, themes and Mac support"
+    },
+    {
+      "group": "Reading",
+      "topic": "AI agents",
+      "title": "AI Computers",
+      "url": "https://stratechery.com/2026/ai-computers/",
+      "by": "Ben Thompson, Stratechery (December 2026)",
+      "note": "The essay Otis pointed to: a workbench where a camera, a microphone and a Raspberry Pi feed an agent. Otis shared stratechery.com in the chat"
+    },
+    {
+      "group": "Reading",
+      "topic": "AI agents",
+      "title": "How to Get Startup Ideas",
+      "url": "https://paulgraham.com/startupideas.html",
+      "by": "Paul Graham (2012)",
+      "note": "Source of &ldquo;live in the future, then build what&rsquo;s missing&rdquo;, which Otis closed on"
+    },
+    {
+      "group": "Tools",
+      "topic": "Omarchy and Linux",
+      "title": "Omarchy",
+      "url": "https://omarchy.org",
+      "by": "DHH and Omacom",
+      "note": "&ldquo;Beautiful, fun &amp; agentic Linux&rdquo;: Arch Linux and Hyprland set up in one install. The subject of the session"
+    },
+    {
+      "group": "Tools",
+      "topic": "Omarchy and Linux",
+      "title": "Try Omarchy",
+      "url": "https://try.omarchy.org",
+      "by": "Omacom",
+      "note": "The homework: run Omarchy like an app on your Mac or Windows laptop before you install anything. Shared in the chat by keypleb"
+    },
+    {
+      "group": "Tools",
+      "topic": "Omarchy and Linux",
+      "title": "Omarchy source code",
+      "url": "https://github.com/omacom/omarchy",
+      "by": "Omacom",
+      "note": "Everything is open. Otis&rsquo;s tip: let your agent fix a bug and send the fix upstream"
+    },
+    {
+      "group": "Tools",
+      "topic": "Omarchy and Linux",
+      "title": "Omarchy on Apple Silicon",
+      "url": "https://github.com/omacom/omarchy-mac",
+      "by": "Naeem Malik and Omacom",
+      "note": "Omarchy for M-series Macs, now an official part of Omarchy. One of Otis&rsquo;s two machines runs it"
+    },
+    {
+      "group": "Tools",
+      "topic": "Omarchy and Linux",
+      "title": "Hyprland",
+      "url": "https://hypr.land",
+      "by": "Vaxry",
+      "note": "The tiling window manager under Omarchy: windows you drive from the keyboard. Code at github.com/hyprwm/Hyprland. Named in the chat by Otis"
+    },
+    {
+      "group": "Tools",
+      "topic": "Omarchy and Linux",
+      "title": "Arch Linux",
+      "url": "https://archlinux.org",
+      "by": "Arch Linux",
+      "note": "The operating system underneath Omarchy"
+    },
+    {
+      "group": "Tools",
+      "topic": "Omarchy and Linux",
+      "title": "chezmoi",
+      "url": "https://github.com/twpayne/chezmoi",
+      "by": "Tom Payne",
+      "note": "Keeps your dotfiles (your customisations) in a Git repo so a second machine can pull them. Otis&rsquo;s answer to a student who asked how to sync two machines. Docs at chezmoi.io"
+    },
+    {
+      "group": "Tools",
+      "topic": "Self-hosting",
+      "title": "Forgejo",
+      "url": "https://forgejo.org",
+      "by": "Forgejo",
+      "note": "A self-hosted Git forge (your own GitHub). Otis keeps his chezmoi repo there. Code lives on Codeberg; the GitHub page shared in the chat is only a mirror"
+    },
+    {
+      "group": "Tools",
+      "topic": "AI agents",
+      "title": "herdr",
+      "url": "https://github.com/herdrdev/herdr",
+      "by": "herdr",
+      "note": "&ldquo;The runtime your coding agents live on&rdquo;: run many agents side by side in one terminal. How Otis works every day. Site: herdr.dev"
+    },
+    {
+      "group": "Tools",
+      "topic": "AI agents",
+      "title": "Hypr Computer",
+      "url": "https://github.com/malik-na/hypr-computer",
+      "by": "Naeem Malik",
+      "note": "Gives each agent a screen of its own on Hyprland, so it can click and test in the background while you work. Otis had not tried it yet"
+    },
+    {
+      "group": "Tools",
+      "topic": "AI agents",
+      "title": "OpenCode",
+      "url": "https://opencode.ai",
+      "by": "Anomaly",
+      "note": "Open source coding agent. Otis&rsquo;s bonus tip: it has free models, so you can start without a subscription"
+    },
+    {
+      "group": "Tools",
+      "topic": "AI agents",
+      "title": "ArtCraft",
+      "url": "https://getartcraft.com",
+      "by": "Brandon Thomas",
+      "note": "Open source creative apps built with Claude that run natively on Linux. The reason Otis went all in. Still early alpha"
+    },
+    {
+      "group": "Tools",
+      "topic": "Self-hosting",
+      "title": "BTCPay Server",
+      "url": "https://btcpayserver.org",
+      "by": "BTCPay Server",
+      "note": "Otis&rsquo;s first Bitcoin project for an Omarchy box: a small pruned node with BTCPay"
+    },
+    {
+      "group": "Tools",
+      "topic": "Self-hosting",
+      "title": "Cloudflare Tunnel",
+      "url": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
+      "by": "Cloudflare",
+      "note": "Lets people reach a service on your machine without opening a port. A third party, as Otis pointed out"
+    },
+    {
+      "group": "Tools",
+      "topic": "Self-hosting",
+      "title": "Tailscale",
+      "url": "https://tailscale.com",
+      "by": "Tailscale",
+      "note": "Private network between your own machines, for self-hosted apps in Docker"
+    },
+    {
+      "group": "Tools",
+      "topic": "Nostr",
+      "title": "Blossom",
+      "url": "https://github.com/hzrd149/blossom",
+      "by": "hzrd149",
+      "note": "Media storage for Nostr. Otis asked his agent how to post videos and ended up running a Blossom server"
+    },
+    {
+      "group": "Tools",
+      "topic": "Nostr",
+      "title": "Buzz",
+      "url": "https://github.com/block/buzz",
+      "by": "Block",
+      "note": "Nostr-based team chat for people and AI agents. Otis runs a Buzz relay on his Omarchy machine"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Lightning",
+      "title": "SamRock Protocol",
+      "url": "https://github.com/rockstardev/SamRockProtocol",
+      "by": "rockstardev",
+      "note": "BTCPay plugin work Otis named for taking Lightning payments without running your own Lightning node"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Wallets",
+      "title": "Aqua",
+      "url": "https://aqua.net",
+      "by": "JAN3",
+      "note": "Wallet Otis named: pay over Lightning, receive on Liquid"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Agentic Engineering workshop, November",
+      "url": "/session-notes/2026-11-18-agentic-engineering",
+      "by": "Code Orange",
+      "note": "The previous workshop: AI agents that pay in bitcoin"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Agentic Engineering workshop, October",
+      "url": "/session-notes/2026-10-21-agentic-engineering",
+      "by": "Code Orange",
+      "note": "Where the series started: agentic engineering and vibe coding"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Agent pay demo",
+      "url": "/agent-pay",
+      "by": "Code Orange",
+      "note": "Try an agent that pays per use in sats"
+    }
+  ],
+  "ideas": "Also on the call: a student noted that AI is getting good at CAD and PCB design, not only 3D modelling; xQc, a gaming streamer, building a game live with Codex without knowing what GitHub was; Balaji Srinivasan&rsquo;s old &ldquo;machine to machine economy&rdquo; idea, now called the agentic economy; and Otis&rsquo;s guess that one day an &ldquo;Oma Sync&rdquo; will do the whole chezmoi routine for you.",
+  "image": "/assets/session-notes/2026-12-16-agentic-engineering.jpg",
+  "host_html": "Hosted by <a href=\"https://x.com/keypleb\" target=\"_blank\" rel=\"noopener\">keypleb</a>, with guest <a href=\"https://x.com/otis5d\" target=\"_blank\" rel=\"noopener\">Otis</a> (<a href=\"https://otis5d.xyz\" target=\"_blank\" rel=\"noopener\">otis5d.xyz</a>)",
+  "seo_title": "Omarchy Explained: Linux for AI Agents | Code Orange",
+  "seo_description": "What is Omarchy? Workshop notes with Otis: why switch to DHH&rsquo;s agentic Linux, how to start, chezmoi, herdr, self-hosting and a pruned Bitcoin node.",
+  "keywords": [
+    "Omarchy",
+    "Omarchy Linux",
+    "agentic engineering",
+    "AI agents",
+    "Arch Linux",
+    "Hyprland",
+    "DHH",
+    "chezmoi",
+    "dotfiles",
+    "Forgejo",
+    "herdr",
+    "OpenCode",
+    "Claude Code",
+    "self-hosting",
+    "BTCPay Server",
+    "pruned Bitcoin node",
+    "Nostr relay",
+    "vibe coding"
+  ],
+  "about": [
+    [
+      "Omarchy",
+      "https://omarchy.org"
+    ],
+    [
+      "Arch Linux",
+      "https://archlinux.org"
+    ],
+    [
+      "Hyprland",
+      "https://hypr.land"
+    ],
+    [
+      "AI agent",
+      "https://en.wikipedia.org/wiki/AI_agent"
+    ],
+    [
+      "Dotfiles",
+      "https://en.wikipedia.org/wiki/Hidden_file_and_hidden_directory"
+    ]
+  ],
+  "people": [
+    {
+      "name": "Otis",
+      "role": "Guest speaker",
+      "links": [
+        "https://x.com/otis5d",
+        "https://otis5d.xyz"
+      ]
+    },
+    {
+      "name": "keypleb",
+      "role": "Host, Code Orange Dev School",
+      "links": [
+        "https://x.com/keypleb"
+      ]
+    }
+  ],
+  "video": "gafPm5CTXNY"
+}

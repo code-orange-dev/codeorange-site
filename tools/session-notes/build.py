@@ -190,7 +190,7 @@ tail_from = after_style.index('<link rel="stylesheet" href="/assets/theme.css')
 header_to_main = after_style[tail_from:after_style.index('<main>')+len('<main>')]
 hero_fx = re.search(r'<div class="co-fx".*?</div>\n', after_style, re.S).group(0)
 final_cta = after_style[after_style.index('  <section class="section-inner final-cta">'):]
-fonts = src[src.index('<link rel="preconnect"'):src.index('<style>')]
+fonts = src[src.index('<link rel="preload" href="/assets/fonts/'):src.index('<style>')]
 
 def meta_desc(d, limit=155):
     """Search snippets show about 155 characters: end on a full sentence if one fits, else on a word."""
@@ -280,7 +280,7 @@ REPO = 'https://github.com/code-orange-dev/session-notes'
 DISCORD = 'https://discord.gg/ZtvA79paWa'
 CAL_SUB = 'https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com'
 HERE = pathlib.Path(__file__).resolve().parent
-TOPIC_ORDER = ['Bitcoin basics', 'Self-custody', 'Hardware wallets', 'Privacy', 'PayJoin', 'Silent Payments', 'Cypherpunk history', 'History', 'Bitcoin network', 'Bitcoin Core', 'Code review', 'Nostr', 'Mesh networking', 'Lightning', 'Ecash', 'Wallets', 'Security', 'Post-quantum', 'Explorers', 'Messaging', 'AI agents', 'Vibe coding', 'Learning paths', 'Self-hosting', 'Productivity', 'Code Orange']
+TOPIC_ORDER = ['Bitcoin basics', 'Self-custody', 'Hardware wallets', 'Privacy', 'PayJoin', 'Silent Payments', 'Cypherpunk history', 'History', 'Bitcoin network', 'Bitcoin Core', 'Code review', 'Nostr', 'Mesh networking', 'Lightning', 'Ecash', 'Wallets', 'Security', 'Post-quantum', 'Explorers', 'Messaging', 'AI agents', 'Vibe coding', 'Omarchy and Linux', 'Learning paths', 'Self-hosting', 'Productivity', 'Code Orange']
 
 # Playlists (categories) for the session notes, YouTube style. A recap lands in one automatically:
 # 1) JSON "category": "<id>" wins; 2) otherwise the first entry whose `match` words appear in its "series";
@@ -417,6 +417,38 @@ def resource_li(r):
     s = t + (f", {extra}" if extra else '') + (f": {r['note']}" if r.get('note') else '')
     return f'        <li>{s}</li>\n'
 
+# Our own articles per resource topic: linked from /resources and from each recap,
+# so readers (and search engines) find the in-depth guide next to the outside links.
+GUIDES = {
+    'Bitcoin basics': ['how-does-a-bitcoin-transaction-work', 'what-is-a-utxo', 'bitcoin-private-key-vs-public-key'],
+    'Self-custody': ['what-is-a-seed-phrase', 'multisig-vs-hardware-wallet', 'how-to-recover-a-multisig-wallet'],
+    'Hardware wallets': ['can-you-trust-a-hardware-wallet', 'multisig-vs-hardware-wallet', 'dice-seed-phrase'],
+    'Privacy': ['how-chain-analysis-finds-your-change', 'what-is-payjoin', 'silent-payments-bitcoin'],
+    'PayJoin': ['what-is-payjoin'],
+    'Silent Payments': ['silent-payments-bitcoin'],
+    'Bitcoin network': ['how-to-run-a-bitcoin-node', 'run-bitcoin-node-cheap-computer', 'testnet-vs-mainnet'],
+    'Bitcoin Core': ['contribute-to-bitcoin-core', 'how-to-become-a-bitcoin-developer'],
+    'Code review': ['contribute-to-bitcoin-core'],
+    'Lightning': ['trace-a-lightning-payment', 'pay-for-an-api-with-lightning-l402', 'bitcoin-ark-protocol'],
+    'Ecash': ['fedimint-explained-by-its-builders', 'fedimint-for-the-debanked'],
+    'Wallets': ['what-is-a-seed-phrase', 'bitcoin-transaction-stuck'],
+    'Security': ['five-dollar-wrench-attack', 'can-you-trust-a-hardware-wallet'],
+    'Post-quantum': ['quantum-computing-and-bitcoin'],
+    'Explorers': ['how-to-read-a-bitcoin-block-explorer', 'bitcoin-transaction-stuck'],
+    'Mesh networking': ['bitchat-workshops'],
+    'Messaging': ['bitchat-workshops'],
+    'Learning paths': ['free-bitcoin-courses', 'how-to-become-a-bitcoin-developer'],
+}
+
+def guide_title(slug):
+    f = site / 'articles' / f'{slug}.html'
+    if not f.exists(): raise SystemExit(f"GUIDES points to a missing article: {slug}")
+    t = re.search(r'<title>(.*?)</title>', f.read_text(), re.S).group(1).strip()
+    return re.split(r'\s+[|\-]\s+Code Orange', t)[0]
+
+def guide_links(slugs):
+    return ' &middot; '.join(f'<a href="/articles/{s}">{guide_title(s)}</a>' for s in slugs)
+
 def resources_html(n):
     groups = {}
     for r in n.get('resources', []): groups.setdefault(r['group'], []).append(r)
@@ -424,6 +456,13 @@ def resources_html(n):
     for g, items in groups.items():
         out += f'      <h3>{g}</h3>\n      <ul>\n' + ''.join(resource_li(r) for r in items) + '      </ul>\n'
     if n.get('ideas'): out += f'      <p>{n["ideas"]}</p>\n'
+    counts = {}
+    for r in n.get('resources', []): counts[r.get('topic')] = counts.get(r.get('topic'), 0) + 1
+    slugs = []
+    for t in sorted(counts, key=lambda t: -counts[t]):
+        for g in GUIDES.get(t, []):
+            if g not in slugs: slugs.append(g)
+    if slugs: out += f'      <p><strong>Our guides on this:</strong> {guide_links(slugs[:4])}</p>\n'
     out += '      <p><a href="/resources">Browse every resource from every session &rarr;</a></p>\n'
     return out
 
@@ -440,6 +479,7 @@ def recap_page(n, sessions=()):
     elif n.get('host'): pills.append(f'<span class="pill">Hosted by {n["host"]}</span>')
     if n.get('minutes'): pills.append(f'<span class="pill">{n["minutes"]} min read</span>')
     if n.get('video'): pills.append('<a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a>')
+    pills.append(f'<a class="pill" href="{REPO}/blob/main/{n["date"][:4]}/{n["slug"]}.md" target="_blank" rel="noopener" style="text-decoration:none" title="These notes on GitHub">On GitHub &rarr;</a>')  # Code, 19 Dec 2026: every recap links its GitHub copy
     page = head(title, n.get('seo_description') or esc(strip_tags(n['summary'])), url, 'article',
                 f'<meta property="article:published_time" content="{n["date"]}">\n' + article_ld(n), n['img'], esc(f"{n['series']}: {n['title']}"))
     page += hero(f'<a href="/session-notes" style="text-decoration:none">/Session-notes</a>/{n["date"]}_', h1, n['summary'],
@@ -644,7 +684,7 @@ def resources_page(sessions):
             return f'<div class="res" data-text="{text}" style="position:relative"><a href="{e["url"]}"{ext} style="position:absolute;inset:0;z-index:0" aria-label="{esc(strip_tags(e["title"]))}"></a>{inner}</div>'
         return f'<div class="res" data-text="{text}">{inner}</div>'
     groups = ''.join(f'''    <div class="res-group" data-topic="{esc(t)}">
-      <h2>{t}</h2>
+      <h2>{t}</h2>{(chr(10) + '      <p class="res-guides"><strong>Our guides:</strong> ' + guide_links(GUIDES[t]) + '</p>') if t in GUIDES else ''}
       <div class="res-grid">{''.join(card(e) for e in topics[t])}</div>
     </div>
 ''' for t in order)

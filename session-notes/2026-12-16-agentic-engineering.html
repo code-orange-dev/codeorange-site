@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omarchy Explained: Linux for AI Agents | Code Orange</title>
+<meta name="description" content="What is Omarchy? Workshop notes with Otis: why switch to DHH&rsquo;s agentic Linux, how to start, chezmoi, herdr, self-hosting and a pruned Bitcoin node.">
+<link rel="canonical" href="https://codeorange.dev/session-notes/2026-12-16-agentic-engineering">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/session-notes/2026-12-16-agentic-engineering">
+<meta property="og:title" content="Omarchy Explained: Linux for AI Agents | Code Orange">
+<meta property="og:description" content="What is Omarchy? Workshop notes with Otis: why switch to DHH&rsquo;s agentic Linux, how to start, chezmoi, herdr, self-hosting and a pruned Bitcoin node.">
+<meta property="og:image" content="https://codeorange.dev/assets/session-notes/2026-12-16-agentic-engineering.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/session-notes/2026-12-16-agentic-engineering.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agentic Engineering &amp; Vibe Coding Workshop: Omarchy: the Linux setup built for AI agents">
+<meta property="article:published_time" content="2026-12-16">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Agentic Engineering & Vibe Coding Workshop: Omarchy: the Linux setup built for AI agents", "description": "What Omarchy is, why our guest Otis moved 99% of his computing to it, and how to start. keypleb explained chatbot, agent and operating system in six slides. Otis made the case for an open system you can talk to, then got practical: try it first, sync your setup with chezmoi, self-host with an agent, run a pruned Bitcoin node and a Nostr relay.", "datePublished": "2026-12-16", "url": "https://codeorange.dev/session-notes/2026-12-16-agentic-engineering", "image": "https://codeorange.dev/assets/session-notes/2026-12-16-agentic-engineering.jpg", "author": {"@type": "Organization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "keywords": "Omarchy, Omarchy Linux, agentic engineering, AI agents, Arch Linux, Hyprland, DHH, chezmoi, dotfiles, Forgejo, herdr, OpenCode, Claude Code, self-hosting, BTCPay Server, pruned Bitcoin node, Nostr relay, vibe coding", "about": [{"@type": "Thing", "name": "Omarchy", "sameAs": "https://omarchy.org"}, {"@type": "Thing", "name": "Arch Linux", "sameAs": "https://archlinux.org"}, {"@type": "Thing", "name": "Hyprland", "sameAs": "https://hypr.land"}, {"@type": "Thing", "name": "AI agent", "sameAs": "https://en.wikipedia.org/wiki/AI_agent"}, {"@type": "Thing", "name": "Dotfiles", "sameAs": "https://en.wikipedia.org/wiki/Hidden_file_and_hidden_directory"}], "mentions": [{"@type": "Person", "name": "Otis", "jobTitle": "Guest speaker", "sameAs": ["https://x.com/otis5d", "https://otis5d.xyz"]}, {"@type": "Person", "name": "keypleb", "jobTitle": "Host, Code Orange Dev School", "sameAs": ["https://x.com/keypleb"]}], "video": {"@type": "VideoObject", "name": "Agentic Engineering & Vibe Coding Workshop: Omarchy: the Linux setup built for AI agents", "description": "What Omarchy is, why our guest Otis moved 99% of his computing to it, and how to start. keypleb explained chatbot, agent and operating system in six slides. Otis made the case for an open system you can talk to, then got practical: try it first, sync your setup with chezmoi, self-host with an agent, run a pruned Bitcoin node and a Nostr relay.", "uploadDate": "2026-12-16T21:00:00+08:00", "thumbnailUrl": "https://codeorange.dev/assets/session-notes/2026-12-16-agentic-engineering.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/gafPm5CTXNY", "contentUrl": "https://www.youtube.com/watch?v=gafPm5CTXNY"}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodeOrangeDevs">
+<meta name="twitter:title" content="Omarchy Explained: Linux for AI Agents | Code Orange">
+<meta name="twitter:description" content="What is Omarchy? Workshop notes with Otis: why switch to DHH&rsquo;s agentic Linux, how to start, chezmoi, herdr, self-hosting and a pruned Bitcoin node.">
+<meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-12-16-agentic-engineering.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261216a">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+
+.article-hero .hero-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+.article-hero h1 { max-width: 900px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 32px 24px; }
+.article-figure { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.article-figure.inline { margin: 8px 0 32px; }
+.article-figure.inline img { aspect-ratio: auto; }
+.article-figure figcaption { padding: 12px 16px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.byline { align-items: center; }
+.byline-avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(247,147,26,.5); }
+.author-box { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.author-box img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--orange); flex: 0 0 auto; }
+.author-box strong { font-size: 18px; }
+.author-box p { margin: 2px 0 0; color: var(--dim); }
+.prose { color: var(--muted); font-size: 19px; line-height: 1.78; }
+.prose p, .prose ul, .prose ol { margin: 0 0 24px; }
+.prose h2 { margin: 52px 0 18px; font-size: clamp(28px, 2.8vw, 40px); }
+.prose strong { color: var(--text); }
+.prose a { color: var(--orange); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li { margin-bottom: 10px; padding-left: 4px; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose .pull { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 12px 12px 0; color: var(--text); font-size: 21px; }
+.prose .closing { color: var(--text); font-size: 21px; }
+.newsletter { max-width: 760px; margin: 24px auto 0; padding: 0 32px; }
+.newsletter-card { padding: 30px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; }
+.newsletter-card h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.newsletter-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,6,6,.6); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.newsletter-form input[type=email]:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.newsletter-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.article-list { display: grid; gap: 22px; }
+.article-card { display: grid; grid-template-columns: 320px 1fr; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); transition: transform .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.article-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.article-card p { color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) {
+  .article-wrap { padding: 40px 20px 16px; }
+  .newsletter { padding: 0 20px; }
+  .prose { font-size: 17px; }
+  .prose .pull, .prose .closing { font-size: 19px; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-card img { min-height: 200px; max-height: 240px; }
+}
+@media (max-width: 560px) {
+  .article-wrap { padding: 32px 18px 12px; }
+  .newsletter { padding: 0 18px; }
+  .newsletter-card { padding: 22px; }
+  .newsletter-form button { width: 100%; }
+}
+
+.notes-link { display:inline-flex; align-items:center; gap:8px; margin-top:4px; color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; text-decoration:none; }
+.notes-link:hover { color: var(--orange); }
+.note-meta { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.prose h3 { margin: 30px 0 12px; font-size: 21px; color: var(--text); }
+.prose ol li strong:first-child { color: var(--text); }
+.source-box { margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--dim); font-size: 15px; line-height: 1.6; }
+.source-box a { color: var(--orange); }
+.tldr { margin: 0 0 40px; padding: 22px 24px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.3); border-radius: 16px; }
+.tldr .eyebrow { margin: 0 0 10px; }
+.tldr ul { margin: 0; padding-left: 20px; }
+.tldr li { margin: 0 0 6px; color: var(--text); }
+.viz { margin: 8px 0 36px; padding: 24px; background: var(--band); border: 1px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.55; }
+.viz .eyebrow { margin: 0 0 6px; }
+.viz-title { margin: 0 0 18px; color: var(--text); font-size: 21px; font-weight: 600; }
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.flow-step { flex: 1 1 0; min-width: 92px; padding: 14px 12px; text-align: center; background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: var(--text); font-weight: 600; }
+.flow-step small { display: block; margin-top: 4px; color: var(--dim); font: 600 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.flow-hop { color: var(--orange); font: 700 15px "Plus Jakarta Sans", monospace; white-space: nowrap; }
+.viz ul { margin: 0 0 16px; padding-left: 20px; }
+.viz li { margin: 0 0 4px; }
+.viz-fix { margin: 0; padding: 14px 16px; border-radius: 12px; background: rgba(247,147,26,.12); border: 1px solid rgba(247,147,26,.4); color: var(--text); }
+.viz-fix b { color: var(--orange); }
+.layers { display: grid; gap: 10px; }
+.layer { padding: 16px 18px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.layer.top { background: rgba(247,147,26,.12); border-color: rgba(247,147,26,.5); }
+.layer strong { display: block; color: var(--text); font-size: 18px; }
+.layer p { margin: 4px 0 6px; }
+.layer span { color: var(--orange); font: 600 13px "Plus Jakarta Sans", monospace; }
+.layer-scale { display: flex; justify-content: space-between; margin: 0 0 8px; color: var(--dim); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.layer-scale b { color: var(--orange); }
+.q-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.q { padding: 16px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.q b { display: block; color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; margin-bottom: 4px; }
+.q span { color: var(--text); }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0 0; }
+.share-row strong { color: var(--text); margin-right: 4px; }
+.share-row a, .share-row button { min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--text); font: 600 14px "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.share-row a:hover, .share-row button:hover { border-color: var(--orange); color: var(--orange); }
+.note-figure img { aspect-ratio: 1200 / 630; }
+.video { position: relative; margin: 0 0 14px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.video .play { position: absolute; left: 72%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--orange); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: transform .15s ease; }
+.video .play:after { content: ""; position: absolute; left: 33px; top: 26px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #0A0A0A; }
+.video button:hover .play { transform: scale(1.08); }
+.video-note { margin: 0 0 32px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.video-note a { color: var(--orange); }
+.chapters { margin: 0 0 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.chapters summary { padding: 16px 20px; cursor: pointer; color: var(--text); font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.chapters summary::-webkit-details-marker { display: none; }
+.chapters summary:after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; }
+.chapters[open] summary:after { content: "−"; }
+.chapters ol { list-style: none; margin: 0; padding: 0 8px 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 12px; }
+.chapters li { margin: 0; }
+.chapters a { display: flex; gap: 12px; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.chapters a:hover { background: var(--card); color: var(--text); }
+.chapters time { flex: 0 0 auto; min-width: 56px; color: var(--orange); font: 600 13px/1.6 "Plus Jakarta Sans", monospace; }
+.quote { margin: 8px 0 32px; padding: 24px 26px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 16px 16px 0; }
+.quote p { margin: 0 0 10px; color: var(--text); font-size: 22px; line-height: 1.45; }
+.quote cite { color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; font-style: normal; }
+.part { display: flex; align-items: center; gap: 12px; margin: 44px 0 14px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.part::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(247,147,26,.5), transparent); }
+.part b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #0A0A0A; font-size: 13px; letter-spacing: 0; }
+.term { margin: 8px 0 30px; border-radius: 14px; overflow: hidden; background: #0d0d0d; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1a1a1a; border-bottom: 1px solid rgba(255,255,255,.08); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+.term-bar i:first-child { background: #F7931A; }
+.term-bar span { margin-left: 8px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.term pre { margin: 0; padding: 18px 20px; overflow-x: auto; color: #d8d8d8; font: 500 13.5px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; }
+.term .p { color: #F7931A; } .term .ok { color: #7bd88f; } .term .bad { color: #ff6b6b; } .term .c { color: #7a7a7a; }
+.term-note { margin: -22px 0 30px; color: var(--dim); font-size: 13px; }
+.svg-viz svg { display: block; width: 100%; height: auto; }
+.svg-scroll { overflow-x: auto; margin: 0 -6px 16px; padding: 0 6px; }
+@media (max-width: 560px) { .svg-scroll svg { min-width: 540px; } .prose .term pre { font-size: 12px; } }
+.prose .term-note { margin-top: -20px; }
+.swipe { display: none; margin: -8px 0 14px; color: var(--dim); font-size: 13px; }
+@media (max-width: 560px) { .swipe { display: block; } }
+.svg-viz text { font-family: "Inter", system-ui, sans-serif; }
+.anatomy { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; font-size: 15px; }
+.anatomy code { padding: 10px 14px; background: #0d0d0d; color: #F7931A; font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span { padding: 10px 14px; color: var(--text); background: var(--card); border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span em { color: var(--dim); font-style: normal; }
+.more-notes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 28px 0 0; }
+.more-notes a { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); }
+.more-notes a:hover { border-color: rgba(247,147,26,.5); }
+.more-notes small { display: block; margin-bottom: 6px; color: var(--orange); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.more-notes a.newer { text-align: right; grid-column: 2; }
+@media (max-width: 560px) { .more-notes { grid-template-columns: 1fr; } .more-notes a.newer { grid-column: 1; text-align: left; } }
+.next-card { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin: 40px 0 0; padding: 24px; background: linear-gradient(145deg, rgba(247,147,26,.14), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.35); border-radius: 16px; }
+.next-card .eyebrow { margin: 0 0 8px; }
+.next-card h3 { font-size: 24px; }
+.next-card p { margin: 6px 0 0; color: var(--muted); }
+.next-card .cta-row { flex-wrap: wrap; }
+.next-card.nx { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: start; }
+.nx-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.nx-list li { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--line); }
+.nx-list li.same { border-color: rgba(247,147,26,.6); }
+.nx-date { display: grid; justify-items: center; font: 800 20px/1.05 "Plus Jakarta Sans", sans-serif; color: var(--text); }
+.nx-date b { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.nx-date i { font: 600 11px "Plus Jakarta Sans", sans-serif; color: var(--dim); font-style: normal; text-transform: uppercase; }
+.nx-text { display: grid; gap: 2px; min-width: 0; }
+.nx-text strong { color: var(--text); font-size: 15px; line-height: 1.3; }
+.nx-text span { color: var(--muted); font-size: 12.5px; }
+.nx-text em { font: 700 10px "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-style: normal; }
+.nx-add { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); color: var(--text); text-decoration: none; font: 700 12px "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+.nx-add:hover { border-color: var(--orange); color: var(--orange); }
+.nx-head, .nx-side { min-width: 0; }
+.nx-side { display: grid; gap: 14px; }
+.nx-form label { display: block; margin-bottom: 8px; color: var(--muted); font: 600 13px "Plus Jakarta Sans", sans-serif; }
+.nx-form div { display: flex; gap: 8px; flex-wrap: wrap; }
+.nx-form input[type=email] { flex: 1 1 160px; min-width: 0; min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.45); color: var(--text); font: 15px "Inter", sans-serif; }
+.nx-form input[type=email]:focus { outline: none; border-color: var(--orange); }
+.nx-form button { flex: none; min-height: 40px; width: auto; cursor: pointer; background: transparent; font: inherit; font-weight: 700; }
+.nx-msg { margin: 0; color: var(--orange); font-size: 13px; }
+@media (max-width: 860px) { .next-card.nx { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .nx-list li { grid-template-columns: 46px 1fr; } .nx-add { grid-column: 2; justify-self: start; } }
+.qz { margin: 40px 0; padding: 24px; border: 1px solid rgba(247,147,26,.4); border-radius: 16px; background: linear-gradient(145deg, rgba(247,147,26,.1), rgba(20,20,20,.92)); }
+.qz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.qz-head .eyebrow { margin: 0; }
+.qz-best { color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.qz-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin: 14px 0; overflow: hidden; }
+.qz-bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .4s ease; }
+.qz-n { margin: 0 0 4px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.prose .qz-q { margin: 0 0 14px; font-size: 20px; line-height: 1.35; }
+.qz-opts { display: grid; gap: 10px; margin-bottom: 14px; }
+.qz-opts button { text-align: left; min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.4); color: var(--text); font: 15px/1.45 "Inter", sans-serif; cursor: pointer; }
+.qz-opts button:hover:not(:disabled) { border-color: var(--orange); }
+.qz-opts button.right { border-color: #4ade80; background: rgba(74,222,128,.12); }
+.qz-opts button.wrong { border-color: #f87171; background: rgba(248,113,113,.1); }
+.prose .qz-why { padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 15px; margin: 0 0 14px; }
+.qz button.button, .qz button.ghost { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.qz button.ghost { border: 1px solid rgba(255,255,255,.16); background: transparent; }
+.prose .qz-score { margin: 10px 0 4px; font: 800 44px "Plus Jakarta Sans", sans-serif; color: var(--orange); }
+/* v6 template pieces: reading progress, recording-coming-soon slot, series journey, homework checklist */
+.rp { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--orange), #FFB347); z-index: 200; pointer-events: none; }
+.soon { position: relative; margin: 0 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.soon img { display: block; width: 100%; height: auto; filter: brightness(.5) saturate(.8); }
+.soon-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 99px; background: rgba(10,10,10,.82); border: 1px solid rgba(247,147,26,.55); color: var(--text); font: 700 14px/1.2 "Inter", system-ui, sans-serif; white-space: nowrap; }
+.soon-tag i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); animation: soonp 1.6s ease-in-out infinite; }
+@keyframes soonp { 50% { opacity: .2; } }
+.chapters li > span { display: flex; gap: 12px; padding: 8px 12px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.jr { margin: 0 0 30px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.jr-top { display: flex; justify-content: space-between; gap: 6px 14px; align-items: baseline; flex-wrap: wrap; margin: 0 0 12px; }
+.jr-top b { font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.jr-top a { color: var(--dim); font-size: 13px; }
+.jr ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap: 5px; }
+.jr li { margin: 0; height: 9px; border-radius: 99px; background: rgba(255,255,255,.1); }
+.jr li.done { background: rgba(247,147,26,.55); }
+.jr li.now { background: var(--orange); box-shadow: 0 0 0 3px rgba(247,147,26,.22), 0 0 18px rgba(247,147,26,.45); }
+.jr-now { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.jr-now strong { color: var(--text); }
+.todo { margin: 0 0 40px; padding: 20px 22px 14px; border: 1px solid rgba(247,147,26,.3); border-radius: 16px; background: var(--card); }
+.todo .eyebrow { margin: 0 0 4px; display: flex; justify-content: space-between; gap: 10px; }
+.todo .eyebrow span { color: var(--dim); letter-spacing: .06em; }
+.todo label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); cursor: pointer; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+.todo label:first-of-type { border-top: 0; }
+.todo input { accent-color: #F7931A; width: 18px; height: 18px; margin: 2px 0 0; flex: none; cursor: pointer; }
+.todo label.on > span { color: var(--dim); text-decoration: line-through; }
+.todo label a { color: var(--orange); }
+.todo-msg { margin: 6px 0 0; color: var(--orange); font: 600 13px/1.5 "Plus Jakarta Sans", monospace; min-height: 1em; }
+.join-cta { margin: 44px 0 0; padding: 28px; border-radius: 18px; border: 1px solid var(--orange); background: radial-gradient(120% 120% at 0 0, rgba(247,147,26,.22), transparent 60%) #141414; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; }
+.join-cta > div { flex: 1 1 320px; }
+.join-cta .eyebrow { margin: 0 0 8px; }
+.join-cta h3 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; color: var(--text); }
+.join-cta p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.join-cta .button { flex: none; }
+@media (max-width: 700px) { .chapters ol { grid-template-columns: 1fr; } .next-card { grid-template-columns: 1fr; } .quote p { font-size: 19px; } }
+
+@media (max-width: 560px) { .viz { padding: 18px; font-size: 15px; } .q-grid { grid-template-columns: 1fr; } .flow-hop { flex: 0 0 100%; text-align: center; } .flow-step { flex-basis: 100%; } .flow-hop i { display: inline-block; font-style: normal; transform: rotate(90deg); } }
+.res-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 28px; }
+.res-tools input { flex: 1 1 260px; min-height: 46px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: var(--card); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.res-tools input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.chip { min-height: 38px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--muted); font: 600 13px "Plus Jakarta Sans", monospace; cursor: pointer; }
+.chip:hover, .chip[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
+.res-group { margin: 0 0 36px; }
+.res-group h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 0 0 14px; }
+.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.res { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
+.res strong { display: block; color: var(--text); font-size: 17px; line-height: 1.35; }
+.res p { margin: 6px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.res small { color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.res small a { color: var(--orange); text-decoration: none; position: relative; z-index: 1; }
+.res-empty { color: var(--dim); }
+@media (max-width: 700px) { .res-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261216a">
+<script src="/assets/co-theme.js?v=20261216a"></script>
+<script src="/assets/site-menu.js?v=20261204b" defer></script>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/community">Community</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/community">Community</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero article-hero" style="--hero-photo:url('/assets/hero/builder-roundtable.webp')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+    <div class="glow"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><a href="/session-notes" style="text-decoration:none">/Session-notes</a>/2026-12-16_</p>
+        <h1>Omarchy: the Linux setup built for AI <span class="orange">agents.</span></h1>
+        <p class="lead">What Omarchy is, why our guest Otis moved 99% of his computing to it, and how to start. keypleb explained chatbot, agent and operating system in six slides. Otis made the case for an open system you can talk to, then got practical: try it first, sync your setup with chezmoi, self-host with an agent, run a pruned Bitcoin node and a Nostr relay.</p>
+        <p class="note-meta"><a class="pill orange" href="/session-notes/ai-and-vibe-coding" style="text-decoration:none" title="See the whole playlist">Agentic Engineering & Vibe Coding Workshop &middot; #3</a><span class="pill"><time datetime="2026-12-16">December 16, 2026</time></span><span class="pill">Hosted by <a href="https://x.com/keypleb" target="_blank" rel="noopener">keypleb</a>, with guest <a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a> (<a href="https://otis5d.xyz" target="_blank" rel="noopener">otis5d.xyz</a>)</span><span class="pill">8 min read</span><a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a><a class="pill" href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-16-agentic-engineering.md" target="_blank" rel="noopener" style="text-decoration:none" title="These notes on GitHub">On GitHub &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+  <article class="article-wrap">
+    <div class="video" id="video" data-yt="gafPm5CTXNY"><img src="/assets/session-notes/2026-12-16-agentic-engineering.jpg" alt="Agentic Engineering &amp; Vibe Coding Workshop: Omarchy: the Linux setup built for AI agents" width="1200" height="630"><button type="button" aria-label="Play the session recording"><span class="play"></span></button></div>
+    <p class="video-note">Full recording, 1h 30m. Plays from youtube-nocookie.com. <a href="https://www.youtube.com/watch?v=gafPm5CTXNY" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    <details class="chapters"><summary>Jump to a chapter <span style="color:var(--dim);font-weight:500">(45 chapters)</span></summary><ol><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=0s" data-t="0"><time>00:00</time><span>Chatbot, AI agent, operating system: three different things</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=51s" data-t="51"><time>00:51</time><span>The stack: hardware, operating system, apps</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=90s" data-t="90"><time>01:30</time><span>The four layers of Omarchy</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=163s" data-t="163"><time>02:43</time><span>Why learn this, and the homework: try.omarchy.org</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=208s" data-t="208"><time>03:28</time><span>Omarchy running on an Umbrel Home</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=260s" data-t="260"><time>04:20</time><span>Otis: why this is about the future</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=366s" data-t="366"><time>06:06</time><span>Play the long game: you win however the world goes</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=447s" data-t="447"><time>07:27</time><span>If the world goes bad: surveillance is the default</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=496s" data-t="496"><time>08:16</time><span>If the world goes well: typing, clicking, tapping, talking</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=553s" data-t="553"><time>09:13</time><span>Fighting the computer, or a computer with no rules</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=648s" data-t="648"><time>10:48</time><span>AI is removing the downsides of Linux</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=756s" data-t="756"><time>12:36</time><span>The usual Linux benefits are the cherries on top</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=900s" data-t="900"><time>15:00</time><span>Day to day it is subtle: privacy and small annoyances</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=1086s" data-t="1086"><time>18:06</time><span>Open source outran Microsoft before: .NET, Apache and PHP</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=1185s" data-t="1185"><time>19:45</time><span>The Tesla that stepped aside</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=1362s" data-t="1362"><time>22:42</time><span>Why Omarchy and not Ubuntu or Mint</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=1506s" data-t="1506"><time>25:06</time><span>Q&A: how do I use this to run a business?</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=1564s" data-t="1564"><time>26:04</time><span>Q&A: can I take part in Omarchy with my AI?</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=1729s" data-t="1729"><time>28:49</time><span>Business answer: stay on the bleeding edge</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2032s" data-t="2032"><time>33:52</time><span>MySpace and Facebook: who can fix their own stack</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2149s" data-t="2149"><time>35:49</time><span>xQc builds a game live with Codex</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2272s" data-t="2272"><time>37:52</time><span>Q&A: should I buy a cheap ThinkPad?</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2331s" data-t="2331"><time>38:51</time><span>Ben Thompson&rsquo;s Raspberry Pi setup (Stratechery)</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2445s" data-t="2445"><time>40:45</time><span>3D printing: agents reach the physical world</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2550s" data-t="2550"><time>42:30</time><span>Q&A: do most apps run on Omarchy? ArtCraft</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2700s" data-t="2700"><time>45:00</time><span>Why the inflection point is now</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2786s" data-t="2786"><time>46:26</time><span>Nothing to buy, nothing to sell</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=2998s" data-t="2998"><time>49:58</time><span>Q&A: are you on Omarchy every day?</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=3114s" data-t="3114"><time>51:54</time><span>The honest part: more time fixing things</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=3250s" data-t="3250"><time>54:10</time><span>try.omarchy.org: run it like an app first</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=3364s" data-t="3364"><time>56:04</time><span>A Nostr relay, Blossom and Buzz on one machine</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=3432s" data-t="3432"><time>57:12</time><span>Self-hosting business apps with Docker and Tailscale</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=3515s" data-t="3515"><time>58:35</time><span>Q&A: how do I move my customisations? chezmoi</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=3653s" data-t="3653"><time>1:00:53</time><span>A self-hosted Git forge with Forgejo</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=3817s" data-t="3817"><time>1:03:37</time><span>A few kilobytes that make any computer yours</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=3936s" data-t="3936"><time>1:05:36</time><span>No lock-in, Hyprland and the foundation</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=4128s" data-t="4128"><time>1:08:48</time><span>Q&A: Bitcoin node and Lightning on Omarchy?</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=4250s" data-t="4250"><time>1:10:50</time><span>Cloudflare Tunnel instead of an open port</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=4406s" data-t="4406"><time>1:13:26</time><span>Skip your own Lightning, start with a Nostr relay</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=4693s" data-t="4693"><time>1:18:13</time><span>herdr: many agents in one terminal</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=4824s" data-t="4824"><time>1:20:24</time><span>Hypr Computer: agents with a screen of their own</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=4986s" data-t="4986"><time>1:23:06</time><span>The agentic economy and Bitcoin</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=5156s" data-t="5156"><time>1:25:56</time><span>Paul Graham: live in the future</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=5235s" data-t="5235"><time>1:27:15</time><span>Wrap-up and homework</span></a></li><li><a href="https://www.youtube.com/watch?v=gafPm5CTXNY&amp;t=5300s" data-t="5300"><time>1:28:20</time><span>Bonus tip: OpenCode has free models</span></a></li></ol></details>
+    <div class="prose">
+      <div class="tldr">
+        <p class="eyebrow">TL;DR</p>
+        <ul>
+          <li><strong>Omarchy is not an AI.</strong> It is a ready-made Linux setup (Arch Linux, the Hyprland desktop, developer tools and AI agents) that installs in one go. The agent works inside it.</li>
+          <li>Otis&rsquo;s case: <strong>play the long game</strong>. If the world goes bad, an open system gives you freedom. If it goes well, a computer you can talk to and change gives you a head start.</li>
+          <li>Be honest about the cost: his learning curve was 3 to 4 days, and he spends more time fixing things than before. Not ready for that? Run <a href="https://try.omarchy.org" target="_blank" rel="noopener">try.omarchy.org</a> like an app and wait.</li>
+          <li>The practical kit: <strong>chezmoi</strong> to carry your setup between machines, <strong>Forgejo</strong> for your own Git, <strong>herdr</strong> to run many agents, and for Bitcoiners a pruned node with BTCPay Server behind a Cloudflare Tunnel, plus a Nostr relay.</li>
+        </ul>
+      </div>
+
+      <section class="todo" id="todo" data-todo="2026-12-16-agentic-engineering"><p class="eyebrow">Homework before 20 January<span data-todo-count>0 / 4</span></p><label><input type="checkbox" data-i="0"><span>Open <a href="https://try.omarchy.org" target="_blank" rel="noopener">try.omarchy.org</a> and play with Omarchy for 30 minutes. Nothing gets installed over your system.</span></label><label><input type="checkbox" data-i="1"><span>Start one coding agent in a terminal (<a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a> has free models) and ask it: explain this project to me like I&rsquo;m new.</span></label><label><input type="checkbox" data-i="2"><span>Ask your agent to set something up for you: a Nostr relay, or a small pruned Bitcoin node with <a href="https://btcpayserver.org" target="_blank" rel="noopener">BTCPay Server</a>. Read every change before you say yes.</span></label><label><input type="checkbox" data-i="3"><span>If you change settings on Linux or Mac, put them in <a href="https://github.com/twpayne/chezmoi" target="_blank" rel="noopener">chezmoi</a> so the next machine takes minutes.</span></label><p class="todo-msg" role="status" aria-live="polite"></p></section>
+      <script>(function(){var r=document.getElementById('todo'),K='co-todo-'+r.dataset.todo,S={};try{S=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+      var bs=r.querySelectorAll('input'),c=r.querySelector('[data-todo-count]'),m=r.querySelector('.todo-msg');
+      function draw(){var n=0;bs.forEach(function(b){b.checked=!!S[b.dataset.i];b.parentNode.classList.toggle('on',b.checked);if(b.checked)n++;});c.textContent=n+' / '+bs.length;m.textContent=n==bs.length?'All done. See you next time.':'';document.dispatchEvent(new CustomEvent('co-todo',{detail:{done:n,total:bs.length}}));}
+      bs.forEach(function(b){b.addEventListener('change',function(){S[b.dataset.i]=b.checked?1:0;try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}draw();});});draw();})();</script>
+
+      <div class="viz" role="figure" aria-label="New here? Start with this">
+        <p class="eyebrow">New here? Read this first</p>
+        <p class="viz-fix"><b>Four words you will see on this page.</b> A <em>chatbot</em> talks with you. An <em>AI agent</em> does work on your computer: it reads files, runs commands and tests its own changes. An <em>operating system</em> runs your computer (Windows, macOS, Linux). <a href="https://omarchy.org" target="_blank" rel="noopener"><em>Omarchy</em></a> is a ready-made Linux setup by <a href="https://x.com/dhh" target="_blank" rel="noopener">DHH</a>, the creator of Ruby on Rails. It is not an AI. It is the computer setup the AI works in. This was the third <a href="/session-notes/ai-and-vibe-coding">Agentic Engineering workshop</a>, this time with a guest who lives in this setup every day.</p>
+      </div>
+
+      <div class="viz" role="figure" aria-label="The session in numbers">
+        <p class="eyebrow">By the numbers</p>
+        <div class="q-grid">
+          <div class="q"><b>99%</b><span>of his computer time Otis now spends in Omarchy, on two machines (one is an Apple Silicon Mac)</span></div>
+          <div class="q"><b>3 to 4 days</b><span>his learning curve after 20 to 25 years on a Mac</span></div>
+          <div class="q"><b>About 10 GB</b><span>the footprint of the pruned Bitcoin node he suggests as a first project</span></div>
+          <div class="q"><b>5 minutes</b><span>how long his agent needed to give him a Nostr relay</span></div>
+        </div>
+      </div>
+
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>The basics, in six slides</p>
+      <p><strong>Chatbot, agent, operating system.</strong> <a href="https://x.com/keypleb" target="_blank" rel="noopener">keypleb</a> opened with the question most beginners have: is Omarchy an AI? No. A chatbot is &ldquo;just like a Google search&rdquo;: it talks, you copy and paste. An agent has the same brain but also has hands. It works in your files, runs commands and passes tests, and you approve. The operating system is the layer under all of it, and <a href="https://omarchy.org" target="_blank" rel="noopener">Omarchy</a> is one flavour of it, built on Linux.</p>
+      <div class="viz" role="figure" aria-label="The four layers of Omarchy">
+        <p class="eyebrow">What you get in one install</p>
+        <div class="layers">
+          <div class="layer top"><strong>AI agents</strong><p><a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a>, Claude Code, Codex, Gemini. They plug into everything below.</p><span>You ask &middot; the model plans &middot; the agent acts &middot; you check</span></div>
+          <div class="layer"><strong>Developer tools</strong><p>Terminal, <a href="https://neovim.io" target="_blank" rel="noopener">Neovim</a>, Docker, Git.</p><span>Ready on first boot</span></div>
+          <div class="layer"><strong>Hyprland desktop</strong><p><a href="https://hypr.land" target="_blank" rel="noopener">Hyprland</a> is a tiling window manager: windows you drive with the keyboard.</p><span>The &ldquo;cool hacker effect&rdquo;, as Otis put it</span></div>
+          <div class="layer"><strong>Arch Linux</strong><p><a href="https://archlinux.org" target="_blank" rel="noopener">Arch Linux</a> is the operating system underneath. Open source, light, close to the hardware.</p><span>Runs on old laptops too</span></div>
+        </div>
+        <p class="viz-fix"><b>keypleb&rsquo;s own setup:</b> Omarchy running as a virtual machine on an <a href="https://umbrel.com/umbrel-home" target="_blank" rel="noopener">Umbrel Home</a>, opened in a browser tab. And the homework he pasted in the chat: <a href="https://try.omarchy.org" target="_blank" rel="noopener">try.omarchy.org</a>.</p>
+      </div>
+
+      <p class="part"><b>2</b>Why Otis switched: play the long game</p>
+      <p><strong>You win however the world goes.</strong> <a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a> started with philosophy, not a demo. If the world goes bad and surveillance becomes the default, an open system that no company controls gives you freedom. If the world goes well, you have a computer that turns into whatever you ask for. He called it a bet that pays in both directions, and said those come along about once a generation.</p>
+      <div class="viz" role="figure" aria-label="How we talk to computers changed four times">
+        <p class="eyebrow">Every reset changed who leads (Otis)</p>
+        <div class="flow">
+          <div class="flow-step">Typing<small>IBM</small></div><span class="flow-hop">then <i>&rarr;</i></span>
+          <div class="flow-step">Clicking<small>Apple, Microsoft</small></div><span class="flow-hop">then <i>&rarr;</i></span>
+          <div class="flow-step">Tapping<small>Google, Apple</small></div><span class="flow-hop">now <i>&rarr;</i></span>
+          <div class="flow-step">Talking<small>open?</small></div>
+        </div>
+        <p class="viz-fix"><b>His point:</b> you can use agents on Windows and macOS too, but there you are &ldquo;effectively fighting the computer&rdquo;, because it tries to protect you. He compared it to &ldquo;not your keys, not your coin&rdquo;: freedom includes the freedom to lose, and once you have felt it, it is hard to go back.</p>
+      </div>
+      <p><strong>AI removed the old reasons to stay away from Linux.</strong> Otis does creative work and needed Adobe. What changed his mind was <a href="https://getartcraft.com" target="_blank" rel="noopener">ArtCraft</a>, a set of open source creative apps built with Claude that run natively on Linux. They are &ldquo;only okay&rdquo; today, he said, but they showed him that small groups can now build commercial-grade software, and that most of it will run on Linux because it is written in Rust. The things people usually praise about Linux (light, fast, yours, runs on old machines) are &ldquo;just the cherries on top&rdquo;.</p>
+      <p><strong>Why Omarchy and not Ubuntu or Mint?</strong> Because most other Linux flavours treat AI as something to keep away from, while Omarchy is built around it. So people who build AI tools will ship for Omarchy first. Two examples he named: <a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">herdr</a>, which he uses every day to run many agents side by side, and <a href="https://github.com/malik-na/hypr-computer" target="_blank" rel="noopener">Hypr Computer</a>, by the developer behind <a href="https://github.com/omacom/omarchy-mac" target="_blank" rel="noopener">Omarchy on the Mac</a>, which gives each agent a screen of its own so it can test your website in the background while you keep working.</p>
+      <blockquote class="quote"><p>&ldquo;It&rsquo;s like freedom tech, but also it&rsquo;s like bleeding edge tech for worlds that don&rsquo;t yet exist.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 1:25:49</cite></blockquote>
+      <p><strong>The honest part.</strong> Day to day, nothing looks like a revolution. Otis still uses Claude Code and Codex the same way. He has spent more time fixing and diagnosing things than before, always through an agent (&ldquo;why did this thing crash? Why is this thing using too much memory?&rdquo;). His advice: if you hate tinkering, this is not yet a daily driver. Wait six to nine months and you lose only a little of the head start.</p>
+
+      <p class="part"><b>3</b>The practical kit</p>
+      <p><strong>Carry your setup with chezmoi.</strong> The best question of the night came from a student: if I customise Omarchy, how do I bring that to another machine? Otis&rsquo;s answer is <a href="https://github.com/twpayne/chezmoi" target="_blank" rel="noopener">chezmoi</a>, a tool that keeps your <em>dotfiles</em> (the small text files that hold your settings) in a Git repo. He made one agent skill for it, one of the very few skills he uses: whenever he asks for a customisation, the agent also records it in chezmoi.</p>
+      <div class="viz" role="figure" aria-label="How Otis syncs two machines">
+        <p class="eyebrow">One sentence to the agent, four steps</p>
+        <div class="flow">
+          <div class="flow-step">Customise<small>font, shortcut, theme</small></div><span class="flow-hop">add <i>&rarr;</i></span>
+          <div class="flow-step">chezmoi repo<small>a few kilobytes of text</small></div><span class="flow-hop">push <i>&rarr;</i></span>
+          <div class="flow-step">Forgejo<small>his own Git server</small></div><span class="flow-hop">SSH <i>&rarr;</i></span>
+          <div class="flow-step">Machine two<small>pull, then chezmoi apply</small></div>
+        </div>
+        <p class="viz-fix"><b>Setup takes about an hour, getting used to it a week or two.</b> After that you can take any generic computer and make it yours in minutes, with no iCloud or OneDrive in between. <a href="https://forgejo.org" target="_blank" rel="noopener">Forgejo</a> is optional: any private Git repo works. Otis flagged that letting an agent SSH into your other machine has security implications, so decide that for yourself.</p>
+      </div>
+      <p><strong>Self-hosting got easy.</strong> Accounting, scheduling and other business apps run in Docker containers on Linux, a private <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a> network connects your machines, and the agent does the setup. &ldquo;If it doesn&rsquo;t work, you say it&rsquo;s not working and it will fix it.&rdquo; On the machine he was speaking from, Otis runs a <a href="https://nostr.com" target="_blank" rel="noopener">Nostr</a> relay, a <a href="https://github.com/hzrd149/blossom" target="_blank" rel="noopener">Blossom</a> media server and a <a href="https://github.com/block/buzz" target="_blank" rel="noopener">Buzz</a> relay.</p>
+      <div class="term" role="figure" aria-label="What Otis would ask an agent for">
+        <div class="term-bar"><i></i><i></i><i></i><span>the Bitcoiner&rsquo;s first project, in Otis&rsquo;s words</span></div>
+<pre><span class="p">&gt;</span> I want to run the smallest BTCPay Server pruned node
+  I can possibly run.
+<span class="p">&gt;</span> I want to do it over a Cloudflare Tunnel, so people
+  can reach it from the internet, as safely as possible.
+<span class="c"># a pruned node can be as small as about 10 GB</span>
+<span class="c"># no open port, no static IP needed</span>
+<span class="c"># read every change before you say yes</span></pre>
+      </div>
+      <p><strong>For Bitcoiners.</strong> keypleb asked how to connect the two worlds. Otis&rsquo;s opinionated list: start with a pruned node and <a href="https://btcpayserver.org" target="_blank" rel="noopener">BTCPay Server</a>, never open a port (&ldquo;opening a port on your computer in 2026 is super dangerous&rdquo;), use a <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/" target="_blank" rel="noopener">Cloudflare Tunnel</a> instead, and skip running your own Lightning node because of the liquidity work. For Lightning payments he pointed to BTCPay plugins such as <a href="https://github.com/rockstardev/SamRockProtocol" target="_blank" rel="noopener">SamRock</a> with the <a href="https://aqua.net" target="_blank" rel="noopener">Aqua</a> wallet. If he had to pick one thing to try first, it would be a Nostr relay. Compare this with our own <a href="/session-notes/2026-11-18-agentic-engineering">agents that pay in bitcoin</a> session and the <a href="/session-notes/2026-12-15-privacy-track-fedimint">Fedimint session</a> for other ways to hold and move sats.</p>
+
+      <p class="part"><b>4</b>Questions from the call</p>
+      <div class="viz" role="figure" aria-label="Questions and answers">
+        <p class="eyebrow">Q&amp;A</p>
+        <div class="q-grid">
+          <div class="q"><b>Can I take part in Omarchy with my AI?</b><span>Yes, and this was the answer Otis cared about most. He began with small plugins (air quality, lights). On a new platform your agent can fix a bug and send the fix to the project, and suddenly you solved it for everyone.</span></div>
+          <div class="q"><b>How does this help me run a business?</b><span>At first, not much changes. The gain is being first when something new ships: you plug it in and ask the agent to make it work. Self-hosting your business apps is the quick win.</span></div>
+          <div class="q"><b>Should I buy a cheap ThinkPad?</b><span>&ldquo;The answer to every question is yes.&rdquo; Dual boot your gaming PC or Mac, or buy an old laptop for $100 to $200. With cloud models, raw power matters less.</span></div>
+          <div class="q"><b>Do most apps run on Omarchy?</b><span>Not all, as a student noted in the chat. The gap closed a lot in recent months, and new apps written in Rust build for Linux as easily as for Mac and Windows.</span></div>
+          <div class="q"><b>Are you on it every day?</b><span>About 99% of the time, on both machines. Going back now feels like using an old system with a company in the middle.</span></div>
+          <div class="q"><b>Do I need a static IP for the tunnel?</b><span>No. Otis hedged, but he was right: the tunnel connects outward from your machine, so visitors only ever reach Cloudflare.</span></div>
+        </div>
+      </div>
+
+      <p class="part"><b>5</b>In their words</p>
+      <p>Straight from the recording. Times come from the transcript and may be a few seconds off.</p>
+      <blockquote class="quote"><p>&ldquo;Playing the long game, you win however the world goes.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 6:09</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;If the world goes horribly, this is a good thing to get involved with. If the world goes amazingly, this is a wonderful thing to get involved with.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 7:03</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;There&rsquo;s nothing to buy. There&rsquo;s nothing to sell. There&rsquo;s nothing even to invest in, you know, other than maybe like a GPU and an old laptop or something.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 47:11</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;And now this feeling of, like, dude, no, there&rsquo;s nobody. It&rsquo;s just us.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, on leaving Apple after 20 to 25 years, 48:27</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;And now you have in your control the customizations to take any generic computer and make it your own instantly.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, on chezmoi, 1:03:37</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;Opening a port on your computer in 2026 is super dangerous.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, 1:10:50</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;If you can just do those two things, you can effectively do everything.&rdquo;</p><cite><a href="https://x.com/otis5d" target="_blank" rel="noopener">Otis</a>, on using an AI agent and installing Linux, 1:17:27</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;We always wrap up on time because time is more scarce than Bitcoin.&rdquo;</p><cite><a href="https://x.com/keypleb" target="_blank" rel="noopener">keypleb</a>, 1:27:15</cite></blockquote>
+
+      <p class="part"><b>6</b>Fact check</p>
+      <p>Otis spoke from memory for 85 minutes. We checked what he said against public sources. Most of it holds. Here is what needs a note.</p>
+      <div class="viz" role="figure" aria-label="Fact check">
+        <div class="anatomy">
+          <code>Foundation money</code><span>Otis said the Omarchy foundation has about $25 million. Public reports put pledges and donations between about $15.5 and $23.5 million, most often $18.5 million. Jack Dorsey is listed as one of twelve founding patrons at $1 million each, as Otis said. The foundation sponsors <a href="https://hypr.land" target="_blank" rel="noopener">Hyprland</a>, whose creator is known as Vaxry.</span>
+          <code>ArtCraft</code><span>Otis counted 19 apps &ldquo;reverse engineered&rdquo; from Adobe. Press counts range from 7 to 13 apps, and its developer calls the work a clean-room rebuild, not reverse engineering. All agree it is early alpha.</span>
+          <code>Microsoft .NET</code><span>He said .NET is &ldquo;effectively not even something that exists anymore&rdquo;. It is still widely used and has itself been open source for years. MySpace did run on it and Facebook did grow on Linux and PHP; MySpace peaked at roughly 100 million users, not 500 million (he said he was not sure).</span>
+          <code>Agents and Bitcoin</code><span>We could not find the post by Chris Burniske he mentioned. A Bitcoin Policy Institute study did find AI models pick bitcoin and stablecoins over fiat when asked, but the agent payment systems in use today mostly run on dollar stablecoins.</span>
+          <code>Hypr Computer</code><span>The project is real: <a href="https://github.com/malik-na/hypr-computer" target="_blank" rel="noopener">malik-na/hypr-computer</a>, by Naeem Malik, creator of Omarchy Mac. The &ldquo;up to four agents&rdquo; detail is not in its README, and Otis had not tried it yet.</span>
+          <code>Forgejo</code><span>Its real home is <a href="https://codeberg.org/forgejo/forgejo" target="_blank" rel="noopener">Codeberg</a>. The GitHub page pasted in the chat is only a pointer to it.</span>
+        </div>
+      </div>
+
+      <p class="part"><b>7</b>Word bank and project map</p>
+      <div class="viz" role="figure" aria-label="Word bank">
+        <p class="eyebrow">Word bank</p>
+        <div class="anatomy">
+          <code>agent</code><span>An AI model with hands: it reads files, runs commands and checks its work</span>
+          <code>harness</code><span>The app you run an agent in, such as OpenCode, Claude Code or Codex</span>
+          <code>dotfiles</code><span>Small text files that hold your settings. Their names start with a dot</span>
+          <code>dual boot</code><span>Two operating systems on one computer. You pick one at startup</span>
+          <code>bare metal</code><span>Close to the hardware, with nothing in between that you cannot change</span>
+          <code>pruned node</code><span>A Bitcoin node that checks everything but keeps only recent blocks</span>
+          <code>tunnel</code><span>A connection your machine opens outward, so visitors can reach it without an open port</span>
+          <code>SSH</code><span>A way to connect from one computer to another</span>
+          <code>self-hosting</code><span>Running a service on your own machine, not renting it from a company</span>
+        </div>
+      </div>
+      <div class="viz" role="figure" aria-label="Project map">
+        <p class="eyebrow">Project map: what does what</p>
+        <div class="q-grid">
+          <div class="q"><b>The system</b><span><a href="https://omarchy.org" target="_blank" rel="noopener">Omarchy</a> &middot; <a href="https://archlinux.org" target="_blank" rel="noopener">Arch Linux</a> &middot; <a href="https://hypr.land" target="_blank" rel="noopener">Hyprland</a> &middot; <a href="https://try.omarchy.org" target="_blank" rel="noopener">Try Omarchy</a></span></div>
+          <div class="q"><b>The agents</b><span><a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a> &middot; <a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">herdr</a> &middot; <a href="https://github.com/malik-na/hypr-computer" target="_blank" rel="noopener">Hypr Computer</a></span></div>
+          <div class="q"><b>Your setup</b><span><a href="https://github.com/twpayne/chezmoi" target="_blank" rel="noopener">chezmoi</a> &middot; <a href="https://forgejo.org" target="_blank" rel="noopener">Forgejo</a> &middot; <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a></span></div>
+          <div class="q"><b>Bitcoin and Nostr</b><span><a href="https://btcpayserver.org" target="_blank" rel="noopener">BTCPay Server</a> &middot; <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/" target="_blank" rel="noopener">Cloudflare Tunnel</a> &middot; <a href="https://github.com/hzrd149/blossom" target="_blank" rel="noopener">Blossom</a> &middot; <a href="https://github.com/block/buzz" target="_blank" rel="noopener">Buzz</a></span></div>
+        </div>
+      </div>
+
+      <h2>Key takeaways</h2>
+      <p><strong>1. Omarchy is the room, the agent is the worker.</strong> Keep the three ideas apart: chatbot, agent, operating system.</p>
+      <p><strong>2. The value is agency.</strong> Plugins and apps stop being things you download and become things you make. Otis&rsquo;s path: small plugins, then fixes sent to a big project, then bigger ambitions.</p>
+      <p><strong>3. Try before you switch.</strong> <a href="https://try.omarchy.org" target="_blank" rel="noopener">try.omarchy.org</a> costs nothing. Dual boot when you are ready for a few days of learning.</p>
+      <p><strong>4. Your settings are a few kilobytes.</strong> Keep them in Git with chezmoi and no machine is special any more.</p>
+      <p><strong>5. Never open a port.</strong> Use a tunnel, and know it adds a third party.</p>
+      <p><strong>6. There is no shortcut to practice.</strong> You can start for free: <a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a> has free models. And as keypleb&rsquo;s slide said: agents make mistakes, so read every change before you say yes.</p>
+      <p>More from this series: <a href="/session-notes/2026-10-21-agentic-engineering">agentic engineering and vibe coding</a> (October), <a href="/session-notes/2026-11-18-agentic-engineering">AI agents that pay in bitcoin</a> (November), the whole <a href="/session-notes/ai-and-vibe-coding">AI &amp; vibe coding playlist</a>, and <a href="/resources">every link from every session</a>.</p>
+
+      <section class="qz" data-quiz="2026-12-16-agentic-engineering" aria-label="Test yourself">
+        <script type="application/json">[{"q": "Is Omarchy an AI?", "o": ["Yes, it is a chatbot", "No, it is a ready-made Linux setup that AI agents work in", "It is a Bitcoin wallet"], "a": 1, "w": "Omarchy is Arch Linux plus the Hyprland desktop, developer tools and agents, set up in one install."}, {"q": "What is the difference between a chatbot and an agent?", "o": ["An agent is a bigger model", "A chatbot talks and you do the work. An agent acts and you approve", "There is none"], "a": 1, "w": "Same brain. The agent also has hands: files, commands, tests."}, {"q": "What does Otis use to carry his customisations to a second machine?", "o": ["iCloud", "chezmoi, with the files in his own Git repo", "A USB stick"], "a": 1, "w": "Dotfiles are a few kilobytes of text. chezmoi keeps them in Git and applies them on the other machine."}, {"q": "How does Otis let the internet reach a service at home?", "o": ["He opens a port on his router", "Through a Cloudflare Tunnel, with no open port", "He does not, it is impossible"], "a": 1, "w": "The tunnel connects outward from your machine, so you need no open port and no static IP. It does add a third party."}, {"q": "You are not sure you want to switch. What did Otis suggest?", "o": ["Wipe your laptop tonight", "Run try.omarchy.org for 30 minutes, then wait", "Buy a new gaming PC"], "a": 1, "w": "If you dislike fixing things, wait six to nine months. Trying it costs nothing."}, {"q": "Which Lightning setup did Otis recommend running yourself?", "o": ["A big routing node", "None. He would start with a Nostr relay instead", "Three nodes for redundancy"], "a": 1, "w": "His personal view: liquidity makes your own Lightning node hard work. Others on the call may disagree."}]</script>
+        <div class="qz-head"><p class="eyebrow">Test yourself</p><span class="qz-best"></span></div>
+        <div class="qz-play"><div class="qz-bar"><i></i></div><p class="qz-n"></p><h3 class="qz-q"></h3><div class="qz-opts"></div><p class="qz-why" hidden></p><button type="button" class="button small qz-next" hidden>Next question</button></div>
+        <div class="qz-done" hidden><p class="qz-score"></p><p class="qz-msg"></p><div class="cta-row"><button type="button" class="ghost small qz-again">Play again</button><a class="ghost small qz-x" href="#" target="_blank" rel="noopener">Post my score on X</a><a class="ghost small" href="/session-notes#passport">See my passport</a></div></div>
+      </section>
+      <script src="/assets/session-notes/quiz.js?v=20261112b" defer></script>
+      <h2>Resources shared</h2>
+      <h3>Reading</h3>
+      <ul>
+        <li><a href="https://learn.omacom.io/2/the-omarchy-manual" target="_blank" rel="noopener">The Omarchy Manual</a>, Omacom: The official guide: install, hotkeys, themes and Mac support</li>
+        <li><a href="https://stratechery.com/2026/ai-computers/" target="_blank" rel="noopener">AI Computers</a>, Ben Thompson, Stratechery (December 2026): The essay Otis pointed to: a workbench where a camera, a microphone and a Raspberry Pi feed an agent. Otis shared stratechery.com in the chat</li>
+        <li><a href="https://paulgraham.com/startupideas.html" target="_blank" rel="noopener">How to Get Startup Ideas</a>, Paul Graham (2012): Source of &ldquo;live in the future, then build what&rsquo;s missing&rdquo;, which Otis closed on</li>
+      </ul>
+      <h3>Tools</h3>
+      <ul>
+        <li><a href="https://omarchy.org" target="_blank" rel="noopener">Omarchy</a>, DHH and Omacom: &ldquo;Beautiful, fun &amp; agentic Linux&rdquo;: Arch Linux and Hyprland set up in one install. The subject of the session</li>
+        <li><a href="https://try.omarchy.org" target="_blank" rel="noopener">Try Omarchy</a>, Omacom: The homework: run Omarchy like an app on your Mac or Windows laptop before you install anything. Shared in the chat by keypleb</li>
+        <li><a href="https://github.com/omacom/omarchy" target="_blank" rel="noopener">Omarchy source code</a>, Omacom: Everything is open. Otis&rsquo;s tip: let your agent fix a bug and send the fix upstream</li>
+        <li><a href="https://github.com/omacom/omarchy-mac" target="_blank" rel="noopener">Omarchy on Apple Silicon</a>, Naeem Malik and Omacom: Omarchy for M-series Macs, now an official part of Omarchy. One of Otis&rsquo;s two machines runs it</li>
+        <li><a href="https://hypr.land" target="_blank" rel="noopener">Hyprland</a>, Vaxry: The tiling window manager under Omarchy: windows you drive from the keyboard. Code at github.com/hyprwm/Hyprland. Named in the chat by Otis</li>
+        <li><a href="https://archlinux.org" target="_blank" rel="noopener">Arch Linux</a>, Arch Linux: The operating system underneath Omarchy</li>
+        <li><a href="https://github.com/twpayne/chezmoi" target="_blank" rel="noopener">chezmoi</a>, Tom Payne: Keeps your dotfiles (your customisations) in a Git repo so a second machine can pull them. Otis&rsquo;s answer to a student who asked how to sync two machines. Docs at chezmoi.io</li>
+        <li><a href="https://forgejo.org" target="_blank" rel="noopener">Forgejo</a>, Forgejo: A self-hosted Git forge (your own GitHub). Otis keeps his chezmoi repo there. Code lives on Codeberg; the GitHub page shared in the chat is only a mirror</li>
+        <li><a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">herdr</a>, herdr: &ldquo;The runtime your coding agents live on&rdquo;: run many agents side by side in one terminal. How Otis works every day. Site: herdr.dev</li>
+        <li><a href="https://github.com/malik-na/hypr-computer" target="_blank" rel="noopener">Hypr Computer</a>, Naeem Malik: Gives each agent a screen of its own on Hyprland, so it can click and test in the background while you work. Otis had not tried it yet</li>
+        <li><a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a>, Anomaly: Open source coding agent. Otis&rsquo;s bonus tip: it has free models, so you can start without a subscription</li>
+        <li><a href="https://getartcraft.com" target="_blank" rel="noopener">ArtCraft</a>, Brandon Thomas: Open source creative apps built with Claude that run natively on Linux. The reason Otis went all in. Still early alpha</li>
+        <li><a href="https://btcpayserver.org" target="_blank" rel="noopener">BTCPay Server</a>, BTCPay Server: Otis&rsquo;s first Bitcoin project for an Omarchy box: a small pruned node with BTCPay</li>
+        <li><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/" target="_blank" rel="noopener">Cloudflare Tunnel</a>, Cloudflare: Lets people reach a service on your machine without opening a port. A third party, as Otis pointed out</li>
+        <li><a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, Tailscale: Private network between your own machines, for self-hosted apps in Docker</li>
+        <li><a href="https://github.com/hzrd149/blossom" target="_blank" rel="noopener">Blossom</a>, hzrd149: Media storage for Nostr. Otis asked his agent how to post videos and ended up running a Blossom server</li>
+        <li><a href="https://github.com/block/buzz" target="_blank" rel="noopener">Buzz</a>, Block: Nostr-based team chat for people and AI agents. Otis runs a Buzz relay on his Omarchy machine</li>
+      </ul>
+      <h3>Wallets</h3>
+      <ul>
+        <li><a href="https://github.com/rockstardev/SamRockProtocol" target="_blank" rel="noopener">SamRock Protocol</a>, rockstardev: BTCPay plugin work Otis named for taking Lightning payments without running your own Lightning node</li>
+        <li><a href="https://aqua.net" target="_blank" rel="noopener">Aqua</a>, JAN3: Wallet Otis named: pay over Lightning, receive on Liquid</li>
+      </ul>
+      <h3>Code Orange</h3>
+      <ul>
+        <li><a href="/session-notes/2026-11-18-agentic-engineering">Agentic Engineering workshop, November</a>, Code Orange: The previous workshop: AI agents that pay in bitcoin</li>
+        <li><a href="/session-notes/2026-10-21-agentic-engineering">Agentic Engineering workshop, October</a>, Code Orange: Where the series started: agentic engineering and vibe coding</li>
+        <li><a href="/agent-pay">Agent pay demo</a>, Code Orange: Try an agent that pays per use in sats</li>
+      </ul>
+      <p>Also on the call: a student noted that AI is getting good at CAD and PCB design, not only 3D modelling; xQc, a gaming streamer, building a game live with Codex without knowing what GitHub was; Balaji Srinivasan&rsquo;s old &ldquo;machine to machine economy&rdquo; idea, now called the agentic economy; and Otis&rsquo;s guess that one day an &ldquo;Oma Sync&rdquo; will do the whole chezmoi routine for you.</p>
+      <p><strong>Our guides on this:</strong> <a href="/articles/trace-a-lightning-payment">Can You Trace a Lightning Payment? Our Workshop Findings</a> &middot; <a href="/articles/pay-for-an-api-with-lightning-l402">Pay for an API with Lightning: How L402 Works</a> &middot; <a href="/articles/bitcoin-ark-protocol">What Is Ark? The Bitcoin Ark Protocol Explained Simply</a> &middot; <a href="/articles/what-is-a-seed-phrase">What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</a></p>
+      <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
+    </div>
+    <aside class="next-card nx" data-next data-match="agentic">
+      <div class="nx-head"><p class="eyebrow">Come to the next one</p><div data-next-static><h3>Agentic Engineering workshop</h3><p>Wednesday 20 January 2027 on Discord. Before that: Decoding Bitcoin continues every Monday, 7pm UTC+8.</p></div>
+        <div data-next-live hidden><h3>Up next at Code Orange</h3><ol class="nx-list" data-next-list></ol></div></div>
+      <div class="nx-side">
+        <div class="cta-row"><a class="button small" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Add all sessions to my calendar</a><a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+        <form class="nx-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post"><label for="nx-email">Or get the week's sessions by email</label><div><input type="email" id="nx-email" name="fields[email]" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="ghost small" type="submit">Subscribe</button></div></form>
+        <p class="nx-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </aside>
+    <script src="/assets/session-notes/next.js?v=20261112b" defer></script>
+    <div class="share-row"><strong>Share these notes:</strong><a href="https://x.com/intent/post?text=Omarchy%2C%20the%20Linux%20setup%20built%20for%20AI%20agents%3A%20why%20switch%2C%20how%20to%20start%20and%20what%20to%20self-host.%20Notes%20from%20the%20%40CodeOrangeDevs%20Agentic%20Engineering%20workshop%20with%20%40otis5d&amp;url=https%3A%2F%2Fcodeorange.dev%2Fsession-notes%2F2026-12-16-agentic-engineering" target="_blank" rel="noopener">Post on X</a><button type="button" data-copy="https://codeorange.dev/session-notes/2026-12-16-agentic-engineering">Copy link</button></div>
+    <div class="rp" aria-hidden="true"></div><script>(function(){var b=document.querySelector('.rp');if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}addEventListener('scroll',u,{passive:true});u();})();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Link copied';});});});
+(function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>
+    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-12-16-agentic-engineering" data-total="22"></script>
+    <p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/ai-and-vibe-coding" style="text-decoration:none">&#9776; AI &amp; vibe coding playlist: all 3 sessions &rarr;</a></p><nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-12-15-privacy-track-fedimint"><small>&larr; Earlier session</small>Privacy Track: Fedimint: ecash, guardians and community custody</a><a class="newer" href="/session-notes/2026-12-18-self-custody-workshop"><small>Later session &rarr;</small>Self-Custody Workshop: Beat the $5 wrench with a time-delay vault</a></nav>
+    <p class="source-box">These notes are also on GitHub: <a href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-16-agentic-engineering.md" target="_blank" rel="noopener">code-orange-dev/session-notes</a>. Free to share and reuse (CC0).</p>
+  </article>
+  <section class="section-inner final-cta">
+  <p class="eyebrow">Bitcoin Only</p>
+  <h2>Ready to become a Bitcoin builder?</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Start with Decoding Bitcoin, our free study cohort on Discord. Mondays 7pm WITA, join anytime. Sign-up takes 30 seconds.</p>
+  <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join the free Decoding Bitcoin cohort</a><a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+  <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Real workshops. Real devices. Real Bitcoin builders.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
