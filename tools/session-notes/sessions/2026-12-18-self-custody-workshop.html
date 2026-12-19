@@ -1,0 +1,92 @@
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>Why keys are not enough</p>
+      <p><strong>Self-custody is not invincible.</strong> <a href="https://x.com/midimarcus" target="_blank" rel="noopener">Marco Giorgetti</a>, advisor and CMO of <a href="https://www.bitvault.sv" target="_blank" rel="noopener">BitVault</a>, opened with what self-custody means to them: sovereignty, like a drawer of cash only you hold the key to, and the responsibility that comes with it. Then the three problems they set out to fix.</p>
+      <div class="viz" role="figure" aria-label="Three problems with self-custody today">
+        <p class="eyebrow">Self-custody is not invincible</p>
+        <div class="q-grid">
+          <div class="q"><b>01 Physical attacks</b><span>Decoy wallets and multisig don&rsquo;t stop a targeted attack. Under threat, you open whatever you can open.</span></div>
+          <div class="q"><b>02 Hacks</b><span>Malware, phishing, bugs, exploits and network attacks. Often you only notice when the wallet is already empty.</span></div>
+          <div class="q"><b>03 Hard to use</b><span>Complex setup, security to manage, little support. Few people use protection that is too complicated.</span></div>
+        </div>
+      </div>
+      <p><strong>The $5 wrench is no longer a meme.</strong> Marco went through the news: Ledger co-founder David Balland, <a href="https://decrypt.co/302430/ledger-co-founder-kidnapped-crypto-ransom" target="_blank" rel="noopener">kidnapped in France in January 2025</a> and mutilated for a ransom, plus home invasions in San Francisco and Brittany. <a href="https://www.certik.com/blog/skynet-wrench-attacks-report" target="_blank" rel="noopener">CertiK counted 75% more wrench attacks in 2025</a> than in 2024, and Marco said 2026 has not been better.</p>
+      <p><strong>Why a vault beats a better lock.</strong> Thirty or forty years ago Italian banks were robbed several times a week. They had vaults and keys, but under a gun, people open them. What changed it was a timer on the vault, and a big sticker on the window telling robbers about it. The same goes for bitcoin: if you <em>can</em> skip your own security under pressure, you will. The tool has to make that impossible, and robbers have to know it.</p>
+      <blockquote class="quote"><p>&ldquo;Thieves need to know that they will have more friction to rob you. That&rsquo;s the key point in my opinion.&rdquo;</p><cite><a href="https://x.com/midimarcus" target="_blank" rel="noopener">Marco Giorgetti</a>, 12:56</cite></blockquote>
+      <p><strong>Q&amp;A: should well-known bitcoiners say they use multisig?</strong> Andy asked. Being known as a holder can&rsquo;t be undone, so be vocal that your setup is high friction. <a href="https://x.com/RiccardoBiffi91" target="_blank" rel="noopener">Riccardo Biffi</a> added the catch: a thief has to take your word that your keys sit on three continents, but a time delay is written into the coins&rsquo; script and can be checked on chain. Privacy is still the first layer: ideally nobody knows you hold bitcoin at all.</p>
+
+      <p class="part"><b>2</b>Bitcoin&rsquo;s building blocks for self-custody</p>
+      <p><strong>Three blocks, one safe.</strong> Riccardo, BitVault&rsquo;s lead developer, explained self-custody with a safe. The simplest safe is a single-signature wallet: one lock, no timer, one door. Anyone can drop coins through the slot on top, only the key holder can open it.</p>
+      <div class="viz" role="figure" aria-label="The three building blocks">
+        <p class="eyebrow">The building blocks</p>
+        <div class="layers">
+          <div class="layer top"><strong>Locks</strong><p>Keys. One person can hold several, several people can hold copies of one, and a safe can need a quorum, say any 2 of 4 (multisig).</p><span>Who can open it</span></div>
+          <div class="layer"><strong>Time</strong><p>An absolute timelock is a timer on the whole safe. A relative timelock starts per coin, the moment it lands in the safe.</p><span>When it can be opened</span></div>
+          <div class="layer"><strong>Spending paths</strong><p>More than one door into the same safe, each with its own locks and timer.</p><span>Which way in</span></div>
+        </div>
+      </div>
+      <p><strong>One story, four safes.</strong> Riccardo told his own path, each step a new risk:</p>
+      <div class="viz" role="figure" aria-label="From one key to a time-delay vault">
+        <p class="eyebrow">Different risks call for different safeguards</p>
+        <div class="flow">
+          <div class="flow-step">One key<small>kept at home</small></div><span class="flow-hop">burglars <i>&rarr;</i></span>
+          <div class="flow-step">Two keys<small>one at home, one at a brother&rsquo;s</small></div><span class="flow-hop">robbers <i>&rarr;</i></span>
+          <div class="flow-step">Add a timer<small>opens after 7 days</small></div><span class="flow-hop">lost keys <i>&rarr;</i></span>
+          <div class="flow-step">Second door<small>opens after 1 year, with help you trust</small></div>
+        </div>
+        <p class="viz-fix"><b>Theft vs robbery:</b> a theft happens while you&rsquo;re away. A robbery comes with coercion, so two keys in two places don&rsquo;t help when you are taken to both. A timer does: the robber has to stay with you until it runs out. And for lost keys or death, a later second door lets you, or someone you trust, still get the coins out.</p>
+      </div>
+      <blockquote class="quote"><p>&ldquo;As Bitcoin purchasing power grows, [...] the weakest link in the system is not technology anymore, but is people.&rdquo;</p><cite><a href="https://x.com/RiccardoBiffi91" target="_blank" rel="noopener">Riccardo Biffi</a>, 24:42</cite></blockquote>
+
+      <p class="part"><b>3</b>The BitVault app and the simulator</p>
+      <p><strong>A vault in your pocket.</strong> BitVault launched its <a href="https://apps.apple.com/app/bitvaultapp/id6748312756" target="_blank" rel="noopener">iPhone app</a> in early July 2026, after about two years of work. Android and desktop are on the roadmap. Each vault is a <strong>2-of-3 multisig</strong>: your two keys sit on hardware wallets (<a href="https://blockstream.com/jade/" target="_blank" rel="noopener">Jade Plus</a>, the original Jade, or a Bitcoin-only <a href="https://keyst.one/" target="_blank" rel="noopener">Keystone 3 Pro</a>, signing by QR code), and BitVault&rsquo;s convenience service holds the third and co-signs. You pick a delay per vault, from an hour for small amounts up to about two weeks for savings, and it can never be changed after.</p>
+      <blockquote class="quote"><p>&ldquo;This is something enforced on chain. So it cannot be modified even by myself.&rdquo;</p><cite><a href="https://x.com/midimarcus" target="_blank" rel="noopener">Marco Giorgetti</a>, 29:45</cite></blockquote>
+      <div class="viz" role="figure" aria-label="The two doors of a BitVault vault">
+        <p class="eyebrow">Two doors into the vault</p>
+        <div class="q-grid">
+          <div class="q"><b>Normal spending</b><span>Key A or key B, plus BitVault&rsquo;s key C, after the delay you chose. You sign, BitVault waits out the delay, then co-signs and broadcasts. Change your mind during the wait and you cancel.</span></div>
+          <div class="q"><b>Sovereign fallback</b><span>After one year, your own keys can move the coins without BitVault. If the company or its server disappears, the longest you wait is a year.</span></div>
+        </div>
+        <p class="viz-fix"><b>Secret notifications:</b> a Telegram bot (more channels later) pings you, or anyone you choose, the moment a spend starts. With the delay running, that ping is your chance to cancel a hack before the coins move.</p>
+      </div>
+      <p><strong>The simulator.</strong> Riccardo showed a web app (not public yet) that plays out scenarios without a node behind it. A vault with 50 test bitcoin, a 3-day delay and the one-year path. Each key can be <em>secured</em>, <em>revealed</em> (an attacker has a copy) or <em>lost</em>. A banner shows your state: <strong>green</strong> you can spend now, <strong>yellow</strong> you wait, <strong>red</strong> an attacker can take your coins right away, <strong>gray</strong> frozen forever, for example when you lose both your keys. For each bad case it suggests how to get back to green. Moving the time slider showed a spend getting cancelled, a fallback spend rejected before the year is up, and the same spend accepted after.</p>
+      <p><strong>Q&amp;A: can BitVault cancel or block a spend?</strong> Andy asked. Every path needs two signatures, so BitVault alone can never move funds. Since it is the one that broadcasts, a misbehaving or offline BitVault can block normal spending, a denial of service, but the one-year path still works. A hacked service would cost you some privacy, as the attacker could watch, but not your coins. The cosigner key sits in a hardware security module at Amazon, out of the team&rsquo;s sight.</p>
+
+      <p class="part"><b>4</b>Questions from the call</p>
+      <div class="viz" role="figure" aria-label="Questions and answers">
+        <p class="eyebrow">Q&amp;A</p>
+        <div class="q-grid">
+          <div class="q"><b>Isn&rsquo;t one year too long?</b><span>For coffee money, yes. This is for savings you keep for years, so a year is a reasonable worst case. Businesses using the technology can set their own fallback.</span></div>
+          <div class="q"><b>Can we trust you with our data?</b><span>You only give an email address. BitVault sees that and your balances, nothing about who you are. The app needs the internet to reach the cosigner.</span></div>
+          <div class="q"><b>Is it open source?</b><span>It was built in the open for two years and was made private after last summer&rsquo;s hacks. Partners and contributors can ask for access. They plan to open it again, and to publish the cosigner so you can run your own.</span></div>
+          <div class="q"><b>Why Jade Plus, not the original Jade?</b><span>Not security, usability: the Jade Plus camera scans the QR codes much faster and with fewer errors.</span></div>
+          <div class="q"><b>Do I back up a wallet file?</b><span>The app makes an encrypted backup of the whole vault, at setup or later, for a new or lost phone. Back up your seed phrases too.</span></div>
+          <div class="q"><b>SeedSigner? Android?</b><span>More signing devices are being tested, so you don&rsquo;t depend on two vendors. Android is on the backlog. Meanwhile an old iPhone works well as a dedicated vault device.</span></div>
+          <div class="q"><b>How is the delay enforced?</b><span>Days become blocks (about 144 a day) inside the wallet&rsquo;s descriptor, &ldquo;the DNA of the safe&rdquo;. Every node rejects an early spend. The cosigner checks the delay too before it signs.</span></div>
+          <div class="q"><b>Import it into Sparrow or Nunchuk?</b><span>Not into Sparrow yet, as far as Riccardo knew: it doesn&rsquo;t handle the time delays and the extra path. Restore it in the BitVault app instead. BitVault is working with others on a standard for portable multisig backups.</span></div>
+        </div>
+        <p class="viz-fix"><b>Trying it:</b> mainnet needs your two hardware wallets. Put one key on the phone instead and the app runs on testnet, so you can practise for free.</p>
+      </div>
+
+      <p class="part"><b>5</b>In their words</p>
+      <p>Straight from the recording. Times come from the transcript and may be a few seconds off.</p>
+      <blockquote class="quote"><p>&ldquo;If you have a time delay on your safe, that can be verified on chain.&rdquo;</p><cite><a href="https://x.com/RiccardoBiffi91" target="_blank" rel="noopener">Riccardo Biffi</a>, 14:10</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;It&rsquo;s a convenient service. So it&rsquo;s kind of a stupid service. We just act as a cosign[er].&rdquo;</p><cite>The guests, on what BitVault&rsquo;s server does, 48:13</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;It&rsquo;s open source on invitation in a way.&rdquo;</p><cite>The guests, on why the code is private for now, 52:40</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;The descriptor is like the DNA of the safe.&rdquo;</p><cite><a href="https://x.com/RiccardoBiffi91" target="_blank" rel="noopener">Riccardo Biffi</a>, 1:06:00</cite></blockquote>
+
+      <h2>Key takeaways</h2>
+      <p><strong>1. Plan for coercion, not just theft.</strong> Two keys in two places stop a burglar. Only time stops someone who can take you to both places.</p>
+      <p><strong>2. A delay you can&rsquo;t change is the point.</strong> If you could shorten it, a robber could make you. BitVault fixes it when the vault is made, and nodes enforce it.</p>
+      <p><strong>3. Always keep a door that is only yours.</strong> A cosigner makes daily use easy. A one-year path with your own keys means you never depend on it forever.</p>
+      <p><strong>4. A delay buys reaction time against hacks too.</strong> Notifications plus a cancel button turn &ldquo;my wallet is empty&rdquo; into &ldquo;I stopped it&rdquo;.</p>
+      <p><strong>5. Layers, not one trick.</strong> Privacy first, then hardware wallets from different vendors, multisig, and a timer on top.</p>
+
+      <h2>Fact check</h2>
+      <p><strong>Can a thief check your delay on chain?</strong> Only after the vault has spent. The timelock sits in the script, which stays hidden behind the address until a coin from it is spent. Before that, your vault looks like any other address.</p>
+      <p><strong>The numbers.</strong> The 75% rise matches <a href="https://www.certik.com/blog/skynet-wrench-attacks-report" target="_blank" rel="noopener">CertiK&rsquo;s report</a> (72 verified attacks in 2025, more than $40 million lost). The 272% rise in robberies in France, the 220,000 burglaries a year in Europe and the &pound;2 million spent on the landfill hard drive with 8,000 bitcoin are the guests&rsquo; figures. We couldn&rsquo;t confirm them.</p>
+      <p><strong>Delay range.</strong> Marco said from an hour to about two weeks. The app screen on the call offered 2, 4, 8, 12 and 24 hours or a custom value, and BitVault&rsquo;s site says 2 hours to 15 days.</p>
+      <p><strong>Is a year possible?</strong> Yes. A relative timelock (<a href="https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki" target="_blank" rel="noopener">BIP 68</a> and <a href="https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki" target="_blank" rel="noopener">BIP 112</a>) can count up to 65,535 blocks, about 15 months. A year is about 52,560.</p>
+
+      <h2>Word bank</h2>
+      <p><strong>Wrench attack:</strong> forcing someone to hand over their bitcoin with violence or threats. <strong>Coercion:</strong> being forced to act against your will. <strong>Multisig:</strong> a wallet that needs several keys to spend. <strong>Relative timelock:</strong> a coin can only move a set number of blocks after it arrived. <strong>Spending path:</strong> one of several ways to unlock the same coins. <strong>Descriptor:</strong> the text that fully describes a wallet&rsquo;s keys and rules. <strong>Convenience service:</strong> BitVault&rsquo;s cosigner, which waits out the delay, then signs and broadcasts.</p>
+      <p>Want more? See <a href="/session-notes/2026-10-16-self-custody-workshop">our multi-vendor multisig workshop</a>, read about <a href="https://bitcoin.sipa.be/miniscript/" target="_blank" rel="noopener">miniscript</a>, or browse <a href="/resources">every link from every session</a>.</p>

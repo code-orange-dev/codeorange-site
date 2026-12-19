@@ -479,6 +479,7 @@ def recap_page(n, sessions=()):
     elif n.get('host'): pills.append(f'<span class="pill">Hosted by {n["host"]}</span>')
     if n.get('minutes'): pills.append(f'<span class="pill">{n["minutes"]} min read</span>')
     if n.get('video'): pills.append('<a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a>')
+    pills.append(f'<a class="pill" href="{REPO}/blob/main/{n["date"][:4]}/{n["slug"]}.md" target="_blank" rel="noopener" style="text-decoration:none" title="These notes on GitHub">On GitHub &rarr;</a>')  # Code, 19 Dec 2026: every recap links its GitHub copy
     page = head(title, n.get('seo_description') or esc(strip_tags(n['summary'])), url, 'article',
                 f'<meta property="article:published_time" content="{n["date"]}">\n' + article_ld(n), n['img'], esc(f"{n['series']}: {n['title']}"))
     page += hero(f'<a href="/session-notes" style="text-decoration:none">/Session-notes</a>/{n["date"]}_', h1, n['summary'],
