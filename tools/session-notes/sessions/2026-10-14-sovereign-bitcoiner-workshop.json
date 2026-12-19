@@ -307,5 +307,6 @@
     }
   ],
   "game": true,
-  "hero_photo": "/assets/hero/miner-build.webp"
+  "hero_photo": "/assets/hero/miner-build.webp",
+  "seo_title": "Why Bitcoin Privacy Matters: A Live Lightning Test"
 }

@@ -240,5 +240,6 @@
       "w": "Round numbers (in sats or in fiat at that moment) look human-entered. Ask for a few extra random sats to blur it."
     }
   ],
-  "hero_photo": "/assets/hero/privacy-roundtable.webp"
+  "hero_photo": "/assets/hero/privacy-roundtable.webp",
+  "seo_title": "Silent Payments Explained: A Live Bitcoin Demo | Code Orange"
 }

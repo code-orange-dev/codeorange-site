@@ -144,5 +144,6 @@
     }
   ],
   "ideas": "Also mentioned without a link: White Noise has had a security audit, an ecash hackathon is running this November, and people are experimenting with ecash inside Signal-style and Marmot-based chat apps. Saved for later sessions: BitChat, ecash and Keychat.",
-  "hero_photo": "/assets/hero/miner-build.webp"
+  "hero_photo": "/assets/hero/miner-build.webp",
+  "seo_title": "White Noise: Encrypted Private Chats on Nostr | Code Orange"
 }

@@ -7,7 +7,7 @@ writes session-notes/<slug>.html, session-notes.html, resources.html, their clea
 mirrors (x/index.html) and missing sitemap.xml entries. Run from anywhere:
     python3 tools/session-notes/build.py
 """
-import re, pathlib
+import re, pathlib, datetime
 site = pathlib.Path(__file__).resolve().parents[2]
 src = (site/'articles.html').read_text()
 
@@ -217,6 +217,7 @@ def head(title, desc, url, og_type='website', extra='', img='/assets/og-codeoran
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://codeorange.dev{url}">
+<link rel="alternate" type="application/rss+xml" title="Code Orange session notes" href="https://codeorange.dev/session-notes/feed.xml">
 <meta name="theme-color" content="#F7931A">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Code Orange Dev School">
@@ -630,19 +631,20 @@ def list_page(sessions, pls):
                 extra=ld_json({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Session Notes", "description": desc, "url": "https://codeorange.dev/session-notes",
                                "hasPart": [{"@type": "CollectionPage", "name": strip_tags(_html.unescape(c['name'])), "url": f"https://codeorange.dev/session-notes/{c['id']}"} for c, _ in pls]}))
     page += hero('/Session-notes_', 'Session <span class="orange">notes.</span>',
-                 f'Short recaps of our sessions, sorted into playlists: {len(sessions)} sessions in {len(pls)} playlists. Pick a playlist, or scroll for the newest in each.',
-                 f'\n        <p class="note-meta"><a class="pill orange" href="#playlists" style="text-decoration:none">Browse playlists &darr;</a><a class="pill" href="/resources" style="text-decoration:none">Resource library &rarr;</a><a class="pill" href="{REPO}" target="_blank" rel="noopener" style="text-decoration:none">Also on GitHub &rarr;</a></p>', '/assets/hero/projector.webp')
+                 f'Short recaps of our sessions, sorted into playlists: {len(sessions)} sessions in {len(pls)} playlists. Search by topic, pick a playlist, or scroll for the newest in each.',
+                 f'\n        <p class="note-meta"><a class="pill orange" href="#find" style="text-decoration:none">Find a session &darr;</a><a class="pill" href="#playlists" style="text-decoration:none">Playlists &darr;</a><a class="pill" href="/resources" style="text-decoration:none">Resource library &rarr;</a><a class="pill" href="{REPO}" target="_blank" rel="noopener" style="text-decoration:none">Also on GitHub &rarr;</a></p>', '/assets/hero/projector.webp')
     page += ('  <section class="section-inner" style="padding-top:56px">\n' + PL_CSS +
              '    <div id="passport" style="scroll-margin-top:96px"></div>\n'
+             + finder_html(sessions) + '    <div id="sn-browse">\n'
              '    <div class="pl-head" id="playlists" style="scroll-margin-top:96px"><div><h2>Playlists</h2><p>Every session, grouped by series. Tap one to see it in order.</p></div></div>\n'
              f'    <div class="pl-grid">{"".join(pl_card(c, i) for c, i in pls)}</div>\n'
-             + ''.join(shelf(c, i) for c, i in pls) + '  </section>\n' + passport_data(sessions) + final_cta)
+             + ''.join(shelf(c, i) for c, i in pls) + '    </div>\n  </section>\n' + passport_data(sessions) + FINDER_JS + final_cta)
     return page
 
-def ep_row(n):
+def ep_row(n, attrs=''):
     host = f'<span class="pill">Hosted by {n["host"]}</span>' if n.get('host') else ''
     rec = '<span class="pill">&#9654; Recording</span>' if n.get('video') else ''
-    return (f'      <a class="article-card" href="{n["url"]}">\n        <span class="ep-n">#{n["ep"]}</span>\n'
+    return (f'      <a class="article-card" href="{n["url"]}"{attrs}>\n        <span class="ep-n">#{n["ep"]}</span>\n'
             f'        <img src="{n["img"]}" alt="" loading="lazy" width="1200" height="630">\n'
             f'        <div class="card-body">\n          <span class="pill orange">{n["tag"]}</span>\n          <h3>{n["title"]}</h3>\n          <p>{n["summary"]}</p>\n'
             f'          <div class="meta"><span class="pill"><time datetime="{n["date"]}">{human_date(n["date"])}</time></span>{host}{rec}<span class="pill" data-stamp="{n["slug"]}" hidden></span></div>\n'
@@ -704,6 +706,99 @@ def resources_page(sessions):
 ''' + final_cta
     return page
 
+# Code, 19 Dec 2026: make session notes easier to find (topic filter, RSS feed, links from articles, newest on the homepage).
+def search_text(n):
+    bits = [n['series'], n['title'], n.get('tag', ''), n.get('summary', ''), n.get('host', '')]
+    bits += [t for t in n.get('tldr', []) if isinstance(t, str)]
+    bits += [c[1] for c in n.get('chapters', []) if len(c) > 1 and isinstance(c[1], str)]
+    bits += [r.get('topic', '') + ' ' + r.get('title', '') for r in n.get('resources', [])]
+    return esc(re.sub(r'\s+', ' ', strip_tags(_html.unescape(' '.join(bits)))).lower())
+
+def finder_html(sessions):
+    tags = [t for t in TOPIC_ORDER if any(n.get('tag') == t for n in sessions)] + sorted({n['tag'] for n in sessions if n.get('tag') and n['tag'] not in TOPIC_ORDER})
+    chips = '<button class="chip" type="button" aria-pressed="true" data-sn-chip="">All</button>' + ''.join(
+        f'<button class="chip" type="button" aria-pressed="false" data-sn-chip="{esc(t)}">{t} ({sum(1 for n in sessions if n.get("tag") == t)})</button>' for t in tags)
+    rows = ''.join(ep_row(n, f' data-text="{search_text(n)}" data-tag="{esc(n.get("tag", ""))}"') for n in sessions)
+    return ('    <div class="pl-head" id="find" style="scroll-margin-top:96px"><div><h2>Find a session</h2><p>Pick a topic or search a word, like fees, multisig or PayJoin.</p></div></div>\n'
+            f'    <div class="res-tools"><input type="search" id="sn-q" placeholder="Search sessions, e.g. RBF, Floresta, silent payments" aria-label="Search session notes">{chips}</div>\n'
+            f'    <div class="ep-list" id="sn-results" style="display:none">\n{rows}    </div>\n'
+            '    <p class="res-empty" id="sn-empty" hidden>No session matches that yet. Try another word, or browse the playlists below.</p>\n')
+
+FINDER_JS = ("  <script>(function(){var q=document.getElementById('sn-q');if(!q)return;var tag='',res=document.getElementById('sn-results'),"
+             "br=document.getElementById('sn-browse'),em=document.getElementById('sn-empty'),chips=document.querySelectorAll('[data-sn-chip]');"
+             "function run(){var s=q.value.trim().toLowerCase(),on=!!(s||tag),n=0;res.querySelectorAll('[data-text]').forEach(function(r){"
+             "var ok=(!tag||r.dataset.tag===tag)&&(!s||r.dataset.text.indexOf(s)>-1);r.style.display=ok?'':'none';if(ok)n++;});"
+             "res.style.display=on&&n?'':'none';br.style.display=on?'none':'';em.hidden=!on||n>0;}"
+             "function pick(t){tag=t;chips.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.snChip===t));});run();}"
+             "q.addEventListener('input',run);chips.forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.snChip);});});"
+             "var u=new URLSearchParams(location.search);if(u.get('q'))q.value=u.get('q');pick(u.get('topic')||'');})();</script>\n")
+
+def rss(sessions, limit=40):
+    x = lambda v: _html.escape(_html.unescape(strip_tags(v)), quote=True)
+    def pub(n):
+        y, m, d = map(int, n['date'].split('-'))
+        return datetime.datetime(y, m, d, 13, tzinfo=datetime.timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')
+    items = ''.join(
+        '    <item>\n'
+        f"      <title>{x(n['series'] + ': ' + n['title'])}</title>\n"
+        f"      <link>https://codeorange.dev{n['url']}</link>\n"
+        f"      <guid isPermaLink=\"true\">https://codeorange.dev{n['url']}</guid>\n"
+        f"      <description>{x(n['summary'])}</description>\n"
+        f"      <category>{x(n.get('tag', ''))}</category>\n"
+        f"      <pubDate>{pub(n)}</pubDate>\n"
+        '    </item>\n' for n in sessions[:limit])
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+            '    <title>Code Orange Dev School Session Notes</title>\n    <link>https://codeorange.dev/session-notes</link>\n'
+            '    <description>Recaps of Code Orange Dev School sessions: Decoding Bitcoin, Privacy Track, Code Review Club, workshops and more, with recordings and resources.</description>\n'
+            '    <language>en</language>\n    <atom:link href="https://codeorange.dev/session-notes/feed.xml" rel="self" type="application/rss+xml"/>\n'
+            + items + '  </channel>\n</rss>\n')
+
+def related_sessions(slug, sessions, k=3):
+    """Recaps whose resource topics point (through GUIDES) to this article: most specific topic match first, then newest."""
+    scored = []
+    for n in sessions:
+        topics = {r.get('topic') for r in n.get('resources', [])} | {n.get('tag')}
+        score = sum(1 / len(GUIDES[t]) for t in topics if t in GUIDES and slug in GUIDES[t])
+        if score: scored.append((score, n['date'], n))
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [n for _, _, n in scored[:k]]
+
+ART_START, ART_END = '<!-- session-notes:start -->', '<!-- session-notes:end -->'
+def link_articles(sessions):
+    """Adds a "Watch it in a session" box before Keep reading on each article that GUIDES maps to a recap."""
+    done = 0
+    for slug in sorted({s for v in GUIDES.values() for s in v}):
+        rel = related_sessions(slug, sessions)
+        for f in (site / 'articles' / f'{slug}.html', site / 'articles' / slug / 'index.html'):
+            if not f.exists(): continue
+            t = f.read_text()
+            t = re.sub(re.escape(ART_START) + r'.*?' + re.escape(ART_END) + r'\n    ', '', t, flags=re.S)
+            anchor = '<div class="prose" id="keep-reading">'
+            if rel and anchor in t:
+                lis = ''.join(f'<li><a href="{n["url"]}">{n["series"]}: {n["title"]}</a> ({human_date(n["date"])}{", with recording" if n.get("video") else ""})</li>' for n in rel)
+                box = (f'{ART_START}<div class="prose" id="watch-sessions"><h2>Watch it in a session</h2><p>We covered this live. '
+                       f'The notes have the highlights, the recording and every link shared.</p><ul>{lis}</ul></div>{ART_END}\n    ')
+                t = t.replace(anchor, box + anchor, 1)
+                done += f.name != 'index.html'
+            f.write_text(t)
+    return done
+
+HOME_START, HOME_END = '<!-- latest-notes:start -->', '<!-- latest-notes:end -->'
+def link_homepage(sessions, k=3):
+    f = site / 'index.html'
+    t = f.read_text()
+    if HOME_START not in t: return False
+    cards = ''.join(
+        f'<a href="{n["url"]}"><img src="{n["img"]}" alt="" loading="lazy" width="1200" height="630"><span>{n["series"]} &middot; {human_date(n["date"])}</span>'
+        f'<h3>{n["title"]}</h3><p>{meta_desc(esc(strip_tags(_html.unescape(n["summary"]))), 140)}</p>'
+        f'<b>{"Watch and read" if n.get("video") else "Read the notes"} &rarr;</b></a>' for n in sessions[:k])
+    sec = (f'{HOME_START}<section class="co-section co-dark" id="latest-notes"><div class="co-wrap"><p class="co-eyebrow">Session notes</p><h2>Missed a session? Catch up.</h2>'
+           f'<p class="co-lead">Every session gets a short recap with the recording, the key ideas and every link shared.</p><div class="co-event-preview">{cards}</div>'
+           f'<p style="margin-top:28px"><a class="co-button" href="/session-notes">All session notes &rarr;</a></p></div></section>{HOME_END}')
+    t = re.sub(re.escape(HOME_START) + r'.*?' + re.escape(HOME_END), lambda m: sec, t, count=1, flags=re.S)
+    f.write_text(t)
+    return True
+
 def write(rel, text):
     p = site / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -724,6 +819,9 @@ for n in sessions:
     write(f"session-notes/{n['slug']}.html", recap_page(n, sessions))
 write('session-notes.html', list_page(sessions, pls))
 write('resources.html', resources_page(sessions))
+(site / 'session-notes' / 'feed.xml').write_text(rss(sessions))
+linked = link_articles(sessions)
+home = link_homepage(sessions)
 
 sm = site / 'sitemap.xml'
 xml = sm.read_text()
@@ -732,7 +830,7 @@ for path in ['/session-notes', '/resources'] + [f"/session-notes/{c['id']}" for 
     if loc not in xml:
         xml = xml.replace('</urlset>', f'  <url>\n    {loc}\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n</urlset>')
 sm.write_text(xml)
-print(f"Built {len(sessions)} session page(s), {len(pls)} playlist page(s), session-notes, resources")
+print(f"Built {len(sessions)} session page(s), {len(pls)} playlist page(s), session-notes, resources, feed; linked {linked} article(s); homepage {'updated' if home else 'has no latest-notes markers'}")
 for c, items in pls: print(f"  {strip_tags(_html.unescape(c['name']))}: {len(items)}")
 
 # Keep the GitHub copy's README grouped the same way (sibling checkout, or SN_REPO=/path/to/session-notes).

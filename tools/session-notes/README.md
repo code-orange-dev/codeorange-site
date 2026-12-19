@@ -21,3 +21,11 @@ The list page groups recaps into playlists, and each playlist has its own page a
 The build also regroups the GitHub copy's README (sibling checkout `../session-notes`, or `SN_REPO=/path`): add the new row anywhere in a table, or skip it, and the build files it under its playlist.
 
 Rules: credit hosts only, never attendees' Discord handles. Chapter times come from the transcript.
+
+## What the build also writes (since 19 Dec 2026)
+
+- `session-notes/feed.xml`: RSS of the newest 40 recaps, linked from every session-notes page. It is separate from `/feed.xml`, which stays articles only.
+- A "Find a session" search and topic filter at the top of `/session-notes`. Topics are each recap's `tag`; `?topic=Privacy` or `?q=fees` in the address opens it pre-filtered.
+- A "Watch it in a session" box on articles, before Keep reading: up to 3 recaps whose resource topics map to the article through `GUIDES`. It sits between `<!-- session-notes:start -->` and `<!-- session-notes:end -->`; edit `GUIDES`, not the box.
+- The 3 newest recaps on the homepage, between `<!-- latest-notes:start -->` and `<!-- latest-notes:end -->` in `index.html`.
+- Give each recap a `seo_title` (60 characters or fewer) in the words people search for, like "Bitcoin Fees, Coin Selection, RBF and CPFP Explained". Without one the title is built from series and title.

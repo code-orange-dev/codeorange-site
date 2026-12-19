@@ -146,5 +146,6 @@
     }
   ],
   "game": true,
-  "hero_photo": "/assets/hero/mining-class.webp"
+  "hero_photo": "/assets/hero/mining-class.webp",
+  "seo_title": "2-of-3 Multisig with Trezor, Ledger and Coldcard in Sparrow"
 }

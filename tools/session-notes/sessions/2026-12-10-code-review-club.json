@@ -286,5 +286,6 @@
     }
   ],
   "ideas": "Left open on the call: if a Floresta wallet keeps only roots, how does it find your coins from just a seed? We said we would look it up. Our short answer: Floresta keeps a watch-only wallet for the addresses or descriptors you give it and picks out matching transactions while it checks blocks, and for older history it can rescan with compact block filters. Also mentioned: Floresta&rsquo;s mempool work, Floresta as a backend for Lightning nodes, and periodically trying privacy tools like Armada and SimpleX even when the network effect keeps us on Discord.",
-  "video": "QBfNrqBVHGQ"
+  "video": "QBfNrqBVHGQ",
+  "seo_title": "A Bitcoin Full Node on Your Phone: Floresta, Utreexo"
 }

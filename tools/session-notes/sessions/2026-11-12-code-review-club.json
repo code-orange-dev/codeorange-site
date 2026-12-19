@@ -270,5 +270,6 @@
       "w": "Before the fix the file was saved empty on shutdown, so the node had to find peers all over again on restart."
     }
   ],
-  "hero_photo": "/assets/hero/community-screen.webp"
+  "hero_photo": "/assets/hero/community-screen.webp",
+  "seo_title": "Mesh Networks, Bitcoin Address Spam and Floresta"
 }
