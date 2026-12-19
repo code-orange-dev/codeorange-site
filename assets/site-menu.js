@@ -9,7 +9,7 @@ const CO_PROGRAMS = [
   ["/programs/agentic-engineering", "Agentic Engineering"],
   ["/programs", "All programs"],
 ];
-const CO_EXTRA = [["/session-notes", "Session notes"], ["/articles", "Articles"]];
+const CO_EXTRA = [["/articles", "Articles"], ["/community", "Community"]];
 const coSignedIn = () => { try { return !!localStorage.getItem("mb-token"); } catch { return false; } };
 (() => {
   const nav = document.querySelector('.co-links, .desktop-nav, .nav-links, [data-mq="nav-links"]');
@@ -117,12 +117,12 @@ const coSignedIn = () => { try { return !!localStorage.getItem("mb-token"); } ca
     const prog = [...list.children].find((a) => /^\/programs\/?$/.test(a.getAttribute("href")));
     list.insertBefore(db, prog ? prog.nextSibling : null);
   }
-  // Phone menu only: one extra row for Session notes (not a desktop top-level button).
-  if (!links.some((a) => /^\/session-notes\/?$/.test(a.getAttribute("href")))) {
+  // Phone menu only: one extra row for Community (Session notes took its place in the top bar).
+  if (!links.some((a) => /^\/community\/?$/.test(a.getAttribute("href")))) {
     const extra = document.createElement("a");
-    extra.href = "/session-notes";
-    extra.textContent = "Session notes";
-    const before = [...list.children].find((a) => /^\/(community|about)\/?$/.test(a.getAttribute("href")));
+    extra.href = "/community";
+    extra.textContent = "Community";
+    const before = [...list.children].find((a) => /^\/about\/?$/.test(a.getAttribute("href")));
     list.insertBefore(extra, before || null);
   }
   if (actions) {
