@@ -314,5 +314,6 @@
       "w": "The scan private key. Razor picked the public key first in the live quiz and corrected himself: anyone can know your public keys."
     }
   ],
-  "video": "2b5FRV0B2kQ"
+  "video": "2b5FRV0B2kQ",
+  "seo_title": "How Wallets Find Silent Payments: Scanning Explained"
 }

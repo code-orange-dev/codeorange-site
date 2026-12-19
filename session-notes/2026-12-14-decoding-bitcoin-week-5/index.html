@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 5: fees, coin selection, RBF and a regtest lab</title>
+<title>Bitcoin Fees, Coin Selection, RBF and CPFP Explained</title>
 <meta name="description" content="Round four of the Decoding Bitcoin discussion: where the fee hides in a transaction, weight units and virtual bytes, how a wallet picks which coins to…">
 <link rel="canonical" href="https://codeorange.dev/session-notes/2026-12-14-decoding-bitcoin-week-5">
+<link rel="alternate" type="application/rss+xml" title="Code Orange session notes" href="https://codeorange.dev/session-notes/feed.xml">
 <meta name="theme-color" content="#F7931A">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Code Orange Dev School">
 <meta property="og:url" content="https://codeorange.dev/session-notes/2026-12-14-decoding-bitcoin-week-5">
-<meta property="og:title" content="Week 5: fees, coin selection, RBF and a regtest lab">
+<meta property="og:title" content="Bitcoin Fees, Coin Selection, RBF and CPFP Explained">
 <meta property="og:description" content="Round four of the Decoding Bitcoin discussion: where the fee hides in a transaction, weight units and virtual bytes, how a wallet picks which coins to…">
 <meta property="og:image" content="https://codeorange.dev/assets/session-notes/2026-12-14-decoding-bitcoin-week-5.jpg">
 <meta property="og:image:secure_url" content="https://codeorange.dev/assets/session-notes/2026-12-14-decoding-bitcoin-week-5.jpg">
@@ -22,7 +23,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Decoding Bitcoin: Week 5: fees, coin selection, RBF and a regtest lab", "description": "Round four of the Decoding Bitcoin discussion: where the fee hides in a transaction, weight units and virtual bytes, how a wallet picks which coins to spend and what goes wrong when it picks badly, dust, RBF and CPFP, and what drives the fee market. keypleb tried each idea live in Sparrow, including a fee bump, and Alex started the bitcoin-cli lab on regtest.", "datePublished": "2026-12-14", "url": "https://codeorange.dev/session-notes/2026-12-14-decoding-bitcoin-week-5", "image": "https://codeorange.dev/assets/session-notes/2026-12-14-decoding-bitcoin-week-5.jpg", "author": {"@type": "Organization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "video": {"@type": "VideoObject", "name": "Decoding Bitcoin: Week 5: fees, coin selection, RBF and a regtest lab", "description": "Round four of the Decoding Bitcoin discussion: where the fee hides in a transaction, weight units and virtual bytes, how a wallet picks which coins to spend and what goes wrong when it picks badly, dust, RBF and CPFP, and what drives the fee market. keypleb tried each idea live in Sparrow, including a fee bump, and Alex started the bitcoin-cli lab on regtest.", "uploadDate": "2026-12-14T21:00:00+08:00", "thumbnailUrl": "https://codeorange.dev/assets/session-notes/2026-12-14-decoding-bitcoin-week-5.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/bwoP5_TqHLY", "contentUrl": "https://www.youtube.com/watch?v=bwoP5_TqHLY"}}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CodeOrangeDevs">
-<meta name="twitter:title" content="Week 5: fees, coin selection, RBF and a regtest lab">
+<meta name="twitter:title" content="Bitcoin Fees, Coin Selection, RBF and CPFP Explained">
 <meta name="twitter:description" content="Round four of the Decoding Bitcoin discussion: where the fee hides in a transaction, weight units and virtual bytes, how a wallet picks which coins to…">
 <meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-12-14-decoding-bitcoin-week-5.jpg">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
@@ -689,7 +690,7 @@ bitcoin-cli -regtest -rpcwallet=miner -generate 1</pre></div>
         <li><a href="https://codeorange.dev/privacy-track" target="_blank" rel="noopener">Privacy Track</a>: Fedimint with Obi and Eric on 15 December</li>
       </ul>
       <p>Also on the call: Andy showed the new lesson and self-custody game on his Self Custody Academy site (link in the Discord chat). The original GitHub Classroom exercises were not available to us, so keypleb built a week 5 lab with bitcoin-cli on regtest instead. Idea for Wednesday's Agentic Engineering workshop: a demo of Omarchy. Open question for a future session: Taproot and hardware wallet safety, which came up but was not covered.</p>
-      <p><strong>Our guides on this:</strong> <a href="/articles/how-does-a-bitcoin-transaction-work">How Does a Bitcoin Transaction Work? A Step-by-Step Guide</a> &middot; <a href="/articles/what-is-a-utxo">What Is a UTXO? Bitcoin&#x27;s Coins Explained Simply</a> &middot; <a href="/articles/bitcoin-private-key-vs-public-key">Bitcoin Private Key vs Public Key vs Address, Explained</a> &middot; <a href="/articles/can-you-trust-a-hardware-wallet">Can You Trust Your Hardware Wallet? How to Verify It</a></p>
+      <p><strong>Our guides on this:</strong> <a href="/articles/how-does-a-bitcoin-transaction-work">How Does a Bitcoin Transaction Work? A Step-by-Step Guide</a> &middot; <a href="/articles/what-is-a-utxo">What Is a UTXO? Bitcoin's Unspent Outputs, Simply Explained</a> &middot; <a href="/articles/bitcoin-private-key-vs-public-key">Private Key vs Public Key vs Address: What's Safe to Share</a> &middot; <a href="/articles/can-you-trust-a-hardware-wallet">Can You Trust Your Hardware Wallet? How to Verify It</a></p>
       <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
     </div>
     <aside class="join-cta" id="join"><div><p class="eyebrow">Not too late</p><h3>Join the Decoding Bitcoin study cohort</h3><p>Free, every Monday on Discord, and you can join at any time. Sign up in 30 seconds, catch up with the recaps and come to the next session.</p></div><a class="button" href="/decoding-bitcoin#signup">Register free &rarr;</a></aside>

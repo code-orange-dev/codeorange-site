@@ -162,5 +162,6 @@
     }
   ],
   "game": true,
-  "hero_photo": "/assets/hero/privacy-roundtable.webp"
+  "hero_photo": "/assets/hero/privacy-roundtable.webp",
+  "seo_title": "How PayJoin Works: A Live Bitcoin Privacy Demo | Code Orange"
 }

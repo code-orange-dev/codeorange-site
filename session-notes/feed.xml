@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Code Orange Dev School Session Notes</title>
+    <link>https://codeorange.dev/session-notes</link>
+    <description>Recaps of Code Orange Dev School sessions: Decoding Bitcoin, Privacy Track, Code Review Club, workshops and more, with recordings and resources.</description>
+    <language>en</language>
+    <atom:link href="https://codeorange.dev/session-notes/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Self-Custody Workshop: Beat the $5 wrench with a time-delay vault</title>
+      <link>https://codeorange.dev/session-notes/2026-12-18-self-custody-workshop</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-18-self-custody-workshop</guid>
+      <description>Wrench attacks on bitcoiners keep rising, and keys alone don&#x27;t stop someone at your door. Marco Giorgetti and Riccardo Biffi of BitVault showed how a vault with a time delay you can&#x27;t change turns a robbery into a long wait, walked through their simulator and iPhone app, and answered questions on outages, open source, backups and hardware wallets.</description>
+      <category>Self-custody</category>
+      <pubDate>Fri, 18 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Agentic Engineering &amp; Vibe Coding Workshop: Omarchy: the Linux setup built for AI agents</title>
+      <link>https://codeorange.dev/session-notes/2026-12-16-agentic-engineering</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-16-agentic-engineering</guid>
+      <description>What Omarchy is, why our guest Otis moved 99% of his computing to it, and how to start. keypleb explained chatbot, agent and operating system in six slides. Otis made the case for an open system you can talk to, then got practical: try it first, sync your setup with chezmoi, self-host with an agent, run a pruned Bitcoin node and a Nostr relay.</description>
+      <category>AI agents</category>
+      <pubDate>Wed, 16 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Privacy Track: Fedimint: ecash, guardians and community custody</title>
+      <link>https://codeorange.dev/session-notes/2026-12-15-privacy-track-fedimint</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-15-privacy-track-fedimint</guid>
+      <description>Our first off-chain privacy tool, explained by the people who build it. Razor set up ecash, Eric Sirion of Fedimint showed how blind signatures and a group of guardians replace a single mint, and Obi Nwosu of Fedi covered community custody, Manifold guardians, privacy research and what to build next.</description>
+      <category>Privacy</category>
+      <pubDate>Tue, 15 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Decoding Bitcoin: Week 5: fees, coin selection, RBF and a regtest lab</title>
+      <link>https://codeorange.dev/session-notes/2026-12-14-decoding-bitcoin-week-5</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-14-decoding-bitcoin-week-5</guid>
+      <description>Round four of the Decoding Bitcoin discussion: where the fee hides in a transaction, weight units and virtual bytes, how a wallet picks which coins to spend and what goes wrong when it picks badly, dust, RBF and CPFP, and what drives the fee market. keypleb tried each idea live in Sparrow, including a fee bump, and Alex started the bitcoin-cli lab on regtest.</description>
+      <category>Bitcoin basics</category>
+      <pubDate>Mon, 14 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Code Review Club: A full node on your phone with Floresta</title>
+      <link>https://codeorange.dev/session-notes/2026-12-10-code-review-club</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-10-code-review-club</guid>
+      <description>Can a real Bitcoin full node fit on a phone? Our fellow stonepillar showed how Floresta does it with Utreexo, which swaps the 12 GB list of unspent coins for a few hashes under 1 KB. Then we read his Floresta PR together, and the call gave birth to a new Product Review Club. This time the notes come with three short animated explainers instead of games.</description>
+      <category>Bitcoin network</category>
+      <pubDate>Thu, 10 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Sovereign Bitcoiner Workshop: Can quantum break Bitcoin?</title>
+      <link>https://codeorange.dev/session-notes/2026-12-09-sovereign-bitcoiner-workshop</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-09-sovereign-bitcoiner-workshop</guid>
+      <description>The NSA told everyone to move to post-quantum cryptography fast, and Bitcoin Twitter panicked. Razor walked us through what was actually said, which coins are exposed, the brand new upgrade design on Delving Bitcoin, and what you can do today. Plus a Q&amp;A, a fact check and three mini-games.</description>
+      <category>Security</category>
+      <pubDate>Wed, 09 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Decoding Bitcoin: Week 4: inside a transaction, byte by byte</title>
+      <link>https://codeorange.dev/session-notes/2026-12-07-decoding-bitcoin-week-4</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-07-decoding-bitcoin-week-4</guid>
+      <description>Round three of the Decoding Bitcoin discussion: why Bitcoin writes numbers backwards, how a one-byte counter grows, what SegWit moved and why, nLockTime and a dead man&#x27;s switch, the marker and flag bytes and a live soft fork puzzle, txid vs wtxid. Then the fee exercises live, and the man who paid 291 BTC to send a few dollars.</description>
+      <category>Bitcoin basics</category>
+      <pubDate>Mon, 07 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Privacy Track: Silent Payments part 2: how your wallet finds its bitcoin</title>
+      <link>https://codeorange.dev/session-notes/2026-12-01-privacy-track-silent-payments-part-2</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-01-privacy-track-silent-payments-part-2</guid>
+      <description>Three live silent payments, a home-made chain analysis tool that guessed our change, and Razor on the receiving side: scan keys, tweak data, indexers and the four ways a wallet can find its payments. Plus a Q&amp;A, a fact check and four mini-games.</description>
+      <category>Privacy</category>
+      <pubDate>Tue, 01 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Decoding Bitcoin: Week 3: how a transaction lives</title>
+      <link>https://codeorange.dev/session-notes/2026-11-30-decoding-bitcoin-week-3</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-11-30-decoding-bitcoin-week-3</guid>
+      <description>The second discussion round of our Decoding Bitcoin cohort. The group walked a payment from wallet to mempool to block, asked what happens to a failed transaction, watched a live minimum-fee payment wait in the mempool, played with the Reorg Calculator, and took a raw transaction apart in the Transaction Decoder.</description>
+      <category>Bitcoin basics</category>
+      <pubDate>Mon, 30 Nov 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Decoding Bitcoin: Week 2: from DigiCash to UTXOs</title>
+      <link>https://codeorange.dev/session-notes/2026-11-23-decoding-bitcoin-week-2</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-11-23-decoding-bitcoin-week-2</guid>
+      <description>The first discussion round of our Decoding Bitcoin cohort. Six people explained the six week 1 questions: why earlier digital cash failed, the Genesis block and Pizza Day, hash functions, UTXOs as notes in a wallet, and don&#x27;t trust, verify. Plus Razor and Alex on the BOSS Challenge.</description>
+      <category>Bitcoin basics</category>
+      <pubDate>Mon, 23 Nov 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Agentic Engineering &amp; Vibe Coding Workshop: AI agents that pay in Bitcoin</title>
+      <link>https://codeorange.dev/session-notes/2026-11-18-agentic-engineering</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-11-18-agentic-engineering</guid>
+      <description>Guest Diego showed an open lab that turns agent sessions into constellations, a free Agentic Academy and a &quot;cyborg company&quot; where AI agents work in a 3D office. Then an agent paid for live Bitcoin data over Lightning with L402, and a Nostr bot earned zaps.</description>
+      <category>AI agents</category>
+      <pubDate>Wed, 18 Nov 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Privacy Track: Silent Payments: one address, no reuse</title>
+      <link>https://codeorange.dev/session-notes/2026-11-17-privacy-track-silent-payments</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-11-17-privacy-track-silent-payments</guid>
+      <description>A live silent payment from Cake Wallet to Shroud, a guest who builds the Dana wallet on what silent payments fix (and what they don&#x27;t), and Razor rebuilding the protocol from scratch: tweaked keys, Diffie-Hellman, Taproot. Plus where you can help.</description>
+      <category>Privacy</category>
+      <pubDate>Tue, 17 Nov 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Decoding Bitcoin: Week 1: how the cohort works</title>
+      <link>https://codeorange.dev/session-notes/2026-11-16-decoding-bitcoin-week-1</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-11-16-decoding-bitcoin-week-1</guid>
+      <description>Day one of our 10-week Decoding Bitcoin cohort. How the weeks work, how to earn the certificate, a tour of your personal dashboard, a live quiz where one changed letter scrambled half a hash, and Razor on what the BOSS Challenge is really like.</description>
+      <category>Bitcoin basics</category>
+      <pubDate>Mon, 16 Nov 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Code Review Club: Mesh networks, address spam and Floresta</title>
+      <link>https://codeorange.dev/session-notes/2026-11-12-code-review-club</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-11-12-code-review-club</guid>
+      <description>Three builders, three deep dives: Alex on FIPS, a mesh network where your Nostr npub is your address. Razor on a real attack on Bitcoin&#x27;s address relay, seen through peer-observer. And our newest fellow stonepillar on his Floresta work.</description>
+      <category>Bitcoin network</category>
+      <pubDate>Thu, 12 Nov 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Sovereign Bitcoiner Workshop: White Noise: private chats on Nostr</title>
+      <link>https://codeorange.dev/session-notes/2026-11-11-sovereign-bitcoiner-workshop</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-11-11-sovereign-bitcoiner-workshop</guid>
+      <description>Razor shows how end-to-end encrypted chat really works, from mixing a shared key to catching a man in the middle. Then we point White Noise at our own Nostr relay and look at what a relay can actually see.</description>
+      <category>Privacy</category>
+      <pubDate>Wed, 11 Nov 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Bitcoin Reading Club: The whitepaper abstract, line by line</title>
+      <link>https://codeorange.dev/session-notes/2026-10-28-bitcoin-reading-club</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-10-28-bitcoin-reading-club</guid>
+      <description>Our first Reading Club: the Bitcoin whitepaper abstract read sentence by sentence, from peer-to-peer cash to proof of work, the longest chain and nodes that come and go.</description>
+      <category>Bitcoin basics</category>
+      <pubDate>Wed, 28 Oct 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Agentic Engineering &amp; Coding Workshop: Agentic engineering and vibe coding</title>
+      <link>https://codeorange.dev/session-notes/2026-10-21-agentic-engineering</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-10-21-agentic-engineering</guid>
+      <description>Four builders showed what they made with AI agents this month: a self-custody simulator, mempool visualizers that rain lightning tips, a Bitcoin open-source issue finder and a voice-driven orchestrator for coding agents.</description>
+      <category>AI agents</category>
+      <pubDate>Wed, 21 Oct 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Privacy Track: PayJoin v2, tested live</title>
+      <link>https://codeorange.dev/session-notes/2026-10-20-privacy-track</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-10-20-privacy-track</guid>
+      <description>PayJoin part 2: how v2 hides your payment and your IP from the servers that pass the messages, what broke when we tried it live, and where you can help fix it.</description>
+      <category>Privacy</category>
+      <pubDate>Tue, 20 Oct 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Self-Custody Workshop: Build a multi-vendor multisig</title>
+      <link>https://codeorange.dev/session-notes/2026-10-16-self-custody-workshop</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-10-16-self-custody-workshop</guid>
+      <description>A live 2-of-3 multisig with Trezor, Ledger and Coldcard in Sparrow, a restore in Nunchuk, and every link shared on the call.</description>
+      <category>Self-custody</category>
+      <pubDate>Fri, 16 Oct 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Sovereign Bitcoiner Workshop: Why Privacy Matters</title>
+      <link>https://codeorange.dev/session-notes/2026-10-14-sovereign-bitcoiner-workshop</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-10-14-sovereign-bitcoiner-workshop</guid>
+      <description>Why “nothing to hide” is the wrong question, a live Lightning privacy test, and every link shared on the call.</description>
+      <category>Privacy</category>
+      <pubDate>Wed, 14 Oct 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Code Review Club: Your First Code Review</title>
+      <link>https://codeorange.dev/session-notes/2026-10-08-code-review-club</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-10-08-code-review-club</guid>
+      <description>Our first Code Review Club: a Nostr identity in one command, then a real Bitcoin pull request reviewed live, step by step.</description>
+      <category>Code review</category>
+      <pubDate>Thu, 08 Oct 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Privacy Track: How PayJoin Works</title>
+      <link>https://codeorange.dev/session-notes/2026-10-06-privacy-track</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-10-06-privacy-track</guid>
+      <description>The first Privacy Track: why Bitcoin needs privacy, how PayJoin fools chain analysis, and a real PayJoin sent live on the call.</description>
+      <category>Privacy</category>
+      <pubDate>Tue, 06 Oct 2026 13:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

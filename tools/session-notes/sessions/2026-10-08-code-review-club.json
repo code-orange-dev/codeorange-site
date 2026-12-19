@@ -286,5 +286,6 @@
     }
   ],
   "game": true,
-  "hero_photo": "/assets/hero/community-screen.webp"
+  "hero_photo": "/assets/hero/community-screen.webp",
+  "seo_title": "How to Review a Bitcoin Pull Request: First Steps"
 }

@@ -300,5 +300,6 @@
     }
   ],
   "game": true,
-  "hero_photo": "/assets/hero/site-screen.webp"
+  "hero_photo": "/assets/hero/site-screen.webp",
+  "seo_title": "Vibe Coding Bitcoin Apps with AI Agents: Demos | Code Orange"
 }

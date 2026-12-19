@@ -167,5 +167,6 @@
     }
   ],
   "game": true,
-  "hero_photo": "/assets/hero/privacy-roundtable.webp"
+  "hero_photo": "/assets/hero/privacy-roundtable.webp",
+  "seo_title": "PayJoin v2 Tested Live: How It Hides Your Payment"
 }
