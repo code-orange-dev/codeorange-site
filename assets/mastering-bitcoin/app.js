@@ -82,6 +82,20 @@
   const manualWeek = (wk) => Object.keys(C.assigned || {}).some((k) => k.startsWith(`w${wk}-q`));
   // Which session a week's questions are discussed at: C.discussAt = { 1: 2 } means week 1's questions are discussed in week 2's session.
   const discussLabel = (wk) => { const at = (C.discussAt || {})[wk] || wk; const d = sessionDates[at - 1]; return d ? `on Monday ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}` : "on Monday"; };
+  // Earlier weeks whose questions are discussed at week `wk`'s session (C.discussAt = { 5: 6 }: week 5's questions at week 6's session).
+  const discussedAt = (wk) => Object.keys(C.discussAt || {}).map(Number).filter((k) => C.discussAt[k] === wk && k !== wk && manualWeek(k)).sort((a, b) => a - b);
+  const discussNote = (wk) => {
+    const ks = discussedAt(wk);
+    if (!ks.length) return "";
+    const links = listJoin(ks.map((k) => `<a class="mb-weeklink" href="#week-${k}">week ${k} questions</a> (${esc(C.weeks[k - 1].title)})`));
+    return `<p class="mb-discuss"><strong>At this session:</strong> we talk through the ${links}. Owners, bring your answer.</p>`;
+  };
+  // Recording and notes of a session that has happened: C.recordings[week] = { video, recap } in cohort.js.
+  const recLinks = (wk) => {
+    const r = (C.recordings || {})[wk];
+    if (!r || !(r.video || r.recap)) return "";
+    return `<div class="mb-chapters mb-rec"><span class="mb-rec-label">Missed it?</span>${r.video ? `<a href="${esc(r.video)}" target="_blank" rel="noopener">▶ Watch the week ${wk} recording</a>` : ""}${r.recap ? `<a href="${esc(r.recap)}">Read the session notes</a>` : ""}</div>`;
+  };
   function manualOwner(names) {
     const people = names.map((n) => {
       const keys = n.split("|").map(norm).filter(Boolean);
@@ -196,12 +210,14 @@
             <p class="mb-summary">${esc(w.summary)}</p>
             <div class="mb-chapters">${chapters}${extra}</div>
             ${date ? `<p class="mb-when">Session: ${fmtDay(date)}, 7–8:30pm UTC+8 · your time: ${fmtLocal(date)} · on Discord</p>` : ""}
+            ${recLinks(wk)}
+            ${wi >= currentWeek ? discussNote(wk) : ""}
             ${w.intro ? `<div class="mb-intro"><strong>Intro week: no homework.</strong> ${esc(w.introNote || "")}</div>` : ""}
             <div class="mb-read"><span class="mb-count">${w.intro ? "Optional: read these after the session, any time this week" : total ? `${read} of ${total} have done the lessons` : "Do the lessons before Monday"}</span>${me ? tickButton(`w${wk}-r1`, isDone(me, `w${wk}-r1`), `I've done the week ${wk} lessons`).replace(/>Mark done</, ">I've done the lessons<").replace(/>Done</, ">Lessons done<") : ""}</div>
             <div class="mb-opening"><p class="mb-label">Opening question · everyone</p><p>${esc(w.opening)}</p></div>
             ${w.intro || C.autoAssign === false ? "" : `<div class="mb-roles-wrap"><p class="mb-label">Seminar roles this week</p><ul class="mb-roles">${roleChips}</ul></div>`}
             <div class="mb-cols">
-              <div><h3>Discussion questions</h3><p class="mb-hint">${w.intro && !manualWeek(wk) ? "Nothing to prepare. We'll talk these through together in the session." : manualWeek(wk) ? `Each question has an owner. Be ready to explain yours in a few minutes ${discussLabel(wk)}, and post your answer in the cohort channel on Discord.` : "Each question has one owner. Post your answer in the cohort channel on Discord before the session, then tick it done."}</p><ol class="mb-list">${questions}</ol></div>
+              <div><h3>Discussion questions</h3><p class="mb-hint">${w.intro && !manualWeek(wk) ? "Nothing to prepare. We'll talk these through together in the session." : manualWeek(wk) ? `Each question has an owner. Be ready to explain yours in a few minutes ${discussLabel(wk)}, and post your answer in the cohort channel on Discord.` : C.autoAssign === false ? `Owners are picked after the session${date ? ` on ${fmtDay(date)}` : ""}. Nothing to prepare from this list yet.` : "Each question has one owner. Post your answer in the cohort channel on Discord before the session, then tick it done."}</p><ol class="mb-list">${questions}</ol></div>
               <div><h3>Exercises</h3><p class="mb-hint">${w.intro ? "Week 1 warm-ups, not counted. From week 2, exercises are required for the certificate." : "<strong>Required for the certificate.</strong> Do them on Decoding Bitcoin, share what you got on Discord, then tick each one off. Can't make Monday live? Posting your work on Discord counts as attending."}</p>${w.practice ? `<a class="button small mb-practice" href="${esc(w.practice)}" target="_blank" rel="noopener">Do this week's exercises on Decoding Bitcoin ↗</a>` : ""}<ol class="mb-list">${exercises}</ol></div>
             </div>
             <a class="mb-checklink" href="/decoding-bitcoin/check#week-${wk}"><b>Weekly check</b> · 5 questions on this week, answers explained →</a>
@@ -678,7 +694,7 @@
   });
   // Rail links open the week they point to.
   document.addEventListener("click", (ev) => {
-    const a = ev.target.closest(".mb-rail a");
+    const a = ev.target.closest(".mb-rail a, a.mb-weeklink");
     if (!a || !a.getAttribute("href").startsWith("#")) return;
     const d = document.querySelector(a.getAttribute("href"));
     if (d) { d.open = true; state.open.add(Number(d.dataset.week)); }
