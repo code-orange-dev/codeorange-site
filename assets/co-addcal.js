@@ -65,6 +65,38 @@
     return a;
   }
 
+  // A real workshop photo for each class card, picked by the class title in the calendar.
+  // First match wins; a class with no match gets the neutral "class-default" photo.
+  // Files: /assets/class-cards/<name>.webp, 720x405 (16:9), faces already covered in the source photos.
+  var PHOTO_DIR = "/assets/class-cards/", PHOTO_V = "?v=20261221a";
+  var PHOTOS = [
+    [/decoding/i, "decoding-bitcoin", "Class watching a projected slide at a Code Orange session"],
+    [/agentic|vibe/i, "agentic-bali", "Builders with laptops around a table at a Code Orange workshop", /bali|bitcoin house/i],
+    [/agentic|vibe/i, "agentic-online", "Laptop showing a synced Bitcoin node dashboard at a workshop"],
+    [/reading/i, "reading-club", "T-shirt printed with the Bitcoin white paper"],
+    [/bitcoin house|bitcoin workshop/i, "bitcoin-house-workshop", "People in discussion at a Code Orange workshop in Bali"],
+    [/privacy/i, "privacy-track", "Group around a long table at a Code Orange privacy workshop"],
+    [/basics/i, "bitcoin-basics", "Teacher at a whiteboard in front of a Code Orange class"],
+    [/sovereign/i, "sovereign-bitcoiner", "Bitcoin nodes and a hardware wallet from the Code Orange kit"],
+    [/self[ -]?custody/i, "self-custody", "Hand on a signing device among hardware wallets and seed cards"],
+    [/code review/i, "code-review-club", "Hands holding a hardware wallet next to a laptop"],
+    [/protocol/i, "protocol-fundamentals", "Circuit boards and a small miner on a workshop table"]
+  ];
+  function photo(ev) {
+    var t = ev.title + " " + (ev.location || ""), hit = ["", "class-default", "Hardware wallets and Code Orange kit on a workshop table"];
+    for (var i = 0; i < PHOTOS.length; i++) {
+      if (PHOTOS[i][0].test(ev.title) && (!PHOTOS[i][3] || PHOTOS[i][3].test(t))) { hit = PHOTOS[i]; break; }
+    }
+    var box = el("div", "coadd-photo"), img = document.createElement("img");
+    img.src = PHOTO_DIR + hit[1] + ".webp" + PHOTO_V;
+    img.alt = hit[2];
+    img.width = 720; img.height = 405;
+    img.loading = "lazy"; img.decoding = "async";
+    img.onerror = function () { box.remove(); }; // a missing photo never leaves a broken-image box
+    box.appendChild(img);
+    return box;
+  }
+
   // Next upcoming session per class (recurring classes first, then one-offs), max 8.
   function classes(events) {
     var now = Date.now(), seen = {}, out = [];
@@ -82,6 +114,7 @@
 
   function card(ev) {
     var c = el("article", "coadd-card");
+    c.appendChild(photo(ev));
     c.appendChild(el("h4", "coadd-title", ev.title));
     var meta = el("p", "coadd-meta");
     meta.appendChild(el("b", "", rhythm(ev)));

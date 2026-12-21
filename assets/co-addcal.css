@@ -12,6 +12,10 @@
 .coadd-list[hidden] { display: none; }
 .coadd-card { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.035); transition: border-color .15s; }
 .coadd-card:hover { border-color: rgba(247,147,26,.5); }
+.coadd-card { overflow: hidden; }
+.coadd-photo { flex: 0 0 auto; margin: -16px -16px 8px; aspect-ratio: 16 / 9; background: #161616; border-bottom: 1px solid rgba(255,255,255,.08); overflow: hidden; }
+.coadd-photo img { display: block; width: 100% !important; max-width: none; height: 100% !important; margin: 0; border: 0; border-radius: 0; object-fit: cover; filter: saturate(.94); transition: transform .45s ease, filter .3s ease; }
+.coadd-card:hover .coadd-photo img { transform: scale(1.04); filter: none; }
 .coadd-title { margin: 0 !important; color: var(--tx); font: 700 17px/1.25 "Inter", system-ui, sans-serif !important; }
 .coadd-meta { margin: 0 !important; color: var(--mu) !important; font-size: 13.5px !important; line-height: 1.45 !important; }
 .coadd-meta b { color: var(--o2); font-weight: 600; }
@@ -31,6 +35,8 @@
 @media (max-width: 640px) {
   .coadd { padding: 18px 16px; border-radius: 14px; }
   .coadd-list { grid-template-columns: 1fr; }
+  .coadd-photo { aspect-ratio: 2 / 1; }
   .coadd-acts .coadd-btn { flex: 1 1 0; }
   .coadd-all .coadd-acts { width: 100%; }
 }
+@media (prefers-reduced-motion: reduce) { .coadd-photo img { transition: none; } .coadd-card:hover .coadd-photo img { transform: none; } }
