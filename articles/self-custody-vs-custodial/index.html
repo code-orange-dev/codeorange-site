@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Happens When an Exchange Fails? Self-Custody vs Custodial</title>
+<meta name="description" content="Self custody vs custodial Bitcoin: what happened to Mt. Gox and FTX customers, how an exchange, an ETF and your own wallet differ, and the risks of each.">
+<link rel="canonical" href="https://codeorange.dev/articles/self-custody-vs-custodial">
+<link rel="alternate" type="application/rss+xml" title="Code Orange Dev School Articles" href="https://codeorange.dev/feed.xml">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/articles/self-custody-vs-custodial">
+<meta property="og:title" content="What Happens When an Exchange Fails? Self-Custody vs Custodial">
+<meta property="og:description" content="Self custody vs custodial Bitcoin: what happened to Mt. Gox and FTX customers, how an exchange, an ETF and your own wallet differ, and the risks of each.">
+<meta property="og:image" content="https://codeorange.dev/assets/hero/roundtable.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/hero/roundtable.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Beginners with laptops around a long table at a Code Orange workshop">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:author" content="Andy">
+<meta name="author" content="Andy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodeOrangeDevs">
+<meta name="twitter:title" content="What Happens When an Exchange Fails? Self-Custody vs Custodial">
+<meta name="twitter:description" content="Self custody vs custodial Bitcoin: what happened to Mt. Gox and FTX customers, how an exchange, an ETF and your own wallet differ, and the risks of each.">
+<meta name="twitter:image" content="https://codeorange.dev/assets/hero/roundtable.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "What Happens When an Exchange Fails? Self-Custody vs Custodial", "description": "Self custody vs custodial Bitcoin: what happened to Mt. Gox and FTX customers, how an exchange, an ETF and your own wallet differ, and the risks of each.", "image": ["https://codeorange.dev/assets/hero/roundtable.jpg"], "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Person", "name": "Andy", "image": "https://codeorange.dev/assets/articles/andy.jpg"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev", "logo": {"@type": "ImageObject", "url": "https://codeorange.dev/assets/logo-v3-wordmark.svg"}, "email": "hello@codeorange.dev", "sameAs": ["https://github.com/code-orange-dev", "https://x.com/CodeOrangeDevs", "https://www.instagram.com/codeorangedevs", "https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0"]}, "mainEntityOfPage": "https://codeorange.dev/articles/self-custody-vs-custodial", "keywords": "self custody vs custodial, custodial vs non custodial bitcoin, exchange bankruptcy, mt gox, ftx, bitcoin etf vs self custody, not your keys not your coins", "wordCount": 1514}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between self custody and custodial Bitcoin?", "acceptedAnswer": {"@type": "Answer", "text": "With custodial Bitcoin, a company such as an exchange holds the private keys and owes you the coins. With self-custody, you hold the keys yourself, usually as a seed phrase and a hardware wallet, and nobody can freeze or lose your coins for you."}}, {"@type": "Question", "name": "What happens to my bitcoin if an exchange goes bankrupt?", "acceptedAnswer": {"@type": "Answer", "text": "Your balance becomes a claim in a bankruptcy process. Mt. Gox customers waited over ten years for repayments to begin. FTX customers were repaid based on November 2022 prices, not in the bitcoin they held."}}, {"@type": "Question", "name": "Is a Bitcoin ETF the same as owning bitcoin?", "acceptedAnswer": {"@type": "Answer", "text": "No. You own shares in a fund, and a custodian holds the bitcoin for the fund. You cannot send ETF shares to a Bitcoin wallet or spend them as bitcoin."}}, {"@type": "Question", "name": "Is self-custody safer than an exchange?", "acceptedAnswer": {"@type": "Answer", "text": "It removes the risk of the company failing, freezing withdrawals or misusing funds. It adds the risk of losing or exposing your own backup, so you need to learn how to store and test your seed phrase."}}, {"@type": "Question", "name": "Can I start self-custody with a small amount?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it is the best way to learn. Practise sending, backing up and restoring with a small amount before you move your savings."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://codeorange.dev/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://codeorange.dev/articles"}, {"@type": "ListItem", "position": 3, "name": "What Happens When an Exchange Fails? Self-Custody vs Custodial", "item": "https://codeorange.dev/articles/self-custody-vs-custodial"}]}]}</script>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261216a">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+
+.article-hero .hero-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+.article-hero h1 { max-width: 900px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 32px 24px; }
+.article-figure { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.article-figure.inline { margin: 8px 0 32px; }
+.article-figure.inline img { aspect-ratio: auto; }
+.article-figure figcaption { padding: 12px 16px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.byline { align-items: center; }
+.byline-avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(247,147,26,.5); }
+.author-box { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.author-box img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--orange); flex: 0 0 auto; }
+.author-box strong { font-size: 18px; }
+.author-box p { margin: 2px 0 0; color: var(--dim); }
+.prose { color: var(--muted); font-size: 19px; line-height: 1.78; }
+.prose p, .prose ul, .prose ol { margin: 0 0 24px; }
+.prose h2 { margin: 52px 0 18px; font-size: clamp(28px, 2.8vw, 40px); }
+.prose strong { color: var(--text); }
+.prose a { color: var(--orange); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li { margin-bottom: 10px; padding-left: 4px; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose .pull { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 12px 12px 0; color: var(--text); font-size: 21px; }
+.prose .closing { color: var(--text); font-size: 21px; }
+.newsletter { max-width: 760px; margin: 24px auto 0; padding: 0 32px; }
+.newsletter-card { padding: 30px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; }
+.newsletter-card h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.newsletter-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,6,6,.6); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.newsletter-form input[type=email]:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.newsletter-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.article-list { display: grid; gap: 22px; }
+.article-card { display: grid; grid-template-columns: 320px 1fr; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); transition: transform .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.article-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.article-card p { color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) {
+  .article-wrap { padding: 40px 20px 16px; }
+  .newsletter { padding: 0 20px; }
+  .prose { font-size: 17px; }
+  .prose .pull, .prose .closing { font-size: 19px; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-card img { min-height: 200px; max-height: 240px; }
+}
+@media (max-width: 560px) {
+  .article-wrap { padding: 32px 18px 12px; }
+  .newsletter { padding: 0 18px; }
+  .newsletter-card { padding: 22px; }
+  .newsletter-form button { width: 100%; }
+}
+.table-wrap { overflow-x: auto; margin: 24px 0; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-wrap th, .table-wrap td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table-wrap th { color: var(--orange); font-weight: 600; }
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261216a">
+<script src="/assets/co-theme.js?v=20261216a"></script>
+<script src="/assets/site-menu.js?v=20261219a" defer></script>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/session-notes">Session notes</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/session-notes">Session notes</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero article-hero" style="--hero-photo:url('/assets/hero/roundtable.jpg')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+    <div class="glow"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><a href="/articles" style="text-decoration:none">/Articles</a>/self-custody-vs-custodial_</p>
+        <h1>What Happens When an Exchange Fails? <span class="orange">Self-Custody vs Custodial.</span></h1>
+        <p class="lead">What happened to customers of Mt. Gox and FTX, how an exchange account, a Bitcoin ETF and your own wallet really differ, and the honest risks of each.</p>
+        <p class="byline"><img class="byline-avatar" src="/assets/articles/andy.webp" alt="" width="34" height="34"><span class="pill orange">By Andy</span><span class="pill"><time datetime="2026-12-21">December 21, 2026</time></span><span class="pill">7 min read</span></p>
+      </div>
+    </div>
+  </section>
+  <article class="article-wrap">
+    <figure class="article-figure"><img src="/assets/hero/roundtable.jpg" alt="Beginners with laptops around a long table at a Code Orange workshop" width="1200" height="750" style="max-width:560px;margin-left:auto;margin-right:auto"></figure>
+    <div class="prose">
+      <p>If you bought bitcoin on an exchange, you have probably wondered what happens to it if the company goes bust. That question is the heart of <strong>self custody vs custodial</strong>. With custodial Bitcoin, a company holds the keys for you. With self-custody, you hold them yourself.</p>
+      <p>This guide looks at two real exchange failures, then compares the three ways most beginners hold bitcoin going into 2027: an exchange account, a Bitcoin ETF, and their own wallet. It is education, not financial advice. We are not telling you to buy anything.</p>
+
+      <h2>Custodial vs self-custody in one minute</h2>
+      <p>Whoever holds the <strong>private keys</strong> controls the bitcoin. That is the whole difference.</p>
+      <ul>
+        <li><strong>Custodial:</strong> an exchange, app or fund holds the keys. You see a balance on a screen, but what you really have is a promise from the company to give you bitcoin when you ask.</li>
+        <li><strong>Self-custody:</strong> you hold the keys, usually as a 12 or 24 word seed phrase and a hardware wallet. Nobody has to approve your withdrawal, because there is nothing to withdraw from.</li>
+      </ul>
+      <p>New to keys? Start with <a href="/articles/bitcoin-private-key-vs-public-key">Private Key vs Public Key</a> and <a href="/articles/what-is-a-seed-phrase">What Is a Seed Phrase?</a>.</p>
+
+      <h2>What happens when an exchange fails</h2>
+      <p>Exchanges rarely fail in one day. The usual pattern is: withdrawals slow down, then stop, then the company files for bankruptcy. From that moment your balance is no longer bitcoin you can move. It becomes a <strong>claim</strong> in a court process, and you wait with the other creditors.</p>
+      <h3>Mt. Gox (2014)</h3>
+      <p>Mt. Gox was the biggest Bitcoin exchange of its time. <a href="https://www.theblock.co/learn/business/what-is-mt-gox-306141" target="_blank" rel="noopener">The Block</a> reports it handled over 70% of all bitcoin transactions by early 2013. In February 2014 it halted trading, and on February 28, 2014 it filed for bankruptcy in Japan, with about 850,000 BTC missing.</p>
+      <p>Customers then waited more than ten years. Repayments only began in July 2024. In October 2026 a Tokyo court pushed the repayment deadline out again, to October 31, 2027, <a href="https://decrypt.co/381392/mt-gox-pushes-repayment-deadline-to-2027-with-2-8b-in-bitcoin-still-to-distribute" target="_blank" rel="noopener">according to Decrypt</a>.</p>
+      <h3>FTX (2022)</h3>
+      <p>FTX halted customer withdrawals on November 6, 2022 and filed for Chapter 11 bankruptcy on November 11. In its complaint against founder Sam Bankman-Fried, the <a href="https://www.sec.gov/newsroom/press-releases/2022-219" target="_blank" rel="noopener">US Securities and Exchange Commission</a> alleged an "undisclosed diversion of FTX customers&rsquo; funds" to Alameda Research, his trading firm.</p>
+      <p>The estate later started paying customers back, but the claims were valued at November 2022 prices. <a href="https://www.nbcnews.com/business/business-news/ftx-customers-may-get-money-back-no-gains-crypto-price-increases-rcna151211" target="_blank" rel="noopener">NBC News</a> reported that customers "will not see the gains on their holdings of bitcoin" since the collapse. So someone who held 1 BTC on FTX did not get 1 BTC back. They got a dollar amount based on the price at the worst moment.</p>
+      <h3>The lesson</h3>
+      <p>In both cases, customers who had moved their coins to their own wallets before the trouble were not part of the bankruptcy at all. Their bitcoin was never on the exchange&rsquo;s books. That is the practical meaning of "not your keys, not your coins."</p>
+
+      <h2>Exchange vs ETF vs self-custody</h2>
+      <p>Since January 2024 there is a third option many beginners ask about. On January 10, 2024 the SEC <a href="https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023" target="_blank" rel="noopener">approved the listing and trading</a> of spot bitcoin ETP shares, often called Bitcoin ETFs. In the same statement the SEC chair said: "we did not approve or endorse bitcoin."</p>
+      <p>An ETF is a fund. You buy shares in a brokerage account, and a custodian holds bitcoin for the fund. You never hold any keys, and you cannot send ETF shares to a Bitcoin wallet or pay someone with them. The SEC <a href="https://www.sec.gov/newsroom/press-releases/2025-101-sec-permits-kind-creations-redemptions-crypto-etps" target="_blank" rel="noopener">allowed in-kind creations and redemptions</a> in July 2025, but only "by authorized participants", which are large firms, not everyday shareholders.</p>
+      <p>Here is how the three compare:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>Exchange account</th><th>Bitcoin ETF</th><th>Self-custody</th></tr></thead>
+        <tbody>
+          <tr><td>Who holds the keys</td><td>The exchange</td><td>The fund&rsquo;s custodian</td><td>You</td></tr>
+          <tr><td>What you own</td><td>A claim on the company</td><td>Shares in a fund</td><td>Bitcoin itself</td></tr>
+          <tr><td>Can you send bitcoin to anyone</td><td>Only if the exchange allows it</td><td>No</td><td>Yes</td></tr>
+          <tr><td>When you can act</td><td>When the exchange is open and willing</td><td>Market hours, through a broker</td><td>Any time</td></tr>
+          <tr><td>Main risk</td><td>Hacks, fraud, frozen withdrawals, bankruptcy</td><td>Fund and broker rules, no use of bitcoin</td><td>Losing your backup, theft, mistakes</td></tr>
+          <tr><td>Who fixes a mistake</td><td>Their support team</td><td>Your broker</td><td>Only you</td></tr>
+        </tbody>
+      </table></div>
+      <p>Each column is a trade-off, not a winner. An ETF puts you inside the traditional finance system, with its rules and protections, but you give up what makes Bitcoin different: money you can hold and move yourself. An exchange is a handy on-ramp, but a balance left there carries the risks we saw above.</p>
+
+      <h2>The honest risks of self-custody</h2>
+      <p>Self-custody removes the company risk. It does not remove all risk. It moves the job to you.</p>
+      <ul>
+        <li><strong>Losing your backup.</strong> If you lose your seed phrase and your device, nobody can recover your coins.</li>
+        <li><strong>Someone finding your backup.</strong> Anyone who reads your seed phrase can take everything.</li>
+        <li><strong>Mistakes.</strong> A wrong address or a fake wallet app cannot be undone by a support desk.</li>
+        <li><strong>Physical threats.</strong> We cover this in <a href="/articles/five-dollar-wrench-attack">How to Defend Against a $5 Wrench Attack</a>.</li>
+        <li><strong>Family.</strong> If only you know how your setup works, your heirs may not be able to reach it.</li>
+      </ul>
+      <p>The good news is that every one of these risks can be learned and planned for, and you can practise with a small amount first.</p>
+      <figure class="article-figure inline"><img src="/assets/programs/workshop-coldcard-table.jpg" alt="Signing devices, SeedQR plates and seed word cards spread across a Code Orange workshop table" width="750" height="1000" loading="lazy"></figure>
+
+      <h2>How beginners usually start self-custody</h2>
+      <ol>
+        <li><strong>Learn on a small amount.</strong> Practise with an amount you would not miss.</li>
+        <li><strong>Get a hardware wallet</strong> from the maker&rsquo;s own website, and check it is genuine. See <a href="/articles/can-you-trust-a-hardware-wallet">Can You Trust Your Hardware Wallet?</a></li>
+        <li><strong>Write down your seed phrase</strong> on paper or metal. Never type it into a phone or computer.</li>
+        <li><strong>Test your backup.</strong> Wipe the device, restore it from your words, and make sure the same addresses come back.</li>
+        <li><strong>Send a small test transaction</strong> to your new wallet before you move more.</li>
+        <li><strong>Grow your setup</strong> as your savings grow. Many people later move to multisig. Read <a href="/articles/multisig-vs-hardware-wallet">Multisig vs Hardware Wallet</a> when you are ready.</li>
+      </ol>
+      <p>For the big picture, read <a href="/articles/why-self-custody-matters">Why Self-Custody Matters</a>.</p>
+      <figure class="article-figure inline"><img src="/assets/articles/chiang-mai-multisig-laptop.jpg" alt="A laptop showing a Build a Multisig Wallet slide next to hardware signing devices" width="1050" height="1400" loading="lazy"></figure>
+
+      <h2>Learn it hands-on, for free</h2>
+      <p>Reading helps, but doing it once with someone next to you helps more. Our free <a href="/programs/sovereign-bitcoiner">Sovereign Bitcoiner workshop</a> meets online every month and covers hardware wallets, multisig, full nodes and inheritance planning. Notes from our latest session are in <a href="/session-notes/2026-12-18-self-custody-workshop">Beat the $5 wrench with a time-delay vault</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is the difference between self custody and custodial Bitcoin?</h3>
+      <p>With custodial Bitcoin, a company such as an exchange holds the private keys and owes you the coins. With self-custody, you hold the keys yourself, usually as a seed phrase and a hardware wallet, and nobody can freeze or lose your coins for you.</p>
+      <h3>What happens to my bitcoin if an exchange goes bankrupt?</h3>
+      <p>Your balance becomes a claim in a bankruptcy process. Mt. Gox customers waited over ten years for repayments to begin. FTX customers were repaid based on November 2022 prices, not in the bitcoin they held.</p>
+      <h3>Is a Bitcoin ETF the same as owning bitcoin?</h3>
+      <p>No. You own shares in a fund, and a custodian holds the bitcoin for the fund. You cannot send ETF shares to a Bitcoin wallet or spend them as bitcoin.</p>
+      <h3>Is self-custody safer than an exchange?</h3>
+      <p>It removes the risk of the company failing, freezing withdrawals or misusing funds. It adds the risk of losing or exposing your own backup, so you need to learn how to store and test your seed phrase.</p>
+      <h3>Can I start self-custody with a small amount?</h3>
+      <p>Yes, and it is the best way to learn. Practise sending, backing up and restoring with a small amount before you move your savings.</p>
+      <p><strong>The easiest next step: <a href="https://discord.gg/6XPJ96sCY4" target="_blank" rel="noopener">join the Code Orange Discord</a></strong> and ask your self-custody questions. Our community helps beginners set up their first wallet. It&rsquo;s free.</p>
+    </div>
+    <div class="prose" id="keep-reading"><h2>Keep reading</h2><ul><li><a href="/articles/why-self-custody-matters">Why Self-Custody Matters: Get Your Bitcoin Off the Exchange</a></li><li><a href="/articles/what-is-a-seed-phrase">What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</a></li><li><a href="/articles/multisig-vs-hardware-wallet">Multisig vs Hardware Wallet: Is Multisig Safer?</a></li></ul></div>
+    <aside class="author-box" aria-label="About the author">
+      <img src="/assets/articles/andy.webp" alt="Andy" width="72" height="72" loading="lazy">
+      <div><p class="eyebrow" style="margin:0 0 4px">Written by</p><strong>Andy</strong><p>Code Orange Dev School</p></div>
+    </aside>
+  </article>
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-card">
+    <p class="eyebrow">Newsletter</p>
+    <h2 id="newsletter-title">Get new articles by email.</h2>
+    <p>Practical Bitcoin self-custody and developer writing from Code Orange Dev School. No spam, unsubscribe anytime.</p>
+    <form class="newsletter-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post" target="_blank">
+      <label class="sr-only" for="newsletter-email">Email address</label>
+      <input type="email" name="fields[email]" id="newsletter-email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+      <button class="button" type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-msg" role="status" aria-live="polite" hidden></p>
+    <script>(function(){var f=document.querySelector('.newsletter-form');if(!f||!window.fetch)return;var m=f.parentNode.querySelector('.newsletter-msg');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){m.hidden=false;if(d&&d.success){m.textContent='Almost done: check your inbox and click the confirmation link.';f.reset();}else{m.textContent='That did not work. Please check the email address and try again.';}}).catch(function(){f.submit();}).then(function(){b.disabled=false;});});})();</script>
+  </div>
+</section>
+  <section class="section-inner final-cta">
+  <p class="eyebrow">Bitcoin Only</p>
+  <h2>Ready to become a Bitcoin builder?</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Start with Decoding Bitcoin, our free study cohort on Discord. Mondays 7pm WITA, join anytime. Sign-up takes 30 seconds.</p>
+  <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join the free Decoding Bitcoin cohort</a><a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+  <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Real workshops. Real devices. Real Bitcoin builders.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

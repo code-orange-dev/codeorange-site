@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>What Happens When an Exchange Fails? Self-Custody vs Custodial</title>
+      <link>https://codeorange.dev/articles/self-custody-vs-custodial</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/self-custody-vs-custodial</guid>
+      <description>Self custody vs custodial Bitcoin: what happened to Mt. Gox and FTX customers, how an exchange, an ETF and your own wallet differ, and the risks of each.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Run a Bitcoin Node on a Cheap Computer with Floresta</title>
       <link>https://codeorange.dev/articles/run-bitcoin-node-cheap-computer</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/run-bitcoin-node-cheap-computer</guid>
