@@ -269,7 +269,7 @@ h3 { margin: 0; font-size: 26px; line-height: 1.15; }
   </nav>
 </header>
 <main>
-  <section class="hero article-hero" style="--hero-photo:url('/assets/hero/meetup-projector.jpg')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+  <section class="hero article-hero" style="--hero-photo:none"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
     <div class="glow"></div>
     <div class="hero-grid">
       <div>
@@ -310,11 +310,9 @@ h3 { margin: 0; font-size: 26px; line-height: 1.15; }
       <h2>Two tools that go further</h2>
       <p><strong><a href="/articles/what-is-payjoin">Payjoin</a> breaks the rules.</strong> The person you pay adds one of their own coins to the transaction. Now the inputs belong to two people, the &ldquo;all inputs are one person&rdquo; rule is wrong, and the output amounts no longer show what was paid. We sent a payjoin live at our <a href="/session-notes/2026-10-06-privacy-track">first Privacy Track session</a>.</p>
       <p><strong><a href="/articles/silent-payments-bitcoin">Silent payments</a> hide who you paid.</strong> You share one static address, and every payment to it lands on a new, unlinkable address. That ends address reuse, but it doesn&rsquo;t hide which output is your change. Use it together with the habits above.</p>
-      <figure class="article-figure inline"><img src="/assets/hero/ecash-session.jpg" alt="Developers with laptops around a long wooden table at a Code Orange session in Bali, faces covered" width="960" height="600" loading="lazy"><figcaption>A Privacy Track session in Bali.</figcaption></figure>
       <p>Ecash, like <a href="/articles/fedimint-for-the-debanked">Fedimint</a>, sidesteps the problem: payments inside a mint never touch the chain, so there is no change to find. The trade-off is trusting the mint&rsquo;s guardians with your coins.</p>
 
       <h2>Try it on your own transactions</h2>
-      <figure class="article-figure inline"><img src="/assets/hero/community-circle.jpg" alt="Builders with laptops around a table at a Code Orange meetup in Bali, faces covered" width="960" height="600" loading="lazy"><figcaption>Bring a transaction to the next Privacy Track and we will look at it together.</figcaption></figure>
       <p>Paste one of your past transaction IDs into a block explorer, ideally one running on your own node. Could a stranger tell which output was the payment? If yes, use the fixes above next time.</p>
       <p class="closing">We practice this live in the <a href="/privacy-track">Bitcoin Privacy Track</a>, every 1st and 3rd Tuesday on Discord. It&rsquo;s free, and you can drop in anytime.</p>
     </div>
