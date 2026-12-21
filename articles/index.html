@@ -271,6 +271,14 @@ h3 { margin: 0; font-size: 26px; line-height: 1.15; }
         <h1>Notes from the <span class="orange">school.</span></h1>
         <p class="lead">Articles on Bitcoin self-custody, privacy, and open-source development from Code Orange Dev School.</p>
         <p style="margin:0"><a class="pill" href="/session-notes" style="text-decoration:none">Session notes &rarr;</a></p>
+        <nav class="topic-chips" aria-label="Filter articles by topic" data-topic-chips hidden>
+          <button type="button" data-topic="all" aria-pressed="true">All</button>
+          <button type="button" data-topic="basics" aria-pressed="false">Bitcoin basics</button>
+          <button type="button" data-topic="self-custody" aria-pressed="false">Self-custody</button>
+          <button type="button" data-topic="privacy" aria-pressed="false">Privacy</button>
+          <button type="button" data-topic="developers" aria-pressed="false">Developers</button>
+          <button type="button" data-topic="community" aria-pressed="false">Community</button>
+        </nav>
       </div>
     </div>
   </section>
@@ -687,6 +695,36 @@ h3 { margin: 0; font-size: 26px; line-height: 1.15; }
   <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join the free Decoding Bitcoin cohort</a><a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
   <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
 </section>
+<style>
+.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.topic-chips button { cursor: pointer; min-height: 40px; padding: 8px 15px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; background: rgba(10,10,10,.5); color: #F5F5F5; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.topic-chips button:hover { border-color: #F7931A; }
+.topic-chips button[aria-pressed="true"] { border-color: #F7931A; background: #F7931A; color: #0A0A0A; }
+.topic-chips button small { margin-left: 6px; font-size: 12px; font-weight: 600; opacity: .7; }
+.article-list .article-card[hidden] { display: none !important; }
+</style>
+<script>
+/* Topic filter for the article list. Reads each card's orange label, so new cards need nothing extra. */
+(function(){
+  var nav=document.querySelector('[data-topic-chips]'); if(!nav) return;
+  var cards=[].slice.call(document.querySelectorAll('.article-list .article-card')); if(!cards.length) return;
+  var map={'learning':'basics','guide':'basics','payments':'basics','self-custody':'self-custody','privacy':'privacy','developers':'developers','fellowship':'developers','lightning':'developers','community':'community','freedom tech':'community','mining':'community'};
+  var counts={all:cards.length};
+  cards.forEach(function(c){var l=c.querySelector('.pill.orange');var t=map[(l?l.textContent:'').trim().toLowerCase()]||'';c.setAttribute('data-topic',t);if(t)counts[t]=(counts[t]||0)+1;});
+  var buttons=[].slice.call(nav.querySelectorAll('button[data-topic]'));
+  buttons.forEach(function(b){var n=counts[b.getAttribute('data-topic')]||0;if(!n){b.hidden=true;return;}var s=document.createElement('small');s.textContent=n;b.appendChild(s);});
+  function show(topic,push){
+    if(!counts[topic]) topic='all';
+    cards.forEach(function(c){c.hidden=topic!=='all'&&c.getAttribute('data-topic')!==topic;});
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-topic')===topic?'true':'false');});
+    if(push&&window.history&&history.replaceState) history.replaceState(null,'',topic==='all'?location.pathname:'#'+topic);
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-topic'),true);});});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),false);});
+  nav.hidden=false;
+  show(location.hash.slice(1)||'all',false);
+})();
+</script>
 </main>
 <footer class="footer">
   <div class="footer-media">
