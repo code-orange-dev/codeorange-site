@@ -1,0 +1,192 @@
+      <style>
+      .w6-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .w6-new p.eyebrow{margin:0 0 10px}
+      .w6-new ol{margin:0;padding-left:20px}
+      .w6-new li{margin:0 0 8px;line-height:1.5}
+      .w6-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .w6-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .w6-tbl th,.w6-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);line-height:1.45}
+      .w6-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w6-tbl td:first-child{color:var(--text);font-weight:700}
+      .w6-term{margin:8px 0 34px;border:1px solid var(--line);border-radius:16px;background:#0d0d0d;overflow:hidden}
+      .w6-term p{margin:0;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w6-term pre{margin:0;padding:14px 16px;overflow-x:auto;font:500 13.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--text);white-space:pre}
+      .w6-term pre i{color:var(--dim);font-style:normal}
+      .w6-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .w6-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .w6-fact ul{margin:0;padding-left:20px}
+      .w6-fact li{margin:0 0 10px;line-height:1.5}
+      .w6-fact li b{color:var(--text)}
+      .w6-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .w6-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .w6-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.w6-words{grid-template-columns:1fr}.w6-tbl{font-size:13.5px}.w6-tbl th,.w6-tbl td{padding:10px 8px}.w6-term pre{font-size:12px}}
+      </style>
+
+      <div class="w6-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>To spend a coin you sign for it.</strong> The signature proves you hold the key, without showing the key.</li>
+          <li>This week the group discussed six questions about how that signing works and how it can go wrong.</li>
+          <li>Then Alex walked through three exercises on Script, the tiny language that locks every coin.</li>
+        </ol>
+      </div>
+
+      <h2>Highlights</h2>
+      <div class="viz" role="figure" aria-label="The six questions discussed">
+        <p class="eyebrow">Six questions on the table</p>
+        <div class="q-grid">
+          <div class="q"><b>Q1</b><span>What is the sighash? Why not just sign the whole raw transaction?</span></div>
+          <div class="q"><b>Q2</b><span>SIGHASH_ALL, NONE and SINGLE. When would anyone use ANYONECANPAY?</span></div>
+          <div class="q"><b>Q3</b><span>Why does a SegWit signature commit to the amount, and what bug did that fix?</span></div>
+          <div class="q"><b>Q4</b><span>What happens if the same nonce signs two different messages with the same key?</span></div>
+          <div class="q"><b>Q5</b><span>Where does the signature live in a legacy input and in a SegWit input?</span></div>
+          <div class="q"><b>Q6</b><span>How can a hardware wallet sign without showing the private key to your computer?</span></div>
+        </div>
+      </div>
+
+      <p class="part"><b>1</b>What a signature really signs</p>
+      <p><strong>Alex took question 1.</strong> You do not sign the raw transaction. Your wallet picks fields from it, builds a message from them (the pre-image), hashes it, and signs that hash. The hash is the <strong>sighash</strong>, short for signature hash. A one-byte flag at the end of the signature says which fields were picked.</p>
+      <div class="viz" role="figure" aria-label="How a transaction is signed">
+        <p class="eyebrow">From transaction to signature</p>
+        <div class="flow">
+          <div class="flow-step">Transaction<small>Inputs and outputs</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Pick the fields<small>The sighash flag decides</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Hash<small>This is the sighash</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Sign<small>With the private key</small></div>
+        </div>
+        <p class="viz-fix"><b>Why not sign everything, always?</b> Because several people sometimes build one transaction together. CoinJoin, PayJoin and crowdfunding all need a signature that stays valid while other people add their parts.</p>
+      </div>
+      <p>The hosts agreed this step is hard to picture. One idea from the call: make a short animation of it.</p>
+
+      <p class="part"><b>2</b>The sighash flags</p>
+      <p><strong>A student took question 2</strong> and showed it on a real transaction: open a native SegWit payment on mempool.space, look at the witness, and the signature ends in <code>01</code>. That is SIGHASH_ALL.</p>
+      <div class="w6-tbl-wrap"><table class="w6-tbl">
+        <thead><tr><th>Flag</th><th>Byte</th><th>What the signature covers</th><th>What can still change</th></tr></thead>
+        <tbody>
+          <tr><td>ALL</td><td><code>01</code></td><td>Every input and every output</td><td>Nothing. Used by almost every payment.</td></tr>
+          <tr><td>NONE</td><td><code>02</code></td><td>Every input, no outputs</td><td>Where the money goes. Rarely safe.</td></tr>
+          <tr><td>SINGLE</td><td><code>03</code></td><td>Every input, and the one output with the same position as this input</td><td>The other outputs</td></tr>
+          <tr><td>+ ANYONECANPAY</td><td><code>81</code> <code>82</code> <code>83</code></td><td>Only this one input, plus the outputs as above</td><td>Other people can add inputs</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>When would you use ANYONECANPAY?</strong> A second student gave the example of a shared payment: the output is fixed at 1 BTC to one person. One person signs in 0.4 BTC, another adds 0.6 BTC later, and the first signature is still valid. The transaction only works once the inputs add up. Crowdfunding works the same way.</p>
+
+      <p class="part"><b>3</b>Never reuse a nonce</p>
+      <p><strong>Every ECDSA signature needs a fresh secret number,</strong> the nonce (number used once). If two signatures from the same key use the same nonce, anyone who sees both can work out the nonce with simple algebra, and from it the private key. A nonce that can be guessed is just as bad.</p>
+      <div class="viz" role="figure" aria-label="How a reused nonce leaks the key">
+        <p class="eyebrow">Same key, same nonce, two messages</p>
+        <div class="flow">
+          <div class="flow-step">Signature 1<small>Message A</small></div><span class="flow-hop"><i>+</i></span>
+          <div class="flow-step">Signature 2<small>Message B</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">The nonce<small>Solved from the two</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">The private key<small>Game over</small></div>
+        </div>
+        <p class="viz-fix"><b>It has happened.</b> Sony signed every PlayStation 3 game with the same nonce, and in 2010 hackers used that to recover the signing key. In 2013 a weak random number generator on Android let thieves empty bitcoin wallets.</p>
+      </div>
+      <p>Modern wallets do not roll dice for the nonce. They derive it from the private key and the message (RFC 6979), so the same message always gets the same nonce and two different messages never share one.</p>
+
+      <p class="part"><b>4</b>Why SegWit signs the amount</p>
+      <p><strong>Question 3.</strong> An input points to an old output but does not say how much that output holds. Before SegWit the signature did not cover the amount either. A hardware wallet had to trust the computer about it, or be sent the whole previous transaction to check.</p>
+      <div class="viz" role="figure" aria-label="The fee trick on a hardware wallet">
+        <p class="eyebrow">The trick this stops</p>
+        <div class="flow">
+          <div class="flow-step">Hacked computer<small>&ldquo;This coin holds 1 BTC&rdquo;</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Hardware wallet<small>Shows a normal fee, you approve</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Reality<small>The coin held 10 BTC</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">The miner<small>Gets the other 9 as fee</small></div>
+        </div>
+        <p class="viz-fix"><b>With SegWit (BIP 143)</b> the amount is part of what you sign. If the computer lies about it, the signature does not match the real coin and every node rejects the transaction. A student summed it up: nobody receives more, the sender just loses coins to the fee.</p>
+      </div>
+
+      <p class="part"><b>5</b>Where the signature lives</p>
+      <div class="w6-tbl-wrap"><table class="w6-tbl">
+        <thead><tr><th></th><th>Legacy input</th><th>SegWit input</th></tr></thead>
+        <tbody>
+          <tr><td>Signature sits in</td><td>The scriptSig, inside the input</td><td>The witness, next to the transaction data</td></tr>
+          <tr><td>Counts toward the txid</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Fee weight per byte</td><td>4</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Why it matters:</strong> a signature can be re-encoded without breaking it. In a legacy transaction that changed the txid, so a transaction that spent an unconfirmed one could be left pointing at nothing. This is transaction malleability. With the signature out of the txid the problem is gone, which is what Lightning needed.</p>
+
+      <p class="part"><b>6</b>How a hardware wallet signs</p>
+      <div class="viz" role="figure" aria-label="Signing with a hardware wallet">
+        <p class="eyebrow">The key never leaves the device</p>
+        <div class="flow">
+          <div class="flow-step">Computer<small>Builds the unsigned transaction</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Hardware wallet<small>Shows it, you approve, it signs</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Computer<small>Gets only the signature back</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Network<small>Broadcast</small></div>
+        </div>
+      </div>
+      <p>Signing is a calculation that uses the key. Only the result leaves the device.</p>
+
+      <p class="part"><b>7</b>Exercise 1: decode the oldest kind of output</p>
+      <p><strong>Alex shared his screen for the exercises.</strong> First, a P2PK output from an early block. He used the most famous one: the payment from Satoshi to Hal Finney in block 170.</p>
+      <div class="w6-term"><p>The locking script, byte by byte</p><pre>41        <i># push the next 65 bytes</i>
+04ae1a...  <i># an uncompressed public key, 65 bytes</i>
+ac        <i># OP_CHECKSIG</i></pre></div>
+      <p><strong>That is all of P2PK:</strong> here is a public key, show a valid signature for it. The names are confusing at first, so write them down: the <strong>scriptPubKey</strong> is the locking script and sits in the output. The <strong>scriptSig</strong> is the unlocking script and sits in the input that spends it.</p>
+
+      <p class="part"><b>8</b>Exercise 2: run a P2PKH spend on the stack</p>
+      <p><strong>Script is a stack language:</strong> last in, first out. The spender&rsquo;s two items go on first, then the locking script runs.</p>
+      <div class="w6-tbl-wrap"><table class="w6-tbl">
+        <thead><tr><th>Step</th><th>What runs</th><th>Stack afterwards (top on the right)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Push signature</td><td>sig</td></tr>
+          <tr><td>2</td><td>Push public key</td><td>sig, pubkey</td></tr>
+          <tr><td>3</td><td>OP_DUP</td><td>sig, pubkey, pubkey</td></tr>
+          <tr><td>4</td><td>OP_HASH160</td><td>sig, pubkey, hash of pubkey</td></tr>
+          <tr><td>5</td><td>Push the hash from the output</td><td>sig, pubkey, hash, expected hash</td></tr>
+          <tr><td>6</td><td>OP_EQUALVERIFY</td><td>sig, pubkey (stops here if the hashes differ)</td></tr>
+          <tr><td>7</td><td>OP_CHECKSIG</td><td>true</td></tr>
+        </tbody>
+      </table></div>
+      <p>Steps 1 and 2 come from the spender. Steps 3 to 7 are the locking script that was waiting in the output. If the stack ends with true on top, the coin is spent.</p>
+
+      <p class="part"><b>9</b>Exercise 3: name the output type from its bytes</p>
+      <p>Alex took a recent transaction with two outputs and read each script.</p>
+      <div class="w6-term"><p>Two locking scripts</p><pre>00 14 &lt;20 bytes&gt;              <i># P2WPKH: witness version 0, push 20 bytes</i>
+76 a9 14 &lt;20 bytes&gt; 88 ac     <i># P2PKH</i>
+<i># 76 OP_DUP, a9 OP_HASH160, 14 push 20 bytes,</i>
+<i># 88 OP_EQUALVERIFY, ac OP_CHECKSIG</i></pre></div>
+      <p><code>14</code> is hexadecimal for 20, the length of a public key hash. P2WPKH is native SegWit, which the cohort reaches in a later week. Explorers show the same script as readable opcode names, so you do not need to memorise the bytes. It helps to have done it once by hand.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>A signature covers what the sighash flag says it covers.</strong> For a normal payment that is everything.</li>
+        <li><strong>A nonce is used once.</strong> Reuse it, or let someone guess it, and the private key is gone.</li>
+        <li><strong>Script is small on purpose.</strong> A handful of opcodes, one stack, and you can read any classic output by hand.</li>
+      </ul>
+
+      <div class="w6-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>&ldquo;A miner can change an output that is not signed.&rdquo;</b> Not only a miner. Anyone who sees the transaction before it confirms can change it, unless another input signs that output.</li>
+          <li><b>&ldquo;On Android the nonces were not reused, only too easy to guess.&rdquo;</b> In the 2013 Android case the weak generator did produce repeats: the same value showed up in more than one signature, and that is how the keys were worked out. The figure of 51 BTC lost, mentioned on the call, was not verified.</li>
+          <li><b>&ldquo;The Schnorr patent ran out years after Bitcoin started.&rdquo;</b> It expired in 2008, before Bitcoin launched. ECDSA was chosen because it was the standard with tested libraries. Schnorr signatures came to Bitcoin with Taproot in 2021 (BIP 340). They are simpler, but a reused nonce leaks the key there too.</li>
+          <li><b>The PlayStation hack.</b> Shown at a hacker conference in December 2010. Sony used one fixed nonce for every signature.</li>
+          <li><b>&ldquo;In SegWit the signature is not part of the transaction.&rdquo;</b> It is part of the transaction and of the block. It is left out of the txid, and it gets the fee discount.</li>
+          <li><b>&ldquo;Signing the amount fixed it.&rdquo;</b> Mostly. In 2020 hardware wallet makers found a way to play the fee trick across two transactions, so many devices again ask for the previous transactions as well.</li>
+          <li><b>&ldquo;A compressed public key is about 34.&rdquo;</b> It is 33 bytes. An uncompressed one is 65.</li>
+          <li><b>&ldquo;A scriptPubKey is an output, and so is a UTXO.&rdquo;</b> An output has two parts: an amount and a scriptPubKey. A UTXO is an output that has not been spent yet.</li>
+          <li><b>&ldquo;The stack must end with exactly one item.&rdquo;</b> For old-style scripts the rule in the protocol is that the top item is true. &ldquo;Exactly one item&rdquo; is a stricter rule that nodes apply when relaying, and that SegWit scripts must follow.</li>
+          <li><b>&ldquo;The BOSS Challenge is one month long.&rdquo;</b> The 2027 round is six weeks, 11 January to 19 February, and applications close on 31 December 2026.</li>
+          <li><b>Auto-transcript mix-ups:</b> &ldquo;sick hash&rdquo; is sighash, &ldquo;nuns&rdquo; and &ldquo;nouns&rdquo; are nonce, &ldquo;segue&rdquo; is SegWit, &ldquo;script pop key&rdquo; is scriptPubKey, &ldquo;Czech signature&rdquo; is OP_CHECKSIG.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="w6-words">
+        <div><b>Sighash</b>The hash of the chosen parts of a transaction. It is what you actually sign.</div>
+        <div><b>Sighash flag</b>One byte at the end of a signature that says which parts were signed.</div>
+        <div><b>ANYONECANPAY</b>A flag that signs only your own input, so others can add theirs.</div>
+        <div><b>Nonce</b>A secret number used once per signature.</div>
+        <div><b>Witness</b>Where SegWit keeps signatures, outside the data that makes the txid.</div>
+        <div><b>Malleability</b>Changing a transaction&rsquo;s txid without changing what it does.</div>
+        <div><b>scriptPubKey</b>The locking script in an output.</div>
+        <div><b>scriptSig</b>The unlocking script in the input that spends it.</div>
+        <div><b>P2PK</b>Pay to public key: a public key and OP_CHECKSIG.</div>
+        <div><b>P2PKH</b>Pay to public key hash: the classic address starting with 1.</div>
+      </div>

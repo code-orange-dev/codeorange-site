@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin Sighash Flags, Nonce Reuse and P2PKH Explained</title>
+<meta name="description" content="Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your…">
+<link rel="canonical" href="https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6">
+<link rel="alternate" type="application/rss+xml" title="Code Orange session notes" href="https://codeorange.dev/session-notes/feed.xml">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6">
+<meta property="og:title" content="Bitcoin Sighash Flags, Nonce Reuse and P2PKH Explained">
+<meta property="og:description" content="Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your…">
+<meta property="og:image" content="https://codeorange.dev/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Decoding Bitcoin: Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH scripts">
+<meta property="article:published_time" content="2026-12-21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Decoding Bitcoin: Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH scripts", "description": "Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit signatures commit to the amount, where the signature lives, and how a hardware wallet signs without showing its key. Then Alex walked through the week 6 exercises: decoding the P2PK output Satoshi paid to Hal Finney, running a P2PKH spend on the stack, and reading the output scripts of a recent transaction byte by byte.", "datePublished": "2026-12-21", "url": "https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6", "image": "https://codeorange.dev/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg", "author": {"@type": "Organization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "video": {"@type": "VideoObject", "name": "Decoding Bitcoin: Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH scripts", "description": "Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit signatures commit to the amount, where the signature lives, and how a hardware wallet signs without showing its key. Then Alex walked through the week 6 exercises: decoding the P2PK output Satoshi paid to Hal Finney, running a P2PKH spend on the stack, and reading the output scripts of a recent transaction byte by byte.", "uploadDate": "2026-12-21T21:00:00+08:00", "thumbnailUrl": "https://codeorange.dev/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/YR4nLuDSUU4", "contentUrl": "https://www.youtube.com/watch?v=YR4nLuDSUU4"}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodeOrangeDevs">
+<meta name="twitter:title" content="Bitcoin Sighash Flags, Nonce Reuse and P2PKH Explained">
+<meta name="twitter:description" content="Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your…">
+<meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261216a">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+
+.article-hero .hero-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+.article-hero h1 { max-width: 900px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 32px 24px; }
+.article-figure { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.article-figure.inline { margin: 8px 0 32px; }
+.article-figure.inline img { aspect-ratio: auto; }
+.article-figure figcaption { padding: 12px 16px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.byline { align-items: center; }
+.byline-avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(247,147,26,.5); }
+.author-box { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.author-box img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--orange); flex: 0 0 auto; }
+.author-box strong { font-size: 18px; }
+.author-box p { margin: 2px 0 0; color: var(--dim); }
+.prose { color: var(--muted); font-size: 19px; line-height: 1.78; }
+.prose p, .prose ul, .prose ol { margin: 0 0 24px; }
+.prose h2 { margin: 52px 0 18px; font-size: clamp(28px, 2.8vw, 40px); }
+.prose strong { color: var(--text); }
+.prose a { color: var(--orange); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li { margin-bottom: 10px; padding-left: 4px; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose .pull { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 12px 12px 0; color: var(--text); font-size: 21px; }
+.prose .closing { color: var(--text); font-size: 21px; }
+.newsletter { max-width: 760px; margin: 24px auto 0; padding: 0 32px; }
+.newsletter-card { padding: 30px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; }
+.newsletter-card h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.newsletter-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,6,6,.6); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.newsletter-form input[type=email]:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.newsletter-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.article-list { display: grid; gap: 22px; }
+.article-card { display: grid; grid-template-columns: 320px 1fr; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); transition: transform .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.article-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.article-card p { color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) {
+  .article-wrap { padding: 40px 20px 16px; }
+  .newsletter { padding: 0 20px; }
+  .prose { font-size: 17px; }
+  .prose .pull, .prose .closing { font-size: 19px; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-card img { min-height: 200px; max-height: 240px; }
+}
+@media (max-width: 560px) {
+  .article-wrap { padding: 32px 18px 12px; }
+  .newsletter { padding: 0 18px; }
+  .newsletter-card { padding: 22px; }
+  .newsletter-form button { width: 100%; }
+}
+
+.notes-link { display:inline-flex; align-items:center; gap:8px; margin-top:4px; color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; text-decoration:none; }
+.notes-link:hover { color: var(--orange); }
+.note-meta { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.prose h3 { margin: 30px 0 12px; font-size: 21px; color: var(--text); }
+.prose ol li strong:first-child { color: var(--text); }
+.source-box { margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--dim); font-size: 15px; line-height: 1.6; }
+.source-box a { color: var(--orange); }
+.tldr { margin: 0 0 40px; padding: 22px 24px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.3); border-radius: 16px; }
+.tldr .eyebrow { margin: 0 0 10px; }
+.tldr ul { margin: 0; padding-left: 20px; }
+.tldr li { margin: 0 0 6px; color: var(--text); }
+.viz { margin: 8px 0 36px; padding: 24px; background: var(--band); border: 1px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.55; }
+.viz .eyebrow { margin: 0 0 6px; }
+.viz-title { margin: 0 0 18px; color: var(--text); font-size: 21px; font-weight: 600; }
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.flow-step { flex: 1 1 0; min-width: 92px; padding: 14px 12px; text-align: center; background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: var(--text); font-weight: 600; }
+.flow-step small { display: block; margin-top: 4px; color: var(--dim); font: 600 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.flow-hop { color: var(--orange); font: 700 15px "Plus Jakarta Sans", monospace; white-space: nowrap; }
+.viz ul { margin: 0 0 16px; padding-left: 20px; }
+.viz li { margin: 0 0 4px; }
+.viz-fix { margin: 0; padding: 14px 16px; border-radius: 12px; background: rgba(247,147,26,.12); border: 1px solid rgba(247,147,26,.4); color: var(--text); }
+.viz-fix b { color: var(--orange); }
+.layers { display: grid; gap: 10px; }
+.layer { padding: 16px 18px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.layer.top { background: rgba(247,147,26,.12); border-color: rgba(247,147,26,.5); }
+.layer strong { display: block; color: var(--text); font-size: 18px; }
+.layer p { margin: 4px 0 6px; }
+.layer span { color: var(--orange); font: 600 13px "Plus Jakarta Sans", monospace; }
+.layer-scale { display: flex; justify-content: space-between; margin: 0 0 8px; color: var(--dim); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.layer-scale b { color: var(--orange); }
+.q-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.q { padding: 16px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.q b { display: block; color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; margin-bottom: 4px; }
+.q span { color: var(--text); }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0 0; }
+.share-row strong { color: var(--text); margin-right: 4px; }
+.share-row a, .share-row button { min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--text); font: 600 14px "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.share-row a:hover, .share-row button:hover { border-color: var(--orange); color: var(--orange); }
+.note-figure img { aspect-ratio: 1200 / 630; }
+.video { position: relative; margin: 0 0 14px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.video .play { position: absolute; left: 72%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--orange); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: transform .15s ease; }
+.video .play:after { content: ""; position: absolute; left: 33px; top: 26px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #0A0A0A; }
+.video button:hover .play { transform: scale(1.08); }
+.video-note { margin: 0 0 32px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.video-note a { color: var(--orange); }
+.chapters { margin: 0 0 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.chapters summary { padding: 16px 20px; cursor: pointer; color: var(--text); font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.chapters summary::-webkit-details-marker { display: none; }
+.chapters summary:after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; }
+.chapters[open] summary:after { content: "−"; }
+.chapters ol { list-style: none; margin: 0; padding: 0 8px 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 12px; }
+.chapters li { margin: 0; }
+.chapters a { display: flex; gap: 12px; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.chapters a:hover { background: var(--card); color: var(--text); }
+.chapters time { flex: 0 0 auto; min-width: 56px; color: var(--orange); font: 600 13px/1.6 "Plus Jakarta Sans", monospace; }
+.quote { margin: 8px 0 32px; padding: 24px 26px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 16px 16px 0; }
+.quote p { margin: 0 0 10px; color: var(--text); font-size: 22px; line-height: 1.45; }
+.quote cite { color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; font-style: normal; }
+.part { display: flex; align-items: center; gap: 12px; margin: 44px 0 14px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.part::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(247,147,26,.5), transparent); }
+.part b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #0A0A0A; font-size: 13px; letter-spacing: 0; }
+.term { margin: 8px 0 30px; border-radius: 14px; overflow: hidden; background: #0d0d0d; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1a1a1a; border-bottom: 1px solid rgba(255,255,255,.08); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+.term-bar i:first-child { background: #F7931A; }
+.term-bar span { margin-left: 8px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.term pre { margin: 0; padding: 18px 20px; overflow-x: auto; color: #d8d8d8; font: 500 13.5px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; }
+.term .p { color: #F7931A; } .term .ok { color: #7bd88f; } .term .bad { color: #ff6b6b; } .term .c { color: #7a7a7a; }
+.term-note { margin: -22px 0 30px; color: var(--dim); font-size: 13px; }
+.svg-viz svg { display: block; width: 100%; height: auto; }
+.svg-scroll { overflow-x: auto; margin: 0 -6px 16px; padding: 0 6px; }
+@media (max-width: 560px) { .svg-scroll svg { min-width: 540px; } .prose .term pre { font-size: 12px; } }
+.prose .term-note { margin-top: -20px; }
+.swipe { display: none; margin: -8px 0 14px; color: var(--dim); font-size: 13px; }
+@media (max-width: 560px) { .swipe { display: block; } }
+.svg-viz text { font-family: "Inter", system-ui, sans-serif; }
+.anatomy { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; font-size: 15px; }
+.anatomy code { padding: 10px 14px; background: #0d0d0d; color: #F7931A; font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span { padding: 10px 14px; color: var(--text); background: var(--card); border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span em { color: var(--dim); font-style: normal; }
+.more-notes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 28px 0 0; }
+.more-notes a { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); }
+.more-notes a:hover { border-color: rgba(247,147,26,.5); }
+.more-notes small { display: block; margin-bottom: 6px; color: var(--orange); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.more-notes a.newer { text-align: right; grid-column: 2; }
+@media (max-width: 560px) { .more-notes { grid-template-columns: 1fr; } .more-notes a.newer { grid-column: 1; text-align: left; } }
+.next-card { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin: 40px 0 0; padding: 24px; background: linear-gradient(145deg, rgba(247,147,26,.14), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.35); border-radius: 16px; }
+.next-card .eyebrow { margin: 0 0 8px; }
+.next-card h3 { font-size: 24px; }
+.next-card p { margin: 6px 0 0; color: var(--muted); }
+.next-card .cta-row { flex-wrap: wrap; }
+.next-card.nx { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: start; }
+.nx-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.nx-list li { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--line); }
+.nx-list li.same { border-color: rgba(247,147,26,.6); }
+.nx-date { display: grid; justify-items: center; font: 800 20px/1.05 "Plus Jakarta Sans", sans-serif; color: var(--text); }
+.nx-date b { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.nx-date i { font: 600 11px "Plus Jakarta Sans", sans-serif; color: var(--dim); font-style: normal; text-transform: uppercase; }
+.nx-text { display: grid; gap: 2px; min-width: 0; }
+.nx-text strong { color: var(--text); font-size: 15px; line-height: 1.3; }
+.nx-text span { color: var(--muted); font-size: 12.5px; }
+.nx-text em { font: 700 10px "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-style: normal; }
+.nx-add { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); color: var(--text); text-decoration: none; font: 700 12px "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+.nx-add:hover { border-color: var(--orange); color: var(--orange); }
+.nx-head, .nx-side { min-width: 0; }
+.nx-side { display: grid; gap: 14px; }
+.nx-form label { display: block; margin-bottom: 8px; color: var(--muted); font: 600 13px "Plus Jakarta Sans", sans-serif; }
+.nx-form div { display: flex; gap: 8px; flex-wrap: wrap; }
+.nx-form input[type=email] { flex: 1 1 160px; min-width: 0; min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.45); color: var(--text); font: 15px "Inter", sans-serif; }
+.nx-form input[type=email]:focus { outline: none; border-color: var(--orange); }
+.nx-form button { flex: none; min-height: 40px; width: auto; cursor: pointer; background: transparent; font: inherit; font-weight: 700; }
+.nx-msg { margin: 0; color: var(--orange); font-size: 13px; }
+@media (max-width: 860px) { .next-card.nx { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .nx-list li { grid-template-columns: 46px 1fr; } .nx-add { grid-column: 2; justify-self: start; } }
+.qz { margin: 40px 0; padding: 24px; border: 1px solid rgba(247,147,26,.4); border-radius: 16px; background: linear-gradient(145deg, rgba(247,147,26,.1), rgba(20,20,20,.92)); }
+.qz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.qz-head .eyebrow { margin: 0; }
+.qz-best { color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.qz-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin: 14px 0; overflow: hidden; }
+.qz-bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .4s ease; }
+.qz-n { margin: 0 0 4px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.prose .qz-q { margin: 0 0 14px; font-size: 20px; line-height: 1.35; }
+.qz-opts { display: grid; gap: 10px; margin-bottom: 14px; }
+.qz-opts button { text-align: left; min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.4); color: var(--text); font: 15px/1.45 "Inter", sans-serif; cursor: pointer; }
+.qz-opts button:hover:not(:disabled) { border-color: var(--orange); }
+.qz-opts button.right { border-color: #4ade80; background: rgba(74,222,128,.12); }
+.qz-opts button.wrong { border-color: #f87171; background: rgba(248,113,113,.1); }
+.prose .qz-why { padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 15px; margin: 0 0 14px; }
+.qz button.button, .qz button.ghost { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.qz button.ghost { border: 1px solid rgba(255,255,255,.16); background: transparent; }
+.prose .qz-score { margin: 10px 0 4px; font: 800 44px "Plus Jakarta Sans", sans-serif; color: var(--orange); }
+/* v6 template pieces: reading progress, recording-coming-soon slot, series journey, homework checklist */
+.rp { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--orange), #FFB347); z-index: 200; pointer-events: none; }
+.soon { position: relative; margin: 0 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.soon img { display: block; width: 100%; height: auto; filter: brightness(.5) saturate(.8); }
+.soon-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 99px; background: rgba(10,10,10,.82); border: 1px solid rgba(247,147,26,.55); color: var(--text); font: 700 14px/1.2 "Inter", system-ui, sans-serif; white-space: nowrap; }
+.soon-tag i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); animation: soonp 1.6s ease-in-out infinite; }
+@keyframes soonp { 50% { opacity: .2; } }
+.chapters li > span { display: flex; gap: 12px; padding: 8px 12px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.jr { margin: 0 0 30px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.jr-top { display: flex; justify-content: space-between; gap: 6px 14px; align-items: baseline; flex-wrap: wrap; margin: 0 0 12px; }
+.jr-top b { font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.jr-top a { color: var(--dim); font-size: 13px; }
+.jr ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap: 5px; }
+.jr li { margin: 0; height: 9px; border-radius: 99px; background: rgba(255,255,255,.1); }
+.jr li.done { background: rgba(247,147,26,.55); }
+.jr li.now { background: var(--orange); box-shadow: 0 0 0 3px rgba(247,147,26,.22), 0 0 18px rgba(247,147,26,.45); }
+.jr-now { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.jr-now strong { color: var(--text); }
+.todo { margin: 0 0 40px; padding: 20px 22px 14px; border: 1px solid rgba(247,147,26,.3); border-radius: 16px; background: var(--card); }
+.todo .eyebrow { margin: 0 0 4px; display: flex; justify-content: space-between; gap: 10px; }
+.todo .eyebrow span { color: var(--dim); letter-spacing: .06em; }
+.todo label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); cursor: pointer; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+.todo label:first-of-type { border-top: 0; }
+.todo input { accent-color: #F7931A; width: 18px; height: 18px; margin: 2px 0 0; flex: none; cursor: pointer; }
+.todo label.on > span { color: var(--dim); text-decoration: line-through; }
+.todo label a { color: var(--orange); }
+.todo-msg { margin: 6px 0 0; color: var(--orange); font: 600 13px/1.5 "Plus Jakarta Sans", monospace; min-height: 1em; }
+.join-cta { margin: 44px 0 0; padding: 28px; border-radius: 18px; border: 1px solid var(--orange); background: radial-gradient(120% 120% at 0 0, rgba(247,147,26,.22), transparent 60%) #141414; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; }
+.join-cta > div { flex: 1 1 320px; }
+.join-cta .eyebrow { margin: 0 0 8px; }
+.join-cta h3 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; color: var(--text); }
+.join-cta p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.join-cta .button { flex: none; }
+@media (max-width: 700px) { .chapters ol { grid-template-columns: 1fr; } .next-card { grid-template-columns: 1fr; } .quote p { font-size: 19px; } }
+
+@media (max-width: 560px) { .viz { padding: 18px; font-size: 15px; } .q-grid { grid-template-columns: 1fr; } .flow-hop { flex: 0 0 100%; text-align: center; } .flow-step { flex-basis: 100%; } .flow-hop i { display: inline-block; font-style: normal; transform: rotate(90deg); } }
+.res-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 28px; }
+.res-tools input { flex: 1 1 260px; min-height: 46px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: var(--card); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.res-tools input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.chip { min-height: 38px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--muted); font: 600 13px "Plus Jakarta Sans", monospace; cursor: pointer; }
+.chip:hover, .chip[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
+.res-group { margin: 0 0 36px; }
+.res-group h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 0 0 14px; }
+.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.res { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
+.res strong { display: block; color: var(--text); font-size: 17px; line-height: 1.35; }
+.res p { margin: 6px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.res small { color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.res small a { color: var(--orange); text-decoration: none; position: relative; z-index: 1; }
+.res-empty { color: var(--dim); }
+@media (max-width: 700px) { .res-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261216a">
+<script src="/assets/co-theme.js?v=20261216a"></script>
+<script src="/assets/site-menu.js?v=20261219a" defer></script>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/session-notes">Session notes</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/session-notes">Session notes</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero article-hero" style="--hero-photo:url('/assets/hero/node-laptop.webp')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+    <div class="glow"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><a href="/session-notes" style="text-decoration:none">/Session-notes</a>/2026-12-21_</p>
+        <h1>Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH <span class="orange">scripts.</span></h1>
+        <p class="lead">Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit signatures commit to the amount, where the signature lives, and how a hardware wallet signs without showing its key. Then Alex walked through the week 6 exercises: decoding the P2PK output Satoshi paid to Hal Finney, running a P2PKH spend on the stack, and reading the output scripts of a recent transaction byte by byte.</p>
+        <p class="note-meta"><a class="pill orange" href="/session-notes/decoding-bitcoin" style="text-decoration:none" title="See the whole playlist">Decoding Bitcoin &middot; #6</a><span class="pill"><time datetime="2026-12-21">December 21, 2026</time></span><span class="pill">Hosted by keypleb and Alex</span><span class="pill">9 min read</span><a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a><a class="pill" href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-21-decoding-bitcoin-week-6.md" target="_blank" rel="noopener" style="text-decoration:none" title="These notes on GitHub">On GitHub &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+  <article class="article-wrap">
+    <div class="video" id="video" data-yt="YR4nLuDSUU4"><img src="/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg" alt="Decoding Bitcoin: Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH scripts" width="1200" height="630"><button type="button" aria-label="Play the session recording"><span class="play"></span></button></div>
+    <p class="video-note">Full recording, about 82 min. Plays from youtube-nocookie.com. <a href="https://www.youtube.com/watch?v=YR4nLuDSUU4" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    <details class="chapters"><summary>Jump to a chapter <span style="color:var(--dim);font-weight:500">(16 chapters)</span></summary><ol><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=0s" data-t="0"><time>00:00</time><span>BOSS Challenge 2027 and Saving Satoshi</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=348s" data-t="348"><time>05:48</time><span>The plan for today</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=413s" data-t="413"><time>06:53</time><span>Q1: what is the sighash?</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=746s" data-t="746"><time>12:26</time><span>Q2: SIGHASH_ALL, NONE and SINGLE</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=1178s" data-t="1178"><time>19:38</time><span>When would anyone use ANYONECANPAY?</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=1489s" data-t="1489"><time>24:49</time><span>Q4: one nonce, two signatures</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=1735s" data-t="1735"><time>28:55</time><span>The PlayStation 3 and Android cases</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=2200s" data-t="2200"><time>36:40</time><span>Q3: why SegWit signs the amount</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=2378s" data-t="2378"><time>39:38</time><span>The hardware wallet fee trick</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=2662s" data-t="2662"><time>44:22</time><span>Q5: where the signature lives</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=2803s" data-t="2803"><time>46:43</time><span>Q6: how a hardware wallet signs</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=2934s" data-t="2934"><time>48:54</time><span>Exercise 1: the P2PK output in block 170</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=3373s" data-t="3373"><time>56:13</time><span>Exercise 2: a P2PKH spend on the stack</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=3694s" data-t="3694"><time>1:01:34</time><span>Exercise 3: decode two output scripts</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=4087s" data-t="4087"><time>1:08:07</time><span>Next sessions and reference letters</span></a></li><li><a href="https://www.youtube.com/watch?v=YR4nLuDSUU4&amp;t=4336s" data-t="4336"><time>1:12:16</time><span>Bitcoin and Ethereum compared</span></a></li></ol></details>
+    <div class="prose">
+      <div class="jr" aria-label="Decoding Bitcoin"><div class="jr-top"><b>Decoding Bitcoin: Week 6 of 10</b><a href="/decoding-bitcoin/curriculum">Weekly plan &rarr;</a></div><ol style="--n:10"><li class="done" title="Week 1: Orientation and foundations"></li><li class="done" title="Week 2: How a transaction lives"></li><li class="done" title="Week 3: Inside a transaction, byte by byte"></li><li class="done" title="Week 4: Building a transaction and paying the fee"></li><li class="done" title="Week 5: Signing and the transaction exercises"></li><li class="now" title="Week 6: Script basics"></li><li class="" title="Week 7: P2SH and multisig"></li><li class="" title="Week 8: Project: build your own Bitcoin stack"></li><li class="" title="Week 9: Taproot: keys and Schnorr"></li><li class="" title="Week 10: Taproot scripts and graduation"></li></ol><p class="jr-now">You are here: <strong>Script basics</strong>. Next: <strong>Week 6 questions discussed Monday 28 December</strong>.</p></div>
+
+      <div class="tldr">
+        <p class="eyebrow">TL;DR</p>
+        <ul>
+          <li>A signature does not sign &ldquo;the transaction&rdquo;. It signs a hash of chosen parts of it, and the <strong>sighash flag</strong> says which parts. Almost every payment uses SIGHASH_ALL (<code>01</code>).</li>
+          <li><strong>Never reuse a nonce.</strong> Two ECDSA signatures made with the same secret number let anyone work out the private key. It happened to the PlayStation 3 in 2010 and to Android wallets in 2013.</li>
+          <li>SegWit signatures <strong>commit to the amount</strong> of the coin being spent, so a hacked computer cannot trick a hardware wallet into paying a huge fee. SegWit also moved signatures to the witness, which fixed transaction malleability.</li>
+          <li>A locking script is a tiny program. We decoded the output Satoshi paid to Hal Finney in block 170: <code>41</code>, a 65-byte public key, <code>ac</code>. That is all of P2PK.</li>
+        </ul>
+      </div>
+
+      <section class="todo" id="todo" data-todo="2026-12-21-decoding-bitcoin-week-6"><p class="eyebrow">Before next Monday<span data-todo-count>0 / 5</span></p><label><input type="checkbox" data-i="0"><span>Check your dashboard for your week 6 discussion question (Script basics) and prepare to explain it in your own words. <a href="/decoding-bitcoin/me">Open my dashboard</a></span></label><label><input type="checkbox" data-i="1"><span>Do the three exercises from the call yourself: find the P2PK output in block 170, write out a P2PKH spend step by step, and decode the outputs of a recent transaction. <a href="/decoding-bitcoin/curriculum#week-6">Week 6 on the weekly plan</a></span></label><label><input type="checkbox" data-i="2"><span>Read the week 7 lessons on Decoding Bitcoin: <a href="https://bitcoindevs.xyz/decoding/p2sh" target="_blank" rel="noopener">P2SH</a> and <a href="https://bitcoindevs.xyz/decoding/p2ms" target="_blank" rel="noopener">P2MS</a>.</span></label><label><input type="checkbox" data-i="3"><span>Thinking about the BOSS Challenge? Applications close on 31 December 2026. <a href="https://bosschallenge.xyz" target="_blank" rel="noopener">bosschallenge.xyz</a></span></label><label><input type="checkbox" data-i="4"><span>Post one &ldquo;TIL&rdquo; from your <a href="/decoding-bitcoin/me">dashboard</a> and do the <a href="/decoding-bitcoin/check">weekly check</a>.</span></label><p class="todo-msg" role="status" aria-live="polite"></p></section>
+      <script>(function(){var r=document.getElementById('todo'),K='co-todo-'+r.dataset.todo,S={};try{S=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+      var bs=r.querySelectorAll('input'),c=r.querySelector('[data-todo-count]'),m=r.querySelector('.todo-msg');
+      function draw(){var n=0;bs.forEach(function(b){b.checked=!!S[b.dataset.i];b.parentNode.classList.toggle('on',b.checked);if(b.checked)n++;});c.textContent=n+' / '+bs.length;m.textContent=n==bs.length?'All done. See you next time.':'';document.dispatchEvent(new CustomEvent('co-todo',{detail:{done:n,total:bs.length}}));}
+      bs.forEach(function(b){b.addEventListener('change',function(){S[b.dataset.i]=b.checked?1:0;try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}draw();});});draw();})();</script>
+
+      <style>
+      .w6-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .w6-new p.eyebrow{margin:0 0 10px}
+      .w6-new ol{margin:0;padding-left:20px}
+      .w6-new li{margin:0 0 8px;line-height:1.5}
+      .w6-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .w6-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .w6-tbl th,.w6-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);line-height:1.45}
+      .w6-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w6-tbl td:first-child{color:var(--text);font-weight:700}
+      .w6-term{margin:8px 0 34px;border:1px solid var(--line);border-radius:16px;background:#0d0d0d;overflow:hidden}
+      .w6-term p{margin:0;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w6-term pre{margin:0;padding:14px 16px;overflow-x:auto;font:500 13.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--text);white-space:pre}
+      .w6-term pre i{color:var(--dim);font-style:normal}
+      .w6-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .w6-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .w6-fact ul{margin:0;padding-left:20px}
+      .w6-fact li{margin:0 0 10px;line-height:1.5}
+      .w6-fact li b{color:var(--text)}
+      .w6-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .w6-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .w6-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.w6-words{grid-template-columns:1fr}.w6-tbl{font-size:13.5px}.w6-tbl th,.w6-tbl td{padding:10px 8px}.w6-term pre{font-size:12px}}
+      </style>
+
+      <div class="w6-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>To spend a coin you sign for it.</strong> The signature proves you hold the key, without showing the key.</li>
+          <li>This week the group discussed six questions about how that signing works and how it can go wrong.</li>
+          <li>Then Alex walked through three exercises on Script, the tiny language that locks every coin.</li>
+        </ol>
+      </div>
+
+      <h2>Highlights</h2>
+      <div class="viz" role="figure" aria-label="The six questions discussed">
+        <p class="eyebrow">Six questions on the table</p>
+        <div class="q-grid">
+          <div class="q"><b>Q1</b><span>What is the sighash? Why not just sign the whole raw transaction?</span></div>
+          <div class="q"><b>Q2</b><span>SIGHASH_ALL, NONE and SINGLE. When would anyone use ANYONECANPAY?</span></div>
+          <div class="q"><b>Q3</b><span>Why does a SegWit signature commit to the amount, and what bug did that fix?</span></div>
+          <div class="q"><b>Q4</b><span>What happens if the same nonce signs two different messages with the same key?</span></div>
+          <div class="q"><b>Q5</b><span>Where does the signature live in a legacy input and in a SegWit input?</span></div>
+          <div class="q"><b>Q6</b><span>How can a hardware wallet sign without showing the private key to your computer?</span></div>
+        </div>
+      </div>
+
+      <p class="part"><b>1</b>What a signature really signs</p>
+      <p><strong>Alex took question 1.</strong> You do not sign the raw transaction. Your wallet picks fields from it, builds a message from them (the pre-image), hashes it, and signs that hash. The hash is the <strong>sighash</strong>, short for signature hash. A one-byte flag at the end of the signature says which fields were picked.</p>
+      <div class="viz" role="figure" aria-label="How a transaction is signed">
+        <p class="eyebrow">From transaction to signature</p>
+        <div class="flow">
+          <div class="flow-step">Transaction<small>Inputs and outputs</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Pick the fields<small>The sighash flag decides</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Hash<small>This is the sighash</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Sign<small>With the private key</small></div>
+        </div>
+        <p class="viz-fix"><b>Why not sign everything, always?</b> Because several people sometimes build one transaction together. CoinJoin, PayJoin and crowdfunding all need a signature that stays valid while other people add their parts.</p>
+      </div>
+      <p>The hosts agreed this step is hard to picture. One idea from the call: make a short animation of it.</p>
+
+      <p class="part"><b>2</b>The sighash flags</p>
+      <p><strong>A student took question 2</strong> and showed it on a real transaction: open a native SegWit payment on mempool.space, look at the witness, and the signature ends in <code>01</code>. That is SIGHASH_ALL.</p>
+      <div class="w6-tbl-wrap"><table class="w6-tbl">
+        <thead><tr><th>Flag</th><th>Byte</th><th>What the signature covers</th><th>What can still change</th></tr></thead>
+        <tbody>
+          <tr><td>ALL</td><td><code>01</code></td><td>Every input and every output</td><td>Nothing. Used by almost every payment.</td></tr>
+          <tr><td>NONE</td><td><code>02</code></td><td>Every input, no outputs</td><td>Where the money goes. Rarely safe.</td></tr>
+          <tr><td>SINGLE</td><td><code>03</code></td><td>Every input, and the one output with the same position as this input</td><td>The other outputs</td></tr>
+          <tr><td>+ ANYONECANPAY</td><td><code>81</code> <code>82</code> <code>83</code></td><td>Only this one input, plus the outputs as above</td><td>Other people can add inputs</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>When would you use ANYONECANPAY?</strong> A second student gave the example of a shared payment: the output is fixed at 1 BTC to one person. One person signs in 0.4 BTC, another adds 0.6 BTC later, and the first signature is still valid. The transaction only works once the inputs add up. Crowdfunding works the same way.</p>
+
+      <p class="part"><b>3</b>Never reuse a nonce</p>
+      <p><strong>Every ECDSA signature needs a fresh secret number,</strong> the nonce (number used once). If two signatures from the same key use the same nonce, anyone who sees both can work out the nonce with simple algebra, and from it the private key. A nonce that can be guessed is just as bad.</p>
+      <div class="viz" role="figure" aria-label="How a reused nonce leaks the key">
+        <p class="eyebrow">Same key, same nonce, two messages</p>
+        <div class="flow">
+          <div class="flow-step">Signature 1<small>Message A</small></div><span class="flow-hop"><i>+</i></span>
+          <div class="flow-step">Signature 2<small>Message B</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">The nonce<small>Solved from the two</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">The private key<small>Game over</small></div>
+        </div>
+        <p class="viz-fix"><b>It has happened.</b> Sony signed every PlayStation 3 game with the same nonce, and in 2010 hackers used that to recover the signing key. In 2013 a weak random number generator on Android let thieves empty bitcoin wallets.</p>
+      </div>
+      <p>Modern wallets do not roll dice for the nonce. They derive it from the private key and the message (RFC 6979), so the same message always gets the same nonce and two different messages never share one.</p>
+
+      <p class="part"><b>4</b>Why SegWit signs the amount</p>
+      <p><strong>Question 3.</strong> An input points to an old output but does not say how much that output holds. Before SegWit the signature did not cover the amount either. A hardware wallet had to trust the computer about it, or be sent the whole previous transaction to check.</p>
+      <div class="viz" role="figure" aria-label="The fee trick on a hardware wallet">
+        <p class="eyebrow">The trick this stops</p>
+        <div class="flow">
+          <div class="flow-step">Hacked computer<small>&ldquo;This coin holds 1 BTC&rdquo;</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Hardware wallet<small>Shows a normal fee, you approve</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Reality<small>The coin held 10 BTC</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">The miner<small>Gets the other 9 as fee</small></div>
+        </div>
+        <p class="viz-fix"><b>With SegWit (BIP 143)</b> the amount is part of what you sign. If the computer lies about it, the signature does not match the real coin and every node rejects the transaction. A student summed it up: nobody receives more, the sender just loses coins to the fee.</p>
+      </div>
+
+      <p class="part"><b>5</b>Where the signature lives</p>
+      <div class="w6-tbl-wrap"><table class="w6-tbl">
+        <thead><tr><th></th><th>Legacy input</th><th>SegWit input</th></tr></thead>
+        <tbody>
+          <tr><td>Signature sits in</td><td>The scriptSig, inside the input</td><td>The witness, next to the transaction data</td></tr>
+          <tr><td>Counts toward the txid</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Fee weight per byte</td><td>4</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Why it matters:</strong> a signature can be re-encoded without breaking it. In a legacy transaction that changed the txid, so a transaction that spent an unconfirmed one could be left pointing at nothing. This is transaction malleability. With the signature out of the txid the problem is gone, which is what Lightning needed.</p>
+
+      <p class="part"><b>6</b>How a hardware wallet signs</p>
+      <div class="viz" role="figure" aria-label="Signing with a hardware wallet">
+        <p class="eyebrow">The key never leaves the device</p>
+        <div class="flow">
+          <div class="flow-step">Computer<small>Builds the unsigned transaction</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Hardware wallet<small>Shows it, you approve, it signs</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Computer<small>Gets only the signature back</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Network<small>Broadcast</small></div>
+        </div>
+      </div>
+      <p>Signing is a calculation that uses the key. Only the result leaves the device.</p>
+
+      <p class="part"><b>7</b>Exercise 1: decode the oldest kind of output</p>
+      <p><strong>Alex shared his screen for the exercises.</strong> First, a P2PK output from an early block. He used the most famous one: the payment from Satoshi to Hal Finney in block 170.</p>
+      <div class="w6-term"><p>The locking script, byte by byte</p><pre>41        <i># push the next 65 bytes</i>
+04ae1a...  <i># an uncompressed public key, 65 bytes</i>
+ac        <i># OP_CHECKSIG</i></pre></div>
+      <p><strong>That is all of P2PK:</strong> here is a public key, show a valid signature for it. The names are confusing at first, so write them down: the <strong>scriptPubKey</strong> is the locking script and sits in the output. The <strong>scriptSig</strong> is the unlocking script and sits in the input that spends it.</p>
+
+      <p class="part"><b>8</b>Exercise 2: run a P2PKH spend on the stack</p>
+      <p><strong>Script is a stack language:</strong> last in, first out. The spender&rsquo;s two items go on first, then the locking script runs.</p>
+      <div class="w6-tbl-wrap"><table class="w6-tbl">
+        <thead><tr><th>Step</th><th>What runs</th><th>Stack afterwards (top on the right)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Push signature</td><td>sig</td></tr>
+          <tr><td>2</td><td>Push public key</td><td>sig, pubkey</td></tr>
+          <tr><td>3</td><td>OP_DUP</td><td>sig, pubkey, pubkey</td></tr>
+          <tr><td>4</td><td>OP_HASH160</td><td>sig, pubkey, hash of pubkey</td></tr>
+          <tr><td>5</td><td>Push the hash from the output</td><td>sig, pubkey, hash, expected hash</td></tr>
+          <tr><td>6</td><td>OP_EQUALVERIFY</td><td>sig, pubkey (stops here if the hashes differ)</td></tr>
+          <tr><td>7</td><td>OP_CHECKSIG</td><td>true</td></tr>
+        </tbody>
+      </table></div>
+      <p>Steps 1 and 2 come from the spender. Steps 3 to 7 are the locking script that was waiting in the output. If the stack ends with true on top, the coin is spent.</p>
+
+      <p class="part"><b>9</b>Exercise 3: name the output type from its bytes</p>
+      <p>Alex took a recent transaction with two outputs and read each script.</p>
+      <div class="w6-term"><p>Two locking scripts</p><pre>00 14 &lt;20 bytes&gt;              <i># P2WPKH: witness version 0, push 20 bytes</i>
+76 a9 14 &lt;20 bytes&gt; 88 ac     <i># P2PKH</i>
+<i># 76 OP_DUP, a9 OP_HASH160, 14 push 20 bytes,</i>
+<i># 88 OP_EQUALVERIFY, ac OP_CHECKSIG</i></pre></div>
+      <p><code>14</code> is hexadecimal for 20, the length of a public key hash. P2WPKH is native SegWit, which the cohort reaches in a later week. Explorers show the same script as readable opcode names, so you do not need to memorise the bytes. It helps to have done it once by hand.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>A signature covers what the sighash flag says it covers.</strong> For a normal payment that is everything.</li>
+        <li><strong>A nonce is used once.</strong> Reuse it, or let someone guess it, and the private key is gone.</li>
+        <li><strong>Script is small on purpose.</strong> A handful of opcodes, one stack, and you can read any classic output by hand.</li>
+      </ul>
+
+      <div class="w6-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>&ldquo;A miner can change an output that is not signed.&rdquo;</b> Not only a miner. Anyone who sees the transaction before it confirms can change it, unless another input signs that output.</li>
+          <li><b>&ldquo;On Android the nonces were not reused, only too easy to guess.&rdquo;</b> In the 2013 Android case the weak generator did produce repeats: the same value showed up in more than one signature, and that is how the keys were worked out. The figure of 51 BTC lost, mentioned on the call, was not verified.</li>
+          <li><b>&ldquo;The Schnorr patent ran out years after Bitcoin started.&rdquo;</b> It expired in 2008, before Bitcoin launched. ECDSA was chosen because it was the standard with tested libraries. Schnorr signatures came to Bitcoin with Taproot in 2021 (BIP 340). They are simpler, but a reused nonce leaks the key there too.</li>
+          <li><b>The PlayStation hack.</b> Shown at a hacker conference in December 2010. Sony used one fixed nonce for every signature.</li>
+          <li><b>&ldquo;In SegWit the signature is not part of the transaction.&rdquo;</b> It is part of the transaction and of the block. It is left out of the txid, and it gets the fee discount.</li>
+          <li><b>&ldquo;Signing the amount fixed it.&rdquo;</b> Mostly. In 2020 hardware wallet makers found a way to play the fee trick across two transactions, so many devices again ask for the previous transactions as well.</li>
+          <li><b>&ldquo;A compressed public key is about 34.&rdquo;</b> It is 33 bytes. An uncompressed one is 65.</li>
+          <li><b>&ldquo;A scriptPubKey is an output, and so is a UTXO.&rdquo;</b> An output has two parts: an amount and a scriptPubKey. A UTXO is an output that has not been spent yet.</li>
+          <li><b>&ldquo;The stack must end with exactly one item.&rdquo;</b> For old-style scripts the rule in the protocol is that the top item is true. &ldquo;Exactly one item&rdquo; is a stricter rule that nodes apply when relaying, and that SegWit scripts must follow.</li>
+          <li><b>&ldquo;The BOSS Challenge is one month long.&rdquo;</b> The 2027 round is six weeks, 11 January to 19 February, and applications close on 31 December 2026.</li>
+          <li><b>Auto-transcript mix-ups:</b> &ldquo;sick hash&rdquo; is sighash, &ldquo;nuns&rdquo; and &ldquo;nouns&rdquo; are nonce, &ldquo;segue&rdquo; is SegWit, &ldquo;script pop key&rdquo; is scriptPubKey, &ldquo;Czech signature&rdquo; is OP_CHECKSIG.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="w6-words">
+        <div><b>Sighash</b>The hash of the chosen parts of a transaction. It is what you actually sign.</div>
+        <div><b>Sighash flag</b>One byte at the end of a signature that says which parts were signed.</div>
+        <div><b>ANYONECANPAY</b>A flag that signs only your own input, so others can add theirs.</div>
+        <div><b>Nonce</b>A secret number used once per signature.</div>
+        <div><b>Witness</b>Where SegWit keeps signatures, outside the data that makes the txid.</div>
+        <div><b>Malleability</b>Changing a transaction&rsquo;s txid without changing what it does.</div>
+        <div><b>scriptPubKey</b>The locking script in an output.</div>
+        <div><b>scriptSig</b>The unlocking script in the input that spends it.</div>
+        <div><b>P2PK</b>Pay to public key: a public key and OP_CHECKSIG.</div>
+        <div><b>P2PKH</b>Pay to public key hash: the classic address starting with 1.</div>
+      </div>
+
+      <section class="qz" data-quiz="2026-12-21-decoding-bitcoin-week-6" aria-label="Test yourself">
+        <script type="application/json">[{"q": "A normal payment's signature ends in 01. What does that byte mean?", "o": ["Version 1 of the signature format", "SIGHASH_ALL: the signature covers every input and every output", "The first input was signed"], "a": 1, "w": "The last byte of a signature is the sighash flag. 01 is SIGHASH_ALL, used by almost every payment."}, {"q": "You sign two different messages with the same key and the same nonce. What can someone who sees both signatures do?", "o": ["Nothing, the messages differ", "Forge one more signature", "Work out your private key"], "a": 2, "w": "With two signatures that share a nonce, simple algebra gives the nonce and then the private key."}, {"q": "Why does a SegWit signature commit to the amount of the coin being spent?", "o": ["So miners can check the fee faster", "So a hardware wallet cannot be lied to about how much it is spending", "To make the transaction smaller"], "a": 1, "w": "If the computer lies about the amount, the signature is invalid, so a hidden giant fee cannot be signed."}, {"q": "A locking script reads 41, then 65 bytes, then ac. What type of output is it?", "o": ["P2PK with an uncompressed public key", "P2PKH", "P2WPKH"], "a": 0, "w": "41 pushes 65 bytes (an uncompressed public key) and ac is OP_CHECKSIG. That is Pay To Public Key."}, {"q": "In a P2PKH spend, which two items does the spender put on the stack?", "o": ["The address and the amount", "The signature and the public key", "The private key and the public key hash"], "a": 1, "w": "The unlocking script pushes the signature, then the public key. The locking script hashes the key, compares it and checks the signature."}]</script>
+        <div class="qz-head"><p class="eyebrow">Test yourself</p><span class="qz-best"></span></div>
+        <div class="qz-play"><div class="qz-bar"><i></i></div><p class="qz-n"></p><h3 class="qz-q"></h3><div class="qz-opts"></div><p class="qz-why" hidden></p><button type="button" class="button small qz-next" hidden>Next question</button></div>
+        <div class="qz-done" hidden><p class="qz-score"></p><p class="qz-msg"></p><div class="cta-row"><button type="button" class="ghost small qz-again">Play again</button><a class="ghost small qz-x" href="#" target="_blank" rel="noopener">Post my score on X</a><a class="ghost small" href="/session-notes#passport">See my passport</a></div></div>
+      </section>
+      <script src="/assets/session-notes/quiz.js?v=20261112b" defer></script>
+      <h2>Resources shared</h2>
+      <h3>The course</h3>
+      <ul>
+        <li><a href="https://bitcoindevs.xyz/decoding/transaction-signing" target="_blank" rel="noopener">Week 5 lesson: Signing Transactions</a>, The Bitcoin Dev Project: the sighash and its flags, the background for this week's six questions</li>
+        <li><a href="https://bitcoindevs.xyz/decoding/overview" target="_blank" rel="noopener">Week 6 lesson: Scripts overview</a>, The Bitcoin Dev Project: the stack, locking and unlocking scripts</li>
+        <li><a href="https://bitcoindevs.xyz/decoding/p2pk" target="_blank" rel="noopener">Week 6 lesson: P2PK, Pay To Public Key</a>, The Bitcoin Dev Project: the oldest output type, decoded in exercise 1</li>
+        <li><a href="https://bitcoindevs.xyz/decoding/p2pkh" target="_blank" rel="noopener">Week 6 lesson: P2PKH, Pay To Public Key Hash</a>, The Bitcoin Dev Project: the script run step by step in exercise 2</li>
+        <li><a href="https://github.com/code-orange-dev/curriculum/tree/main/decoding-bitcoin/week-06" target="_blank" rel="noopener">Week 6 study guide and exercises</a>, Code Orange: the three exercises Alex walked through</li>
+      </ul>
+      <h3>Reading</h3>
+      <ul>
+        <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki" target="_blank" rel="noopener">BIP 143: signature verification for version 0 witness programs</a>, Johnson Lau and Pieter Wuille: why a SegWit signature commits to the amount being spent</li>
+        <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki" target="_blank" rel="noopener">BIP 141: Segregated Witness</a>, Eric Lombrozo, Johnson Lau and Pieter Wuille: moves signatures to the witness and fixes transaction malleability</li>
+        <li><a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki" target="_blank" rel="noopener">BIP 340: Schnorr signatures for secp256k1</a>, Pieter Wuille, Jonas Nick and Tim Ruffing: the signature scheme Taproot added next to ECDSA</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc6979" target="_blank" rel="noopener">RFC 6979: deterministic ECDSA nonces</a>, Thomas Pornin, 2013: derive the nonce from the key and the message, so a bad random number generator cannot repeat it</li>
+        <li><a href="https://bitcoin.org/en/alert/2013-08-11-android" target="_blank" rel="noopener">Android security vulnerability alert</a>, bitcoin.org, 2013: the weak random number generator that put Android wallets at risk</li>
+      </ul>
+      <h3>Tools</h3>
+      <ul>
+        <li><a href="https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16" target="_blank" rel="noopener">The first Bitcoin payment: block 170</a>: Satoshi to Hal Finney, two P2PK outputs, used in exercise 1</li>
+        <li><a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>: open any transaction and read its scripts and witness</li>
+        <li><a href="https://bosschallenge.xyz" target="_blank" rel="noopener">BOSS Challenge</a>, Chaincode Labs: six weeks of bitcoin open-source challenges, 11 January to 19 February 2027; applications close 31 December 2026</li>
+        <li><a href="https://savingsatoshi.com" target="_blank" rel="noopener">Saving Satoshi</a>: a free coding game about how bitcoin works; a past participant called it the first step before BOSS</li>
+      </ul>
+      <h3>Code Orange</h3>
+      <ul>
+        <li><a href="/decoding-bitcoin/me">Student dashboard</a>: your question for next week and the TIL card</li>
+        <li><a href="/decoding-bitcoin/curriculum">Weekly plan</a>: all 10 weeks</li>
+        <li><a href="/session-notes/2026-12-14-decoding-bitcoin-week-5">Last week: fees, coin selection, RBF and a regtest lab</a>: week 5 notes and recording</li>
+      </ul>
+      <p>Also on the call: several students are applying to the 2027 BOSS Challenge and compared notes on Saving Satoshi. One idea from the hosts: make short animations for steps like the sighash, which are hard to picture. The closing chat compared Bitcoin with Ethereum: coins (UTXOs) and a small Script language on one side, accounts and a general-purpose virtual machine on the other. keypleb reminded everyone that community members can ask Code Orange for a reference letter when they apply for grants.</p>
+      <p><strong>Our guides on this:</strong> <a href="/articles/how-does-a-bitcoin-transaction-work">How Does a Bitcoin Transaction Work? A Step-by-Step Guide</a> &middot; <a href="/articles/what-is-a-utxo">What Is a UTXO? Bitcoin's Unspent Outputs, Simply Explained</a> &middot; <a href="/articles/bitcoin-private-key-vs-public-key">Private Key vs Public Key vs Address: What's Safe to Share</a> &middot; <a href="/articles/what-is-a-seed-phrase">What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</a></p>
+      <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
+    </div>
+    <aside class="join-cta" id="join"><div><p class="eyebrow">Not too late</p><h3>Join the Decoding Bitcoin study cohort</h3><p>Free, every Monday on Discord, and you can join at any time. Sign up in 30 seconds, catch up with the recaps and come to the next session.</p></div><a class="button" href="/decoding-bitcoin#signup">Register free &rarr;</a></aside>
+    <aside class="next-card nx" data-next data-match="decoding bitcoin">
+      <div class="nx-head"><p class="eyebrow">Come to the next one</p><div data-next-static><h3>Week 7: P2SH and multisig, plus the week 6 questions on Script</h3><p>Monday 28 December, 7pm UTC+8 on Discord. Before that: Agentic Engineering in person at Bitcoin House Bali, Tuesday 22 December, 5pm. Bitcoin Reading Club, the whitepaper, Wednesday 23 December, 7pm UTC+8 on Discord.</p></div>
+        <div data-next-live hidden><h3>Up next at Code Orange</h3><ol class="nx-list" data-next-list></ol></div></div>
+      <div class="nx-side">
+        <div class="cta-row"><a class="button small" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Add all sessions to my calendar</a><a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+        <form class="nx-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post"><label for="nx-email">Or get the week's sessions by email</label><div><input type="email" id="nx-email" name="fields[email]" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="ghost small" type="submit">Subscribe</button></div></form>
+        <p class="nx-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </aside>
+    <script src="/assets/session-notes/next.js?v=20261112b" defer></script>
+    <div class="share-row"><strong>Share these notes:</strong><a href="https://x.com/intent/post?text=Decoding%20Bitcoin%20week%206%3A%20sighash%20flags%2C%20why%20a%20reused%20nonce%20leaks%20your%20private%20key%2C%20why%20SegWit%20signs%20the%20amount%2C%20and%20decoding%20the%20P2PK%20output%20from%20block%20170%20byte%20by%20byte.%20Notes%20from%20%40CodeOrangeDevs&amp;url=https%3A%2F%2Fcodeorange.dev%2Fsession-notes%2F2026-12-21-decoding-bitcoin-week-6" target="_blank" rel="noopener">Post on X</a><button type="button" data-copy="https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6">Copy link</button></div>
+    <div class="rp" aria-hidden="true"></div><script>(function(){var b=document.querySelector('.rp');if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}addEventListener('scroll',u,{passive:true});u();})();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Link copied';});});});
+(function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>
+    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-12-21-decoding-bitcoin-week-6" data-total="23"></script>
+    <p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/decoding-bitcoin" style="text-decoration:none">&#9776; Decoding Bitcoin playlist: all 6 sessions &rarr;</a></p><nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-12-18-self-custody-workshop"><small>&larr; Earlier session</small>Self-Custody Workshop: Beat the $5 wrench with a time-delay vault</a></nav>
+    <p class="source-box">These notes are also on GitHub: <a href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-21-decoding-bitcoin-week-6.md" target="_blank" rel="noopener">code-orange-dev/session-notes</a>. Free to share and reuse (CC0).</p>
+  </article>
+  <section class="section-inner final-cta">
+  <p class="eyebrow">Bitcoin Only</p>
+  <h2>Ready to become a Bitcoin builder?</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Start with Decoding Bitcoin, our free study cohort on Discord. Mondays 7pm WITA, join anytime. Sign-up takes 30 seconds.</p>
+  <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join the free Decoding Bitcoin cohort</a><a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+  <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Real workshops. Real devices. Real Bitcoin builders.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

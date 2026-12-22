@@ -10,6 +10,8 @@ mirrors (x/index.html) and missing sitemap.xml entries. Run from anywhere:
 import re, pathlib, datetime
 site = pathlib.Path(__file__).resolve().parents[2]
 src = (site/'articles.html').read_text()
+# The Articles page's topic filter belongs to that page only: keep it out of the shared frame.
+src = re.sub(r'<style>\s*\.topic-chips.*?</style>\s*<script>\s*/\* Topic filter.*?</script>\s*', '', src, count=1, flags=re.S)
 
 # shared pieces from the Articles page
 head_end = src.index('</style>')

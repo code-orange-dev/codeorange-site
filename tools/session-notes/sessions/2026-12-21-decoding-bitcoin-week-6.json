@@ -1,0 +1,307 @@
+{
+  "slug": "2026-12-21-decoding-bitcoin-week-6",
+  "date": "2026-12-21",
+  "series": "Decoding Bitcoin",
+  "title": "Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH scripts",
+  "image_title": "Week 6: sighash|and Script by hand",
+  "host": "keypleb and Alex",
+  "tag": "Bitcoin basics",
+  "hero_photo": "/assets/hero/node-laptop.webp",
+  "summary": "Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit signatures commit to the amount, where the signature lives, and how a hardware wallet signs without showing its key. Then Alex walked through the week 6 exercises: decoding the P2PK output Satoshi paid to Hal Finney, running a P2PKH spend on the stack, and reading the output scripts of a recent transaction byte by byte.",
+  "share_text": "Decoding Bitcoin week 6: sighash flags, why a reused nonce leaks your private key, why SegWit signs the amount, and decoding the P2PK output from block 170 byte by byte. Notes from @CodeOrangeDevs",
+  "minutes": 9,
+  "duration": "about 82 min",
+  "video": "YR4nLuDSUU4",
+  "seo_title": "Bitcoin Sighash Flags, Nonce Reuse and P2PKH Explained",
+  "journey": {
+    "label": "Decoding Bitcoin",
+    "unit": "Week",
+    "current": 6,
+    "steps": [
+      "Orientation and foundations",
+      "How a transaction lives",
+      "Inside a transaction, byte by byte",
+      "Building a transaction and paying the fee",
+      "Signing and the transaction exercises",
+      "Script basics",
+      "P2SH and multisig",
+      "Project: build your own Bitcoin stack",
+      "Taproot: keys and Schnorr",
+      "Taproot scripts and graduation"
+    ],
+    "link": "/decoding-bitcoin/curriculum",
+    "link_text": "Weekly plan",
+    "next": "Week 6 questions discussed Monday 28 December"
+  },
+  "tldr": [
+    "A signature does not sign &ldquo;the transaction&rdquo;. It signs a hash of chosen parts of it, and the <strong>sighash flag</strong> says which parts. Almost every payment uses SIGHASH_ALL (<code>01</code>).",
+    "<strong>Never reuse a nonce.</strong> Two ECDSA signatures made with the same secret number let anyone work out the private key. It happened to the PlayStation 3 in 2010 and to Android wallets in 2013.",
+    "SegWit signatures <strong>commit to the amount</strong> of the coin being spent, so a hacked computer cannot trick a hardware wallet into paying a huge fee. SegWit also moved signatures to the witness, which fixed transaction malleability.",
+    "A locking script is a tiny program. We decoded the output Satoshi paid to Hal Finney in block 170: <code>41</code>, a 65-byte public key, <code>ac</code>. That is all of P2PK."
+  ],
+  "chapters": [
+    [
+      0,
+      "BOSS Challenge 2027 and Saving Satoshi"
+    ],
+    [
+      348,
+      "The plan for today"
+    ],
+    [
+      413,
+      "Q1: what is the sighash?"
+    ],
+    [
+      746,
+      "Q2: SIGHASH_ALL, NONE and SINGLE"
+    ],
+    [
+      1178,
+      "When would anyone use ANYONECANPAY?"
+    ],
+    [
+      1489,
+      "Q4: one nonce, two signatures"
+    ],
+    [
+      1735,
+      "The PlayStation 3 and Android cases"
+    ],
+    [
+      2200,
+      "Q3: why SegWit signs the amount"
+    ],
+    [
+      2378,
+      "The hardware wallet fee trick"
+    ],
+    [
+      2662,
+      "Q5: where the signature lives"
+    ],
+    [
+      2803,
+      "Q6: how a hardware wallet signs"
+    ],
+    [
+      2934,
+      "Exercise 1: the P2PK output in block 170"
+    ],
+    [
+      3373,
+      "Exercise 2: a P2PKH spend on the stack"
+    ],
+    [
+      3694,
+      "Exercise 3: decode two output scripts"
+    ],
+    [
+      4087,
+      "Next sessions and reference letters"
+    ],
+    [
+      4336,
+      "Bitcoin and Ethereum compared"
+    ]
+  ],
+  "todo": {
+    "title": "Before next Monday",
+    "items": [
+      "Check your dashboard for your week 6 discussion question (Script basics) and prepare to explain it in your own words. <a href=\"/decoding-bitcoin/me\">Open my dashboard</a>",
+      "Do the three exercises from the call yourself: find the P2PK output in block 170, write out a P2PKH spend step by step, and decode the outputs of a recent transaction. <a href=\"/decoding-bitcoin/curriculum#week-6\">Week 6 on the weekly plan</a>",
+      "Read the week 7 lessons on Decoding Bitcoin: <a href=\"https://bitcoindevs.xyz/decoding/p2sh\" target=\"_blank\" rel=\"noopener\">P2SH</a> and <a href=\"https://bitcoindevs.xyz/decoding/p2ms\" target=\"_blank\" rel=\"noopener\">P2MS</a>.",
+      "Thinking about the BOSS Challenge? Applications close on 31 December 2026. <a href=\"https://bosschallenge.xyz\" target=\"_blank\" rel=\"noopener\">bosschallenge.xyz</a>",
+      "Post one &ldquo;TIL&rdquo; from your <a href=\"/decoding-bitcoin/me\">dashboard</a> and do the <a href=\"/decoding-bitcoin/check\">weekly check</a>."
+    ]
+  },
+  "next": {
+    "title": "Week 7: P2SH and multisig, plus the week 6 questions on Script",
+    "when": "Monday 28 December, 7pm UTC+8 on Discord. Before that: Agentic Engineering in person at Bitcoin House Bali, Tuesday 22 December, 5pm. Bitcoin Reading Club, the whitepaper, Wednesday 23 December, 7pm UTC+8 on Discord."
+  },
+  "resources": [
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 5 lesson: Signing Transactions",
+      "url": "https://bitcoindevs.xyz/decoding/transaction-signing",
+      "by": "The Bitcoin Dev Project",
+      "note": "the sighash and its flags, the background for this week's six questions"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 6 lesson: Scripts overview",
+      "url": "https://bitcoindevs.xyz/decoding/overview",
+      "by": "The Bitcoin Dev Project",
+      "note": "the stack, locking and unlocking scripts"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 6 lesson: P2PK, Pay To Public Key",
+      "url": "https://bitcoindevs.xyz/decoding/p2pk",
+      "by": "The Bitcoin Dev Project",
+      "note": "the oldest output type, decoded in exercise 1"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 6 lesson: P2PKH, Pay To Public Key Hash",
+      "url": "https://bitcoindevs.xyz/decoding/p2pkh",
+      "by": "The Bitcoin Dev Project",
+      "note": "the script run step by step in exercise 2"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 6 study guide and exercises",
+      "url": "https://github.com/code-orange-dev/curriculum/tree/main/decoding-bitcoin/week-06",
+      "by": "Code Orange",
+      "note": "the three exercises Alex walked through"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 143: signature verification for version 0 witness programs",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki",
+      "by": "Johnson Lau and Pieter Wuille",
+      "note": "why a SegWit signature commits to the amount being spent"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 141: Segregated Witness",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+      "by": "Eric Lombrozo, Johnson Lau and Pieter Wuille",
+      "note": "moves signatures to the witness and fixes transaction malleability"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 340: Schnorr signatures for secp256k1",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+      "by": "Pieter Wuille, Jonas Nick and Tim Ruffing",
+      "note": "the signature scheme Taproot added next to ECDSA"
+    },
+    {
+      "group": "Reading",
+      "topic": "Self-custody",
+      "title": "RFC 6979: deterministic ECDSA nonces",
+      "url": "https://www.rfc-editor.org/rfc/rfc6979",
+      "by": "Thomas Pornin, 2013",
+      "note": "derive the nonce from the key and the message, so a bad random number generator cannot repeat it"
+    },
+    {
+      "group": "Reading",
+      "topic": "Self-custody",
+      "title": "Android security vulnerability alert",
+      "url": "https://bitcoin.org/en/alert/2013-08-11-android",
+      "by": "bitcoin.org, 2013",
+      "note": "the weak random number generator that put Android wallets at risk"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "The first Bitcoin payment: block 170",
+      "url": "https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+      "note": "Satoshi to Hal Finney, two P2PK outputs, used in exercise 1"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "mempool.space",
+      "url": "https://mempool.space",
+      "note": "open any transaction and read its scripts and witness"
+    },
+    {
+      "group": "Tools",
+      "topic": "Learning paths",
+      "title": "BOSS Challenge",
+      "url": "https://bosschallenge.xyz",
+      "by": "Chaincode Labs",
+      "note": "six weeks of bitcoin open-source challenges, 11 January to 19 February 2027; applications close 31 December 2026"
+    },
+    {
+      "group": "Tools",
+      "topic": "Learning paths",
+      "title": "Saving Satoshi",
+      "url": "https://savingsatoshi.com",
+      "note": "a free coding game about how bitcoin works; a past participant called it the first step before BOSS"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Student dashboard",
+      "url": "/decoding-bitcoin/me",
+      "note": "your question for next week and the TIL card"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Weekly plan",
+      "url": "/decoding-bitcoin/curriculum",
+      "note": "all 10 weeks"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Last week: fees, coin selection, RBF and a regtest lab",
+      "url": "/session-notes/2026-12-14-decoding-bitcoin-week-5",
+      "note": "week 5 notes and recording"
+    }
+  ],
+  "ideas": "Also on the call: several students are applying to the 2027 BOSS Challenge and compared notes on Saving Satoshi. One idea from the hosts: make short animations for steps like the sighash, which are hard to picture. The closing chat compared Bitcoin with Ethereum: coins (UTXOs) and a small Script language on one side, accounts and a general-purpose virtual machine on the other. keypleb reminded everyone that community members can ask Code Orange for a reference letter when they apply for grants.",
+  "quiz": [
+    {
+      "q": "A normal payment's signature ends in 01. What does that byte mean?",
+      "o": [
+        "Version 1 of the signature format",
+        "SIGHASH_ALL: the signature covers every input and every output",
+        "The first input was signed"
+      ],
+      "a": 1,
+      "w": "The last byte of a signature is the sighash flag. 01 is SIGHASH_ALL, used by almost every payment."
+    },
+    {
+      "q": "You sign two different messages with the same key and the same nonce. What can someone who sees both signatures do?",
+      "o": [
+        "Nothing, the messages differ",
+        "Forge one more signature",
+        "Work out your private key"
+      ],
+      "a": 2,
+      "w": "With two signatures that share a nonce, simple algebra gives the nonce and then the private key."
+    },
+    {
+      "q": "Why does a SegWit signature commit to the amount of the coin being spent?",
+      "o": [
+        "So miners can check the fee faster",
+        "So a hardware wallet cannot be lied to about how much it is spending",
+        "To make the transaction smaller"
+      ],
+      "a": 1,
+      "w": "If the computer lies about the amount, the signature is invalid, so a hidden giant fee cannot be signed."
+    },
+    {
+      "q": "A locking script reads 41, then 65 bytes, then ac. What type of output is it?",
+      "o": [
+        "P2PK with an uncompressed public key",
+        "P2PKH",
+        "P2WPKH"
+      ],
+      "a": 0,
+      "w": "41 pushes 65 bytes (an uncompressed public key) and ac is OP_CHECKSIG. That is Pay To Public Key."
+    },
+    {
+      "q": "In a P2PKH spend, which two items does the spender put on the stack?",
+      "o": [
+        "The address and the amount",
+        "The signature and the public key",
+        "The private key and the public key hash"
+      ],
+      "a": 1,
+      "w": "The unlocking script pushes the signature, then the public key. The locking script hashes the key, compares it and checks the signature."
+    }
+  ]
+}
