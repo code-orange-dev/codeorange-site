@@ -264,7 +264,7 @@
  },
  "next": {
   "title": "Self-Custody Workshop, January",
-  "when": "Friday 15 January 2027 on Discord, every 3rd Friday. Andy plans a hands-on multisig session with BitVault in the coming months. Before that: Decoding Bitcoin on Monday."
+  "when": "Friday 8 January 2027, 3 PM WITA (07:00 UTC) on Discord, then every 2nd and 4th Friday. Andy plans a hands-on multisig session with BitVault in the coming months. Before that: Decoding Bitcoin on Monday."
  },
  "ideas": "Also on the call: why a published multisig spread over three continents can't be checked by a thief, while a time delay can be once a vault has spent; BitVault working with other wallet builders on a standard for portable multisig and miniscript backups; and the plan to publish the cosigner's code so you can run your own.",
  "resources": [
