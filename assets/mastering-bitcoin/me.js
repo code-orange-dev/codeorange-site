@@ -405,7 +405,7 @@
       ${lastHeld() >= 0 ? recordingBox(lastHeld()) : ""}
       <p class="me-open">Opening question: <em>${esc(w.opening)}</em></p>
       <ul class="me-check">${items}</ul>
-      ${w.practice ? `<a class="button small me-practice" href="${esc(w.practice)}" target="_blank" rel="noopener">Do this week's exercises on Decoding Bitcoin ↗</a>` : ""}
+      ${w.practice ? `<a class="button small me-practice" href="${esc(w.practice)}" target="_blank" rel="noopener">Do week ${wk}'s exercises on Decoding Bitcoin ↗</a>` : ""}
       <p class="me-jumps"><a class="me-jump" href="/decoding-bitcoin/curriculum#week-${wk}">Open week ${wk} in the weekly plan →</a> <a class="me-jump" href="/assets/mastering-bitcoin/sessions.ics?v=20261114b" download="decoding-bitcoin-sessions.ics">Add sessions to my calendar</a></p>
     </div>`;
   }
