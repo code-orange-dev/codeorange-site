@@ -185,7 +185,7 @@ const coSignedIn = () => { try { return !!localStorage.getItem("mb-token"); } ca
 /* BOSS Challenge 2027 (sign-ups 1-31 Dec 2026). Until 1 Jan 2027 (UTC+8):
    - the orange top bar on every page points to the BOSS sign-up (not on Decoding Bitcoin / Privacy Track, not for signed-in students)
    - the header "Apply now" button becomes "Join BOSS"
-   From 1 Jan 2027 the orange header button is "Join Discord" and the plain one next to it is "Apply now".
+   From 1 Jan 2027 the orange header button is "Join Discord" and the plain one next to it is "Apply".
    Elements with data-until remove themselves after that time; hidden elements with data-from appear at that time;
    data-primary-after turns a button primary.
    Applications close on 31 Dec with no time zone given, so /boss and the sign-up links switch once
@@ -206,7 +206,7 @@ const coSignedIn = () => { try { return !!localStorage.getItem("mb-token"); } ca
       if (!discord || !apply) return;
       [discord.className, apply.className] = [apply.className, discord.className];
       discord.textContent = "Join Discord";
-      apply.textContent = "Apply now";
+      apply.textContent = "Apply"; // short, so the light/dark switch still fits beside it
       box.append(apply, discord);
     });
     return;
