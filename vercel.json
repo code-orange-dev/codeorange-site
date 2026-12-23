@@ -62,6 +62,16 @@
       "permanent": true
     },
     {
+      "source": "/programs/talk-a-bit",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
+      "source": "/programs/accountability-sessions",
+      "destination": "/programs",
+      "permanent": true
+    },
+    {
       "source": "/strategy",
       "destination": "/community",
       "permanent": true
