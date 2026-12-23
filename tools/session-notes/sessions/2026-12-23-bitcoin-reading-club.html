@@ -1,0 +1,159 @@
+      <style>
+      .rc-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .rc-new p.eyebrow{margin:0 0 10px}
+      .rc-new ol{margin:0;padding-left:20px}
+      .rc-new li{margin:0 0 8px;line-height:1.5}
+      .rc-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .rc-nums div{padding:14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.4;color:var(--muted)}
+      .rc-nums b{display:block;color:var(--orange);font-size:26px;line-height:1.1;margin-bottom:4px}
+      .rc-lines{display:grid;gap:8px;margin:8px 0 34px}
+      .rc-lines details{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+      .rc-lines details[open]{border-color:rgba(247,147,26,.5)}
+      .rc-lines summary{display:flex;gap:12px;align-items:baseline;padding:14px 16px;cursor:pointer;list-style:none;color:var(--text);font-weight:600;line-height:1.45}
+      .rc-lines summary::-webkit-details-marker{display:none}
+      .rc-lines summary b{flex:0 0 26px;color:var(--orange);font:700 14px/1.4 "Plus Jakarta Sans",monospace}
+      .rc-lines blockquote{margin:0 16px 16px 54px;padding:0 0 0 14px;border-left:3px solid var(--orange);font:italic 16px/1.55 Georgia,serif;color:var(--muted)}
+      .rc-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .rc-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .rc-tbl th,.rc-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);line-height:1.45}
+      .rc-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .rc-tbl td:first-child{color:var(--text);font-weight:700}
+      .rc-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .rc-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .rc-fact ul{margin:0;padding-left:20px}
+      .rc-fact li{margin:0 0 10px;line-height:1.5}
+      .rc-fact li b{color:var(--text)}
+      .rc-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .rc-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .rc-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.rc-words{grid-template-columns:1fr}.rc-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-tbl{font-size:13.5px}.rc-tbl th,.rc-tbl td{padding:10px 8px}.rc-lines blockquote{margin-left:16px}}
+      </style>
+
+      <div class="rc-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li>The <strong>whitepaper</strong> is the nine-page document in which Satoshi Nakamoto explained Bitcoin in 2008.</li>
+          <li>We read it out loud together, one sentence each, and explain every sentence in our own words. No technical background needed.</li>
+          <li>In <a href="/session-notes/2026-10-28-bitcoin-reading-club">session 1</a> we read the abstract. This time we read section 1, the introduction.</li>
+        </ol>
+      </div>
+
+      <div class="rc-nums" role="figure" aria-label="The session by the numbers">
+        <div><b>12</b>sentences in the introduction, all of them read</div>
+        <div><b>86</b>minutes of reading and discussion</div>
+        <div><b>31 Oct 2008</b>the whitepaper is published</div>
+        <div><b>3 Jan 2009</b>the first Bitcoin block</div>
+      </div>
+
+      <h2>The introduction in plain words</h2>
+      <p>Tap a line to see the original sentence from the <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">whitepaper</a>.</p>
+      <div class="rc-lines">
+        <details><summary><b>1</b><span>To pay online, you need a bank or card company in the middle.</span></summary><blockquote>Commerce on the Internet has come to rely almost exclusively on financial institutions serving as trusted third parties to process electronic payments.</blockquote></details>
+        <details><summary><b>2</b><span>It usually works. The weak point is that you have to trust someone.</span></summary><blockquote>While the system works well enough for most transactions, it still suffers from the inherent weaknesses of the trust based model.</blockquote></details>
+        <details><summary><b>3</b><span>If there is a middleman, people will ask the middleman to undo payments. So no payment is ever truly final.</span></summary><blockquote>Completely non-reversible transactions are not really possible, since financial institutions cannot avoid mediating disputes.</blockquote></details>
+        <details><summary><b>4</b><span>Judging disputes costs money. That makes tiny payments pointless, and it hurts anyone selling something that cannot be given back, like a coffee.</span></summary><blockquote>The cost of mediation increases transaction costs, limiting the minimum practical transaction size and cutting off the possibility for small casual transactions, and there is a broader cost in the loss of ability to make non-reversible payments for non-reversible services.</blockquote></details>
+        <details><summary><b>5</b><span>If a payment can be undone, everyone has to check everyone.</span></summary><blockquote>With the possibility of reversal, the need for trust spreads.</blockquote></details>
+        <details><summary><b>6</b><span>Shops ask for your name, address and ID to protect themselves.</span></summary><blockquote>Merchants must be wary of their customers, hassling them for more information than they would otherwise need.</blockquote></details>
+        <details><summary><b>7</b><span>Some fraud is treated as a normal cost, and honest customers pay for it.</span></summary><blockquote>A certain percentage of fraud is accepted as unavoidable.</blockquote></details>
+        <details><summary><b>8</b><span>Paper cash has none of these problems. Online, nothing like cash existed.</span></summary><blockquote>These costs and payment uncertainties can be avoided in person by using physical currency, but no mechanism exists to make payments over a communications channel without a trusted party.</blockquote></details>
+        <details><summary><b>9</b><span>Replace the middleman with maths that anyone can check.</span></summary><blockquote>What is needed is an electronic payment system based on cryptographic proof instead of trust, allowing any two willing parties to transact directly with each other without the need for a trusted third party.</blockquote></details>
+        <details><summary><b>10</b><span>Final payments protect the seller. Buyers can use escrow: the money is released only when the agreed conditions are met.</span></summary><blockquote>Transactions that are computationally impractical to reverse would protect sellers from fraud, and routine escrow mechanisms could easily be implemented to protect buyers.</blockquote></details>
+        <details><summary><b>11</b><span>The network agrees on which payment came first, and backs it with computing work. So the same coin cannot be spent twice.</span></summary><blockquote>In this paper, we propose a solution to the double-spending problem using a peer-to-peer distributed timestamp server to generate computational proof of the chronological order of transactions.</blockquote></details>
+        <details><summary><b>12</b><span>It does not need everyone to be honest. Honest miners only need more power than the attackers.</span></summary><blockquote>The system is secure as long as honest nodes collectively control more CPU power than any cooperating group of attacker nodes.</blockquote></details>
+      </div>
+
+      <h2>Highlights</h2>
+
+      <p class="part"><b>1</b>The coffee problem</p>
+      <p><strong>You buy a coffee with a card and drink it. Then you call your bank and say it wasn&rsquo;t you.</strong> The bank reverses the payment. The coffee is gone, and so is the shop&rsquo;s money. That is what Satoshi means by &ldquo;non-reversible payments for non-reversible services&rdquo;: many services cannot be given back, but every online payment can.</p>
+      <div class="viz" role="figure" aria-label="How a reversible payment raises costs for everyone">
+        <p class="eyebrow">What one reversible payment sets off</p>
+        <div class="flow">
+          <div class="flow-step">Payment can be undone<small>Someone must judge</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Judging costs money<small>Fees go up</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Shops protect themselves<small>Name, address, ID</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Everyone pays<small>Honest buyers too</small></div>
+        </div>
+        <p class="viz-fix"><b>The part people forget:</b> the shop usually passes these costs on, so the buyer who is being protected also pays for the protection.</p>
+      </div>
+
+      <p class="part"><b>2</b>Is reversing payments always bad?</p>
+      <p><strong>Alex played devil&rsquo;s advocate:</strong> chargebacks exist to protect buyers, and that is a good intention. The group looked at both sides.</p>
+      <ul>
+        <li><strong>For:</strong> cards get lost, copied and stolen, and people want help when that happens.</li>
+        <li><strong>Against:</strong> the design creates the problem. One student pointed out that everything needed to spend from a card is printed on the card itself, and you hand it to a waiter. It is like writing your <a href="/articles/bitcoin-private-key-vs-public-key">private key</a> on the outside of your wallet.</li>
+        <li><strong>A better split:</strong> keep the payment final and add protection as a separate layer. For a car, use an escrow agent. For a coffee, you do not need one.</li>
+      </ul>
+      <p>This is what sentence 10 says too: final payments protect sellers, and escrow protects buyers. On Bitcoin, escrow is often built with <a href="/articles/multisig-vs-hardware-wallet">multisig</a>, where two out of three people have to sign.</p>
+
+      <p class="part"><b>3</b>Why did Satoshi write &ldquo;cash&rdquo;?</p>
+      <p><strong>The best discussion of the night.</strong> The title could have said electronic money, currency or payment system. It says electronic cash. A student had thought about this for a long time and gave three reasons.</p>
+      <div class="rc-tbl-wrap"><table class="rc-tbl">
+        <thead><tr><th>What cash does</th><th>In a shop</th><th>With a card online</th></tr></thead>
+        <tbody>
+          <tr><td>It is final</td><td>Once you hand it over, it is theirs</td><td>Can be reversed for months</td></tr>
+          <tr><td>No questions</td><td>Nobody asks your name, age or address</td><td>You fill in a form</td></tr>
+          <tr><td>It is private</td><td>Only two people know it happened</td><td>The bank, the card network and the shop all keep a record</td></tr>
+        </tbody>
+      </table></div>
+      <blockquote class="quote"><p>&ldquo;The merchant doesn&rsquo;t need to ask what&rsquo;s my name? What&rsquo;s your age? Where do you stay?&rdquo;</p><cite>A student, on spending cash in any country</cite></blockquote>
+      <p>Used this way, &ldquo;cash&rdquo; becomes a describing word. A chat in a caf&eacute; that nobody records is very cash. A recorded call is not. Alex added a lesson from living in Texas: many people there pay with paper money because they value their privacy.</p>
+      <blockquote class="quote"><p>&ldquo;Having the right to use cash is a choice.&rdquo;</p><cite>Alex</cite></blockquote>
+      <p>The same goes for Bitcoin privacy. A <a href="/articles/what-is-payjoin">PayJoin</a> does not make every transaction private, but it makes the guesses of <a href="/articles/how-chain-analysis-finds-your-change">chain analysis</a> less reliable for everyone.</p>
+
+      <p class="part"><b>4</b>Money is a way of communicating</p>
+      <p><strong>A student quoted an idea they credited to Giacomo Zucco:</strong> people need two things to organise themselves. They need to talk, and they need to send value.</p>
+      <blockquote class="quote"><p>&ldquo;To have value communication, you need to have value or scarcity.&rdquo;</p><cite>A student</cite></blockquote>
+      <p>Bitcoin removes the trusted party for value. For messages we still mostly rely on platforms: a post on X stays up only as long as X allows it. Alex explained how <a href="https://github.com/nostr-protocol/nips" target="_blank" rel="noopener">Nostr</a> approaches it. You sign every message with your own key, and many independent relays carry it, so there is no single place to block you. The technical side works. What is missing is people and easier apps.</p>
+      <p>keypleb linked it to <a href="/session-notes/2026-12-15-privacy-track-fedimint">last week&rsquo;s Fedimint session</a>, where a group of guardians replaces the single company you would otherwise have to trust.</p>
+
+      <p class="part"><b>5</b>What is a &ldquo;distributed timestamp server&rdquo;?</p>
+      <p><strong>One word, fifteen minutes of debate.</strong> Why does Satoshi write &ldquo;server&rdquo; in one sentence and &ldquo;nodes&rdquo; in the next? A server is normally one computer, and Bitcoin has no central computer.</p>
+      <div class="viz" role="figure" aria-label="Three readings of timestamp server">
+        <p class="eyebrow">Three readings from the call</p>
+        <div class="q-grid">
+          <div class="q"><b>The whole network</b><span>Thousands of nodes work together as one service that puts payments in order.</span></div>
+          <div class="q"><b>Every node</b><span>Each node keeps a full copy and checks the order, so each one acts as a server.</span></div>
+          <div class="q"><b>The miner</b><span>Whoever finds the next block stamps the payments in it. You never know who it will be.</span></div>
+          <div class="q"><b>Where we landed</b><span>Not everyone agreed on the word, but we agreed on the idea: payments go into a mined block, in order, and that stops double spending.</span></div>
+        </div>
+        <p class="viz-fix"><b>A useful detail:</b> the paper never says &ldquo;blockchain&rdquo;, and it mentions miners only once, when it compares Bitcoin with gold miners. Those words became common later. Section 3 of the paper is called &ldquo;Timestamp Server&rdquo; and explains it fully.</p>
+      </div>
+      <p><strong>And the mempool?</strong> It is not part of the timestamp. It is the waiting room: an airport lounge, or a bus station, where <a href="/articles/how-does-a-bitcoin-transaction-work">transactions</a> sit until a miner takes them on board. If yours is waiting too long, <a href="/articles/bitcoin-transaction-stuck">here is what to do</a>.</p>
+
+      <p class="part"><b>6</b>Who is an honest node?</p>
+      <p>The last sentence says the system is secure while honest nodes have more computing power than any group of attackers. In the first version of Bitcoin every node could also mine, so &ldquo;node&rdquo; and &ldquo;miner&rdquo; meant the same thing. Today most <a href="/articles/how-to-run-a-bitcoin-node">nodes</a> only check the rules, and mining is a separate job.</p>
+      <p>What keeps miners honest is mostly money. If you own coins or mining machines, an attack on Bitcoin destroys your own wealth. A student noted that deciding what &ldquo;honest&rdquo; means gets harder when people disagree about the rules, as they did with Bitcoin Cash in 2017. That is a topic for a later section.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>The problem is the middleman, not the bank.</strong> Any trusted party in the middle will be asked to reverse payments, and everything else follows from that.</li>
+        <li><strong>Cash means final, private and without permission.</strong> That is what Satoshi wanted to bring online.</li>
+        <li><strong>Proof of order is the invention.</strong> Agreeing on which payment came first, with no one in charge, is what stops a coin being spent twice.</li>
+      </ul>
+      <blockquote class="quote"><p>&ldquo;White paper is just a masterpiece. It&rsquo;s crazy. I get goosebumps reading it.&rdquo;</p><cite>keypleb, closing the session</cite></blockquote>
+
+      <div class="rc-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>&ldquo;Bitcoin was released after the financial crisis.&rdquo;</b> A student corrected this on the call. The paper came out on 31 October 2008, in the middle of the crisis, and the code was started well before it. The first block followed on 3 January 2009.</li>
+          <li><b>&ldquo;The Cypherpunk Manifesto is from 1991 or so.&rdquo;</b> Eric Hughes signed it on 9 March 1993. It does name electronic money as one of the tools for defending privacy, and it uses paying cash for a magazine as its example of not having to say who you are.</li>
+          <li><b>&ldquo;Everything needed to spend is printed on the card.&rdquo;</b> True for many online payments. Chip and contactless payments use a one-time code, so copying the printed number is not enough there.</li>
+          <li><b>&ldquo;The network always chooses the longest chain.&rdquo;</b> The paper says it that way too. In practice nodes follow the valid chain with the most proof of work behind it, which is not always the one with the most blocks.</li>
+          <li><b>&ldquo;With 51% you can double spend.&rdquo;</b> Yes, an attacker could undo their own recent payments. They could not take coins from your wallet or create coins outside the rules, because nodes would reject those blocks.</li>
+          <li><b>&ldquo;Maybe &lsquo;server&rsquo; is a typo.&rdquo;</b> It is not. The term is used on purpose and gets its own section in the paper.</li>
+          <li><b>Auto-transcript mix-ups:</b> &ldquo;fediment&rdquo; is Fedimint, &ldquo;Nasta&rdquo; is Nostr, &ldquo;pay joy&rdquo; is PayJoin, &ldquo;minor&rdquo; is miner, &ldquo;honest notes&rdquo; are honest nodes.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="rc-words">
+        <div><b>Trusted third party</b>Someone in the middle who both sides have to rely on, like a bank.</div>
+        <div><b>Mediation</b>Judging a dispute between a buyer and a seller.</div>
+        <div><b>Chargeback</b>A card payment that is reversed after the sale.</div>
+        <div><b>Escrow</b>Money held until the agreed conditions are met.</div>
+        <div><b>Double spending</b>Using the same coin for two payments.</div>
+        <div><b>Timestamp server</b>The part of the system that proves what happened first.</div>
+        <div><b>Mempool</b>Where unconfirmed transactions wait for a block.</div>
+        <div><b>KYC</b>Know your customer: being asked who you are before you can pay or be paid.</div>
+      </div>

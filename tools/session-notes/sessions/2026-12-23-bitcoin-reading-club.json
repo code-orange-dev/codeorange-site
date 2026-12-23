@@ -1,0 +1,72 @@
+{
+ "slug": "2026-12-23-bitcoin-reading-club",
+ "date": "2026-12-23",
+ "series": "Bitcoin Reading Club",
+ "title": "The whitepaper introduction, sentence by sentence",
+ "image_title": "The whitepaper|introduction",
+ "host": "keypleb and Alex",
+ "tag": "Bitcoin basics",
+ "hero_photo": "/assets/hero/whitepaper-shirt.webp",
+ "summary": "The second Reading Club on the Bitcoin whitepaper: the whole introduction, twelve sentences, each read out loud and explained in plain words. Why online payments needed a trusted third party, what reversible payments really cost, why Satoshi chose the word cash, and what a distributed timestamp server is.",
+ "share_text": "We read the Bitcoin whitepaper introduction sentence by sentence: trusted third parties, the cost of reversible payments, why Satoshi said cash, and the timestamp server. Notes from @CodeOrangeDevs",
+ "seo_title": "Bitcoin Whitepaper Introduction Explained in Plain Words",
+ "minutes": 8,
+ "duration": "86 min",
+ "tldr": [
+  "The introduction describes one problem: <strong>paying online needs a trusted third party</strong>, and that party can always reverse the payment.",
+  "Reversible payments have a cost. Someone has to judge disputes, so fees go up, tiny payments stop making sense, and shops ask for more information than they need.",
+  "<strong>Cash is the model.</strong> It is final, it needs no name or ID, and it works without asking anyone. The internet had nothing like it.",
+  "Satoshi&rsquo;s answer is <strong>proof instead of trust</strong>: nodes put payments in time order with proof of work, which is safe while honest nodes hold most of the computing power."
+ ],
+ "chapters": [
+  [0, "Welcome and what Code Orange does"],
+  [112, "Code Review Club becomes Product Review Club"],
+  [461, "How we read: one sentence each"],
+  [548, "Sentence 1: trusted third parties"],
+  [666, "Sentence 2: the weakness of trust, and value as communication"],
+  [987, "Does Nostr solve the same problem for messages?"],
+  [1221, "Sentence 3: why banks cannot avoid disputes"],
+  [1631, "Sentence 4: the cost of mediation"],
+  [1951, "Devil's advocate: chargebacks protect buyers"],
+  [2275, "Comparing with cash"],
+  [2419, "Sentences 5 and 6: trust spreads, shops ask for more"],
+  [2695, "Sentence 7: fraud as a cost of business"],
+  [2818, "Sentence 8: physical cash works, online cash did not exist"],
+  [2914, "Why did Satoshi write \"cash\"?"],
+  [3273, "Why \"system\" and not \"network\" or \"protocol\"?"],
+  [3616, "Sentence 9: cryptographic proof instead of trust"],
+  [3773, "Sentence 10: protecting sellers and buyers"],
+  [3904, "Sentence 11: double spending and the timestamp server"],
+  [4804, "Sentence 12: honest nodes and CPU power"],
+  [5072, "Wrap-up and what's next"]
+ ],
+ "todo": {
+  "title": "Before the next Reading Club",
+  "items": [
+   "Read section 2, <strong>Transactions</strong>. It is one page. <a href=\"https://bitcoin.org/bitcoin.pdf\" target=\"_blank\" rel=\"noopener\">Open the whitepaper</a>",
+   "Pick one sentence from the introduction and explain it to a friend in your own words, the way we did on the call.",
+   "Think about the question we ran out of time for: which of the twelve sentences matters most today, and why?"
+  ]
+ },
+ "next": {
+  "title": "Whitepaper section 2: Transactions",
+  "when": "The Reading Club is moving to every two weeks, on Discord. The date goes on the <a href=\"/calendar\">calendar</a>. Before that: Decoding Bitcoin on Monday 28 December, 7pm UTC+8, and the Privacy Track on Tuesday 29 December, 3pm UTC+8."
+ },
+ "resources": [
+  {"group": "Reading", "topic": "Bitcoin basics", "title": "Bitcoin: A Peer-to-Peer Electronic Cash System", "url": "https://bitcoin.org/bitcoin.pdf", "by": "Satoshi Nakamoto, 2008", "note": "the whitepaper itself. We finished section 1, Introduction. Section 2, Transactions, is next"},
+  {"group": "Reading", "topic": "Cypherpunk history", "title": "A Cypherpunk's Manifesto", "url": "https://www.activism.net/cypherpunk/manifesto.html", "by": "Eric Hughes, 1993", "note": "privacy, cash and electronic money, fifteen years before Bitcoin"},
+  {"group": "Tools", "topic": "Nostr", "title": "Nostrbook", "url": "https://nostrbook.dev", "note": "Nostr documentation written for people and for AI agents, mentioned as the quick way to let an agent build a Nostr app"},
+  {"group": "Code Orange", "topic": "Code Orange", "title": "Reading Club, session 1: the abstract", "url": "/session-notes/2026-10-28-bitcoin-reading-club", "note": "the whitepaper abstract line by line, with a mini-game on double spending"},
+  {"group": "Code Orange", "topic": "Code Orange", "title": "Privacy Track: Fedimint with Obi and Eric", "url": "/session-notes/2026-12-15-privacy-track-fedimint", "note": "the federated mints mentioned on the call, explained by their builders"},
+  {"group": "Code Orange", "topic": "Code Orange", "title": "Decoding Bitcoin cohort", "url": "/decoding-bitcoin", "note": "how signatures, scripts and multisig work under the hood. Join any Monday"}
+ ],
+ "ideas": "Ideas from the call: Code Review Club is turning into Product Review Club, where we look at bitcoin wallets and services with the people who build them. Tell us on Discord which product you want to see. The discussion questions prepared for this session move to the next one.",
+ "quiz": [
+  {"q": "According to the introduction, why can't online payments be fully final?", "o": ["Computers make mistakes", "Banks cannot avoid mediating disputes", "Merchants prefer refunds"], "a": 1, "w": "As long as an institution sits in the middle, people will ask it to settle disputes, so a payment can always be reversed."},
+  {"q": "What does the cost of mediation make impossible?", "o": ["Large international transfers", "Small casual payments", "Paying in person"], "a": 1, "w": "If handling a payment costs more than the payment is worth, tiny payments stop making sense."},
+  {"q": "You drink a coffee, pay by card, then tell your bank it wasn't you. Which phrase in the paper is about this?", "o": ["Non-reversible payments for non-reversible services", "The largest pool of CPU power", "Any two willing parties"], "a": 0, "w": "The coffee cannot be returned, but the payment can. The seller carries that risk."},
+  {"q": "What does Bitcoin put in place of trust?", "o": ["Insurance", "A better bank", "Cryptographic proof"], "a": 2, "w": "The paper asks for a payment system based on cryptographic proof instead of trust, so any two willing parties can pay each other directly."},
+  {"q": "What does the timestamp server do?", "o": ["Shows the time on your wallet", "Proves the order in which payments happened", "Stores your private keys"], "a": 1, "w": "Order is what stops double spending: the first payment counts and a second one with the same coin is rejected. The server is not one computer, it is the whole network."},
+  {"q": "The system is secure as long as...", "o": ["Honest nodes control more CPU power than any group of attackers", "Every node is honest", "Satoshi keeps mining"], "a": 0, "w": "It does not need everyone to be honest. It needs honest nodes to have more computing power than any cooperating group of attackers."}
+ ]
+}

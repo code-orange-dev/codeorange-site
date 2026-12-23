@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/session-notes/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Bitcoin Reading Club: The whitepaper introduction, sentence by sentence</title>
+      <link>https://codeorange.dev/session-notes/2026-12-23-bitcoin-reading-club</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-23-bitcoin-reading-club</guid>
+      <description>The second Reading Club on the Bitcoin whitepaper: the whole introduction, twelve sentences, each read out loud and explained in plain words. Why online payments needed a trusted third party, what reversible payments really cost, why Satoshi chose the word cash, and what a distributed timestamp server is.</description>
+      <category>Bitcoin basics</category>
+      <pubDate>Wed, 23 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Decoding Bitcoin: Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH scripts</title>
       <link>https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6</link>
       <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6</guid>

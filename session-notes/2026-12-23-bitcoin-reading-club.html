@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin Whitepaper Introduction Explained in Plain Words</title>
+<meta name="description" content="The second Reading Club on the Bitcoin whitepaper: the whole introduction, twelve sentences, each read out loud and explained in plain words.">
+<link rel="canonical" href="https://codeorange.dev/session-notes/2026-12-23-bitcoin-reading-club">
+<link rel="alternate" type="application/rss+xml" title="Code Orange session notes" href="https://codeorange.dev/session-notes/feed.xml">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/session-notes/2026-12-23-bitcoin-reading-club">
+<meta property="og:title" content="Bitcoin Whitepaper Introduction Explained in Plain Words">
+<meta property="og:description" content="The second Reading Club on the Bitcoin whitepaper: the whole introduction, twelve sentences, each read out loud and explained in plain words.">
+<meta property="og:image" content="https://codeorange.dev/assets/session-notes/2026-12-23-bitcoin-reading-club.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/session-notes/2026-12-23-bitcoin-reading-club.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bitcoin Reading Club: The whitepaper introduction, sentence by sentence">
+<meta property="article:published_time" content="2026-12-23">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bitcoin Reading Club: The whitepaper introduction, sentence by sentence", "description": "The second Reading Club on the Bitcoin whitepaper: the whole introduction, twelve sentences, each read out loud and explained in plain words. Why online payments needed a trusted third party, what reversible payments really cost, why Satoshi chose the word cash, and what a distributed timestamp server is.", "datePublished": "2026-12-23", "url": "https://codeorange.dev/session-notes/2026-12-23-bitcoin-reading-club", "image": "https://codeorange.dev/assets/session-notes/2026-12-23-bitcoin-reading-club.jpg", "author": {"@type": "Organization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodeOrangeDevs">
+<meta name="twitter:title" content="Bitcoin Whitepaper Introduction Explained in Plain Words">
+<meta name="twitter:description" content="The second Reading Club on the Bitcoin whitepaper: the whole introduction, twelve sentences, each read out loud and explained in plain words.">
+<meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-12-23-bitcoin-reading-club.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261216a">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+
+.article-hero .hero-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+.article-hero h1 { max-width: 900px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 32px 24px; }
+.article-figure { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.article-figure.inline { margin: 8px 0 32px; }
+.article-figure.inline img { aspect-ratio: auto; }
+.article-figure figcaption { padding: 12px 16px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.byline { align-items: center; }
+.byline-avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(247,147,26,.5); }
+.author-box { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.author-box img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--orange); flex: 0 0 auto; }
+.author-box strong { font-size: 18px; }
+.author-box p { margin: 2px 0 0; color: var(--dim); }
+.prose { color: var(--muted); font-size: 19px; line-height: 1.78; }
+.prose p, .prose ul, .prose ol { margin: 0 0 24px; }
+.prose h2 { margin: 52px 0 18px; font-size: clamp(28px, 2.8vw, 40px); }
+.prose strong { color: var(--text); }
+.prose a { color: var(--orange); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li { margin-bottom: 10px; padding-left: 4px; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose .pull { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 12px 12px 0; color: var(--text); font-size: 21px; }
+.prose .closing { color: var(--text); font-size: 21px; }
+.newsletter { max-width: 760px; margin: 24px auto 0; padding: 0 32px; }
+.newsletter-card { padding: 30px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; }
+.newsletter-card h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.newsletter-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,6,6,.6); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.newsletter-form input[type=email]:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.newsletter-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.article-list { display: grid; gap: 22px; }
+.article-card { display: grid; grid-template-columns: 320px 1fr; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); transition: transform .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.article-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.article-card p { color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) {
+  .article-wrap { padding: 40px 20px 16px; }
+  .newsletter { padding: 0 20px; }
+  .prose { font-size: 17px; }
+  .prose .pull, .prose .closing { font-size: 19px; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-card img { min-height: 200px; max-height: 240px; }
+}
+@media (max-width: 560px) {
+  .article-wrap { padding: 32px 18px 12px; }
+  .newsletter { padding: 0 18px; }
+  .newsletter-card { padding: 22px; }
+  .newsletter-form button { width: 100%; }
+}
+
+.notes-link { display:inline-flex; align-items:center; gap:8px; margin-top:4px; color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; text-decoration:none; }
+.notes-link:hover { color: var(--orange); }
+.note-meta { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.prose h3 { margin: 30px 0 12px; font-size: 21px; color: var(--text); }
+.prose ol li strong:first-child { color: var(--text); }
+.source-box { margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--dim); font-size: 15px; line-height: 1.6; }
+.source-box a { color: var(--orange); }
+.tldr { margin: 0 0 40px; padding: 22px 24px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.3); border-radius: 16px; }
+.tldr .eyebrow { margin: 0 0 10px; }
+.tldr ul { margin: 0; padding-left: 20px; }
+.tldr li { margin: 0 0 6px; color: var(--text); }
+.viz { margin: 8px 0 36px; padding: 24px; background: var(--band); border: 1px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.55; }
+.viz .eyebrow { margin: 0 0 6px; }
+.viz-title { margin: 0 0 18px; color: var(--text); font-size: 21px; font-weight: 600; }
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.flow-step { flex: 1 1 0; min-width: 92px; padding: 14px 12px; text-align: center; background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: var(--text); font-weight: 600; }
+.flow-step small { display: block; margin-top: 4px; color: var(--dim); font: 600 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.flow-hop { color: var(--orange); font: 700 15px "Plus Jakarta Sans", monospace; white-space: nowrap; }
+.viz ul { margin: 0 0 16px; padding-left: 20px; }
+.viz li { margin: 0 0 4px; }
+.viz-fix { margin: 0; padding: 14px 16px; border-radius: 12px; background: rgba(247,147,26,.12); border: 1px solid rgba(247,147,26,.4); color: var(--text); }
+.viz-fix b { color: var(--orange); }
+.layers { display: grid; gap: 10px; }
+.layer { padding: 16px 18px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.layer.top { background: rgba(247,147,26,.12); border-color: rgba(247,147,26,.5); }
+.layer strong { display: block; color: var(--text); font-size: 18px; }
+.layer p { margin: 4px 0 6px; }
+.layer span { color: var(--orange); font: 600 13px "Plus Jakarta Sans", monospace; }
+.layer-scale { display: flex; justify-content: space-between; margin: 0 0 8px; color: var(--dim); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.layer-scale b { color: var(--orange); }
+.q-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.q { padding: 16px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.q b { display: block; color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; margin-bottom: 4px; }
+.q span { color: var(--text); }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0 0; }
+.share-row strong { color: var(--text); margin-right: 4px; }
+.share-row a, .share-row button { min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--text); font: 600 14px "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.share-row a:hover, .share-row button:hover { border-color: var(--orange); color: var(--orange); }
+.note-figure img { aspect-ratio: 1200 / 630; }
+.video { position: relative; margin: 0 0 14px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.video .play { position: absolute; left: 72%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--orange); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: transform .15s ease; }
+.video .play:after { content: ""; position: absolute; left: 33px; top: 26px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #0A0A0A; }
+.video button:hover .play { transform: scale(1.08); }
+.video-note { margin: 0 0 32px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.video-note a { color: var(--orange); }
+.chapters { margin: 0 0 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.chapters summary { padding: 16px 20px; cursor: pointer; color: var(--text); font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.chapters summary::-webkit-details-marker { display: none; }
+.chapters summary:after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; }
+.chapters[open] summary:after { content: "−"; }
+.chapters ol { list-style: none; margin: 0; padding: 0 8px 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 12px; }
+.chapters li { margin: 0; }
+.chapters a { display: flex; gap: 12px; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.chapters a:hover { background: var(--card); color: var(--text); }
+.chapters time { flex: 0 0 auto; min-width: 56px; color: var(--orange); font: 600 13px/1.6 "Plus Jakarta Sans", monospace; }
+.quote { margin: 8px 0 32px; padding: 24px 26px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 16px 16px 0; }
+.quote p { margin: 0 0 10px; color: var(--text); font-size: 22px; line-height: 1.45; }
+.quote cite { color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; font-style: normal; }
+.part { display: flex; align-items: center; gap: 12px; margin: 44px 0 14px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.part::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(247,147,26,.5), transparent); }
+.part b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #0A0A0A; font-size: 13px; letter-spacing: 0; }
+.term { margin: 8px 0 30px; border-radius: 14px; overflow: hidden; background: #0d0d0d; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1a1a1a; border-bottom: 1px solid rgba(255,255,255,.08); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+.term-bar i:first-child { background: #F7931A; }
+.term-bar span { margin-left: 8px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.term pre { margin: 0; padding: 18px 20px; overflow-x: auto; color: #d8d8d8; font: 500 13.5px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; }
+.term .p { color: #F7931A; } .term .ok { color: #7bd88f; } .term .bad { color: #ff6b6b; } .term .c { color: #7a7a7a; }
+.term-note { margin: -22px 0 30px; color: var(--dim); font-size: 13px; }
+.svg-viz svg { display: block; width: 100%; height: auto; }
+.svg-scroll { overflow-x: auto; margin: 0 -6px 16px; padding: 0 6px; }
+@media (max-width: 560px) { .svg-scroll svg { min-width: 540px; } .prose .term pre { font-size: 12px; } }
+.prose .term-note { margin-top: -20px; }
+.swipe { display: none; margin: -8px 0 14px; color: var(--dim); font-size: 13px; }
+@media (max-width: 560px) { .swipe { display: block; } }
+.svg-viz text { font-family: "Inter", system-ui, sans-serif; }
+.anatomy { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; font-size: 15px; }
+.anatomy code { padding: 10px 14px; background: #0d0d0d; color: #F7931A; font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span { padding: 10px 14px; color: var(--text); background: var(--card); border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span em { color: var(--dim); font-style: normal; }
+.more-notes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 28px 0 0; }
+.more-notes a { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); }
+.more-notes a:hover { border-color: rgba(247,147,26,.5); }
+.more-notes small { display: block; margin-bottom: 6px; color: var(--orange); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.more-notes a.newer { text-align: right; grid-column: 2; }
+@media (max-width: 560px) { .more-notes { grid-template-columns: 1fr; } .more-notes a.newer { grid-column: 1; text-align: left; } }
+.next-card { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin: 40px 0 0; padding: 24px; background: linear-gradient(145deg, rgba(247,147,26,.14), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.35); border-radius: 16px; }
+.next-card .eyebrow { margin: 0 0 8px; }
+.next-card h3 { font-size: 24px; }
+.next-card p { margin: 6px 0 0; color: var(--muted); }
+.next-card .cta-row { flex-wrap: wrap; }
+.next-card.nx { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: start; }
+.nx-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.nx-list li { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--line); }
+.nx-list li.same { border-color: rgba(247,147,26,.6); }
+.nx-date { display: grid; justify-items: center; font: 800 20px/1.05 "Plus Jakarta Sans", sans-serif; color: var(--text); }
+.nx-date b { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.nx-date i { font: 600 11px "Plus Jakarta Sans", sans-serif; color: var(--dim); font-style: normal; text-transform: uppercase; }
+.nx-text { display: grid; gap: 2px; min-width: 0; }
+.nx-text strong { color: var(--text); font-size: 15px; line-height: 1.3; }
+.nx-text span { color: var(--muted); font-size: 12.5px; }
+.nx-text em { font: 700 10px "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-style: normal; }
+.nx-add { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); color: var(--text); text-decoration: none; font: 700 12px "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+.nx-add:hover { border-color: var(--orange); color: var(--orange); }
+.nx-head, .nx-side { min-width: 0; }
+.nx-side { display: grid; gap: 14px; }
+.nx-form label { display: block; margin-bottom: 8px; color: var(--muted); font: 600 13px "Plus Jakarta Sans", sans-serif; }
+.nx-form div { display: flex; gap: 8px; flex-wrap: wrap; }
+.nx-form input[type=email] { flex: 1 1 160px; min-width: 0; min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.45); color: var(--text); font: 15px "Inter", sans-serif; }
+.nx-form input[type=email]:focus { outline: none; border-color: var(--orange); }
+.nx-form button { flex: none; min-height: 40px; width: auto; cursor: pointer; background: transparent; font: inherit; font-weight: 700; }
+.nx-msg { margin: 0; color: var(--orange); font-size: 13px; }
+@media (max-width: 860px) { .next-card.nx { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .nx-list li { grid-template-columns: 46px 1fr; } .nx-add { grid-column: 2; justify-self: start; } }
+.qz { margin: 40px 0; padding: 24px; border: 1px solid rgba(247,147,26,.4); border-radius: 16px; background: linear-gradient(145deg, rgba(247,147,26,.1), rgba(20,20,20,.92)); }
+.qz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.qz-head .eyebrow { margin: 0; }
+.qz-best { color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.qz-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin: 14px 0; overflow: hidden; }
+.qz-bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .4s ease; }
+.qz-n { margin: 0 0 4px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.prose .qz-q { margin: 0 0 14px; font-size: 20px; line-height: 1.35; }
+.qz-opts { display: grid; gap: 10px; margin-bottom: 14px; }
+.qz-opts button { text-align: left; min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.4); color: var(--text); font: 15px/1.45 "Inter", sans-serif; cursor: pointer; }
+.qz-opts button:hover:not(:disabled) { border-color: var(--orange); }
+.qz-opts button.right { border-color: #4ade80; background: rgba(74,222,128,.12); }
+.qz-opts button.wrong { border-color: #f87171; background: rgba(248,113,113,.1); }
+.prose .qz-why { padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 15px; margin: 0 0 14px; }
+.qz button.button, .qz button.ghost { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.qz button.ghost { border: 1px solid rgba(255,255,255,.16); background: transparent; }
+.prose .qz-score { margin: 10px 0 4px; font: 800 44px "Plus Jakarta Sans", sans-serif; color: var(--orange); }
+/* v6 template pieces: reading progress, recording-coming-soon slot, series journey, homework checklist */
+.rp { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--orange), #FFB347); z-index: 200; pointer-events: none; }
+.soon { position: relative; margin: 0 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.soon img { display: block; width: 100%; height: auto; filter: brightness(.5) saturate(.8); }
+.soon-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 99px; background: rgba(10,10,10,.82); border: 1px solid rgba(247,147,26,.55); color: var(--text); font: 700 14px/1.2 "Inter", system-ui, sans-serif; white-space: nowrap; }
+.soon-tag i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); animation: soonp 1.6s ease-in-out infinite; }
+@keyframes soonp { 50% { opacity: .2; } }
+.chapters li > span { display: flex; gap: 12px; padding: 8px 12px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.jr { margin: 0 0 30px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.jr-top { display: flex; justify-content: space-between; gap: 6px 14px; align-items: baseline; flex-wrap: wrap; margin: 0 0 12px; }
+.jr-top b { font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.jr-top a { color: var(--dim); font-size: 13px; }
+.jr ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap: 5px; }
+.jr li { margin: 0; height: 9px; border-radius: 99px; background: rgba(255,255,255,.1); }
+.jr li.done { background: rgba(247,147,26,.55); }
+.jr li.now { background: var(--orange); box-shadow: 0 0 0 3px rgba(247,147,26,.22), 0 0 18px rgba(247,147,26,.45); }
+.jr-now { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.jr-now strong { color: var(--text); }
+.todo { margin: 0 0 40px; padding: 20px 22px 14px; border: 1px solid rgba(247,147,26,.3); border-radius: 16px; background: var(--card); }
+.todo .eyebrow { margin: 0 0 4px; display: flex; justify-content: space-between; gap: 10px; }
+.todo .eyebrow span { color: var(--dim); letter-spacing: .06em; }
+.todo label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); cursor: pointer; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+.todo label:first-of-type { border-top: 0; }
+.todo input { accent-color: #F7931A; width: 18px; height: 18px; margin: 2px 0 0; flex: none; cursor: pointer; }
+.todo label.on > span { color: var(--dim); text-decoration: line-through; }
+.todo label a { color: var(--orange); }
+.todo-msg { margin: 6px 0 0; color: var(--orange); font: 600 13px/1.5 "Plus Jakarta Sans", monospace; min-height: 1em; }
+.join-cta { margin: 44px 0 0; padding: 28px; border-radius: 18px; border: 1px solid var(--orange); background: radial-gradient(120% 120% at 0 0, rgba(247,147,26,.22), transparent 60%) #141414; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; }
+.join-cta > div { flex: 1 1 320px; }
+.join-cta .eyebrow { margin: 0 0 8px; }
+.join-cta h3 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; color: var(--text); }
+.join-cta p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.join-cta .button { flex: none; }
+@media (max-width: 700px) { .chapters ol { grid-template-columns: 1fr; } .next-card { grid-template-columns: 1fr; } .quote p { font-size: 19px; } }
+
+@media (max-width: 560px) { .viz { padding: 18px; font-size: 15px; } .q-grid { grid-template-columns: 1fr; } .flow-hop { flex: 0 0 100%; text-align: center; } .flow-step { flex-basis: 100%; } .flow-hop i { display: inline-block; font-style: normal; transform: rotate(90deg); } }
+.res-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 28px; }
+.res-tools input { flex: 1 1 260px; min-height: 46px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: var(--card); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.res-tools input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.chip { min-height: 38px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--muted); font: 600 13px "Plus Jakarta Sans", monospace; cursor: pointer; }
+.chip:hover, .chip[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
+.res-group { margin: 0 0 36px; }
+.res-group h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 0 0 14px; }
+.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.res { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
+.res strong { display: block; color: var(--text); font-size: 17px; line-height: 1.35; }
+.res p { margin: 6px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.res small { color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.res small a { color: var(--orange); text-decoration: none; position: relative; z-index: 1; }
+.res-empty { color: var(--dim); }
+@media (max-width: 700px) { .res-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261216a">
+<script src="/assets/co-theme.js?v=20261216a"></script>
+<script src="/assets/site-menu.js?v=20261223a" defer></script>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/session-notes">Session notes</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/session-notes">Session notes</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero article-hero" style="--hero-photo:url('/assets/hero/whitepaper-shirt.webp')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+    <div class="glow"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><a href="/session-notes" style="text-decoration:none">/Session-notes</a>/2026-12-23_</p>
+        <h1>The whitepaper introduction, sentence by <span class="orange">sentence.</span></h1>
+        <p class="lead">The second Reading Club on the Bitcoin whitepaper: the whole introduction, twelve sentences, each read out loud and explained in plain words. Why online payments needed a trusted third party, what reversible payments really cost, why Satoshi chose the word cash, and what a distributed timestamp server is.</p>
+        <p class="note-meta"><a class="pill orange" href="/session-notes/reading-club" style="text-decoration:none" title="See the whole playlist">Bitcoin Reading Club &middot; #2</a><span class="pill"><time datetime="2026-12-23">December 23, 2026</time></span><span class="pill">Hosted by keypleb and Alex</span><span class="pill">8 min read</span><a class="pill" href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-23-bitcoin-reading-club.md" target="_blank" rel="noopener" style="text-decoration:none" title="These notes on GitHub">On GitHub &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+  <article class="article-wrap">
+    <figure class="article-figure note-figure"><img src="/assets/session-notes/2026-12-23-bitcoin-reading-club.jpg" alt="Bitcoin Reading Club: The whitepaper introduction, sentence by sentence" width="1200" height="630"></figure>
+    <div class="prose">
+      <div class="tldr">
+        <p class="eyebrow">TL;DR</p>
+        <ul>
+          <li>The introduction describes one problem: <strong>paying online needs a trusted third party</strong>, and that party can always reverse the payment.</li>
+          <li>Reversible payments have a cost. Someone has to judge disputes, so fees go up, tiny payments stop making sense, and shops ask for more information than they need.</li>
+          <li><strong>Cash is the model.</strong> It is final, it needs no name or ID, and it works without asking anyone. The internet had nothing like it.</li>
+          <li>Satoshi&rsquo;s answer is <strong>proof instead of trust</strong>: nodes put payments in time order with proof of work, which is safe while honest nodes hold most of the computing power.</li>
+        </ul>
+      </div>
+
+      <section class="todo" id="todo" data-todo="2026-12-23-bitcoin-reading-club"><p class="eyebrow">Before the next Reading Club<span data-todo-count>0 / 3</span></p><label><input type="checkbox" data-i="0"><span>Read section 2, <strong>Transactions</strong>. It is one page. <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">Open the whitepaper</a></span></label><label><input type="checkbox" data-i="1"><span>Pick one sentence from the introduction and explain it to a friend in your own words, the way we did on the call.</span></label><label><input type="checkbox" data-i="2"><span>Think about the question we ran out of time for: which of the twelve sentences matters most today, and why?</span></label><p class="todo-msg" role="status" aria-live="polite"></p></section>
+      <script>(function(){var r=document.getElementById('todo'),K='co-todo-'+r.dataset.todo,S={};try{S=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+      var bs=r.querySelectorAll('input'),c=r.querySelector('[data-todo-count]'),m=r.querySelector('.todo-msg');
+      function draw(){var n=0;bs.forEach(function(b){b.checked=!!S[b.dataset.i];b.parentNode.classList.toggle('on',b.checked);if(b.checked)n++;});c.textContent=n+' / '+bs.length;m.textContent=n==bs.length?'All done. See you next time.':'';document.dispatchEvent(new CustomEvent('co-todo',{detail:{done:n,total:bs.length}}));}
+      bs.forEach(function(b){b.addEventListener('change',function(){S[b.dataset.i]=b.checked?1:0;try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}draw();});});draw();})();</script>
+
+      <style>
+      .rc-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .rc-new p.eyebrow{margin:0 0 10px}
+      .rc-new ol{margin:0;padding-left:20px}
+      .rc-new li{margin:0 0 8px;line-height:1.5}
+      .rc-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .rc-nums div{padding:14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.4;color:var(--muted)}
+      .rc-nums b{display:block;color:var(--orange);font-size:26px;line-height:1.1;margin-bottom:4px}
+      .rc-lines{display:grid;gap:8px;margin:8px 0 34px}
+      .rc-lines details{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+      .rc-lines details[open]{border-color:rgba(247,147,26,.5)}
+      .rc-lines summary{display:flex;gap:12px;align-items:baseline;padding:14px 16px;cursor:pointer;list-style:none;color:var(--text);font-weight:600;line-height:1.45}
+      .rc-lines summary::-webkit-details-marker{display:none}
+      .rc-lines summary b{flex:0 0 26px;color:var(--orange);font:700 14px/1.4 "Plus Jakarta Sans",monospace}
+      .rc-lines blockquote{margin:0 16px 16px 54px;padding:0 0 0 14px;border-left:3px solid var(--orange);font:italic 16px/1.55 Georgia,serif;color:var(--muted)}
+      .rc-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .rc-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .rc-tbl th,.rc-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);line-height:1.45}
+      .rc-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .rc-tbl td:first-child{color:var(--text);font-weight:700}
+      .rc-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .rc-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .rc-fact ul{margin:0;padding-left:20px}
+      .rc-fact li{margin:0 0 10px;line-height:1.5}
+      .rc-fact li b{color:var(--text)}
+      .rc-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .rc-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .rc-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.rc-words{grid-template-columns:1fr}.rc-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-tbl{font-size:13.5px}.rc-tbl th,.rc-tbl td{padding:10px 8px}.rc-lines blockquote{margin-left:16px}}
+      </style>
+
+      <div class="rc-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li>The <strong>whitepaper</strong> is the nine-page document in which Satoshi Nakamoto explained Bitcoin in 2008.</li>
+          <li>We read it out loud together, one sentence each, and explain every sentence in our own words. No technical background needed.</li>
+          <li>In <a href="/session-notes/2026-10-28-bitcoin-reading-club">session 1</a> we read the abstract. This time we read section 1, the introduction.</li>
+        </ol>
+      </div>
+
+      <div class="rc-nums" role="figure" aria-label="The session by the numbers">
+        <div><b>12</b>sentences in the introduction, all of them read</div>
+        <div><b>86</b>minutes of reading and discussion</div>
+        <div><b>31 Oct 2008</b>the whitepaper is published</div>
+        <div><b>3 Jan 2009</b>the first Bitcoin block</div>
+      </div>
+
+      <h2>The introduction in plain words</h2>
+      <p>Tap a line to see the original sentence from the <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">whitepaper</a>.</p>
+      <div class="rc-lines">
+        <details><summary><b>1</b><span>To pay online, you need a bank or card company in the middle.</span></summary><blockquote>Commerce on the Internet has come to rely almost exclusively on financial institutions serving as trusted third parties to process electronic payments.</blockquote></details>
+        <details><summary><b>2</b><span>It usually works. The weak point is that you have to trust someone.</span></summary><blockquote>While the system works well enough for most transactions, it still suffers from the inherent weaknesses of the trust based model.</blockquote></details>
+        <details><summary><b>3</b><span>If there is a middleman, people will ask the middleman to undo payments. So no payment is ever truly final.</span></summary><blockquote>Completely non-reversible transactions are not really possible, since financial institutions cannot avoid mediating disputes.</blockquote></details>
+        <details><summary><b>4</b><span>Judging disputes costs money. That makes tiny payments pointless, and it hurts anyone selling something that cannot be given back, like a coffee.</span></summary><blockquote>The cost of mediation increases transaction costs, limiting the minimum practical transaction size and cutting off the possibility for small casual transactions, and there is a broader cost in the loss of ability to make non-reversible payments for non-reversible services.</blockquote></details>
+        <details><summary><b>5</b><span>If a payment can be undone, everyone has to check everyone.</span></summary><blockquote>With the possibility of reversal, the need for trust spreads.</blockquote></details>
+        <details><summary><b>6</b><span>Shops ask for your name, address and ID to protect themselves.</span></summary><blockquote>Merchants must be wary of their customers, hassling them for more information than they would otherwise need.</blockquote></details>
+        <details><summary><b>7</b><span>Some fraud is treated as a normal cost, and honest customers pay for it.</span></summary><blockquote>A certain percentage of fraud is accepted as unavoidable.</blockquote></details>
+        <details><summary><b>8</b><span>Paper cash has none of these problems. Online, nothing like cash existed.</span></summary><blockquote>These costs and payment uncertainties can be avoided in person by using physical currency, but no mechanism exists to make payments over a communications channel without a trusted party.</blockquote></details>
+        <details><summary><b>9</b><span>Replace the middleman with maths that anyone can check.</span></summary><blockquote>What is needed is an electronic payment system based on cryptographic proof instead of trust, allowing any two willing parties to transact directly with each other without the need for a trusted third party.</blockquote></details>
+        <details><summary><b>10</b><span>Final payments protect the seller. Buyers can use escrow: the money is released only when the agreed conditions are met.</span></summary><blockquote>Transactions that are computationally impractical to reverse would protect sellers from fraud, and routine escrow mechanisms could easily be implemented to protect buyers.</blockquote></details>
+        <details><summary><b>11</b><span>The network agrees on which payment came first, and backs it with computing work. So the same coin cannot be spent twice.</span></summary><blockquote>In this paper, we propose a solution to the double-spending problem using a peer-to-peer distributed timestamp server to generate computational proof of the chronological order of transactions.</blockquote></details>
+        <details><summary><b>12</b><span>It does not need everyone to be honest. Honest miners only need more power than the attackers.</span></summary><blockquote>The system is secure as long as honest nodes collectively control more CPU power than any cooperating group of attacker nodes.</blockquote></details>
+      </div>
+
+      <h2>Highlights</h2>
+
+      <p class="part"><b>1</b>The coffee problem</p>
+      <p><strong>You buy a coffee with a card and drink it. Then you call your bank and say it wasn&rsquo;t you.</strong> The bank reverses the payment. The coffee is gone, and so is the shop&rsquo;s money. That is what Satoshi means by &ldquo;non-reversible payments for non-reversible services&rdquo;: many services cannot be given back, but every online payment can.</p>
+      <div class="viz" role="figure" aria-label="How a reversible payment raises costs for everyone">
+        <p class="eyebrow">What one reversible payment sets off</p>
+        <div class="flow">
+          <div class="flow-step">Payment can be undone<small>Someone must judge</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Judging costs money<small>Fees go up</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Shops protect themselves<small>Name, address, ID</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Everyone pays<small>Honest buyers too</small></div>
+        </div>
+        <p class="viz-fix"><b>The part people forget:</b> the shop usually passes these costs on, so the buyer who is being protected also pays for the protection.</p>
+      </div>
+
+      <p class="part"><b>2</b>Is reversing payments always bad?</p>
+      <p><strong>Alex played devil&rsquo;s advocate:</strong> chargebacks exist to protect buyers, and that is a good intention. The group looked at both sides.</p>
+      <ul>
+        <li><strong>For:</strong> cards get lost, copied and stolen, and people want help when that happens.</li>
+        <li><strong>Against:</strong> the design creates the problem. One student pointed out that everything needed to spend from a card is printed on the card itself, and you hand it to a waiter. It is like writing your <a href="/articles/bitcoin-private-key-vs-public-key">private key</a> on the outside of your wallet.</li>
+        <li><strong>A better split:</strong> keep the payment final and add protection as a separate layer. For a car, use an escrow agent. For a coffee, you do not need one.</li>
+      </ul>
+      <p>This is what sentence 10 says too: final payments protect sellers, and escrow protects buyers. On Bitcoin, escrow is often built with <a href="/articles/multisig-vs-hardware-wallet">multisig</a>, where two out of three people have to sign.</p>
+
+      <p class="part"><b>3</b>Why did Satoshi write &ldquo;cash&rdquo;?</p>
+      <p><strong>The best discussion of the night.</strong> The title could have said electronic money, currency or payment system. It says electronic cash. A student had thought about this for a long time and gave three reasons.</p>
+      <div class="rc-tbl-wrap"><table class="rc-tbl">
+        <thead><tr><th>What cash does</th><th>In a shop</th><th>With a card online</th></tr></thead>
+        <tbody>
+          <tr><td>It is final</td><td>Once you hand it over, it is theirs</td><td>Can be reversed for months</td></tr>
+          <tr><td>No questions</td><td>Nobody asks your name, age or address</td><td>You fill in a form</td></tr>
+          <tr><td>It is private</td><td>Only two people know it happened</td><td>The bank, the card network and the shop all keep a record</td></tr>
+        </tbody>
+      </table></div>
+      <blockquote class="quote"><p>&ldquo;The merchant doesn&rsquo;t need to ask what&rsquo;s my name? What&rsquo;s your age? Where do you stay?&rdquo;</p><cite>A student, on spending cash in any country</cite></blockquote>
+      <p>Used this way, &ldquo;cash&rdquo; becomes a describing word. A chat in a caf&eacute; that nobody records is very cash. A recorded call is not. Alex added a lesson from living in Texas: many people there pay with paper money because they value their privacy.</p>
+      <blockquote class="quote"><p>&ldquo;Having the right to use cash is a choice.&rdquo;</p><cite>Alex</cite></blockquote>
+      <p>The same goes for Bitcoin privacy. A <a href="/articles/what-is-payjoin">PayJoin</a> does not make every transaction private, but it makes the guesses of <a href="/articles/how-chain-analysis-finds-your-change">chain analysis</a> less reliable for everyone.</p>
+
+      <p class="part"><b>4</b>Money is a way of communicating</p>
+      <p><strong>A student quoted an idea they credited to Giacomo Zucco:</strong> people need two things to organise themselves. They need to talk, and they need to send value.</p>
+      <blockquote class="quote"><p>&ldquo;To have value communication, you need to have value or scarcity.&rdquo;</p><cite>A student</cite></blockquote>
+      <p>Bitcoin removes the trusted party for value. For messages we still mostly rely on platforms: a post on X stays up only as long as X allows it. Alex explained how <a href="https://github.com/nostr-protocol/nips" target="_blank" rel="noopener">Nostr</a> approaches it. You sign every message with your own key, and many independent relays carry it, so there is no single place to block you. The technical side works. What is missing is people and easier apps.</p>
+      <p>keypleb linked it to <a href="/session-notes/2026-12-15-privacy-track-fedimint">last week&rsquo;s Fedimint session</a>, where a group of guardians replaces the single company you would otherwise have to trust.</p>
+
+      <p class="part"><b>5</b>What is a &ldquo;distributed timestamp server&rdquo;?</p>
+      <p><strong>One word, fifteen minutes of debate.</strong> Why does Satoshi write &ldquo;server&rdquo; in one sentence and &ldquo;nodes&rdquo; in the next? A server is normally one computer, and Bitcoin has no central computer.</p>
+      <div class="viz" role="figure" aria-label="Three readings of timestamp server">
+        <p class="eyebrow">Three readings from the call</p>
+        <div class="q-grid">
+          <div class="q"><b>The whole network</b><span>Thousands of nodes work together as one service that puts payments in order.</span></div>
+          <div class="q"><b>Every node</b><span>Each node keeps a full copy and checks the order, so each one acts as a server.</span></div>
+          <div class="q"><b>The miner</b><span>Whoever finds the next block stamps the payments in it. You never know who it will be.</span></div>
+          <div class="q"><b>Where we landed</b><span>Not everyone agreed on the word, but we agreed on the idea: payments go into a mined block, in order, and that stops double spending.</span></div>
+        </div>
+        <p class="viz-fix"><b>A useful detail:</b> the paper never says &ldquo;blockchain&rdquo;, and it mentions miners only once, when it compares Bitcoin with gold miners. Those words became common later. Section 3 of the paper is called &ldquo;Timestamp Server&rdquo; and explains it fully.</p>
+      </div>
+      <p><strong>And the mempool?</strong> It is not part of the timestamp. It is the waiting room: an airport lounge, or a bus station, where <a href="/articles/how-does-a-bitcoin-transaction-work">transactions</a> sit until a miner takes them on board. If yours is waiting too long, <a href="/articles/bitcoin-transaction-stuck">here is what to do</a>.</p>
+
+      <p class="part"><b>6</b>Who is an honest node?</p>
+      <p>The last sentence says the system is secure while honest nodes have more computing power than any group of attackers. In the first version of Bitcoin every node could also mine, so &ldquo;node&rdquo; and &ldquo;miner&rdquo; meant the same thing. Today most <a href="/articles/how-to-run-a-bitcoin-node">nodes</a> only check the rules, and mining is a separate job.</p>
+      <p>What keeps miners honest is mostly money. If you own coins or mining machines, an attack on Bitcoin destroys your own wealth. A student noted that deciding what &ldquo;honest&rdquo; means gets harder when people disagree about the rules, as they did with Bitcoin Cash in 2017. That is a topic for a later section.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>The problem is the middleman, not the bank.</strong> Any trusted party in the middle will be asked to reverse payments, and everything else follows from that.</li>
+        <li><strong>Cash means final, private and without permission.</strong> That is what Satoshi wanted to bring online.</li>
+        <li><strong>Proof of order is the invention.</strong> Agreeing on which payment came first, with no one in charge, is what stops a coin being spent twice.</li>
+      </ul>
+      <blockquote class="quote"><p>&ldquo;White paper is just a masterpiece. It&rsquo;s crazy. I get goosebumps reading it.&rdquo;</p><cite>keypleb, closing the session</cite></blockquote>
+
+      <div class="rc-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>&ldquo;Bitcoin was released after the financial crisis.&rdquo;</b> A student corrected this on the call. The paper came out on 31 October 2008, in the middle of the crisis, and the code was started well before it. The first block followed on 3 January 2009.</li>
+          <li><b>&ldquo;The Cypherpunk Manifesto is from 1991 or so.&rdquo;</b> Eric Hughes signed it on 9 March 1993. It does name electronic money as one of the tools for defending privacy, and it uses paying cash for a magazine as its example of not having to say who you are.</li>
+          <li><b>&ldquo;Everything needed to spend is printed on the card.&rdquo;</b> True for many online payments. Chip and contactless payments use a one-time code, so copying the printed number is not enough there.</li>
+          <li><b>&ldquo;The network always chooses the longest chain.&rdquo;</b> The paper says it that way too. In practice nodes follow the valid chain with the most proof of work behind it, which is not always the one with the most blocks.</li>
+          <li><b>&ldquo;With 51% you can double spend.&rdquo;</b> Yes, an attacker could undo their own recent payments. They could not take coins from your wallet or create coins outside the rules, because nodes would reject those blocks.</li>
+          <li><b>&ldquo;Maybe &lsquo;server&rsquo; is a typo.&rdquo;</b> It is not. The term is used on purpose and gets its own section in the paper.</li>
+          <li><b>Auto-transcript mix-ups:</b> &ldquo;fediment&rdquo; is Fedimint, &ldquo;Nasta&rdquo; is Nostr, &ldquo;pay joy&rdquo; is PayJoin, &ldquo;minor&rdquo; is miner, &ldquo;honest notes&rdquo; are honest nodes.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="rc-words">
+        <div><b>Trusted third party</b>Someone in the middle who both sides have to rely on, like a bank.</div>
+        <div><b>Mediation</b>Judging a dispute between a buyer and a seller.</div>
+        <div><b>Chargeback</b>A card payment that is reversed after the sale.</div>
+        <div><b>Escrow</b>Money held until the agreed conditions are met.</div>
+        <div><b>Double spending</b>Using the same coin for two payments.</div>
+        <div><b>Timestamp server</b>The part of the system that proves what happened first.</div>
+        <div><b>Mempool</b>Where unconfirmed transactions wait for a block.</div>
+        <div><b>KYC</b>Know your customer: being asked who you are before you can pay or be paid.</div>
+      </div>
+
+      <section class="qz" data-quiz="2026-12-23-bitcoin-reading-club" aria-label="Test yourself">
+        <script type="application/json">[{"q": "According to the introduction, why can't online payments be fully final?", "o": ["Computers make mistakes", "Banks cannot avoid mediating disputes", "Merchants prefer refunds"], "a": 1, "w": "As long as an institution sits in the middle, people will ask it to settle disputes, so a payment can always be reversed."}, {"q": "What does the cost of mediation make impossible?", "o": ["Large international transfers", "Small casual payments", "Paying in person"], "a": 1, "w": "If handling a payment costs more than the payment is worth, tiny payments stop making sense."}, {"q": "You drink a coffee, pay by card, then tell your bank it wasn't you. Which phrase in the paper is about this?", "o": ["Non-reversible payments for non-reversible services", "The largest pool of CPU power", "Any two willing parties"], "a": 0, "w": "The coffee cannot be returned, but the payment can. The seller carries that risk."}, {"q": "What does Bitcoin put in place of trust?", "o": ["Insurance", "A better bank", "Cryptographic proof"], "a": 2, "w": "The paper asks for a payment system based on cryptographic proof instead of trust, so any two willing parties can pay each other directly."}, {"q": "What does the timestamp server do?", "o": ["Shows the time on your wallet", "Proves the order in which payments happened", "Stores your private keys"], "a": 1, "w": "Order is what stops double spending: the first payment counts and a second one with the same coin is rejected. The server is not one computer, it is the whole network."}, {"q": "The system is secure as long as...", "o": ["Honest nodes control more CPU power than any group of attackers", "Every node is honest", "Satoshi keeps mining"], "a": 0, "w": "It does not need everyone to be honest. It needs honest nodes to have more computing power than any cooperating group of attackers."}]</script>
+        <div class="qz-head"><p class="eyebrow">Test yourself</p><span class="qz-best"></span></div>
+        <div class="qz-play"><div class="qz-bar"><i></i></div><p class="qz-n"></p><h3 class="qz-q"></h3><div class="qz-opts"></div><p class="qz-why" hidden></p><button type="button" class="button small qz-next" hidden>Next question</button></div>
+        <div class="qz-done" hidden><p class="qz-score"></p><p class="qz-msg"></p><div class="cta-row"><button type="button" class="ghost small qz-again">Play again</button><a class="ghost small qz-x" href="#" target="_blank" rel="noopener">Post my score on X</a><a class="ghost small" href="/session-notes#passport">See my passport</a></div></div>
+      </section>
+      <script src="/assets/session-notes/quiz.js?v=20261112b" defer></script>
+      <h2>Resources shared</h2>
+      <h3>Reading</h3>
+      <ul>
+        <li><a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">Bitcoin: A Peer-to-Peer Electronic Cash System</a>, Satoshi Nakamoto, 2008: the whitepaper itself. We finished section 1, Introduction. Section 2, Transactions, is next</li>
+        <li><a href="https://www.activism.net/cypherpunk/manifesto.html" target="_blank" rel="noopener">A Cypherpunk's Manifesto</a>, Eric Hughes, 1993: privacy, cash and electronic money, fifteen years before Bitcoin</li>
+      </ul>
+      <h3>Tools</h3>
+      <ul>
+        <li><a href="https://nostrbook.dev" target="_blank" rel="noopener">Nostrbook</a>: Nostr documentation written for people and for AI agents, mentioned as the quick way to let an agent build a Nostr app</li>
+      </ul>
+      <h3>Code Orange</h3>
+      <ul>
+        <li><a href="/session-notes/2026-10-28-bitcoin-reading-club">Reading Club, session 1: the abstract</a>: the whitepaper abstract line by line, with a mini-game on double spending</li>
+        <li><a href="/session-notes/2026-12-15-privacy-track-fedimint">Privacy Track: Fedimint with Obi and Eric</a>: the federated mints mentioned on the call, explained by their builders</li>
+        <li><a href="/decoding-bitcoin">Decoding Bitcoin cohort</a>: how signatures, scripts and multisig work under the hood. Join any Monday</li>
+      </ul>
+      <p>Ideas from the call: Code Review Club is turning into Product Review Club, where we look at bitcoin wallets and services with the people who build them. Tell us on Discord which product you want to see. The discussion questions prepared for this session move to the next one.</p>
+      <p><strong>Our guides on this:</strong> <a href="/articles/how-does-a-bitcoin-transaction-work">How Does a Bitcoin Transaction Work? A Step-by-Step Guide</a> &middot; <a href="/articles/what-is-a-utxo">What Is a UTXO? Bitcoin's Unspent Outputs, Simply Explained</a> &middot; <a href="/articles/bitcoin-private-key-vs-public-key">Private Key vs Public Key vs Address: What's Safe to Share</a></p>
+      <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
+    </div>
+    <aside class="next-card nx" data-next data-match="reading club">
+      <div class="nx-head"><p class="eyebrow">Come to the next one</p><div data-next-static><h3>Whitepaper section 2: Transactions</h3><p>The Reading Club is moving to every two weeks, on Discord. The date goes on the <a href="/calendar">calendar</a>. Before that: Decoding Bitcoin on Monday 28 December, 7pm UTC+8, and the Privacy Track on Tuesday 29 December, 3pm UTC+8.</p></div>
+        <div data-next-live hidden><h3>Up next at Code Orange</h3><ol class="nx-list" data-next-list></ol></div></div>
+      <div class="nx-side">
+        <div class="cta-row"><a class="button small" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Add all sessions to my calendar</a><a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+        <form class="nx-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post"><label for="nx-email">Or get the week's sessions by email</label><div><input type="email" id="nx-email" name="fields[email]" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="ghost small" type="submit">Subscribe</button></div></form>
+        <p class="nx-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </aside>
+    <script src="/assets/session-notes/next.js?v=20261112b" defer></script>
+    <div class="share-row"><strong>Share these notes:</strong><a href="https://x.com/intent/post?text=We%20read%20the%20Bitcoin%20whitepaper%20introduction%20sentence%20by%20sentence%3A%20trusted%20third%20parties%2C%20the%20cost%20of%20reversible%20payments%2C%20why%20Satoshi%20said%20cash%2C%20and%20the%20timestamp%20server.%20Notes%20from%20%40CodeOrangeDevs&amp;url=https%3A%2F%2Fcodeorange.dev%2Fsession-notes%2F2026-12-23-bitcoin-reading-club" target="_blank" rel="noopener">Post on X</a><button type="button" data-copy="https://codeorange.dev/session-notes/2026-12-23-bitcoin-reading-club">Copy link</button></div>
+    <div class="rp" aria-hidden="true"></div><script>(function(){var b=document.querySelector('.rp');if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}addEventListener('scroll',u,{passive:true});u();})();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Link copied';});});});
+(function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>
+    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-12-23-bitcoin-reading-club" data-total="24"></script>
+    <p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/reading-club" style="text-decoration:none">&#9776; Bitcoin Reading Club playlist: all 2 sessions &rarr;</a></p><nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-12-21-decoding-bitcoin-week-6"><small>&larr; Earlier session</small>Decoding Bitcoin: Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH scripts</a></nav>
+    <p class="source-box">These notes are also on GitHub: <a href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-23-bitcoin-reading-club.md" target="_blank" rel="noopener">code-orange-dev/session-notes</a>. Free to share and reuse (CC0).</p>
+  </article>
+  <section class="section-inner final-cta">
+  <p class="eyebrow">Bitcoin Only</p>
+  <h2>Ready to become a Bitcoin builder?</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Start with Decoding Bitcoin, our free study cohort on Discord. Mondays 7pm WITA, join anytime. Sign-up takes 30 seconds.</p>
+  <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join the free Decoding Bitcoin cohort</a><a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+  <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Real workshops. Real devices. Real Bitcoin builders.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
