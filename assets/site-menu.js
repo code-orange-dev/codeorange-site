@@ -185,13 +185,33 @@ const coSignedIn = () => { try { return !!localStorage.getItem("mb-token"); } ca
 /* BOSS Challenge 2027 (sign-ups 1-31 Dec 2026). Until 1 Jan 2027 (UTC+8):
    - the orange top bar on every page points to the BOSS sign-up (not on Decoding Bitcoin / Privacy Track, not for signed-in students)
    - the header "Apply now" button becomes "Join BOSS"
-   Elements with data-until remove themselves after that time; data-primary-after turns a button primary. */
+   From 1 Jan 2027 the orange header button is "Join Discord" and the plain one next to it is "Apply".
+   Elements with data-until remove themselves after that time; hidden elements with data-from appear at that time;
+   data-primary-after turns a button primary.
+   Applications close on 31 Dec with no time zone given, so /boss and the sign-up links switch once
+   31 Dec is over everywhere (1 Jan, 20:00 UTC+8).
+   To see a later date on a Vercel preview or localhost, add ?date=2027-01-02 to the address. */
 (() => {
   const URL = "https://tally.so/r/X5589O?referrer=codeorange";
-  const now = Date.now();
+  const testDate = /(^localhost|\.vercel\.app)$/.test(location.hostname) && Date.parse(new URLSearchParams(location.search).get("date"));
+  const now = testDate || Date.now();
   document.querySelectorAll("[data-until]").forEach((el) => { if (now >= Date.parse(el.dataset.until)) el.remove(); });
+  document.querySelectorAll("[data-from]").forEach((el) => { if (now >= Date.parse(el.dataset.from)) el.hidden = false; });
   document.querySelectorAll("[data-primary-after]").forEach((el) => { if (now >= Date.parse(el.dataset.primaryAfter)) el.classList.add("primary"); });
-  if (now >= Date.parse("2027-01-01T00:00:00+08:00")) return;
+  if (now >= Date.parse("2027-01-01T20:00:00+08:00")) document.querySelectorAll(`a[href="${URL}"]`).forEach((a) => { a.href = "/boss"; a.removeAttribute("target"); });
+  if (now >= Date.parse("2027-01-01T00:00:00+08:00")) {
+    document.querySelectorAll("header .co-actions, header .header-actions, .co-menu-actions").forEach((box) => {
+      const discord = box.querySelector('a[href^="https://discord.gg/"]');
+      const apply = box.querySelector('a.primary[href="/apply"], a.button[href="/apply"]');
+      if (!discord || !apply) return;
+      [discord.className, apply.className] = [apply.className, discord.className];
+      discord.textContent = "Join Discord";
+      apply.textContent = "Apply"; // short, so the light/dark switch still fits beside it
+      box.append(apply, discord);
+      if (box.closest("header")) box.style.gap = "8px"; // keeps the wider button inside a 1440px window
+    });
+    return;
+  }
   const small = window.matchMedia("(max-width: 640px)").matches;
   const open = (a) => { a.href = URL; a.target = "_blank"; a.rel = "noopener"; };
   document.querySelectorAll('header .co-actions a.co-button.primary[href="/apply"], header .header-actions a.button[href="/apply"]').forEach((a) => {
