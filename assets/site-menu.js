@@ -208,6 +208,7 @@ const coSignedIn = () => { try { return !!localStorage.getItem("mb-token"); } ca
       discord.textContent = "Join Discord";
       apply.textContent = "Apply"; // short, so the light/dark switch still fits beside it
       box.append(apply, discord);
+      if (box.closest("header")) box.style.gap = "8px"; // keeps the wider button inside a 1440px window
     });
     return;
   }
