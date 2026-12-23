@@ -12,6 +12,10 @@
  "seo_title": "Bitcoin Whitepaper Introduction Explained in Plain Words",
  "minutes": 8,
  "duration": "86 min",
+ "video": "G9QTjm1mBZk",
+ "video_title": "The Bitcoin White Paper by Satoshi Nakamoto",
+ "video_image": "/assets/session-notes/2026-12-23-bitcoin-reading-club-video.jpg",
+ "uploaded": "2026-12-23T22:30:00+08:00",
  "tldr": [
   "The introduction describes one problem: <strong>paying online needs a trusted third party</strong>, and that party can always reverse the payment.",
   "Reversible payments have a cost. Someone has to judge disputes, so fees go up, tiny payments stop making sense, and shops ask for more information than they need.",

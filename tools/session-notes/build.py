@@ -409,8 +409,8 @@ def article_ld(n):
     if n.get('about'): d["about"] = [{"@type": "Thing", "name": t[0], "sameAs": t[1]} for t in n['about']]
     if n.get('people'): d["mentions"] = [{"@type": "Person", "name": p['name'], "jobTitle": p.get('role', ''), "sameAs": p['links']} for p in n['people']]
     if n.get('video'):
-        d["video"] = {"@type": "VideoObject", "name": f"{n['series']}: {n['title']}", "description": strip_tags(n['summary']), "uploadDate": n.get('uploaded') or f"{n['date']}T21:00:00+08:00",  # Google wants a time and zone; "uploaded" in the JSON overrides
-                      "thumbnailUrl": f"https://codeorange.dev{n['img']}", "embedUrl": f"https://www.youtube-nocookie.com/embed/{n['video']}",
+        d["video"] = {"@type": "VideoObject", "name": n.get('video_title') or f"{n['series']}: {n['title']}", "description": strip_tags(n['summary']), "uploadDate": n.get('uploaded') or f"{n['date']}T21:00:00+08:00",  # Google wants a time and zone; "uploaded" in the JSON overrides
+                      "thumbnailUrl": f"https://codeorange.dev{n.get('video_image') or n['img']}", "embedUrl": f"https://www.youtube-nocookie.com/embed/{n['video']}",
                       "contentUrl": f"https://www.youtube.com/watch?v={n['video']}"}
     return ld_json(d)
 
@@ -489,7 +489,7 @@ def recap_page(n, sessions=()):
                  '\n        <p class="note-meta">' + ''.join(pills) + '</p>', n.get('hero_photo', ''))
     page += '  <article class="article-wrap">\n'
     if n.get('video'):
-        page += f'''    <div class="video" id="video" data-yt="{n['video']}"><img src="{n['img']}" alt="{esc(n['series'] + ': ' + n['title'])}" width="1200" height="630"><button type="button" aria-label="Play the session recording"><span class="play"></span></button></div>
+        page += f'''    <div class="video" id="video" data-yt="{n['video']}"><img src="{n.get('video_image') or n['img']}" alt="{esc(n.get('video_title') or n['series'] + ': ' + n['title'])}" width="1200" height="630"><button type="button" aria-label="Play the session recording"><span class="play"></span></button></div>
     <p class="video-note">Full recording{', ' + n['duration'] if n.get('duration') else ''}. Plays from youtube-nocookie.com. <a href="https://www.youtube.com/watch?v={n['video']}" target="_blank" rel="noopener">Watch on YouTube</a></p>
 '''
         if n.get('chapters'):
