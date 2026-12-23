@@ -303,9 +303,37 @@ function buildEvents(text, now) {
     if (d >= fromDay && d <= toDay) push(e, e.dtstart);
   }
   const seen = new Set();
-  return out
+  const list = out
     .filter((e) => (seen.has(e.id) ? false : seen.add(e.id)))
     .sort((a, b) => a.start.localeCompare(b.start));
+  return mergeMonthlyRules(list, now);
+}
+
+// Google Calendar can't repeat "every 2nd and 4th Friday" in one entry, so such a class is two
+// monthly series with the same title. Give its sessions one combined rule (BYDAY=2FR,4FR), so the
+// class card and "Add all sessions" cover both. A series whose sessions were all moved off its own
+// rule doesn't count, so an old day never comes back.
+function mergeMonthlyRules(events, now) {
+  const local = (e) => new Date(Date.parse(e.start) + tzOffsetMs(CAL_TZ, Date.parse(e.start)));
+  const code = (e) => { const d = local(e); return Math.ceil(d.getUTCDate() / 7) + Object.keys(WD).find((k) => WD[k] === d.getUTCDay()); };
+  const clock = (e) => local(e).toISOString().slice(11, 16) + "|" + (Date.parse(e.end) - Date.parse(e.start));
+  const byTitle = {};
+  for (const e of events) if (!e.allDay && Date.parse(e.end) >= now) (byTitle[e.title.toLowerCase()] ||= []).push(e);
+
+  for (const group of Object.values(byTitle)) {
+    const rules = new Map(); // series -> its first session that follows its own rule
+    for (const e of group) {
+      const m = e.rrule && e.rrule.match(/^FREQ=MONTHLY;BYDAY=([1-4](?:MO|TU|WE|TH|FR|SA|SU))$/);
+      if (m && m[1] === code(e) && !rules.has(e.series)) rules.set(e.series, { day: m[1], clock: clock(e) });
+    }
+    const found = [...rules.values()];
+    const days = [...new Set(found.map((r) => r.day))].sort();
+    if (days.length < 2) continue;
+    if (found.some((r) => r.day.slice(1) !== found[0].day.slice(1) || r.clock !== found[0].clock)) continue;
+    const rule = `FREQ=MONTHLY;BYDAY=${days.join(",")}`;
+    for (const e of group) if (days.includes(code(e)) && clock(e) === found[0].clock) e.rrule = rule;
+  }
+  return events;
 }
 
 // ---------- .ics download (Apple Calendar, Outlook, any calendar app) ----------
