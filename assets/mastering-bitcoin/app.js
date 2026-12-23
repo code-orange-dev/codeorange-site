@@ -86,11 +86,20 @@
   const discussLabel = (wk) => { const at = (C.discussAt || {})[wk] || wk; const d = sessionDates[at - 1]; return d ? `on Monday ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}` : "on Monday"; };
   // Earlier weeks whose questions are discussed at week `wk`'s session (C.discussAt = { 5: 6 }: week 5's questions at week 6's session).
   const discussedAt = (wk) => Object.keys(C.discussAt || {}).map(Number).filter((k) => C.discussAt[k] === wk && k !== wk && manualWeek(k)).sort((a, b) => a - b);
-  const discussNote = (wk) => {
+  // Also lists those questions with their owners, so nobody has to open the earlier week (or sign in) to find theirs.
+  const discussNote = (wk, assigned = {}, me = null) => {
     const ks = discussedAt(wk);
     if (!ks.length) return "";
     const links = listJoin(ks.map((k) => `<a class="mb-weeklink" href="#week-${k}">week ${k} questions</a> (${esc(C.weeks[k - 1].title)})`));
-    return `<p class="mb-discuss"><strong>At this session:</strong> we talk through the ${links}. Owners, bring your answer.</p>`;
+    const lists = ks.map((k) => {
+      const items = C.weeks[k - 1].questions.map((q, qi) => {
+        const who = assigned[`w${k}-q${qi + 1}`];
+        const mine = me && owns(who, me.id);
+        return `<li class="${mine ? "is-mine" : ""}"><span class="mb-num">Q${qi + 1}</span><div><p>${esc(q)}</p>${who ? `<div class="mb-row"><span class="mb-who${mine ? " is-me" : ""}">${esc(who.name)}${mine ? " (you)" : ""}</span></div>` : ""}</div></li>`;
+      }).join("");
+      return `${ks.length > 1 ? `<p class="mb-label">Week ${k} questions</p>` : ""}<ol class="mb-list">${items}</ol>`;
+    }).join("");
+    return `<p class="mb-discuss"><strong>At this session:</strong> we talk through the ${links}. Owners, bring your answer.</p><div class="mb-discuss-qs" style="margin-top:10px">${lists}</div>`;
   };
   // Recording and notes of a session that has happened: C.recordings[week] = { video, recap } in cohort.js.
   const recLinks = (wk) => {
@@ -115,9 +124,10 @@
   }
   function assignments() {
     const map = {};
-    if (!state.rosterVisible) return map;
     // Round-robin owners only when C.autoAssign is on; otherwise owners come from C.assigned (picked after each session).
+    // Hand-picked owners are shown to everyone, signed in or not; the round-robin needs the class list.
     if (C.autoAssign === false) return applyManual(map);
+    if (!state.rosterVisible) return map;
     const now = Date.now();
     let k = 0;
     let r = 0;
@@ -166,7 +176,7 @@
         const date = sessionDates[wi];
         const read = readCount(wk);
         const total = state.rosterVisible ? state.students.length : 0;
-        const pending = !state.rosterVisible ? "Sign up to get yours" : C.autoAssign === false ? "Assigned after Monday's session" : "Assigned at sign-up";
+        const pending = C.autoAssign === false ? "Assigned after Monday's session" : !state.rosterVisible ? "Sign up to get yours" : "Assigned at sign-up";
         const chapters = w.lessons
           .map((c) => `<a href="${lessonUrl(c.slug)}" target="_blank" rel="noopener">${esc(c.title)} ↗</a>`)
           .join("");
@@ -213,7 +223,7 @@
             <div class="mb-chapters">${chapters}${extra}</div>
             ${date ? `<p class="mb-when">Session: ${fmtDay(date)}, 7–8:30pm UTC+8 · your time: ${fmtLocal(date)} · on Discord</p>` : ""}
             ${recLinks(wk)}
-            ${wi >= currentWeek ? discussNote(wk) : ""}
+            ${wi >= currentWeek ? discussNote(wk, assigned, me) : ""}
             ${w.intro ? `<div class="mb-intro"><strong>Intro week: no homework.</strong> ${esc(w.introNote || "")}</div>` : ""}
             <div class="mb-read"><span class="mb-count">${w.intro ? "Optional: read these after the session, any time this week" : total ? `${read} of ${total} have done the lessons` : "Do the lessons before Monday"}</span>${me ? tickButton(`w${wk}-r1`, isDone(me, `w${wk}-r1`), `I've done the week ${wk} lessons`).replace(/>Mark done</, ">I've done the lessons<").replace(/>Done</, ">Lessons done<") : ""}</div>
             <div class="mb-opening"><p class="mb-label">Opening question · everyone</p><p>${esc(w.opening)}</p></div>
