@@ -51,6 +51,8 @@
     while (w < sessionDates.length - 1 && now > sessionDates[w].getTime() + 2 * 36e5) w++;
     return w;
   })();
+  // The "Next session" badge goes away once the last session is over (2h after its start).
+  const sessionsOver = !!C.startDate && Date.now() > sessionDates[sessionDates.length - 1].getTime() + 2 * 36e5;
   if (currentWeek >= 0) state.open.add(currentWeek); else state.open.add(0);
   // A link to a week (#week-3) opens that week.
   const hashWeek = /^#week-(\d+)$/.exec(location.hash);
@@ -203,7 +205,7 @@
         return `<details id="week-${wk}" class="mb-week${wi === currentWeek ? " is-current" : ""}" data-week="${wi}"${state.open.has(wi) ? " open" : ""}>
           <summary>
             <span class="mb-wk">Week ${pad(wk)}</span>
-            <span class="mb-title">${esc(w.title)}${wi === currentWeek ? ' <span class="mb-now">This week</span>' : ""}${myQs ? ` <span class="mb-mine">${myQs} for you</span>` : ""}</span>
+            <span class="mb-title">${esc(w.title)}${wi === currentWeek && !sessionsOver ? ' <span class="mb-now">Next session</span>' : ""}${myQs ? ` <span class="mb-mine">${myQs} for you</span>` : ""}</span>
             <span class="mb-date">${date ? fmtDay(date) : "Date TBA"}</span>
           </summary>
           <div class="mb-week-body">
@@ -218,7 +220,7 @@
             ${w.intro || C.autoAssign === false ? "" : `<div class="mb-roles-wrap"><p class="mb-label">Seminar roles this week</p><ul class="mb-roles">${roleChips}</ul></div>`}
             <div class="mb-cols">
               <div><h3>Discussion questions</h3><p class="mb-hint">${w.intro && !manualWeek(wk) ? "Nothing to prepare. We'll talk these through together in the session." : manualWeek(wk) ? `Each question has an owner. Be ready to explain yours in a few minutes ${discussLabel(wk)}, and post your answer in the cohort channel on Discord.` : C.autoAssign === false ? `Owners are picked after the session${date ? ` on ${fmtDay(date)}` : ""}. Nothing to prepare from this list yet.` : "Each question has one owner. Post your answer in the cohort channel on Discord before the session, then tick it done."}</p><ol class="mb-list">${questions}</ol></div>
-              <div><h3>Exercises</h3><p class="mb-hint">${w.intro ? "Week 1 warm-ups, not counted. From week 2, exercises are required for the certificate." : "<strong>Required for the certificate.</strong> Do them on Decoding Bitcoin, share what you got on Discord, then tick each one off. Can't make Monday live? Posting your work on Discord counts as attending."}</p>${w.practice ? `<a class="button small mb-practice" href="${esc(w.practice)}" target="_blank" rel="noopener">Do this week's exercises on Decoding Bitcoin ↗</a>` : ""}<ol class="mb-list">${exercises}</ol></div>
+              <div><h3>Exercises</h3><p class="mb-hint">${w.intro ? "Week 1 warm-ups, not counted. From week 2, exercises are required for the certificate." : "<strong>Required for the certificate.</strong> Do them on Decoding Bitcoin, share what you got on Discord, then tick each one off. Can't make Monday live? Posting your work on Discord counts as attending."}</p>${w.practice ? `<a class="button small mb-practice" href="${esc(w.practice)}" target="_blank" rel="noopener">Do week ${wk}'s exercises on Decoding Bitcoin ↗</a>` : ""}<ol class="mb-list">${exercises}</ol></div>
             </div>
             <a class="mb-checklink" href="/decoding-bitcoin/check#week-${wk}"><b>Weekly check</b> · 5 questions on this week, answers explained →</a>
             <a class="mb-guidelink" href="https://github.com/code-orange-dev/curriculum/tree/main/decoding-bitcoin/week-${pad(wk)}" target="_blank" rel="noopener"><b>Study guide</b> · slides, notes and model answers on GitHub ↗</a>
