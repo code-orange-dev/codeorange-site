@@ -85,6 +85,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://codeorange.dev/articles/lightning-inbound-liquidity</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://codeorange.dev/articles/self-custody-vs-custodial</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightning Inbound Liquidity Explained: Why a Big Channel Still Cannot Receive</title>
+<meta name="description" content="Lightning inbound liquidity in plain English: why a channel you open with 1,000,000 sats can send but not receive, and the main ways people get room to receive.">
+<link rel="canonical" href="https://codeorange.dev/articles/lightning-inbound-liquidity">
+<link rel="alternate" type="application/rss+xml" title="Code Orange Dev School Articles" href="https://codeorange.dev/feed.xml">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/articles/lightning-inbound-liquidity">
+<meta property="og:title" content="Lightning Inbound Liquidity Explained: Why a Big Channel Still Cannot Receive">
+<meta property="og:description" content="Lightning inbound liquidity in plain English: why a channel you open with 1,000,000 sats can send but not receive, and the main ways people get room to receive.">
+<meta property="og:image" content="https://codeorange.dev/assets/hero/meetup-projector.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/hero/meetup-projector.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Builders with laptops and small Bitcoin devices around a table at a Code Orange community meetup in Canggu, Bali">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:author" content="Andy">
+<meta name="author" content="Andy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodeOrangeDevs">
+<meta name="twitter:title" content="Lightning Inbound Liquidity Explained: Why a Big Channel Still Cannot Receive">
+<meta name="twitter:description" content="Lightning inbound liquidity in plain English: why a channel you open with 1,000,000 sats can send but not receive, and the main ways people get room to receive.">
+<meta name="twitter:image" content="https://codeorange.dev/assets/hero/meetup-projector.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Lightning Inbound Liquidity Explained: Why a Big Channel Still Cannot Receive", "description": "Lightning inbound liquidity in plain English: why a channel you open with 1,000,000 sats can send but not receive, and the main ways people get room to receive.", "image": ["https://codeorange.dev/assets/hero/meetup-projector.jpg"], "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Andy", "image": "https://codeorange.dev/assets/articles/andy.jpg"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev", "logo": {"@type": "ImageObject", "url": "https://codeorange.dev/assets/logo-v3-wordmark.svg"}, "email": "hello@codeorange.dev", "sameAs": ["https://github.com/code-orange-dev", "https://x.com/CodeOrangeDevs", "https://www.instagram.com/codeorangedevs", "https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0"]}, "mainEntityOfPage": "https://codeorange.dev/articles/lightning-inbound-liquidity", "keywords": "lightning inbound liquidity, inbound capacity, outbound liquidity, lightning channel cannot receive, channel reserve, lightning service provider, dual funded channels", "wordCount": 1589}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is inbound liquidity on Lightning?", "acceptedAnswer": {"@type": "Answer", "text": "It is the part of your channels' balance that sits on your peers' side. It decides how much you can receive. Outbound liquidity, the part on your side, decides how much you can send."}}, {"@type": "Question", "name": "Why can't I receive on a channel I just opened?", "acceptedAnswer": {"@type": "Answer", "text": "Because you funded it, so every sat starts on your side and your peer's side is empty. You need sats on their side before anyone can pay you through that channel."}}, {"@type": "Question", "name": "Does a bigger channel mean I can receive more?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the sats are on the other side. A 1,000,000 sat channel you funded yourself can send up to about 1,000,000 sats, minus the reserve and fees, but cannot receive anything until you spend."}}, {"@type": "Question", "name": "What is the channel reserve?", "acceptedAnswer": {"@type": "Answer", "text": "A small amount each side must keep in the channel, so it always has something to lose if it tries to cheat. The BOLT 2 specification suggests 1% of the channel total."}}, {"@type": "Question", "name": "What is the easiest way to get inbound liquidity?", "acceptedAnswer": {"@type": "Answer", "text": "For most beginners, spend some sats first or use a wallet that works with a Lightning Service Provider. Merchants who receive a lot often buy channels or use swaps. Each option has fees and trade-offs."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://codeorange.dev/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://codeorange.dev/articles"}, {"@type": "ListItem", "position": 3, "name": "Lightning Inbound Liquidity Explained", "item": "https://codeorange.dev/articles/lightning-inbound-liquidity"}]}]}</script>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261216a">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+
+.article-hero .hero-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+.article-hero h1 { max-width: 900px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 32px 24px; }
+.article-figure { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.article-figure.inline { margin: 8px 0 32px; }
+.article-figure.inline img { aspect-ratio: auto; }
+.article-figure figcaption { padding: 12px 16px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.byline { align-items: center; }
+.byline-avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(247,147,26,.5); }
+.author-box { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.author-box img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--orange); flex: 0 0 auto; }
+.author-box strong { font-size: 18px; }
+.author-box p { margin: 2px 0 0; color: var(--dim); }
+.prose { color: var(--muted); font-size: 19px; line-height: 1.78; }
+.prose p, .prose ul, .prose ol { margin: 0 0 24px; }
+.prose h2 { margin: 52px 0 18px; font-size: clamp(28px, 2.8vw, 40px); }
+.prose strong { color: var(--text); }
+.prose a { color: var(--orange); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li { margin-bottom: 10px; padding-left: 4px; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose .pull { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 12px 12px 0; color: var(--text); font-size: 21px; }
+.prose .closing { color: var(--text); font-size: 21px; }
+.newsletter { max-width: 760px; margin: 24px auto 0; padding: 0 32px; }
+.newsletter-card { padding: 30px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; }
+.newsletter-card h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.newsletter-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,6,6,.6); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.newsletter-form input[type=email]:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.newsletter-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.article-list { display: grid; gap: 22px; }
+.article-card { display: grid; grid-template-columns: 320px 1fr; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); transition: transform .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.article-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.article-card p { color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) {
+  .article-wrap { padding: 40px 20px 16px; }
+  .newsletter { padding: 0 20px; }
+  .prose { font-size: 17px; }
+  .prose .pull, .prose .closing { font-size: 19px; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-card img { min-height: 200px; max-height: 240px; }
+}
+@media (max-width: 560px) {
+  .article-wrap { padding: 32px 18px 12px; }
+  .newsletter { padding: 0 18px; }
+  .newsletter-card { padding: 22px; }
+  .newsletter-form button { width: 100%; }
+}
+.table-wrap { overflow-x: auto; margin: 24px 0; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-wrap th, .table-wrap td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table-wrap th { color: var(--orange); font-weight: 600; }
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261216a">
+<script src="/assets/co-theme.js?v=20261216a"></script>
+<script src="/assets/site-menu.js?v=20261223a" defer></script>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/session-notes">Session notes</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/session-notes">Session notes</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero article-hero" style="--hero-photo:url('/assets/hero/meetup-projector.jpg')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+    <div class="glow"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><a href="/articles" style="text-decoration:none">/Articles</a>/lightning-inbound-liquidity_</p>
+        <h1>Lightning Inbound Liquidity Explained: <span class="orange">Why a Big Channel Still Cannot Receive.</span></h1>
+        <p class="lead">Why a Lightning channel you open with 1,000,000 sats can send but not receive, what the channel reserve is, and the main ways people get room to receive.</p>
+        <p class="byline"><img class="byline-avatar" src="/assets/articles/andy.webp" alt="" width="34" height="34"><span class="pill orange">By Andy</span><span class="pill"><time datetime="2026-12-24">December 24, 2026</time></span><span class="pill">7 min read</span></p>
+      </div>
+    </div>
+  </section>
+  <article class="article-wrap">
+    <figure class="article-figure"><img src="/assets/hero/meetup-projector.jpg" alt="Builders with laptops and small Bitcoin devices around a table at a Code Orange community meetup in Canggu, Bali" width="1200" height="750" style="max-width:560px;margin-left:auto;margin-right:auto"></figure>
+    <div class="prose">
+      <p>You open your first Lightning channel with a nice round 1,000,000 sats. A friend tries to pay you 5,000 sats, and the payment fails. How can a big channel not receive a small payment? The answer is <strong>lightning inbound liquidity</strong>, and once you see how a channel works inside, it makes complete sense.</p>
+      <p>This guide explains inbound and outbound liquidity with simple numbers, why a fresh channel cannot receive, and the main ways people get room to receive. It is education, not a product recommendation.</p>
+
+      <h2>A Lightning channel is a shared box of sats</h2>
+      <p>A Lightning channel is opened with one on-chain Bitcoin transaction. That transaction locks some bitcoin into a 2-of-2 output that both people in the channel control. If you want a refresher on outputs, read <a href="/articles/what-is-a-utxo">What Is a UTXO?</a> and <a href="/articles/how-does-a-bitcoin-transaction-work">How Does a Bitcoin Transaction Work?</a>.</p>
+      <p>Inside the channel, the total never changes. What changes is how the total is split between the two sides. Think of it as beads on a string between you and your peer. Every payment slides beads from one side to the other.</p>
+      <ul>
+        <li><strong>Outbound liquidity</strong> is the part on your side. It is what you can send.</li>
+        <li><strong>Inbound liquidity</strong> is the part on your peer&rsquo;s side. It is what you can receive.</li>
+      </ul>
+      <p>River&rsquo;s glossary puts it simply: <a href="https://river.com/learn/terms/i/inbound-liquidity/" target="_blank" rel="noopener">inbound liquidity</a> "refers to funds inside a node&rsquo;s payment channels which can be used to receive payments." Those funds belong to the other side of the channel, not to you.</p>
+
+      <h2>Why a big channel still cannot receive</h2>
+      <p>When you open a channel and fund it yourself, all of the sats start on your side. Your peer has put in nothing.</p>
+      <p>The <a href="https://docs.lightning.engineering/the-lightning-network/liquidity/how-to-get-inbound-capacity-on-the-lightning-network" target="_blank" rel="noopener">Lightning Labs documentation</a> uses this exact example. Alice opens a 1,000,000 sat channel to Bob and funds it with her own money. Right after opening, "Alice&rsquo;s inbound or receiving capacity is zero." Bob, on the other hand, can receive up to the full amount.</p>
+      <p>So the size of your channel tells you how much it can move in total. It does not tell you which direction. A 1,000,000 sat channel funded only by you is a 1,000,000 sat sending channel and a zero sat receiving channel.</p>
+      <p>Here is the same channel after a few payments:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Moment</th><th>Your side (can send)</th><th>Peer&rsquo;s side (you can receive)</th></tr></thead>
+        <tbody>
+          <tr><td>Right after you open it</td><td>1,000,000 sats</td><td>0 sats</td></tr>
+          <tr><td>After you pay 300,000 sats</td><td>700,000 sats</td><td>300,000 sats</td></tr>
+          <tr><td>After someone pays you 100,000 sats</td><td>800,000 sats</td><td>200,000 sats</td></tr>
+        </tbody>
+      </table></div>
+      <p>Every sat you send creates a sat of room to receive. Every sat you receive uses that room up again.</p>
+
+      <h2>The small print: channel reserve and fees</h2>
+      <p>Even the numbers above are a little too generous. The Lightning specification, <a href="https://github.com/lightning/bolts/blob/master/02-peer-protocol.md" target="_blank" rel="noopener">BOLT 2</a>, says each side keeps a <strong>channel reserve</strong>, and "1% of the channel total is suggested." The reason, in the spec&rsquo;s words: "Each side of a channel maintains this reserve so it always has something to lose." That makes cheating costly.</p>
+      <p>The <a href="https://bitcoin.design/guide/how-it-works/liquidity/" target="_blank" rel="noopener">Bitcoin Design Guide</a> adds that this reserve "can not be spent, and is held aside for the entirety of the channels lifetime." On top of that, some sats are set aside for the fees needed to close the channel on-chain. So in practice you can never send or receive the very last sats of a channel.</p>
+
+      <h2>Why this matters to you</h2>
+      <p>How much inbound liquidity you need depends on what you do with Lightning.</p>
+      <ul>
+        <li><strong>You mostly spend.</strong> Outbound liquidity is what you care about. Opening a channel with your own sats works fine.</li>
+        <li><strong>You mostly receive</strong>, for example a shop, a creator taking tips, or a service paid per request. The Lightning Labs docs say that for people who mainly receive, "the term liquidity is synonymous with inbound capacity."</li>
+        <li><strong>You route payments for others.</strong> A routing node needs both, so payments can come in on one channel and leave on another.</li>
+      </ul>
+      <p>If you are building an app that gets paid over Lightning, such as the pay-per-call idea in <a href="/articles/pay-for-an-api-with-lightning-l402">Pay for an API with Lightning</a>, inbound liquidity is one of the first things to plan.</p>
+      <figure class="article-figure inline"><img src="/assets/hero/ecash-session.jpg" alt="Bitcoiners talking around a long wooden table with small devices and phones at a Code Orange session" width="960" height="600" loading="lazy"></figure>
+
+      <h2>How people get lightning inbound liquidity</h2>
+      <p>There is no single right way. Each option has a cost in fees, time or trust.</p>
+      <h3>1. Spend first</h3>
+      <p>The simplest method. The Lightning Labs docs say: "Any lightning payment out of our channel will translate to the equivalent in inbound capacity." In their example, Alice pays Bob 300,000 sats and now has 300,000 sats of room to receive. This works well if you were going to spend those sats anyway.</p>
+      <h3>2. Ask someone to open a channel to you</h3>
+      <p>If another node opens a channel to you and funds it, all of those sats start on their side. That is pure inbound liquidity for you. Friends in the community sometimes do this for each other. A node operator will only do it if they expect payments to flow, because their sats sit in your channel.</p>
+      <h3>3. Pay for a channel</h3>
+      <p>Some nodes sell inbound liquidity. You pay a fee, and they open a channel to you and commit to keep it open for an agreed time. The Lightning Labs docs describe one such marketplace as a place "where bidders can pay well capitalized and connected nodes to open channels with them."</p>
+      <h3>4. Swap Lightning sats for on-chain sats</h3>
+      <p>A swap service lets you send sats out over Lightning and get bitcoin back in an on-chain transaction, minus a fee. You keep your money, but it moves from your channel to your on-chain wallet. The channel now has room to receive. These are often called submarine swaps.</p>
+      <h3>5. Let a Lightning Service Provider handle it</h3>
+      <p>Many phone wallets work with a Lightning Service Provider (LSP). The Bitcoin Design Guide notes that "one way to help your users receive inbound liquidity is through LSPs." Some open a new channel for you automatically "if they try to create an invoice that exceeds their inbound capacity," usually taking a fee from the incoming payment. This is convenient, but you rely on that provider being online and fair.</p>
+      <h3>6. Open a channel together</h3>
+      <p>The newer version of channel opening in BOLT 2 is "the foundation for dual-funded channels." Both peers can put sats into the same opening transaction, so both sides start with something to send and something to receive. Support depends on the Lightning software both peers run.</p>
+
+      <h2>Common mistakes beginners make</h2>
+      <ul>
+        <li><strong>Judging a channel by its size.</strong> Always check the split, not just the total. Most wallets show "can send" and "can receive" separately.</li>
+        <li><strong>Opening many tiny channels.</strong> Each open and close is an on-chain transaction with a fee. If fees are high, see <a href="/articles/bitcoin-transaction-stuck">Bitcoin Transaction Stuck?</a> for how fees work.</li>
+        <li><strong>Forgetting privacy.</strong> Your channel peers and your LSP can learn things about your payments. Our workshop write-up <a href="/articles/trace-a-lightning-payment">Can You Trace a Lightning Payment?</a> shows what can leak.</li>
+      </ul>
+
+      <h2>Learn it with us</h2>
+      <p>Our free <a href="/privacy-track">Privacy Track</a> covers Lightning and ecash by building with them, including what your channel peers can and cannot see. Bring your questions about Lightning, liquidity and fees.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is inbound liquidity on Lightning?</h3>
+      <p>It is the part of your channels&rsquo; balance that sits on your peers&rsquo; side. It decides how much you can receive. Outbound liquidity, the part on your side, decides how much you can send.</p>
+      <h3>Why can&rsquo;t I receive on a channel I just opened?</h3>
+      <p>Because you funded it, so every sat starts on your side and your peer&rsquo;s side is empty. You need sats on their side before anyone can pay you through that channel.</p>
+      <h3>Does a bigger channel mean I can receive more?</h3>
+      <p>Only if the sats are on the other side. A 1,000,000 sat channel you funded yourself can send up to about 1,000,000 sats, minus the reserve and fees, but cannot receive anything until you spend.</p>
+      <h3>What is the channel reserve?</h3>
+      <p>A small amount each side must keep in the channel, so it always has something to lose if it tries to cheat. The BOLT 2 specification suggests 1% of the channel total.</p>
+      <h3>What is the easiest way to get inbound liquidity?</h3>
+      <p>For most beginners, spend some sats first or use a wallet that works with a Lightning Service Provider. Merchants who receive a lot often buy channels or use swaps. Each option has fees and trade-offs.</p>
+      <p><strong>The easiest next step: <a href="https://discord.gg/6XPJ96sCY4" target="_blank" rel="noopener">join the Code Orange Discord</a></strong> and ask your Lightning questions. Our community helps beginners open their first channel and make sense of liquidity. It&rsquo;s free.</p>
+    </div>
+    <div class="prose" id="keep-reading"><h2>Keep reading</h2><ul><li><a href="/articles/trace-a-lightning-payment">Can You Trace a Lightning Payment? What Our Privacy Workshops Found</a></li><li><a href="/articles/pay-for-an-api-with-lightning-l402">Pay for an API with Lightning: How L402 Works</a></li><li><a href="/articles/what-is-a-utxo">What Is a UTXO? Bitcoin&rsquo;s Coins Explained Simply</a></li></ul></div>
+    <aside class="author-box" aria-label="About the author">
+      <img src="/assets/articles/andy.webp" alt="Andy" width="72" height="72" loading="lazy">
+      <div><p class="eyebrow" style="margin:0 0 4px">Written by</p><strong>Andy</strong><p>Code Orange Dev School</p></div>
+    </aside>
+  </article>
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-card">
+    <p class="eyebrow">Newsletter</p>
+    <h2 id="newsletter-title">Get new articles by email.</h2>
+    <p>Practical Bitcoin self-custody and developer writing from Code Orange Dev School. No spam, unsubscribe anytime.</p>
+    <form class="newsletter-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post" target="_blank">
+      <label class="sr-only" for="newsletter-email">Email address</label>
+      <input type="email" name="fields[email]" id="newsletter-email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+      <button class="button" type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-msg" role="status" aria-live="polite" hidden></p>
+    <script>(function(){var f=document.querySelector('.newsletter-form');if(!f||!window.fetch)return;var m=f.parentNode.querySelector('.newsletter-msg');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){m.hidden=false;if(d&&d.success){m.textContent='Almost done: check your inbox and click the confirmation link.';f.reset();}else{m.textContent='That did not work. Please check the email address and try again.';}}).catch(function(){f.submit();}).then(function(){b.disabled=false;});});})();</script>
+  </div>
+</section>
+  <section class="section-inner final-cta">
+  <p class="eyebrow">Bitcoin Only</p>
+  <h2>Ready to become a Bitcoin builder?</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Start with Decoding Bitcoin, our free study cohort on Discord. Mondays 7pm WITA, join anytime. Sign-up takes 30 seconds.</p>
+  <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join the free Decoding Bitcoin cohort</a><a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+  <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Real workshops. Real devices. Real Bitcoin builders.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

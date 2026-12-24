@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Lightning Inbound Liquidity Explained: Why a Big Channel Still Cannot Receive</title>
+      <link>https://codeorange.dev/articles/lightning-inbound-liquidity</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/lightning-inbound-liquidity</guid>
+      <description>Lightning inbound liquidity in plain English: why a channel you open with 1,000,000 sats can send but not receive, and the main ways people get room to receive.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>What Happens When an Exchange Fails? Self-Custody vs Custodial</title>
       <link>https://codeorange.dev/articles/self-custody-vs-custodial</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/self-custody-vs-custodial</guid>
