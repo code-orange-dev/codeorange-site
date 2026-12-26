@@ -7,6 +7,22 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>A Year of Code Orange: From Chiang Mai to Hong Kong, Workshops to Fellowships</title>
+      <link>https://codeorange.dev/articles/a-year-of-code-orange</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/a-year-of-code-orange</guid>
+      <description>Looking back on a year of Code Orange: workshops in Bali, Chiang Mai, Hong Kong and Cebu, our first study cohorts, a Privacy Track, a Code Review Club and a developer fellowship. What we built, what worked and what comes next.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Our Bitcoin Reading Club: Manifestos, The Bitcoin Standard and the White Paper</title>
+      <link>https://codeorange.dev/articles/bitcoin-reading-club</link>
+      <guid isPermaLink="true">https://codeorange.dev/articles/bitcoin-reading-club</guid>
+      <description>Since May 2025 our online Bitcoin Reading Club has gone from two cypherpunk manifestos to chapters of The Bitcoin Standard, with hands-on tools and eCash quizzes. Now we are reading the Bitcoin white paper. Here is how it works and why it keeps people coming back.</description>
+      <dc:creator>Andy</dc:creator>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Lightning Inbound Liquidity Explained: Why a Big Channel Still Cannot Receive</title>
       <link>https://codeorange.dev/articles/lightning-inbound-liquidity</link>
       <guid isPermaLink="true">https://codeorange.dev/articles/lightning-inbound-liquidity</guid>
