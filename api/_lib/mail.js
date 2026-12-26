@@ -21,14 +21,14 @@ const mailerliteOn = () => !!process.env.MAILERLITE_API_KEY;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const personalLink = (token) => `${SITE}/decoding-bitcoin/me?me=${encodeURIComponent(token)}`;
 
-function calendarLink() {
+function calendarLink({ week, start } = { week: 1, start: FIRST_SESSION }) {
   const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const end = new Date(FIRST_SESSION.getTime() + SESSION_MINUTES * 6e4);
+  const end = new Date(start.getTime() + SESSION_MINUTES * 6e4);
   return "https://calendar.google.com/calendar/render?" + new URLSearchParams({
     action: "TEMPLATE",
     text: "Decoding Bitcoin study cohort",
-    dates: `${stamp(FIRST_SESSION)}/${stamp(end)}`,
-    recur: `RRULE:FREQ=WEEKLY;COUNT=${WEEKS}`,
+    dates: `${stamp(start)}/${stamp(end)}`,
+    recur: `RRULE:FREQ=WEEKLY;COUNT=${WEEKS - week + 1}`,
     details: `Weekly session on Discord: ${DISCORD}\nThis week's lessons and questions: ${SITE}/decoding-bitcoin`,
     location: "Discord",
   });
@@ -59,24 +59,52 @@ async function send(to, subject, lines, replyTo, opts = {}) {
 const button = (href, label) =>
   `<p><a href="${href}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#F7931A;color:#000;font-weight:700;text-decoration:none">${label}</a></p>`;
 
-const POSTER = `${SITE}/assets/mastering-bitcoin/og.jpg`;
+const POSTER = `${SITE}/assets/og/decoding-bitcoin.jpg`;
 const link = (href, label) => `<a href="${href}" style="color:#d97706">${label}</a>`;
 
-function sendWelcome({ email, name, token }) {
+// The welcome email always talks about the next call, so someone who signs up in week 7 isn't told
+// that the cohort "starts" on a date in the past. After the last call it points at the recordings.
+function nextSession(now = Date.now()) {
+  for (let w = 0; w < WEEKS; w++) {
+    const start = FIRST_SESSION.getTime() + w * 7 * 864e5;
+    if (start + SESSION_MINUTES * 6e4 > now) return { week: w + 1, start: new Date(start) };
+  }
+  return null;
+}
+
+const RECAPS = `${SITE}/session-notes/decoding-bitcoin`;
+
+function sendWelcome({ email, name, token }, now = Date.now()) {
   const mine = personalLink(token);
-  return send(email, "You're in! Decoding Bitcoin starts Mon 16 Nov", [
-    `<p><a href="${SITE}/decoding-bitcoin"><img src="${POSTER}" width="560" alt="Decoding Bitcoin: learn it together. Starts Mon 16 Nov, 10 weeks, Mondays 7pm UTC+8 on Discord, free." style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:12px"></a></p>`,
+  const next = nextSession(now);
+  const day = next && next.start.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Makassar" }).replace(",", "");
+  const poster = `<p><a href="${SITE}/decoding-bitcoin"><img src="${POSTER}" width="560" alt="Decoding Bitcoin: learn it together. Free study cohort on Discord." style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:12px"></a></p>`;
+  const dash = `Keep this email. Your personal link signs you in on any device.`;
+
+  if (!next) {
+    return send(email, "You're in! Decoding Bitcoin, at your own pace", [
+      poster,
+      `Hey ${esc(name)}, you're in! 🧡`,
+      "The Monday calls for this group are finished, and every week is recorded. You can go through all 10 weeks at your own pace.",
+      `<p><strong>1.</strong> Watch week 1.</p>${button(RECAPS, "Open the recordings")}`,
+      `<p><strong>2.</strong> Stuck? Ask on ${link(DISCORD, "Discord")}. Someone will help.</p>`,
+      `<p><strong>3.</strong> ${dash}</p>${button(mine, "Open my dashboard")}`,
+      "The Code Orange crew",
+    ]);
+  }
+
+  const late = next.week > 1;
+  return send(email, late ? `You're in! Your first Decoding Bitcoin call: ${day}` : `You're in! Decoding Bitcoin starts ${day}`, [
+    poster,
     `Hey ${esc(name)}, you're in! 🧡`,
-    "Here's how it works:",
-    `<ul style="padding-left:20px">
-<li>We meet on Discord <strong>every Monday, 7 to 8:30pm (UTC+8)</strong>, for 10 weeks from 16 November.</li>
-<li>Everything lives on the website: each week's lessons, your questions and the exercises. Do the week's lessons before Monday, then we chat them through together.</li>
-<li>It's free and relaxed. Come curious, ask anything.</li>
-</ul>`,
-    "Two quick things now:",
-    `<p><strong>1.</strong> Join the Discord, that's where we meet.</p>${button(DISCORD, "Join the Discord")}`,
-    `<p><strong>2.</strong> Keep this email. Your personal link signs you in on any device.</p>${button(mine, "Open my dashboard")}`,
-    `<p style="font-size:14px;color:#555">Want a reminder? Add the Mondays to ${link(calendarLink(), "Google Calendar")} or ${link(`${SITE}/assets/mastering-bitcoin/sessions.ics`, "Apple / Outlook")}.</p>`,
+    late
+      ? `We're on week ${next.week} of ${WEEKS}, and you can start now. Here's the easy way in:`
+      : `We meet on Discord <strong>every Monday, 7 to 8:30pm (UTC+8)</strong>, for ${WEEKS} weeks. Here's how to get ready:`,
+    ...(late ? [`<p><strong>1.</strong> Watch or skim one past week. It takes the mystery out of the call.</p>${button(RECAPS, "See past weeks")}`] : []),
+    `<p><strong>${late ? 2 : 1}.</strong> Join the Discord and say hi. That's where we meet.</p>${button(DISCORD, "Join the Discord")}`,
+    `<p><strong>${late ? 3 : 2}.</strong> Come to the ${late ? "next" : "first"} call: <strong>${day}, 7 to 8:30pm (UTC+8)</strong>. Just listening is fine.</p>`,
+    `<p><strong>${late ? 4 : 3}.</strong> ${dash}</p>${button(mine, "Open my dashboard")}`,
+    `<p style="font-size:14px;color:#555">Want a reminder? Add the Mondays to ${link(calendarLink(next), "Google Calendar")} or ${link(`${SITE}/assets/mastering-bitcoin/sessions.ics`, "Apple / Outlook")}.</p>`,
     "See you Monday!<br>The Code Orange crew",
   ]);
 }
@@ -178,4 +206,4 @@ async function syncMailerLite(students) {
   return added;
 }
 
-module.exports = { esc, sendTo: send, sendFollowup, sendAssignment, sendNudge, dashboardLink, emailOn, mailerliteOn, sendWelcome, sendLink, addToMailerLite, syncMailerLite };
+module.exports = { esc, sendTo: send, sendFollowup, sendAssignment, sendNudge, dashboardLink, emailOn, mailerliteOn, sendWelcome, sendLink, nextSession, addToMailerLite, syncMailerLite };
