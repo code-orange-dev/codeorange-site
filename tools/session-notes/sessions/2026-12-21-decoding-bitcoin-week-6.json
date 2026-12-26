@@ -7,7 +7,7 @@
   "host": "keypleb and Alex",
   "tag": "Bitcoin basics",
   "hero_photo": "/assets/hero/node-laptop.webp",
-  "summary": "Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit signatures commit to the amount, where the signature lives, and how a hardware wallet signs without showing its key. Then Alex walked through the week 6 exercises: decoding the P2PK output Satoshi paid to Hal Finney, running a P2PKH spend on the stack, and reading the output scripts of a recent transaction byte by byte.",
+  "summary": "Week 6 of Decoding Bitcoin: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit signatures commit to the amount, where the signature lives, and how a hardware wallet signs without showing its key. Then Alex walked through the week 6 exercises: decoding the P2PK output Satoshi paid to Hal Finney, running a P2PKH spend on the stack, and reading the output scripts of a recent transaction byte by byte.",
   "share_text": "Decoding Bitcoin week 6: sighash flags, why a reused nonce leaks your private key, why SegWit signs the amount, and decoding the P2PK output from block 170 byte by byte. Notes from @CodeOrangeDevs",
   "minutes": 9,
   "duration": "about 82 min",

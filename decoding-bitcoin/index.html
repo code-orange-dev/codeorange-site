@@ -573,7 +573,7 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
           <a class="ghost mb-cta" href="#try"><span>Try week 1 in 2 min</span></a>
         </div>
         <p class="co-proof" data-co-proof hidden></p>
-        <p class="mb-intro" style="margin:18px 0 20px;max-width:560px"><strong>The cohort is on, and you can still join.</strong> <a href="#catch-up">Watch the latest session</a>, then join us live.</p>
+        <p class="mb-intro" data-co-intro style="margin:18px 0 20px;max-width:560px"><strong>The cohort is on, and you can still join.</strong> <a href="#catch-up">Watch the latest session</a>, then join us live.</p>
         <div class="mb-countdown" data-mb-countdown hidden aria-label="Time until the next session">
           <div><strong data-cd="d">00</strong><span>days</span></div>
           <div><strong data-cd="h">00</strong><span>hours</span></div>
@@ -654,7 +654,13 @@ button.ghost { background: transparent; cursor: pointer; font: inherit; font-wei
       var seen = {}; Object.keys(C.assigned || {}).forEach(function(k){ (C.assigned[k] || []).forEach(function(n){ seen[String(n).split("|")[0]] = 1; }); });
       var people = Object.keys(seen).length, pr = document.querySelector("[data-co-proof]");
       if (pr && people >= 5 && done) { pr.textContent = people + " people on the calls so far · " + done + (done === 1 ? " recording" : " recordings") + " up"; pr.hidden = false; }
-      if (now < first + 90*6e4 || now > Date.UTC(2027,0,18,12,30)) return;
+      // After the last call the page stops inviting people to a live session and offers the recordings and the next group.
+      if (now > Date.UTC(2027,0,18,12,30)) {
+        var intro = document.querySelector("[data-co-intro]");
+        if (intro) intro.innerHTML = '<strong>This group has finished its live calls.</strong> <a href="/session-notes/decoding-bitcoin">Watch every week</a>, or <a href="#next-cohort">leave your email for the next group</a>.';
+        return;
+      }
+      if (now < first + 90*6e4) return;
       var s = document.getElementById("catch-up"); s.hidden = false;
       var next = new Date(first); while (next.getTime() + 90*6e4 < now) next = new Date(next.getTime() + 7*864e5);
       var wk = Math.round((next.getTime() - first)/(7*864e5)) + 1;

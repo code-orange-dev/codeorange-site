@@ -18,7 +18,7 @@
       <title>Decoding Bitcoin: Week 6: sighash flags, nonce reuse and reading P2PK and P2PKH scripts</title>
       <link>https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6</link>
       <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6</guid>
-      <description>Round five of the Decoding Bitcoin discussion: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit signatures commit to the amount, where the signature lives, and how a hardware wallet signs without showing its key. Then Alex walked through the week 6 exercises: decoding the P2PK output Satoshi paid to Hal Finney, running a P2PKH spend on the stack, and reading the output scripts of a recent transaction byte by byte.</description>
+      <description>Week 6 of Decoding Bitcoin: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit signatures commit to the amount, where the signature lives, and how a hardware wallet signs without showing its key. Then Alex walked through the week 6 exercises: decoding the P2PK output Satoshi paid to Hal Finney, running a P2PKH spend on the stack, and reading the output scripts of a recent transaction byte by byte.</description>
       <category>Bitcoin basics</category>
       <pubDate>Mon, 21 Dec 2026 13:00:00 GMT</pubDate>
     </item>

@@ -670,7 +670,7 @@
         <li><div><strong>Monday</strong>Check-in here: tick what happened, add a line if you like</div></li>
         <li><div><strong>Friday</strong>Review a PR by someone else: at least ${goal()} real reviews a month</div></li>
         <li><div><strong>Code Review Club</strong>Join every session${present.length ? `. Present what you're building in ${present.length === 1 ? "month" : "months"} ${listWords(present.map(String))}` : ""}</div></li>
-        <li><div><strong>Privacy Track</strong>1st &amp; 3rd Tuesday, 07:00 UTC · 15:00 UTC+8</div></li>
+        <li><div><strong>Privacy Track</strong>Two Tuesdays a month, dates on the calendar</div></li>
         <li><div><strong>Learn in public</strong>Share one thing a month: a thread, a Nostr note or a session</div></li>
         <li><div><strong>Monthly</strong>30–60 min call with your mentor${D.me.mentor ? ` (${esc(D.me.mentor)})` : ""}${calls.length ? `, plus review calls at ${listWords(calls.map(([k, t]) => `month ${k} (${t})`))}` : ""}</div></li>
         <li><div><strong>Monthly report</strong>${isEnd() ? "Report by the 21st, paid before the month ends" : "Report by the 5th of the next month, paid by the 10th"}</div></li>
