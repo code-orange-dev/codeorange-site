@@ -61,6 +61,7 @@
     ".cn-tile b{font-size:21px;font-weight:800}.cn-tile small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}" +
     ".cn-text{display:grid;gap:2px;min-width:0}.cn-text strong{font-size:16px;line-height:1.3}.cn-text span{font-size:14px;line-height:1.45;font-weight:500;color:var(--muted,#B8B8B8)}" +
     ".cn-text em{font-style:normal;font-weight:700;font-size:14px;color:var(--orange,#F7931A)}" +
+    ":root[data-theme=light] .cn-text em{color:#B45F06}" +
     ".cn-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.cn-list .cn-next{margin:0;height:100%}";
   var addCss = function () { if (!document.getElementById("cn-css")) { var s = el("style"); s.id = "cn-css"; s.textContent = css; document.head.appendChild(s); } };
 
