@@ -23,6 +23,7 @@ window.MB_COHORT = {
     4: { video: "https://youtu.be/fTcYIM-K1O8", recap: "/session-notes/2026-12-07-decoding-bitcoin-week-4" },
     5: { video: "https://youtu.be/bwoP5_TqHLY", recap: "/session-notes/2026-12-14-decoding-bitcoin-week-5" },
     6: { video: "https://youtu.be/YR4nLuDSUU4", recap: "/session-notes/2026-12-21-decoding-bitcoin-week-6" },
+    7: { recap: "/session-notes/2026-12-28-decoding-bitcoin-week-7" },
   },
   // Discussion question owners. Picked by hand after each session from who was on the call
   // (Discord names; add "|Sign-up name" if it differs). Two names = a pair sharing a question.
@@ -71,9 +72,17 @@ window.MB_COHORT = {
     "w6-q4": ["Alex Xie", "skaunov"],
     "w6-q5": ["stonepillar", "Harithaa"],
     "w6-q6": ["andywong31", "ipy"],
+    // Week 7 questions, given out after the 28 Dec call, discussed on Mon 4 Jan.
+    // People who joined at least one of the last three calls (14, 21, 28 Dec).
+    "w7-q1": ["Hao", "Harithaa", "ipy"],
+    "w7-q2": ["Alex Xie", "john_hemsworth", "tonii.bathathe|Tonii. Bathathe"],
+    "w7-q3": ["Ahmed Albayyouk", "stonepillar", "Husteemah"],
+    "w7-q4": ["ankitajana21", "andywong31"],
+    "w7-q5": ["Dimitri", "skaunov"],
+    "w7-q6": ["Aroso Emmanuel", "Mysatoshis"],
   },
   // Week N's questions are discussed at week M's session, e.g. { 1: 2 }. Default: the same week.
-  discussAt: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7 },
+  discussAt: { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8 },
   courseUrl: "https://bitcoindevs.xyz/decoding",
 
   // Socratic seminar roles, rotated through the roster each week (shown in this order).
