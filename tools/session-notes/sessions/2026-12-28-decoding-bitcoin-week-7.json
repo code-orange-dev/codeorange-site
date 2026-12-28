@@ -247,5 +247,5 @@
     }
   ],
   "seo_description": "How a Bitcoin script runs on the stack, why P2PKH replaced P2PK, how P2SH works, the OP_0 multisig bug, and a live 2-of-3 multisig payment.",
-  "video_pending": true
+  "video": "v6e3JeTot8Y"
 }
