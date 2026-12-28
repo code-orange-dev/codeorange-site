@@ -1,0 +1,251 @@
+{
+  "slug": "2026-12-28-decoding-bitcoin-week-7",
+  "date": "2026-12-28",
+  "series": "Decoding Bitcoin",
+  "title": "Week 7: Script on the stack, P2SH and a live 2-of-3 multisig",
+  "image_title": "Week 7: Script|and multisig",
+  "host": "keypleb and Alex",
+  "tag": "Bitcoin basics",
+  "hero_photo": "/assets/hero/roundtable.webp",
+  "summary": "Week 7 of Decoding Bitcoin: running a script on the stack, scriptPubKey and scriptSig, why P2PKH replaced P2PK and who pays for it, a full P2PKH spend, why Script has no loops, and why Satoshi switched off 15 opcodes in 2010. Then Alex walked through multisig: a bare 2-of-3 on mempool.space, the extra OP_0, a P2SH redeem script, and a live payment from a 2-of-3 wallet in Sparrow. The call closed with passphrase or multisig.",
+  "share_text": "Decoding Bitcoin week 7: P2PKH on the stack, why Script has no loops, the OP_0 bug in multisig, and a live 2-of-3 payment. Notes from @CodeOrangeDevs",
+  "minutes": 9,
+  "duration": "about 90 min",
+  "seo_title": "Bitcoin Multisig, P2SH and P2PKH Script Explained",
+  "journey": {
+    "label": "Decoding Bitcoin",
+    "unit": "Week",
+    "current": 7,
+    "steps": [
+      "Orientation and foundations",
+      "How a transaction lives",
+      "Inside a transaction, byte by byte",
+      "Building a transaction and paying the fee",
+      "Signing and the transaction exercises",
+      "Script basics",
+      "P2SH and multisig",
+      "Project: build your own Bitcoin stack",
+      "Taproot: keys and Schnorr",
+      "Taproot scripts and graduation"
+    ],
+    "link": "/decoding-bitcoin/curriculum",
+    "link_text": "Weekly plan",
+    "next": "Week 7 questions and stack project demos on Monday 4 January"
+  },
+  "tldr": [
+    "Script runs on a <strong>stack</strong>: last in, first out. A P2PKH spend is seven small steps, and it only passes if a true value is on top at the end.",
+    "<strong>Script has no loops, on purpose.</strong> Every node runs every script, so the work must have a limit. Ethereum allows loops and charges gas for every step instead.",
+    "A multisig spend starts with <code>OP_0</code> because <code>OP_CHECKMULTISIG</code> takes one item too many off the stack. Fixing that bug would need a hard fork, so it stays.",
+    "Alex made a <strong>2-of-3 multisig</strong> payment live. The signatures must follow the order of the public keys. The wallet takes care of that, so your cosigners can sign in any order."
+  ],
+  "chapters": [],
+  "todo": {
+    "title": "Before next Monday",
+    "items": [
+      "Check your dashboard for your week 7 discussion question (P2SH and multisig) and prepare to explain it in your own words. <a href=\"/decoding-bitcoin/me\">Open my dashboard</a>",
+      "Start the week 8 project: build your own Bitcoin Script stack, alone, in a pair or in a small group, and bring it on Monday. <a href=\"https://bitcoindevs.xyz/decoding/project\" target=\"_blank\" rel=\"noopener\">Stack project</a>",
+      "Find a real P2SH multisig spend and pull out the redeem script. What is M and what is N? <a href=\"/decoding-bitcoin/curriculum#week-7\">Week 7 on the weekly plan</a>",
+      "Make a 2-of-3 test wallet with tiny amounts and send one payment from it. Save the wallet descriptor too, not only the seed words.",
+      "Post one &ldquo;TIL&rdquo; from your <a href=\"/decoding-bitcoin/me\">dashboard</a> and do the <a href=\"/decoding-bitcoin/check\">weekly check</a>."
+    ]
+  },
+  "next": {
+    "title": "Week 8: build your own Bitcoin stack, plus the week 7 questions on multisig",
+    "when": "Monday 4 January, 7pm UTC+8 on Discord. Before that: the Privacy Track on Tuesday 29 December, 3pm UTC+8 on Discord."
+  },
+  "resources": [
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 6 lesson: Scripts overview",
+      "url": "https://bitcoindevs.xyz/decoding/overview",
+      "by": "The Bitcoin Dev Project",
+      "note": "the stack, the background for this week's six questions"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 6 lesson: P2PKH, Pay To Public Key Hash",
+      "url": "https://bitcoindevs.xyz/decoding/p2pkh",
+      "by": "The Bitcoin Dev Project",
+      "note": "the script run step by step in question 4"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 7 lesson: P2MS, Pay To Multisig",
+      "url": "https://bitcoindevs.xyz/decoding/p2ms",
+      "by": "The Bitcoin Dev Project",
+      "note": "the 2-of-3 examples Alex opened, and the OP_0 bug"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 7 lesson: P2SH, Pay To Script Hash",
+      "url": "https://bitcoindevs.xyz/decoding/p2sh",
+      "by": "The Bitcoin Dev Project",
+      "note": "the redeem script, with a step by step animation"
+    },
+    {
+      "group": "The course",
+      "topic": "Bitcoin basics",
+      "title": "Week 7 study guide and exercises",
+      "url": "https://github.com/code-orange-dev/curriculum/tree/main/decoding-bitcoin/week-07",
+      "by": "Code Orange",
+      "note": "the three exercises from this call, plus model answers"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 16: Pay to Script Hash",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0016.mediawiki",
+      "by": "Gavin Andresen",
+      "note": "the 2012 upgrade that put the script behind a hash"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 11: M-of-N standard transactions",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0011.mediawiki",
+      "by": "Gavin Andresen",
+      "note": "why bare multisig is standard only up to 3 keys"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 147: dealing with dummy stack element malleability",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0147.mediawiki",
+      "by": "Johnson Lau",
+      "note": "why the extra item must be empty today"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "BIP 141: Segregated Witness",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+      "by": "Eric Lombrozo, Johnson Lau and Pieter Wuille",
+      "note": "defines P2WSH, the type Alex's wallet used"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin basics",
+      "title": "P2MS explained",
+      "url": "https://learnmeabitcoin.com/technical/p2ms",
+      "by": "Learn Me a Bitcoin",
+      "note": "says plainly that signatures must follow the order of the public keys"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin Core",
+      "title": "CVE-2025-46598: slow scripts in unconfirmed transactions",
+      "url": "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-46598/",
+      "by": "Bitcoin Core, 2025",
+      "note": "the attack a student asked about, rated low severity and fixed in v30.0"
+    },
+    {
+      "group": "Reading",
+      "topic": "Bitcoin Core",
+      "title": "Bitcoin Core 30.0 release notes",
+      "url": "https://bitcoincore.org/en/releases/30.0/",
+      "by": "Bitcoin Core, 2025",
+      "note": "the new limit of 2,500 legacy signature checks in a standard transaction"
+    },
+    {
+      "group": "Tools",
+      "topic": "Wallets",
+      "title": "Sparrow Wallet",
+      "url": "https://sparrowwallet.com",
+      "note": "the desktop wallet Alex used for the 2-of-3 demo"
+    },
+    {
+      "group": "Tools",
+      "topic": "Explorers",
+      "title": "mempool.space",
+      "url": "https://mempool.space",
+      "note": "open any transaction and read its scripts and witness"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Student dashboard",
+      "url": "/decoding-bitcoin/me",
+      "note": "your question for next week and the TIL card"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Weekly plan",
+      "url": "/decoding-bitcoin/curriculum",
+      "note": "all 10 weeks"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Last week: sighash flags, nonce reuse and reading Script by hand",
+      "url": "/session-notes/2026-12-21-decoding-bitcoin-week-6",
+      "note": "week 6 notes and recording"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Build a multi-vendor multisig",
+      "url": "/session-notes/2026-10-16-self-custody-workshop",
+      "note": "notes from our October self-custody workshop"
+    }
+  ],
+  "ideas": "Also on the call: keypleb reminded everyone what the cohort is for. Study groups lead to code review, then to fellowships and grants for full-time open-source work. Community members can ask Code Orange for a reference letter when they apply. The passphrase or multisig debate deserves its own session, so bring it to the next self-custody workshop.",
+  "quiz": [
+    {
+      "q": "OP_2 OP_3 OP_ADD OP_5 OP_EQUAL. What is on the stack at the end?",
+      "o": [
+        "5",
+        "1 (true)",
+        "Nothing"
+      ],
+      "a": 1,
+      "w": "2 + 3 gives 5, a second 5 is pushed, and OP_EQUAL replaces both with 1."
+    },
+    {
+      "q": "Compared with P2PK, who saves bytes and who pays more with P2PKH?",
+      "o": [
+        "The sender's output is smaller, the later spender adds more bytes",
+        "Both save",
+        "The spender saves, the sender pays more"
+      ],
+      "a": 0,
+      "w": "The output holds a 20-byte hash instead of a public key. The spender then has to show the public key as well as the signature."
+    },
+    {
+      "q": "Why does a multisig spend start with OP_0?",
+      "o": [
+        "It marks the version",
+        "OP_CHECKMULTISIG takes one extra item off the stack",
+        "It means zero fees"
+      ],
+      "a": 1,
+      "w": "It is a bug from the first version of Bitcoin. Removing it would need a hard fork, and it costs one byte."
+    },
+    {
+      "q": "A 2-of-3 has keys A, B, C in the script. Which signature order fails?",
+      "o": [
+        "A then C",
+        "B then C",
+        "C then A"
+      ],
+      "a": 2,
+      "w": "Signatures must be in the same order as the public keys. You can skip a key, but not go back."
+    },
+    {
+      "q": "When does the redeem script of a P2SH coin appear on the blockchain?",
+      "o": [
+        "When the coin is received",
+        "When the coin is spent",
+        "Never"
+      ],
+      "a": 1,
+      "w": "The output holds only a hash of the script. The spender reveals the script itself."
+    }
+  ],
+  "seo_description": "How a Bitcoin script runs on the stack, why P2PKH replaced P2PK, how P2SH works, the OP_0 multisig bug, and a live 2-of-3 multisig payment.",
+  "video_pending": true
+}

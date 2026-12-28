@@ -1,0 +1,201 @@
+      <style>
+      .w7-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .w7-new p.eyebrow{margin:0 0 10px}
+      .w7-new ol{margin:0;padding-left:20px}
+      .w7-new li{margin:0 0 8px;line-height:1.5}
+      .w7-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .w7-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .w7-tbl th,.w7-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);line-height:1.45}
+      .w7-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w7-tbl td:first-child{color:var(--text);font-weight:700}
+      .w7-term{margin:8px 0 34px;border:1px solid var(--line);border-radius:16px;background:#0d0d0d;overflow:hidden}
+      .w7-term p{margin:0;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w7-term pre{margin:0;padding:14px 16px;overflow-x:auto;font:500 13.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--text);white-space:pre}
+      .w7-term pre i{color:var(--dim);font-style:normal}
+      .w7-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .w7-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .w7-fact ul{margin:0;padding-left:20px}
+      .w7-fact li{margin:0 0 10px;line-height:1.5}
+      .w7-fact li b{color:var(--text)}
+      .w7-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .w7-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .w7-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.w7-words{grid-template-columns:1fr}.w7-tbl{font-size:13.5px}.w7-tbl th,.w7-tbl td{padding:10px 8px}.w7-term pre{font-size:12px}}
+      </style>
+      <div class="w7-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>Every coin is locked by a small program called a script.</strong> To spend the coin, you give the program what it asks for, usually a signature.</li>
+          <li>First the group discussed last week&rsquo;s six questions about how those scripts run.</li>
+          <li>Then Alex showed multisig: coins that need two of three keys to move, with a real payment.</li>
+        </ol>
+      </div>
+
+      <h2>Highlights</h2>
+      <div class="viz" role="figure" aria-label="The six questions discussed">
+        <p class="eyebrow">Six questions on the table</p>
+        <div class="q-grid">
+          <div class="q"><b>Q1</b><span>Run OP_2 OP_3 OP_ADD OP_5 OP_EQUAL step by step.</span></div>
+          <div class="q"><b>Q2</b><span>What is the difference between a scriptPubKey and a scriptSig? Which runs first?</span></div>
+          <div class="q"><b>Q3</b><span>Why did P2PKH replace P2PK for most payments?</span></div>
+          <div class="q"><b>Q4</b><span>Run a P2PKH spend: what is on the stack after each opcode?</span></div>
+          <div class="q"><b>Q5</b><span>Why is Script deliberately not Turing complete?</span></div>
+          <div class="q"><b>Q6</b><span>Why would you remove opcodes from a running system?</span></div>
+        </div>
+      </div>
+
+      <p class="part"><b>1</b>A script is a pile of plates</p>
+      <p><strong>Last in, first out.</strong> The recording starts here, with a script that checks if 2 + 3 is 5.</p>
+      <div class="w7-tbl-wrap"><table class="w7-tbl">
+        <thead><tr><th>What runs</th><th>Stack afterwards (top on the right)</th></tr></thead>
+        <tbody>
+          <tr><td>OP_2</td><td>2</td></tr>
+          <tr><td>OP_3</td><td>2, 3</td></tr>
+          <tr><td>OP_ADD</td><td>5 (takes both, puts back the sum)</td></tr>
+          <tr><td>OP_5</td><td>5, 5</td></tr>
+          <tr><td>OP_EQUAL</td><td>1, which means true</td></tr>
+        </tbody>
+      </table></div>
+
+      <p class="part"><b>2</b>The lock and the key</p>
+      <p><strong>A student explained it with a treasure box.</strong> The <strong>scriptPubKey</strong> is the lock on the box. It sits in the output. The <strong>scriptSig</strong> is the key that opens it. It sits in the input that spends the coin. A node runs the key first, keeps what it left on the stack, and then runs the lock on top of that.</p>
+
+      <p class="part"><b>3</b>Why P2PKH replaced P2PK, and who pays</p>
+      <p>Two students answered this one. With P2PK the public key is on the blockchain from the start. With P2PKH only a hash of it is, and the output is shorter. Then came the interesting part: does spending cost more?</p>
+      <div class="w7-tbl-wrap"><table class="w7-tbl">
+        <thead><tr><th></th><th>P2PK</th><th>P2PKH</th></tr></thead>
+        <tbody>
+          <tr><td>Locking script, paid by the sender</td><td>35 bytes, or 67 with an old uncompressed key</td><td>25 bytes</td></tr>
+          <tr><td>Unlocking script, paid by the spender</td><td>about 72 bytes: a signature</td><td>about 107 bytes: a signature and the public key</td></tr>
+          <tr><td>Public key visible</td><td>From the first payment</td><td>Only after you spend</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Yes, the spender pays a little more.</strong> The cost moves from the person who sends to the person who spends later.</p>
+
+      <p class="part"><b>4</b>A P2PKH spend, step by step</p>
+      <p><strong>Alex shared his screen</strong> and ran the whole script.</p>
+      <div class="w7-tbl-wrap"><table class="w7-tbl">
+        <thead><tr><th>Step</th><th>What runs</th><th>Stack afterwards (top on the right)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Push signature</td><td>sig</td></tr>
+          <tr><td>2</td><td>Push public key</td><td>sig, pubkey</td></tr>
+          <tr><td>3</td><td>OP_DUP</td><td>sig, pubkey, pubkey</td></tr>
+          <tr><td>4</td><td>OP_HASH160</td><td>sig, pubkey, hash of pubkey</td></tr>
+          <tr><td>5</td><td>Push the hash from the output</td><td>sig, pubkey, hash, expected hash</td></tr>
+          <tr><td>6</td><td>OP_EQUALVERIFY</td><td>sig, pubkey (stops here if the hashes differ)</td></tr>
+          <tr><td>7</td><td>OP_CHECKSIG</td><td>true</td></tr>
+        </tbody>
+      </table></div>
+      <p>OP_HASH160 is two hashes in a row: SHA-256, then RIPEMD-160. An empty stack at the end is not a pass. The script has to leave true behind.</p>
+
+      <p class="part"><b>5</b>No loops, on purpose</p>
+      <p><strong>A student compared Script with Python and Ethereum.</strong> Those can loop. Script cannot: if you want to do something three times, you write it three times. So the work is known before the script runs, nobody can make a node run forever, and the code is easier to check.</p>
+      <p>Then another student asked the best question of the night: <strong>what if an attacker sends a very long script that fails at the end?</strong> Everyone would do the work and nobody would get paid.</p>
+      <div class="w7-tbl-wrap"><table class="w7-tbl">
+        <thead><tr><th></th><th>Bitcoin</th><th>Ethereum</th></tr></thead>
+        <tbody>
+          <tr><td>Loops</td><td>No</td><td>Yes</td></tr>
+          <tr><td>What stops endless work</td><td>Hard limits on script size and number of operations</td><td>Gas: the sender pays for every step</td></tr>
+          <tr><td>If the script fails</td><td>The transaction is invalid, stays out of blocks and pays no fee</td><td>It can go in a block, and the sender still pays the gas used</td></tr>
+        </tbody>
+      </table></div>
+      <div class="viz" role="figure" aria-label="A real case from 2025">
+        <p class="viz-fix"><b>It is a real problem.</b> In 2025 a developer reported that special unconfirmed transactions could keep a Bitcoin node busy for several seconds each. Bitcoin Core rated it low severity, fixed it in version 30.0 and published the details two weeks later (CVE-2025-46598).</p>
+      </div>
+
+      <p class="part"><b>6</b>Why Satoshi switched off 15 opcodes</p>
+      <p><strong>In the summer of 2010</strong> Satoshi disabled a group of opcodes, among them OP_CAT, OP_MUL and OP_LSHIFT. The student who took this question gave two examples of the danger:</p>
+      <ul>
+        <li><strong>OP_LSHIFT</strong> had a bug that could crash other people&rsquo;s nodes.</li>
+        <li><strong>OP_DUP and OP_CAT</strong> copy an item and join the two copies, so it doubles. Do that 30 times and a script of about 60 bytes asks for one gigabyte of memory.</li>
+      </ul>
+      <p>Every opcode has to be supported by every node for as long as Bitcoin runs, and very little money used these scripts then. Removing them early was the safe choice. Bitcoin does not ship fast, and that is a feature.</p>
+
+      <p class="part"><b>7</b>Exercise 1: a bare 2-of-3 multisig</p>
+      <p><strong>Alex opened the examples from the Decoding Bitcoin lesson</strong> on mempool.space. The oldest kind of multisig (P2MS) writes all three public keys into the output.</p>
+      <div class="w7-term"><p>Lock and unlock</p><pre><i># locking script, in the output</i>
+OP_2 &lt;key A&gt; &lt;key B&gt; &lt;key C&gt; OP_3 OP_CHECKMULTISIG
+
+<i># unlocking script, in the input that spends it</i>
+OP_0 &lt;signature&gt; &lt;signature&gt;</pre></div>
+      <p><strong>What is the OP_0 for?</strong> Nothing. OP_CHECKMULTISIG has had a bug since Satoshi&rsquo;s first version: it takes one item too many off the stack. So every multisig spend puts an empty item there first.</p>
+      <p>Nodes pass on bare multisig only up to 3 keys. A 2-of-4 is valid, but it is not standard, so it will not travel through the network by itself.</p>
+
+      <p class="part"><b>8</b>Exercise 2: hide the script behind a hash</p>
+      <div class="viz" role="figure" aria-label="How P2SH works">
+        <p class="eyebrow">Pay To Script Hash</p>
+        <div class="flow">
+          <div class="flow-step">Write the script<small>For example 1-of-2</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Hash it<small>20 bytes, any script</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Get paid<small>The output holds only the hash</small></div><span class="flow-hop"><i>&rarr;</i></span>
+          <div class="flow-step">Spend<small>Show the script and the signatures</small></div>
+        </div>
+        <p class="viz-fix"><b>The redeem script</b> is that hidden script. The sender does not see it and does not pay for it. It shows up on the blockchain only when the coin is spent.</p>
+      </div>
+      <p>The output is short: <code>OP_HASH160 &lt;hash&gt; OP_EQUAL</code>. Alex opened a real spend and read its redeem script, a 1-of-2. You can put almost any rule in the redeem script, so this is much more flexible than bare multisig.</p>
+
+      <p class="part"><b>9</b>Live demo: paying from a 2-of-3 wallet</p>
+      <p><strong>Alex made a 2-of-3 wallet in Sparrow</strong> from three small test wallets and sent a payment from it during the call. It confirmed while everyone was watching. Three surprises on the way:</p>
+      <div class="w7-tbl-wrap"><table class="w7-tbl">
+        <thead><tr><th>What happened</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>The first fee looked far too high</td><td>Sparrow was set to Privacy, which builds a bigger transaction that looks like a two-person coinjoin (&ldquo;fake mix&rdquo;). A student spotted the switch. Set to Efficiency, the fee dropped.</td></tr>
+          <tr><td>The wallet picked who signs</td><td>With three hot wallets on one computer, Sparrow signs by itself. With separate hardware wallets you choose.</td></tr>
+          <tr><td>100 sats of change never came back</td><td>Change that small is below the dust limit. The wallet gives it to the miner as part of the fee.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Opened on mempool.space, the coin turned out to be <strong>P2WSH</strong>: the same idea as P2SH, with the script and signatures in the SegWit witness. That is the usual choice for multisig wallets today. It is cheaper to spend, and the public keys stay hidden until then.</p>
+
+      <p class="part"><b>10</b>Exercise 3: who holds the keys?</p>
+      <p>Think of a <strong>family bakery</strong> that wants to buy a big baking machine. Three brothers hold one key each, in three different homes. Two must sign. A thief who breaks into the bakery finds one key and can do nothing with it.</p>
+
+      <p class="part"><b>11</b>Passphrase or multisig?</p>
+      <p><strong>The best debate came last.</strong> One student said a passphrase is just a 2-of-2: lose the seed or lose the passphrase, and the coins are gone. The hosts answered that it removes one danger: a plumber who finds your seed words under the floor still cannot spend.</p>
+      <div class="w7-tbl-wrap"><table class="w7-tbl">
+        <thead><tr><th></th><th>Seed only</th><th>Seed + passphrase</th><th>2-of-3 multisig</th></tr></thead>
+        <tbody>
+          <tr><td>Someone finds your seed words</td><td>Coins gone</td><td>Safe if the passphrase is strong and kept elsewhere</td><td>Safe, one key is not enough</td></tr>
+          <tr><td>You lose one part</td><td>Coins gone if there is no backup</td><td>Coins gone, both parts are needed</td><td>Safe, two keys are left</td></tr>
+          <tr><td>Effort</td><td>Low</td><td>Medium</td><td>High: three devices and more backups</td></tr>
+        </tbody>
+      </table></div>
+      <p>Nobody won, and that is fine. The advice from the call: <strong>try each one with a small amount</strong> and find out which one you can really live with.</p>
+
+      <h2>Key takeaways</h2>
+      <ul>
+        <li><strong>The spender proves, the lock checks.</strong> Run any classic script on paper and you will see the same pattern.</li>
+        <li><strong>Limits keep nodes safe.</strong> No loops, small scripts, and fewer opcodes than in 2009.</li>
+        <li><strong>Multisig removes the single point of failure.</strong> It also gives you more to back up, so practise first.</li>
+      </ul>
+
+      <div class="w7-fact">
+        <p class="eyebrow">Fact check: small fixes to what was said live</p>
+        <ul>
+          <li><b>&ldquo;Out of order signatures still work, only slower.&rdquo;</b> They fail. The call ended up with two answers here, because the lesson page says one thing and an AI said another. The node walks through the keys once and never goes back, so signatures must follow the order of the public keys. <b>Who signs first does not matter:</b> the wallet sorts the signatures for you. Fixing that line in the lesson would make a nice first pull request.</li>
+          <li><b>&ldquo;The OP_0 could be any number.&rdquo;</b> That was true once. Since SegWit activated in 2017 it must be empty (BIP 147).</li>
+          <li><b>&ldquo;P2PKH encrypts the public key.&rdquo;</b> It hashes it. Nothing can be decrypted, and you show the key yourself when you spend.</li>
+          <li><b>&ldquo;The P2PKH spender pays for more operations.&rdquo;</b> The extra bytes are the public key. The operations are in the output, which the sender already paid for.</li>
+          <li><b>&ldquo;Ethereum has a timeout.&rdquo;</b> It is gas, not time. When the gas runs out, the script stops and the fee is kept. Ethereum has also had validators instead of miners since 2022.</li>
+          <li><b>&ldquo;It was solved in October 2025.&rdquo;</b> Partly. Version 30.0 fixed the case with unconfirmed transactions. Slow scripts inside a block are what BIP 54 wants to limit, and that is a separate proposal to change the rules.</li>
+          <li><b>&ldquo;A P2SH output holds the public key.&rdquo;</b> It holds the hash of a script.</li>
+          <li><b>&ldquo;A 2-of-3 multisig costs twice the fee.&rdquo;</b> Not quite. A P2WSH 2-of-3 input is about 1.5 times the size of a normal SegWit input. Bare and P2SH multisig cost more.</li>
+          <li><b>&ldquo;Multisig protects against quantum attacks.&rdquo;</b> No. A quantum computer that can break one public key can break three. Hiding keys behind a hash helps only until you spend.</li>
+          <li><b>One thing nobody said about multisig:</b> two seeds alone may not be enough to recover a 2-of-3. You also need all three public keys, so save the wallet descriptor with every backup.</li>
+          <li><b>And one about passphrases:</b> a wrong passphrase gives no error. It opens a different, empty wallet. Test yours before you send real money.</li>
+          <li><b>Auto-transcript mix-ups:</b> &ldquo;script zig&rdquo; is scriptSig, &ldquo;touring complete&rdquo; is Turing complete, &ldquo;malt stick&rdquo; is multisig, &ldquo;past race&rdquo; is passphrase, &ldquo;main pool&rdquo; is mempool.</li>
+        </ul>
+      </div>
+
+      <h2>Word bank</h2>
+      <div class="w7-words">
+        <div><b>Stack</b>The pile a script works on. Last in, first out.</div>
+        <div><b>Opcode</b>One instruction in Script, such as OP_DUP.</div>
+        <div><b>scriptPubKey</b>The lock, in the output.</div>
+        <div><b>scriptSig</b>The key that opens it, in the input.</div>
+        <div><b>Multisig</b>A coin that needs M signatures from N keys.</div>
+        <div><b>P2MS</b>Bare multisig: all public keys sit in the output.</div>
+        <div><b>P2SH</b>Pay to script hash: the output holds only a hash.</div>
+        <div><b>Redeem script</b>The real rules of a P2SH coin, shown when you spend.</div>
+        <div><b>P2WSH</b>The SegWit version of P2SH, common for multisig today.</div>
+        <div><b>Dust</b>An output too small for nodes to pass on.</div>
+      </div>

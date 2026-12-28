@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitcoin Sighash Flags, Nonce Reuse and P2PKH Explained</title>
-<meta name="description" content="Week 6 of Decoding Bitcoin: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your…">
+<meta name="description" content="Week 6 of Decoding Bitcoin: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit…">
 <link rel="canonical" href="https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6">
 <link rel="alternate" type="application/rss+xml" title="Code Orange session notes" href="https://codeorange.dev/session-notes/feed.xml">
 <meta name="theme-color" content="#F7931A">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Code Orange Dev School">
 <meta property="og:url" content="https://codeorange.dev/session-notes/2026-12-21-decoding-bitcoin-week-6">
 <meta property="og:title" content="Bitcoin Sighash Flags, Nonce Reuse and P2PKH Explained">
-<meta property="og:description" content="Week 6 of Decoding Bitcoin: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your…">
+<meta property="og:description" content="Week 6 of Decoding Bitcoin: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit…">
 <meta property="og:image" content="https://codeorange.dev/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg">
 <meta property="og:image:secure_url" content="https://codeorange.dev/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CodeOrangeDevs">
 <meta name="twitter:title" content="Bitcoin Sighash Flags, Nonce Reuse and P2PKH Explained">
-<meta name="twitter:description" content="Week 6 of Decoding Bitcoin: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your…">
+<meta name="twitter:description" content="Week 6 of Decoding Bitcoin: what a signature really signs, the sighash flags and ANYONECANPAY, why a reused nonce gives away your private key, why SegWit…">
 <meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-12-21-decoding-bitcoin-week-6.jpg">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -715,7 +715,7 @@ ac        <i># OP_CHECKSIG</i></pre></div>
         <li><a href="/session-notes/2026-12-14-decoding-bitcoin-week-5">Last week: fees, coin selection, RBF and a regtest lab</a>: week 5 notes and recording</li>
       </ul>
       <p>Also on the call: several students are applying to the 2027 BOSS Challenge and compared notes on Saving Satoshi. One idea from the hosts: make short animations for steps like the sighash, which are hard to picture. The closing chat compared Bitcoin with Ethereum: coins (UTXOs) and a small Script language on one side, accounts and a general-purpose virtual machine on the other. keypleb reminded everyone that community members can ask Code Orange for a reference letter when they apply for grants.</p>
-      <p><strong>Our guides on this:</strong> <a href="/articles/how-does-a-bitcoin-transaction-work">How Does a Bitcoin Transaction Work? A Step-by-Step Guide</a> &middot; <a href="/articles/what-is-a-utxo">What Is a UTXO? Bitcoin's Unspent Outputs, Simply Explained</a> &middot; <a href="/articles/bitcoin-private-key-vs-public-key">Private Key vs Public Key vs Address: What's Safe to Share</a> &middot; <a href="/articles/what-is-a-seed-phrase">What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</a></p>
+      <p><strong>Our guides on this:</strong> <a href="/articles/how-does-a-bitcoin-transaction-work">How Does a Bitcoin Transaction Work? A Step-by-Step Guide</a> &middot; <a href="/articles/what-is-a-utxo">What Is a UTXO? Bitcoin's Unspent Outputs, Simply Explained</a> &middot; <a href="/articles/bitcoin-private-key-vs-public-key">Bitcoin Private Key vs Public Key: Which Is Safe to Share?</a> &middot; <a href="/articles/what-is-a-seed-phrase">What Is a Seed Phrase? How to Back Up Your Bitcoin Safely</a></p>
       <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
     </div>
     <aside class="join-cta" id="join"><div><p class="eyebrow">Not too late</p><h3>Join the Decoding Bitcoin study cohort</h3><p>Free, every Monday on Discord, and you can join at any time. Sign up in 30 seconds, catch up with the recaps and come to the next session.</p></div><a class="button" href="/decoding-bitcoin#signup">Register free &rarr;</a></aside>
@@ -733,8 +733,8 @@ ac        <i># OP_CHECKSIG</i></pre></div>
     <div class="rp" aria-hidden="true"></div><script>(function(){var b=document.querySelector('.rp');if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}addEventListener('scroll',u,{passive:true});u();})();
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Link copied';});});});
 (function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>
-    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-12-21-decoding-bitcoin-week-6" data-total="24"></script>
-    <p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/decoding-bitcoin" style="text-decoration:none">&#9776; Decoding Bitcoin playlist: all 6 sessions &rarr;</a></p><nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-12-18-self-custody-workshop"><small>&larr; Earlier session</small>Self-Custody Workshop: Beat the $5 wrench with a time-delay vault</a><a class="newer" href="/session-notes/2026-12-23-bitcoin-reading-club"><small>Later session &rarr;</small>Bitcoin Reading Club: The Bitcoin White Paper by Satoshi Nakamoto</a></nav>
+    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-12-21-decoding-bitcoin-week-6" data-total="25"></script>
+    <p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/decoding-bitcoin" style="text-decoration:none">&#9776; Decoding Bitcoin playlist: all 7 sessions &rarr;</a></p><nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-12-18-self-custody-workshop"><small>&larr; Earlier session</small>Self-Custody Workshop: Beat the $5 wrench with a time-delay vault</a><a class="newer" href="/session-notes/2026-12-23-bitcoin-reading-club"><small>Later session &rarr;</small>Bitcoin Reading Club: The Bitcoin White Paper by Satoshi Nakamoto</a></nav>
     <p class="source-box">These notes are also on GitHub: <a href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-21-decoding-bitcoin-week-6.md" target="_blank" rel="noopener">code-orange-dev/session-notes</a>. Free to share and reuse (CC0).</p>
   </article>
   <section class="section-inner final-cta">

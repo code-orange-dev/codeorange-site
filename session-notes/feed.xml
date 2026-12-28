@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/session-notes/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Decoding Bitcoin: Week 7: Script on the stack, P2SH and a live 2-of-3 multisig</title>
+      <link>https://codeorange.dev/session-notes/2026-12-28-decoding-bitcoin-week-7</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-28-decoding-bitcoin-week-7</guid>
+      <description>Week 7 of Decoding Bitcoin: running a script on the stack, scriptPubKey and scriptSig, why P2PKH replaced P2PK and who pays for it, a full P2PKH spend, why Script has no loops, and why Satoshi switched off 15 opcodes in 2010. Then Alex walked through multisig: a bare 2-of-3 on mempool.space, the extra OP_0, a P2SH redeem script, and a live payment from a 2-of-3 wallet in Sparrow. The call closed with passphrase or multisig.</description>
+      <category>Bitcoin basics</category>
+      <pubDate>Mon, 28 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Bitcoin Reading Club: The Bitcoin White Paper by Satoshi Nakamoto</title>
       <link>https://codeorange.dev/session-notes/2026-12-23-bitcoin-reading-club</link>
       <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-23-bitcoin-reading-club</guid>
