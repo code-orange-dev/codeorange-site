@@ -26,7 +26,8 @@ fellows_path = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
 def set_head(page, title, desc, url):
     def sub(pattern, repl):
         nonlocal page
-        page, n = re.subn(pattern, lambda m: repl, page, count=1)
+        # \1 in repl means "keep what the pattern matched"; a lambda does not expand it by itself.
+        page, n = re.subn(pattern, lambda m: repl.replace('\\1', m.group(1)) if m.re.groups else repl, page, count=1)
         return n
     sub(r'<title>[^<]*</title>', f'<title>{E(title)}</title>')
     sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">')
@@ -40,6 +41,8 @@ def set_head(page, title, desc, url):
 
 
 def write(rel, text):
+    if re.search(r'^\\\d', text, re.M):
+        raise SystemExit(f'{rel}: a \\1 was left in the page, so visitors would see it')
     for p in (SITE / f'{rel}.html', SITE / rel / 'index.html'):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text)
