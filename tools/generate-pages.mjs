@@ -1009,24 +1009,29 @@ for (const path of sessionNotePages) {
   mirrorCleanUrl(path);
 }
 
-// Google flags a VideoObject without contentUrl or embedUrl ("Videos structured data
-// issues" in Search Console). Stop the build before such a page ships.
-const videoProblems = [...articlePages, ...sessionNotePages].flatMap((path) => {
+// Structured data Google has flagged in Search Console. Stop the build before such a page ships.
+//   Videos: a VideoObject needs contentUrl or embedUrl.
+//   Events: an Event needs a performer, and every offer needs validFrom (a real date).
+const topPages = readdirSync(root).filter((name) => name.endsWith(".html")).map((name) => name.replace(/\.html$/, ""));
+const dataProblems = [];
+for (const path of [...topPages, ...programPages, ...articlePages, ...sessionNotePages]) {
   const html = readFileSync(new URL(`${path}.html`, root), "utf8");
-  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-  const videos = [];
   const walk = (node) => {
     if (Array.isArray(node)) return node.forEach(walk);
-    if (node && typeof node === "object") {
-      if (node["@type"] === "VideoObject") videos.push(node);
-      Object.values(node).forEach(walk);
+    if (!node || typeof node !== "object") return;
+    const types = [node["@type"]].flat().filter(Boolean);
+    if (types.includes("VideoObject") && !node.contentUrl && !node.embedUrl) dataProblems.push(`${path}: VideoObject needs embedUrl or contentUrl`);
+    if (types.some((type) => /Event$/.test(type))) {
+      if (!node.performer) dataProblems.push(`${path}: Event needs performer`);
+      if ([node.offers].flat().some((offer) => offer && !offer.validFrom)) dataProblems.push(`${path}: Event offers need validFrom`);
+      if (Date.parse(node.endDate || node.startDate) < Date.now()) console.warn(`${path}: the Event date has passed, set the next one`);
     }
+    Object.values(node).forEach(walk);
   };
-  blocks.forEach((block) => walk(JSON.parse(block[1])));
-  return videos.filter((video) => !video.contentUrl && !video.embedUrl).map(() => path);
-});
-if (videoProblems.length) {
-  throw new Error(`VideoObject needs embedUrl or contentUrl in: ${[...new Set(videoProblems)].join(", ")}`);
+  for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) walk(JSON.parse(block[1]));
+}
+if (dataProblems.length) {
+  throw new Error(`Structured data problems:\n${[...new Set(dataProblems)].join("\n")}`);
 }
 
 // Sitemap: every page on disk whose canonical URL is itself. Alias pages (e.g. the
@@ -1077,6 +1082,9 @@ writeFileSync(
   new URL("robots.txt", root),
   `User-agent: *
 Allow: /
+# Calendar download files, not pages. /api/calendar itself stays open: pages load their dates from it.
+Disallow: /api/calendar?ics=
+Disallow: /api/calendar?event=
 
 Sitemap: https://codeorange.dev/sitemap.xml
 `

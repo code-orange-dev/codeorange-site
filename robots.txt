@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# Calendar download files, not pages. /api/calendar itself stays open: pages load their dates from it.
+Disallow: /api/calendar?ics=
+Disallow: /api/calendar?event=
 
 Sitemap: https://codeorange.dev/sitemap.xml
