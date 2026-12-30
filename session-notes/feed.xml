@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://codeorange.dev/session-notes/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Privacy Track: Inside Fedimint: guardians, double spends and Bitcoin banks</title>
+      <link>https://codeorange.dev/session-notes/2026-12-29-privacy-track-fedimint-part-2</link>
+      <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-29-privacy-track-fedimint-part-2</guid>
+      <description>Part two of our Fedimint sessions with Fedi. Razor opened the box: how ten guardians share one key, how they stop a double spend, how Lightning gets in, and what a rug pull would take. We sent real ecash in the chat, and Obi Nwosu of Fedi explained why guardians should be paid and how to become one.</description>
+      <category>Privacy</category>
+      <pubDate>Tue, 29 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Decoding Bitcoin: Week 7: Script on the stack, P2SH and a live 2-of-3 multisig</title>
       <link>https://codeorange.dev/session-notes/2026-12-28-decoding-bitcoin-week-7</link>
       <guid isPermaLink="true">https://codeorange.dev/session-notes/2026-12-28-decoding-bitcoin-week-7</guid>

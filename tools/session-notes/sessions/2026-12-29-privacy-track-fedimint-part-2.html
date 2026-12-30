@@ -1,0 +1,116 @@
+      <style>
+      .w7-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .w7-new p.eyebrow{margin:0 0 10px}
+      .w7-new ol{margin:0;padding-left:20px}
+      .w7-new li{margin:0 0 8px;line-height:1.5}
+      .w7-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .w7-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .w7-tbl th,.w7-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);line-height:1.45}
+      .w7-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w7-tbl td:first-child{color:var(--text);font-weight:700}
+      .w7-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .w7-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .w7-fact ul{margin:0;padding-left:20px}
+      .w7-fact li{margin:0 0 10px;line-height:1.5}
+      .w7-fact li b{color:var(--text)}
+      .w7-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .w7-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .w7-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.w7-words{grid-template-columns:1fr}.w7-tbl{font-size:13.5px}.w7-tbl th,.w7-tbl td{padding:10px 8px}}
+      </style>
+      <div class="w7-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>Ecash is digital cash.</strong> A mint takes your bitcoin and gives you signed notes. You pay by passing the notes on.</li>
+          <li><strong>Fedimint replaces the single mint with a group of guardians.</strong> <a href="/session-notes/2026-12-15-privacy-track-fedimint">Part 1</a> explained why. This time we looked inside.</li>
+          <li><strong>Fedi</strong> is the app many people use to hold and send this ecash.</li>
+        </ol>
+      </div>
+
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>Ten guardians, one key that nobody holds</p>
+      <p><strong><a href="https://x.com/Razor_gh" target="_blank" rel="noopener">Razor</a> started with the setup.</strong> Before a federation can do anything, its guardians run a protocol together, called distributed key generation. Each one ends up with a share of a key. One share alone is useless. Enough shares together can sign ecash, move the bitcoin or decrypt a message. The full key never sits on one computer.</p>
+      <div class="w7-tbl-wrap"><table class="w7-tbl">
+        <thead><tr><th>In a federation of 10</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Up to 3 are offline or dishonest</td><td>Nothing. Payments keep working.</td></tr>
+          <tr><td>4 or more go offline</td><td>The federation stops until enough of them come back.</td></tr>
+          <tr><td>7 work together against you</td><td>They can move the bitcoin. This is the rug pull.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>So how does a rug pull work?</strong> That was the first question from the group. The bitcoin sits on-chain behind a 7-of-10 lock. Seven guardians would have to find each other, agree and send it to their own address. That is why it matters that guardians live in different places and don&rsquo;t know each other.</p>
+
+      <p class="part"><b>2</b>Alice pays Bob: what stops a double spend?</p>
+      <p>An ecash note is only data. Alice could copy it and send it to a thousand people. So Bob&rsquo;s wallet doesn&rsquo;t wait: it swaps the note right away.</p>
+      <div class="viz" role="figure" aria-label="How an ecash payment is settled">
+        <p class="eyebrow">One payment, four steps</p>
+        <div class="flow">
+          <div class="flow-step">Alice sends<small>the note, as plain data</small></div><span class="flow-hop">chat, QR <i>&rarr;</i></span>
+          <div class="flow-step">Bob signs<small>with the key inside the note</small></div><span class="flow-hop">request <i>&rarr;</i></span>
+          <div class="flow-step">Guardians agree<small>who came first, old note burned</small></div><span class="flow-hop">reissue <i>&rarr;</i></span>
+          <div class="flow-step">Bob holds<small>a fresh note only he knows</small></div>
+        </div>
+        <p class="viz-fix"><b>It works like spending a UTXO.</b> Bob doesn&rsquo;t show the guardians the note&rsquo;s private key. He proves he has it with a signature, so no guardian can grab the note for themselves.</p>
+      </div>
+      <p><strong>&ldquo;First&rdquo; is the hard part.</strong> If Alice sends the same note to Bob and to Eve, each could reach a different guardian. Bitcoin puts payments in order with proof of work. Fedimint guardians use a consensus protocol called AlephBFT: they all write to one shared log, and the first valid spend in that log wins.</p>
+
+      <p class="part"><b>3</b>We tried it live</p>
+      <p><strong>keypleb pasted ecash worth one dollar into the chat.</strong> Someone claimed it in seconds. The Fedi app then asked the sender to confirm &ldquo;I have sent the payment&rdquo;, because a wallet can&rsquo;t know what you do with a piece of text after you copy it. On the other side the payment still showed as pending, so the group sent a second one and compared screens. Good lesson: ecash in a chat belongs to whoever claims it first.</p>
+
+      <p class="part"><b>4</b>Two ways to be safe: redundancy and compartments</p>
+      <div class="viz" role="figure" aria-label="Redundancy and compartmentalization compared">
+        <p class="eyebrow">Same goal, different failure</p>
+        <div class="q-grid">
+          <div class="q"><b>Redundancy</b><span>Inside one federation. Some guardians fail and you lose nothing. Like a second copy of your seed phrase.</span></div>
+          <div class="q"><b>Compartments</b><span>Across several federations. One fails and you lose only that part. Like not carrying your life savings in your wallet.</span></div>
+        </div>
+        <p class="viz-fix"><b>Use both.</b> With your ecash split evenly over 5 federations, one bad federation costs you 20%, not everything.</p>
+      </div>
+
+      <p class="part"><b>5</b>Lightning in, without trusting the gateway</p>
+      <p>Fedimint holds on-chain bitcoin, so it needs a <strong>gateway</strong> to receive Lightning. Who moves first? If Bob goes first, the gateway could keep his money. If the gateway goes first, Bob could. The answer is a contract inside the federation: the payment&rsquo;s secret is locked there, and the guardians release it only when the gateway has put in the ecash for Bob. The newer version of this design is called LNv2.</p>
+
+      <p class="part"><b>6</b>Why would anyone run a guardian?</p>
+      <p><strong>keypleb said the main reason is belief:</strong> privacy and freedom are worth defending. <a href="https://x.com/obi" target="_blank" rel="noopener">Obi Nwosu</a> of <a href="https://www.fedi.xyz" target="_blank" rel="noopener">Fedi</a> joined for the last part and gave the other half of the answer. Some people will always do it for free. But if a guardian earns fees, they fix a problem in minutes, not days, and that makes everyone&rsquo;s money safer.</p>
+      <blockquote class="quote"><p>&ldquo;The backbone of Bitcoin is only maintained by people who have a sustainable setup.&rdquo;</p><cite><a href="https://x.com/obi" target="_blank" rel="noopener">Obi Nwosu</a>, Fedi</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;We&rsquo;re monetizing trust.&rdquo;</p><cite><a href="https://x.com/obi" target="_blank" rel="noopener">Obi Nwosu</a>, on paying guardians</cite></blockquote>
+      <div class="viz" role="figure" aria-label="How to go from user to guardian">
+        <p class="eyebrow">From user to guardian</p>
+        <div class="layers">
+          <div class="layer top"><strong>1. Use it</strong><p>Join a federation in the Fedi app and send a few sats.</p><span>Today</span></div>
+          <div class="layer"><strong>2. Start one</strong><p>Set up a federation with <a href="https://manifold.fedi.xyz" target="_blank" rel="noopener">Manifold</a>, with your own guardians or verified ones.</p><span>Federation ambassador</span></div>
+          <div class="layer"><strong>3. Guard one</strong><p>Run a guardian on an Umbrel or Start9 box. Plan to keep it on for years.</p><span>Guardian &middot; earns fees</span></div>
+        </div>
+        <p class="viz-fix"><b>How do you know a guardian is real?</b> Fedi&rsquo;s field team checks people with a track record in the community and gives them a privacy-preserving badge. You can see that a guardian is verified and roughly where in the world they are, but not who they are.</p>
+      </div>
+
+      <p class="part"><b>7</b>The Bitcoin banks from 2010</p>
+      <p>While the quiz loaded, keypleb brought up an old forum thread. On 30 December 2010 Hal Finney wrote that <a href="https://bitcointalk.org/index.php?topic=2500.msg34211#msg34211" target="_blank" rel="noopener">Bitcoin-backed banks would issue their own digital cash</a>, because the blockchain can&rsquo;t carry every payment in the world. Sixteen years later you can run a small part of one on a box at home.</p>
+
+      <h2>Fact check</h2>
+      <div class="w7-fact">
+        <p class="eyebrow">Small fixes to what was said live</p>
+        <ul>
+          <li><b>Which signatures?</b> Razor was right to doubt RSA. Fedimint uses threshold blind BLS signatures on the BLS12-381 curve (<a href="https://docs.fedimint.org/crypto/index.html" target="_blank" rel="noopener">Fedimint docs</a>).</li>
+          <li><b>The Bitcoin banks post</b> is a public forum post by Hal Finney, not one of Satoshi&rsquo;s emails.</li>
+          <li><b>Post-quantum signatures</b> were called 10 to 20 times bigger. It depends on the scheme: the smallest SHRINCS signature is 324 bytes, about 5 times a Schnorr signature. Its backup mode needs several thousand bytes (<a href="https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/" target="_blank" rel="noopener">Blockstream</a>).</li>
+        </ul>
+      </div>
+
+      <h2>Key takeaways</h2>
+      <p><strong>1. A federation is not trustless.</strong> It spreads the trust, so one bad guardian can&rsquo;t hurt you.</p>
+      <p><strong>2. Claim ecash quickly.</strong> A note is only yours after your wallet has swapped it.</p>
+      <p><strong>3. Spread your sats</strong> over more than one federation.</p>
+      <p><strong>4. Paid guardians are better guardians.</strong> Fees are what keep the box online in a hard year.</p>
+      <p><strong>5. You don&rsquo;t need to be a cryptographer to help.</strong> Use a wallet, note what confuses you, then improve the docs or open a PR.</p>
+
+      <h2>Word bank</h2>
+      <div class="w7-words">
+        <div><b>Guardian</b>A person who runs one of the servers of a federation.</div>
+        <div><b>Threshold signature</b>A signature that needs enough people, for example 7 of 10.</div>
+        <div><b>Blind signature</b>The signer signs without seeing what is inside, so it can&rsquo;t recognise the note later.</div>
+        <div><b>AlephBFT</b>The protocol guardians use to agree on the order of requests.</div>
+        <div><b>Gateway</b>A service that connects a federation to Lightning.</div>
+        <div><b>Rug pull</b>When the people holding the money run away with it.</div>
+      </div>
+      <p>Missed part 1? Start with <a href="/session-notes/2026-12-15-privacy-track-fedimint">ecash, guardians and community custody</a>, or see <a href="/privacy-track">the whole Privacy Track</a>, from <a href="/session-notes/2026-10-06-privacy-track">PayJoin</a> to <a href="/session-notes/2026-11-17-privacy-track-silent-payments">Silent Payments</a>.</p>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Fedimint Works: Guardians, Ecash &amp; Double Spends</title>
+<meta name="description" content="How a Fedimint federation works inside: shared keys, double spends, AlephBFT, Lightning gateways, rug pulls and how to run a guardian, with Fedi.">
+<link rel="canonical" href="https://codeorange.dev/session-notes/2026-12-29-privacy-track-fedimint-part-2">
+<link rel="alternate" type="application/rss+xml" title="Code Orange session notes" href="https://codeorange.dev/session-notes/feed.xml">
+<meta name="theme-color" content="#F7931A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Code Orange Dev School">
+<meta property="og:url" content="https://codeorange.dev/session-notes/2026-12-29-privacy-track-fedimint-part-2">
+<meta property="og:title" content="How Fedimint Works: Guardians, Ecash &amp; Double Spends">
+<meta property="og:description" content="How a Fedimint federation works inside: shared keys, double spends, AlephBFT, Lightning gateways, rug pulls and how to run a guardian, with Fedi.">
+<meta property="og:image" content="https://codeorange.dev/assets/session-notes/2026-12-29-privacy-track-fedimint-part-2.jpg">
+<meta property="og:image:secure_url" content="https://codeorange.dev/assets/session-notes/2026-12-29-privacy-track-fedimint-part-2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Privacy Track: Inside Fedimint: guardians, double spends and Bitcoin banks">
+<meta property="article:published_time" content="2026-12-29">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Privacy Track: Inside Fedimint: guardians, double spends and Bitcoin banks", "description": "Part two of our Fedimint sessions with Fedi. Razor opened the box: how ten guardians share one key, how they stop a double spend, how Lightning gets in, and what a rug pull would take. We sent real ecash in the chat, and Obi Nwosu of Fedi explained why guardians should be paid and how to become one.", "datePublished": "2026-12-29", "url": "https://codeorange.dev/session-notes/2026-12-29-privacy-track-fedimint-part-2", "image": "https://codeorange.dev/assets/session-notes/2026-12-29-privacy-track-fedimint-part-2.jpg", "author": {"@type": "Organization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "publisher": {"@type": "EducationalOrganization", "name": "Code Orange Dev School", "url": "https://codeorange.dev"}, "keywords": "Fedimint, Fedi, ecash, Fedimint guardian, federation, threshold signatures, blind signatures, AlephBFT, double spend, Lightning gateway, Manifold, Bitcoin banks, Bitcoin privacy", "about": [{"@type": "Thing", "name": "Fedimint", "sameAs": "https://fedimint.org"}, {"@type": "Thing", "name": "Fedi", "sameAs": "https://www.fedi.xyz"}, {"@type": "Thing", "name": "Ecash", "sameAs": "https://en.wikipedia.org/wiki/Ecash"}, {"@type": "Thing", "name": "Blind signature", "sameAs": "https://en.wikipedia.org/wiki/Blind_signature"}], "mentions": [{"@type": "Person", "name": "Obi Nwosu", "jobTitle": "Fedi", "sameAs": ["https://x.com/obi"]}, {"@type": "Person", "name": "Razor", "jobTitle": "Privacy Track host, Code Orange", "sameAs": ["https://x.com/Razor_gh"]}], "video": {"@type": "VideoObject", "name": "Privacy Track: Inside Fedimint: guardians, double spends and Bitcoin banks", "description": "Part two of our Fedimint sessions with Fedi. Razor opened the box: how ten guardians share one key, how they stop a double spend, how Lightning gets in, and what a rug pull would take. We sent real ecash in the chat, and Obi Nwosu of Fedi explained why guardians should be paid and how to become one.", "uploadDate": "2026-12-29T21:00:00+08:00", "thumbnailUrl": "https://codeorange.dev/assets/session-notes/2026-12-29-privacy-track-fedimint-part-2.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/s-1SPNssFcQ", "contentUrl": "https://www.youtube.com/watch?v=s-1SPNssFcQ"}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CodeOrangeDevs">
+<meta name="twitter:title" content="How Fedimint Works: Guardians, Ecash &amp; Double Spends">
+<meta name="twitter:description" content="How a Fedimint federation works inside: shared keys, double spends, AlephBFT, Lightning gateways, rug pulls and how to run a guardian, with Fedi.">
+<meta name="twitter:image" content="https://codeorange.dev/assets/session-notes/2026-12-29-privacy-track-fedimint-part-2.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-v3.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261216a">
+<script src="/assets/lazy-video.js?v=20261117a" defer></script>
+<style>
+:root { color-scheme: dark; --bg:#0A0A0A; --band:#0F0F0F; --card:#141414; --text:#F5F5F5; --muted:#B8B8B8; --dim:#858585; --orange:#F7931A; --orange2:#FFB347; --line:rgba(255,255,255,.08); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; }
+a { color: inherit; }
+.announce { display: flex; justify-content: center; gap: 10px; padding: 9px 24px; background: var(--orange); color: var(--bg); text-decoration: none; font: 700 13px "Plus Jakarta Sans", monospace; text-align: center; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.74); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1240px; height: 78px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand img { display: block; width: auto; height: 50px; }
+.desktop-nav, .header-actions, .cta-row { display: flex; align-items: center; gap: 12px; }
+  .desktop-nav { gap: 28px; }
+  .desktop-nav a { padding: 8px 4px; }
+.desktop-nav a, .mobile-nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+.desktop-nav a:hover, .mobile-nav a:hover { color: var(--orange); }
+.mobile-nav { display: none; gap: 8px; overflow-x: auto; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { flex: 0 0 auto; scroll-snap-align: start; }
+.button, .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; }
+.button { background: var(--orange); color: var(--bg); }
+.button:hover { background: var(--orange2); }
+.ghost { border: 1px solid rgba(255,255,255,.16); color: var(--text); }
+.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.small { min-height: 40px; padding: 9px 18px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; background-image: linear-gradient(rgba(10,10,10,.78), rgba(10,10,10,.92)), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px), url("/assets/latest-workshops/workshop-latest-builders.webp"); background-size: auto, 48px 48px, 48px 48px, cover; background-position: center, 0 0, 0 0, center 42%; }
+.hero-grid, .section-inner { max-width: 1240px; margin: 0 auto; padding: 96px 32px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); gap: 64px; align-items: center; }
+.glow { position: absolute; top: -160px; right: -110px; width: 740px; height: 740px; border-radius: 50%; background: radial-gradient(circle, rgba(247,147,26,.14), transparent 66%); pointer-events: none; }
+.eyebrow { margin: 0 0 22px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 400; color: var(--text); }
+h1 { margin: 0 0 26px; max-width: 780px; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.05; }
+h2 { margin: 0 0 18px; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; }
+h3 { margin: 0; font-size: 26px; line-height: 1.15; }
+.lead { max-width: 620px; margin: 0 0 34px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+.terminal-card, .card, .program-card, .stat, .timeline-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; background: var(--band); border-bottom: 1px solid var(--line); }
+.terminal-bar span { width: 12px; height: 12px; border-radius: 50%; }
+.terminal-bar span:nth-child(1){ background:#FF5F56; } .terminal-bar span:nth-child(2){ background:#FFBD2E; } .terminal-bar span:nth-child(3){ background:#27C93F; }
+.terminal-bar strong { margin-left: 10px; color: var(--dim); font: 500 12px "Plus Jakarta Sans", monospace; }
+.terminal-body { padding: 24px; font: 14px/1.9 "Plus Jakarta Sans", monospace; }
+.terminal-body p { margin: 0; } .orange { color: var(--orange); } .muted { color: var(--dim); }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.grid { display: grid; gap: 22px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.program-card { display: grid; grid-template-rows: 210px 1fr; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.program-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.program-card img, .card > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.card-body { padding: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.pill { display: inline-flex; padding: 7px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: var(--muted); font: 600 12px "Plus Jakarta Sans", monospace; }
+.pill.orange { color: var(--orange); border-color: rgba(247,147,26,.42); }
+.card p, .program-card p, .timeline-item p { color: var(--muted); line-height: 1.65; }
+.repo-card { display: block; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.repo-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.repo-card h3 { margin-top: 14px; }
+.stat { padding: 26px; }
+.stat strong { display: block; color: var(--orange); font: 400 40px/1 "Inter", monospace; margin-bottom: 10px; }
+.timeline { display: grid; gap: 14px; counter-reset: step; }
+.timeline-item { display: grid; grid-template-columns: 70px 1fr; gap: 22px; padding: 24px; counter-increment: step; }
+.timeline-item:before { content: counter(step, decimal-leading-zero); color: var(--orange); font: 700 16px "Plus Jakarta Sans", monospace; }
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 42px; align-items: start; }
+.feature-panel { background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+.feature-panel-inner { padding: 28px; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.photo-card { position: relative; min-height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.photo-card.tall { min-height: 420px; }
+.photo-card.wide { grid-column: span 2; }
+.photo-card img, .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.012); }
+.photo-card:after, .feature-photo:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6,6,6,.78) 100%); pointer-events: none; }
+.photo-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; width: max-content; max-width: calc(100% - 28px); padding: 7px 11px; border-radius: 999px; background: rgba(6,6,6,.78); border: 1px solid rgba(255,255,255,.13); color: var(--text); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.feature-photo { position: relative; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.calendar-frame { margin-top: 28px; background: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.36); }
+.calendar-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: #fff; }
+.booking-panel { display: grid; gap: 16px; padding: 24px; background: rgba(6,6,6,.48); border: 1px solid var(--line); border-radius: 16px; }
+.price-tag { display: inline-flex; width: max-content; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: rgba(247,147,26,.14); border: 1px solid rgba(247,147,26,.34); color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; }
+.footer { border-top: 1px solid var(--line); background: #060606; }
+.footer-media { position: relative; max-width: 1240px; min-height: 300px; margin: 56px auto 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.footer-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,6,6,.9), rgba(6,6,6,.34) 56%, rgba(6,6,6,.74)); pointer-events: none; }
+.footer-media-copy { position: relative; z-index: 1; max-width: 560px; padding: 42px; }
+.footer-grid { max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.footer a { color: var(--dim); text-decoration: none; } .footer a:hover { color: var(--orange); }
+.link-list { display: grid; gap: 10px; }
+.final-cta { text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .announce { padding: 8px 16px; line-height: 1.42; }
+  .desktop-nav { display: none; } .mobile-nav { display: flex; padding-bottom: 12px; gap: 6px; }
+  .header-inner { height: 62px; padding: 0 16px; gap: 12px; } .brand img { height: 40px; }
+  .hero-grid, .section-inner { padding: 64px 20px; }
+  .hero-grid { gap: 30px; }
+  .hero-grid, .split, .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .glow { right: -260px; width: 520px; height: 520px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); line-height: 1.05; }
+  h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  h3 { font-size: clamp(21px, 6vw, 27px); }
+  .lead { font-size: 16px; line-height: 1.62; }
+  .terminal-body { padding: 20px; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+  .terminal-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .program-card { grid-template-rows: 190px 1fr; border-radius: 14px; }
+  .card-body, .stat, .timeline-item { padding: 20px; }
+  .stat strong { font-size: 34px; overflow-wrap: anywhere; }
+  .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card.wide { grid-column: auto; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 320px; }
+  .photo-caption { width: auto; max-width: calc(100% - 28px); white-space: normal; border-radius: 8px; line-height: 1.35; }
+  .feature-panel-inner { padding: 24px; }
+  .booking-panel { padding: 20px; }
+  .header-actions .ghost { display: none; }
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .button, .cta-row .ghost { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; padding: 48px 20px; }
+  .calendar-frame iframe { height: 560px; }
+  .footer-media { min-height: 260px; margin: 42px 20px 0; }
+  .footer-media-copy { padding: 30px 24px; }
+}
+@media (max-width: 560px) {
+  .announce { flex-direction: column; gap: 2px; font-size: 12px; }
+  .header-inner { height: 58px; padding-inline: 14px; }
+  .brand img { height: 36px; }
+  .mobile-nav { padding-inline: 12px; }
+  .mobile-nav a { font-size: 12px; padding: 7px 12px; }
+  .header-actions .button.small { min-height: 36px; padding: 8px 12px; font-size: 13px; }
+  .hero-grid, .section-inner { padding: 54px 18px; }
+  .button, .ghost { width: 100%; min-height: 46px; padding: 12px 18px; }
+  .header-actions .button, .header-actions .ghost { width: auto; }
+  .terminal-card, .card, .program-card, .stat, .timeline-item, .feature-panel, .calendar-frame, .booking-panel { border-radius: 14px; }
+  .program-card { grid-template-rows: 174px 1fr; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 260px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+  .timeline-item:before { font-size: 14px; }
+  .calendar-frame iframe { height: 500px; }
+  .footer-media { min-height: 240px; margin-inline: 18px; border-radius: 14px; }
+  .footer-media-copy { padding: 26px 20px; }
+  .feature-panel-inner { padding: 20px; }
+  .footer-grid { padding: 42px 18px; }
+}
+@media (max-width: 380px) {
+  .hero-grid, .section-inner { padding-inline: 16px; }
+  .photo-card, .photo-card.tall, .feature-photo { min-height: 230px; }
+  .calendar-frame iframe { height: 455px; }
+  .mobile-nav a { font-size: 11px; padding-inline: 10px; }
+}
+
+.article-hero .hero-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+.article-hero h1 { max-width: 900px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 56px 32px 24px; }
+.article-figure { margin: 0 0 40px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.article-figure.inline { margin: 8px 0 32px; }
+.article-figure.inline img { aspect-ratio: auto; }
+.article-figure figcaption { padding: 12px 16px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.byline { align-items: center; }
+.byline-avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(247,147,26,.5); }
+.author-box { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.author-box img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--orange); flex: 0 0 auto; }
+.author-box strong { font-size: 18px; }
+.author-box p { margin: 2px 0 0; color: var(--dim); }
+.prose { color: var(--muted); font-size: 19px; line-height: 1.78; }
+.prose p, .prose ul, .prose ol { margin: 0 0 24px; }
+.prose h2 { margin: 52px 0 18px; font-size: clamp(28px, 2.8vw, 40px); }
+.prose strong { color: var(--text); }
+.prose a { color: var(--orange); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li { margin-bottom: 10px; padding-left: 4px; }
+.prose li::marker { color: var(--orange); font-weight: 700; }
+.prose .pull { margin: 0 0 28px; padding: 18px 22px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 12px 12px 0; color: var(--text); font-size: 21px; }
+.prose .closing { color: var(--text); font-size: 21px; }
+.newsletter { max-width: 760px; margin: 24px auto 0; padding: 0 32px; }
+.newsletter-card { padding: 30px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.86) 42%, rgba(15,15,15,.96)); border: 1px solid rgba(247,147,26,.26); border-radius: 16px; }
+.newsletter-card h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
+.newsletter-card p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,6,6,.6); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.newsletter-form input[type=email]:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.newsletter-form button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.article-list { display: grid; gap: 22px; }
+.article-card { display: grid; grid-template-columns: 320px 1fr; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.32); transition: transform .18s ease, border-color .18s ease; }
+.article-card:hover { transform: translateY(-4px); border-color: rgba(247,147,26,.55); }
+.article-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.article-card p { color: var(--muted); line-height: 1.65; }
+@media (max-width: 900px) {
+  .article-wrap { padding: 40px 20px 16px; }
+  .newsletter { padding: 0 20px; }
+  .prose { font-size: 17px; }
+  .prose .pull, .prose .closing { font-size: 19px; }
+  .article-card { grid-template-columns: 1fr; }
+  .article-card img { min-height: 200px; max-height: 240px; }
+}
+@media (max-width: 560px) {
+  .article-wrap { padding: 32px 18px 12px; }
+  .newsletter { padding: 0 18px; }
+  .newsletter-card { padding: 22px; }
+  .newsletter-form button { width: 100%; }
+}
+
+.notes-link { display:inline-flex; align-items:center; gap:8px; margin-top:4px; color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; text-decoration:none; }
+.notes-link:hover { color: var(--orange); }
+.note-meta { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.prose h3 { margin: 30px 0 12px; font-size: 21px; color: var(--text); }
+.prose ol li strong:first-child { color: var(--text); }
+.source-box { margin: 40px 0 0; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--dim); font-size: 15px; line-height: 1.6; }
+.source-box a { color: var(--orange); }
+.tldr { margin: 0 0 40px; padding: 22px 24px; background: linear-gradient(145deg, rgba(247,147,26,.12), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.3); border-radius: 16px; }
+.tldr .eyebrow { margin: 0 0 10px; }
+.tldr ul { margin: 0; padding-left: 20px; }
+.tldr li { margin: 0 0 6px; color: var(--text); }
+.viz { margin: 8px 0 36px; padding: 24px; background: var(--band); border: 1px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.55; }
+.viz .eyebrow { margin: 0 0 6px; }
+.viz-title { margin: 0 0 18px; color: var(--text); font-size: 21px; font-weight: 600; }
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.flow-step { flex: 1 1 0; min-width: 92px; padding: 14px 12px; text-align: center; background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: var(--text); font-weight: 600; }
+.flow-step small { display: block; margin-top: 4px; color: var(--dim); font: 600 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.flow-hop { color: var(--orange); font: 700 15px "Plus Jakarta Sans", monospace; white-space: nowrap; }
+.viz ul { margin: 0 0 16px; padding-left: 20px; }
+.viz li { margin: 0 0 4px; }
+.viz-fix { margin: 0; padding: 14px 16px; border-radius: 12px; background: rgba(247,147,26,.12); border: 1px solid rgba(247,147,26,.4); color: var(--text); }
+.viz-fix b { color: var(--orange); }
+.layers { display: grid; gap: 10px; }
+.layer { padding: 16px 18px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.layer.top { background: rgba(247,147,26,.12); border-color: rgba(247,147,26,.5); }
+.layer strong { display: block; color: var(--text); font-size: 18px; }
+.layer p { margin: 4px 0 6px; }
+.layer span { color: var(--orange); font: 600 13px "Plus Jakarta Sans", monospace; }
+.layer-scale { display: flex; justify-content: space-between; margin: 0 0 8px; color: var(--dim); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.layer-scale b { color: var(--orange); }
+.q-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.q { padding: 16px; background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; }
+.q b { display: block; color: var(--orange); font: 700 13px "Plus Jakarta Sans", monospace; margin-bottom: 4px; }
+.q span { color: var(--text); }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0 0; }
+.share-row strong { color: var(--text); margin-right: 4px; }
+.share-row a, .share-row button { min-height: 38px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--text); font: 600 14px "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.share-row a:hover, .share-row button:hover { border-color: var(--orange); color: var(--orange); }
+.note-figure img { aspect-ratio: 1200 / 630; }
+.video { position: relative; margin: 0 0 14px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.video .play { position: absolute; left: 72%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--orange); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: transform .15s ease; }
+.video .play:after { content: ""; position: absolute; left: 33px; top: 26px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #0A0A0A; }
+.video button:hover .play { transform: scale(1.08); }
+.video-note { margin: 0 0 32px; color: var(--dim); font: 500 13px/1.5 "Plus Jakarta Sans", monospace; }
+.video-note a { color: var(--orange); }
+.chapters { margin: 0 0 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.chapters summary { padding: 16px 20px; cursor: pointer; color: var(--text); font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.chapters summary::-webkit-details-marker { display: none; }
+.chapters summary:after { content: "+"; color: var(--orange); font-size: 22px; line-height: 1; }
+.chapters[open] summary:after { content: "−"; }
+.chapters ol { list-style: none; margin: 0; padding: 0 8px 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 12px; }
+.chapters li { margin: 0; }
+.chapters a { display: flex; gap: 12px; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.chapters a:hover { background: var(--card); color: var(--text); }
+.chapters time { flex: 0 0 auto; min-width: 56px; color: var(--orange); font: 600 13px/1.6 "Plus Jakarta Sans", monospace; }
+.quote { margin: 8px 0 32px; padding: 24px 26px; border-left: 3px solid var(--orange); background: var(--card); border-radius: 0 16px 16px 0; }
+.quote p { margin: 0 0 10px; color: var(--text); font-size: 22px; line-height: 1.45; }
+.quote cite { color: var(--dim); font: 600 13px "Plus Jakarta Sans", monospace; font-style: normal; }
+.part { display: flex; align-items: center; gap: 12px; margin: 44px 0 14px; color: var(--orange); font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.part::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(247,147,26,.5), transparent); }
+.part b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #0A0A0A; font-size: 13px; letter-spacing: 0; }
+.term { margin: 8px 0 30px; border-radius: 14px; overflow: hidden; background: #0d0d0d; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1a1a1a; border-bottom: 1px solid rgba(255,255,255,.08); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+.term-bar i:first-child { background: #F7931A; }
+.term-bar span { margin-left: 8px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.term pre { margin: 0; padding: 18px 20px; overflow-x: auto; color: #d8d8d8; font: 500 13.5px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; }
+.term .p { color: #F7931A; } .term .ok { color: #7bd88f; } .term .bad { color: #ff6b6b; } .term .c { color: #7a7a7a; }
+.term-note { margin: -22px 0 30px; color: var(--dim); font-size: 13px; }
+.svg-viz svg { display: block; width: 100%; height: auto; }
+.svg-scroll { overflow-x: auto; margin: 0 -6px 16px; padding: 0 6px; }
+@media (max-width: 560px) { .svg-scroll svg { min-width: 540px; } .prose .term pre { font-size: 12px; } }
+.prose .term-note { margin-top: -20px; }
+.swipe { display: none; margin: -8px 0 14px; color: var(--dim); font-size: 13px; }
+@media (max-width: 560px) { .swipe { display: block; } }
+.svg-viz text { font-family: "Inter", system-ui, sans-serif; }
+.anatomy { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; font-size: 15px; }
+.anatomy code { padding: 10px 14px; background: #0d0d0d; color: #F7931A; font: 600 13.5px ui-monospace, Menlo, Consolas, monospace; border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span { padding: 10px 14px; color: var(--text); background: var(--card); border-bottom: 1px solid rgba(255,255,255,.06); }
+.anatomy span em { color: var(--dim); font-style: normal; }
+.more-notes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 28px 0 0; }
+.more-notes a { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--text); }
+.more-notes a:hover { border-color: rgba(247,147,26,.5); }
+.more-notes small { display: block; margin-bottom: 6px; color: var(--orange); font: 700 11px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.more-notes a.newer { text-align: right; grid-column: 2; }
+@media (max-width: 560px) { .more-notes { grid-template-columns: 1fr; } .more-notes a.newer { grid-column: 1; text-align: left; } }
+.next-card { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin: 40px 0 0; padding: 24px; background: linear-gradient(145deg, rgba(247,147,26,.14), rgba(20,20,20,.9) 55%); border: 1px solid rgba(247,147,26,.35); border-radius: 16px; }
+.next-card .eyebrow { margin: 0 0 8px; }
+.next-card h3 { font-size: 24px; }
+.next-card p { margin: 6px 0 0; color: var(--muted); }
+.next-card .cta-row { flex-wrap: wrap; }
+.next-card.nx { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); align-items: start; }
+.nx-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.nx-list li { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--line); }
+.nx-list li.same { border-color: rgba(247,147,26,.6); }
+.nx-date { display: grid; justify-items: center; font: 800 20px/1.05 "Plus Jakarta Sans", sans-serif; color: var(--text); }
+.nx-date b { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.nx-date i { font: 600 11px "Plus Jakarta Sans", sans-serif; color: var(--dim); font-style: normal; text-transform: uppercase; }
+.nx-text { display: grid; gap: 2px; min-width: 0; }
+.nx-text strong { color: var(--text); font-size: 15px; line-height: 1.3; }
+.nx-text span { color: var(--muted); font-size: 12.5px; }
+.nx-text em { font: 700 10px "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-style: normal; }
+.nx-add { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); color: var(--text); text-decoration: none; font: 700 12px "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+.nx-add:hover { border-color: var(--orange); color: var(--orange); }
+.nx-head, .nx-side { min-width: 0; }
+.nx-side { display: grid; gap: 14px; }
+.nx-form label { display: block; margin-bottom: 8px; color: var(--muted); font: 600 13px "Plus Jakarta Sans", sans-serif; }
+.nx-form div { display: flex; gap: 8px; flex-wrap: wrap; }
+.nx-form input[type=email] { flex: 1 1 160px; min-width: 0; min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.45); color: var(--text); font: 15px "Inter", sans-serif; }
+.nx-form input[type=email]:focus { outline: none; border-color: var(--orange); }
+.nx-form button { flex: none; min-height: 40px; width: auto; cursor: pointer; background: transparent; font: inherit; font-weight: 700; }
+.nx-msg { margin: 0; color: var(--orange); font-size: 13px; }
+@media (max-width: 860px) { .next-card.nx { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .nx-list li { grid-template-columns: 46px 1fr; } .nx-add { grid-column: 2; justify-self: start; } }
+.qz { margin: 40px 0; padding: 24px; border: 1px solid rgba(247,147,26,.4); border-radius: 16px; background: linear-gradient(145deg, rgba(247,147,26,.1), rgba(20,20,20,.92)); }
+.qz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.qz-head .eyebrow { margin: 0; }
+.qz-best { color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.qz-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin: 14px 0; overflow: hidden; }
+.qz-bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .4s ease; }
+.qz-n { margin: 0 0 4px; color: var(--dim); font: 600 12px "Plus Jakarta Sans", sans-serif; }
+.prose .qz-q { margin: 0 0 14px; font-size: 20px; line-height: 1.35; }
+.qz-opts { display: grid; gap: 10px; margin-bottom: 14px; }
+.qz-opts button { text-align: left; min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.4); color: var(--text); font: 15px/1.45 "Inter", sans-serif; cursor: pointer; }
+.qz-opts button:hover:not(:disabled) { border-color: var(--orange); }
+.qz-opts button.right { border-color: #4ade80; background: rgba(74,222,128,.12); }
+.qz-opts button.wrong { border-color: #f87171; background: rgba(248,113,113,.1); }
+.prose .qz-why { padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 15px; margin: 0 0 14px; }
+.qz button.button, .qz button.ghost { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.qz button.ghost { border: 1px solid rgba(255,255,255,.16); background: transparent; }
+.prose .qz-score { margin: 10px 0 4px; font: 800 44px "Plus Jakarta Sans", sans-serif; color: var(--orange); }
+/* v6 template pieces: reading progress, recording-coming-soon slot, series journey, homework checklist */
+.rp { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--orange), #FFB347); z-index: 200; pointer-events: none; }
+.soon { position: relative; margin: 0 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.soon img { display: block; width: 100%; height: auto; filter: brightness(.5) saturate(.8); }
+.soon-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 99px; background: rgba(10,10,10,.82); border: 1px solid rgba(247,147,26,.55); color: var(--text); font: 700 14px/1.2 "Inter", system-ui, sans-serif; white-space: nowrap; }
+.soon-tag i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); animation: soonp 1.6s ease-in-out infinite; }
+@keyframes soonp { 50% { opacity: .2; } }
+.chapters li > span { display: flex; gap: 12px; padding: 8px 12px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.jr { margin: 0 0 30px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--band); }
+.jr-top { display: flex; justify-content: space-between; gap: 6px 14px; align-items: baseline; flex-wrap: wrap; margin: 0 0 12px; }
+.jr-top b { font: 700 12px "Plus Jakarta Sans", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.jr-top a { color: var(--dim); font-size: 13px; }
+.jr ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap: 5px; }
+.jr li { margin: 0; height: 9px; border-radius: 99px; background: rgba(255,255,255,.1); }
+.jr li.done { background: rgba(247,147,26,.55); }
+.jr li.now { background: var(--orange); box-shadow: 0 0 0 3px rgba(247,147,26,.22), 0 0 18px rgba(247,147,26,.45); }
+.jr-now { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.jr-now strong { color: var(--text); }
+.todo { margin: 0 0 40px; padding: 20px 22px 14px; border: 1px solid rgba(247,147,26,.3); border-radius: 16px; background: var(--card); }
+.todo .eyebrow { margin: 0 0 4px; display: flex; justify-content: space-between; gap: 10px; }
+.todo .eyebrow span { color: var(--dim); letter-spacing: .06em; }
+.todo label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); cursor: pointer; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+.todo label:first-of-type { border-top: 0; }
+.todo input { accent-color: #F7931A; width: 18px; height: 18px; margin: 2px 0 0; flex: none; cursor: pointer; }
+.todo label.on > span { color: var(--dim); text-decoration: line-through; }
+.todo label a { color: var(--orange); }
+.todo-msg { margin: 6px 0 0; color: var(--orange); font: 600 13px/1.5 "Plus Jakarta Sans", monospace; min-height: 1em; }
+.join-cta { margin: 44px 0 0; padding: 28px; border-radius: 18px; border: 1px solid var(--orange); background: radial-gradient(120% 120% at 0 0, rgba(247,147,26,.22), transparent 60%) #141414; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; }
+.join-cta > div { flex: 1 1 320px; }
+.join-cta .eyebrow { margin: 0 0 8px; }
+.join-cta h3 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; color: var(--text); }
+.join-cta p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.join-cta .button { flex: none; }
+@media (max-width: 700px) { .chapters ol { grid-template-columns: 1fr; } .next-card { grid-template-columns: 1fr; } .quote p { font-size: 19px; } }
+
+@media (max-width: 560px) { .viz { padding: 18px; font-size: 15px; } .q-grid { grid-template-columns: 1fr; } .flow-hop { flex: 0 0 100%; text-align: center; } .flow-step { flex-basis: 100%; } .flow-hop i { display: inline-block; font-style: normal; transform: rotate(90deg); } }
+.res-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 28px; }
+.res-tools input { flex: 1 1 260px; min-height: 46px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: var(--card); color: var(--text); font: 500 16px "Inter", system-ui, sans-serif; }
+.res-tools input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.chip { min-height: 38px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--muted); font: 600 13px "Plus Jakarta Sans", monospace; cursor: pointer; }
+.chip:hover, .chip[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
+.res-group { margin: 0 0 36px; }
+.res-group h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 0 0 14px; }
+.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.res { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+a.res:hover { border-color: rgba(247,147,26,.55); transform: translateY(-2px); }
+.res strong { display: block; color: var(--text); font-size: 17px; line-height: 1.35; }
+.res p { margin: 6px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.res small { color: var(--dim); font: 600 12px "Plus Jakarta Sans", monospace; }
+.res small a { color: var(--orange); text-decoration: none; position: relative; z-index: 1; }
+.res-empty { color: var(--dim); }
+@media (max-width: 700px) { .res-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="/assets/theme.css?v=20261216a">
+<script src="/assets/co-theme.js?v=20261216a"></script>
+<script src="/assets/site-menu.js?v=20261223a" defer></script>
+</head>
+<body>
+<a class="announce" href="/decoding-bitcoin">Decoding Bitcoin study cohort &middot; free, Mondays on Discord &middot; join anytime <span>Sign up &rarr;</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Code Orange Dev School home"><img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School"></a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="/start">Start here</a>
+      <a href="/programs">Programs</a>
+      <a href="/portal">Portal</a>
+      <a href="/fellowships">Fellowships</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/session-notes">Session notes</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      <a class="button small" href="/apply">Apply Now</a>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="/start">Start here</a>
+    <a href="/programs">Programs</a>
+    <a href="/portal">Portal</a>
+    <a href="/calendar">Calendar</a>
+    <a href="/session-notes">Session notes</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero article-hero" style="--hero-photo:url('/assets/hero/privacy-roundtable.webp')"><div class="co-fx" aria-hidden="true"><i></i><i></i><i></i><svg class="co-fx-glow" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><filter id="co-glow-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="25"/></filter><radialGradient id="co-glow-fill"><stop offset="0" stop-color="#F7931A" stop-opacity=".55"/><stop offset=".55" stop-color="#C2620A" stop-opacity=".28"/><stop offset="1" stop-color="#4A2600" stop-opacity="0"/></radialGradient></defs><ellipse cx="600" cy="200" rx="520" ry="110" fill="url(#co-glow-fill)" filter="url(#co-glow-blur)"/></svg></div>
+    <div class="glow"></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><a href="/session-notes" style="text-decoration:none">/Session-notes</a>/2026-12-29_</p>
+        <h1>Inside Fedimint: guardians, double spends and Bitcoin <span class="orange">banks.</span></h1>
+        <p class="lead">Part two of our Fedimint sessions with Fedi. Razor opened the box: how ten guardians share one key, how they stop a double spend, how Lightning gets in, and what a rug pull would take. We sent real ecash in the chat, and Obi Nwosu of Fedi explained why guardians should be paid and how to become one.</p>
+        <p class="note-meta"><a class="pill orange" href="/session-notes/privacy-track" style="text-decoration:none" title="See the whole playlist">Privacy Track &middot; #6</a><span class="pill"><time datetime="2026-12-29">December 29, 2026</time></span><span class="pill">Hosted by <a href="https://x.com/Razor_gh" target="_blank" rel="noopener" title="Razor on X">Razor</a>, with <a href="https://www.fedi.xyz" target="_blank" rel="noopener">Fedi</a></span><span class="pill">7 min read</span><a class="pill" href="#video" style="text-decoration:none">&#9654; Recording</a><a class="pill" href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-29-privacy-track-fedimint-part-2.md" target="_blank" rel="noopener" style="text-decoration:none" title="These notes on GitHub">On GitHub &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+  <article class="article-wrap">
+    <div class="video" id="video" data-yt="s-1SPNssFcQ"><img src="/assets/session-notes/2026-12-29-privacy-track-fedimint-part-2.jpg" alt="Privacy Track: Inside Fedimint: guardians, double spends and Bitcoin banks" width="1200" height="630"><button type="button" aria-label="Play the session recording"><span class="play"></span></button></div>
+    <p class="video-note">Full recording, about 93 min. Plays from youtube-nocookie.com. <a href="https://www.youtube.com/watch?v=s-1SPNssFcQ" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    <details class="chapters"><summary>Jump to a chapter <span style="color:var(--dim);font-weight:500">(24 chapters)</span></summary><ol><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=0s" data-t="0"><time>00:00</time><span>Welcome and plan for the day</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=560s" data-t="560"><time>09:20</time><span>Fedimint Observer: federations in numbers</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=633s" data-t="633"><time>10:33</time><span>Recap: digital cash that keeps secrets</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=838s" data-t="838"><time>13:58</time><span>Blind signatures, step by step</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=1182s" data-t="1182"><time>19:42</time><span>Recap: do not trust just one mint</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=1504s" data-t="1504"><time>25:04</time><span>Minting and melting over Lightning</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=1690s" data-t="1690"><time>28:10</time><span>Who are the guardians?</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=2019s" data-t="2019"><time>33:39</time><span>Making a payment</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=2057s" data-t="2057"><time>34:17</time><span>A key nobody holds in full</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=2180s" data-t="2180"><time>36:20</time><span>Alice pays Bob</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=2590s" data-t="2590"><time>43:10</time><span>Why you sign a note, not share its key</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=2670s" data-t="2670"><time>44:30</time><span>Agreeing on what happens first</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=2922s" data-t="2922"><time>48:42</time><span>Live demo: who claims the ecash?</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=3189s" data-t="3189"><time>53:09</time><span>All or nothing payments</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=3262s" data-t="3262"><time>54:22</time><span>When guardians fail</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=3322s" data-t="3322"><time>55:22</time><span>Two layers of protection</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=3617s" data-t="3617"><time>1:00:17</time><span>Bob gets paid over Lightning</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=3852s" data-t="3852"><time>1:04:12</time><span>For developers: inside fedimint-server</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=3954s" data-t="3954"><time>1:05:54</time><span>Three things to remember</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=3998s" data-t="3998"><time>1:06:38</time><span>Start contributing this week</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=4100s" data-t="4100"><time>1:08:20</time><span>Quiz time</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=4151s" data-t="4151"><time>1:09:11</time><span>Hal Finney and Bitcoin banks</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=4688s" data-t="4688"><time>1:18:08</time><span>Q&A: how to join or run a federation</span></a></li><li><a href="https://www.youtube.com/watch?v=s-1SPNssFcQ&amp;t=5463s" data-t="5463"><time>1:31:03</time><span>How guardians get verified</span></a></li></ol></details>
+    <div class="prose">
+      <div class="tldr">
+        <p class="eyebrow">TL;DR</p>
+        <ul>
+          <li>A Fedimint federation of 10 needs <strong>7 guardians to agree</strong>. Up to 3 can fail or cheat and your money is still fine.</li>
+          <li>An ecash note is only data, so it can be copied. The receiver <strong>swaps it right away</strong>, and the guardians agree on who came first.</li>
+          <li>Safety comes in two forms: many guardians inside one federation, and your sats <strong>spread over several federations</strong>.</li>
+          <li>You can run a guardian on a home box and earn fees. Obi&rsquo;s point: <strong>paid guardians are more reliable</strong> than volunteers.</li>
+        </ul>
+      </div>
+
+      <section class="todo" id="todo" data-todo="2026-12-29-privacy-track-fedimint-part-2"><p class="eyebrow">Try it before next time<span data-todo-count>0 / 4</span></p><label><input type="checkbox" data-i="0"><span>Download <a href="https://www.fedi.xyz" target="_blank" rel="noopener">Fedi</a>, join a federation and send a few sats of ecash to a friend.</span></label><label><input type="checkbox" data-i="1"><span>Open the <a href="https://observer.fedimint.org" target="_blank" rel="noopener">Fedimint Observer</a> and pick a federation. How many guardians does it have, and are they all online?</span></label><label><input type="checkbox" data-i="2"><span>Have an Umbrel or Start9 at home? Read what it takes to be a guardian on <a href="https://manifold.fedi.xyz" target="_blank" rel="noopener">Manifold</a>.</span></label><label><input type="checkbox" data-i="3"><span>Write down one thing that confused you in the app, and turn it into an issue or a docs fix.</span></label><p class="todo-msg" role="status" aria-live="polite"></p></section>
+      <script>(function(){var r=document.getElementById('todo'),K='co-todo-'+r.dataset.todo,S={};try{S=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+      var bs=r.querySelectorAll('input'),c=r.querySelector('[data-todo-count]'),m=r.querySelector('.todo-msg');
+      function draw(){var n=0;bs.forEach(function(b){b.checked=!!S[b.dataset.i];b.parentNode.classList.toggle('on',b.checked);if(b.checked)n++;});c.textContent=n+' / '+bs.length;m.textContent=n==bs.length?'All done. See you next time.':'';document.dispatchEvent(new CustomEvent('co-todo',{detail:{done:n,total:bs.length}}));}
+      bs.forEach(function(b){b.addEventListener('change',function(){S[b.dataset.i]=b.checked?1:0;try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}draw();});});draw();})();</script>
+
+      <style>
+      .w7-new{margin:8px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--band)}
+      .w7-new p.eyebrow{margin:0 0 10px}
+      .w7-new ol{margin:0;padding-left:20px}
+      .w7-new li{margin:0 0 8px;line-height:1.5}
+      .w7-tbl-wrap{overflow-x:auto;margin:8px 0 34px;border:1px solid var(--line);border-radius:16px}
+      .w7-tbl{width:100%;border-collapse:collapse;font-size:15px}
+      .w7-tbl th,.w7-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.06);line-height:1.45}
+      .w7-tbl thead th{border-top:0;color:var(--dim);font:700 12px/1.3 "Plus Jakarta Sans",monospace;letter-spacing:.08em;text-transform:uppercase}
+      .w7-tbl td:first-child{color:var(--text);font-weight:700}
+      .w7-fact{margin:8px 0 34px;padding:18px 20px;border-radius:16px;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.07)}
+      .w7-fact p.eyebrow{margin:0 0 10px;color:#e0c25a}
+      .w7-fact ul{margin:0;padding-left:20px}
+      .w7-fact li{margin:0 0 10px;line-height:1.5}
+      .w7-fact li b{color:var(--text)}
+      .w7-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 34px}
+      .w7-words div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.5;color:var(--muted)}
+      .w7-words b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+      @media (max-width:700px){.w7-words{grid-template-columns:1fr}.w7-tbl{font-size:13.5px}.w7-tbl th,.w7-tbl td{padding:10px 8px}}
+      </style>
+      <div class="w7-new">
+        <p class="eyebrow">New here? Read this first</p>
+        <ol>
+          <li><strong>Ecash is digital cash.</strong> A mint takes your bitcoin and gives you signed notes. You pay by passing the notes on.</li>
+          <li><strong>Fedimint replaces the single mint with a group of guardians.</strong> <a href="/session-notes/2026-12-15-privacy-track-fedimint">Part 1</a> explained why. This time we looked inside.</li>
+          <li><strong>Fedi</strong> is the app many people use to hold and send this ecash.</li>
+        </ol>
+      </div>
+
+      <h2>Highlights</h2>
+      <p class="part"><b>1</b>Ten guardians, one key that nobody holds</p>
+      <p><strong><a href="https://x.com/Razor_gh" target="_blank" rel="noopener">Razor</a> started with the setup.</strong> Before a federation can do anything, its guardians run a protocol together, called distributed key generation. Each one ends up with a share of a key. One share alone is useless. Enough shares together can sign ecash, move the bitcoin or decrypt a message. The full key never sits on one computer.</p>
+      <div class="w7-tbl-wrap"><table class="w7-tbl">
+        <thead><tr><th>In a federation of 10</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Up to 3 are offline or dishonest</td><td>Nothing. Payments keep working.</td></tr>
+          <tr><td>4 or more go offline</td><td>The federation stops until enough of them come back.</td></tr>
+          <tr><td>7 work together against you</td><td>They can move the bitcoin. This is the rug pull.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>So how does a rug pull work?</strong> That was the first question from the group. The bitcoin sits on-chain behind a 7-of-10 lock. Seven guardians would have to find each other, agree and send it to their own address. That is why it matters that guardians live in different places and don&rsquo;t know each other.</p>
+
+      <p class="part"><b>2</b>Alice pays Bob: what stops a double spend?</p>
+      <p>An ecash note is only data. Alice could copy it and send it to a thousand people. So Bob&rsquo;s wallet doesn&rsquo;t wait: it swaps the note right away.</p>
+      <div class="viz" role="figure" aria-label="How an ecash payment is settled">
+        <p class="eyebrow">One payment, four steps</p>
+        <div class="flow">
+          <div class="flow-step">Alice sends<small>the note, as plain data</small></div><span class="flow-hop">chat, QR <i>&rarr;</i></span>
+          <div class="flow-step">Bob signs<small>with the key inside the note</small></div><span class="flow-hop">request <i>&rarr;</i></span>
+          <div class="flow-step">Guardians agree<small>who came first, old note burned</small></div><span class="flow-hop">reissue <i>&rarr;</i></span>
+          <div class="flow-step">Bob holds<small>a fresh note only he knows</small></div>
+        </div>
+        <p class="viz-fix"><b>It works like spending a UTXO.</b> Bob doesn&rsquo;t show the guardians the note&rsquo;s private key. He proves he has it with a signature, so no guardian can grab the note for themselves.</p>
+      </div>
+      <p><strong>&ldquo;First&rdquo; is the hard part.</strong> If Alice sends the same note to Bob and to Eve, each could reach a different guardian. Bitcoin puts payments in order with proof of work. Fedimint guardians use a consensus protocol called AlephBFT: they all write to one shared log, and the first valid spend in that log wins.</p>
+
+      <p class="part"><b>3</b>We tried it live</p>
+      <p><strong>keypleb pasted ecash worth one dollar into the chat.</strong> Someone claimed it in seconds. The Fedi app then asked the sender to confirm &ldquo;I have sent the payment&rdquo;, because a wallet can&rsquo;t know what you do with a piece of text after you copy it. On the other side the payment still showed as pending, so the group sent a second one and compared screens. Good lesson: ecash in a chat belongs to whoever claims it first.</p>
+
+      <p class="part"><b>4</b>Two ways to be safe: redundancy and compartments</p>
+      <div class="viz" role="figure" aria-label="Redundancy and compartmentalization compared">
+        <p class="eyebrow">Same goal, different failure</p>
+        <div class="q-grid">
+          <div class="q"><b>Redundancy</b><span>Inside one federation. Some guardians fail and you lose nothing. Like a second copy of your seed phrase.</span></div>
+          <div class="q"><b>Compartments</b><span>Across several federations. One fails and you lose only that part. Like not carrying your life savings in your wallet.</span></div>
+        </div>
+        <p class="viz-fix"><b>Use both.</b> With your ecash split evenly over 5 federations, one bad federation costs you 20%, not everything.</p>
+      </div>
+
+      <p class="part"><b>5</b>Lightning in, without trusting the gateway</p>
+      <p>Fedimint holds on-chain bitcoin, so it needs a <strong>gateway</strong> to receive Lightning. Who moves first? If Bob goes first, the gateway could keep his money. If the gateway goes first, Bob could. The answer is a contract inside the federation: the payment&rsquo;s secret is locked there, and the guardians release it only when the gateway has put in the ecash for Bob. The newer version of this design is called LNv2.</p>
+
+      <p class="part"><b>6</b>Why would anyone run a guardian?</p>
+      <p><strong>keypleb said the main reason is belief:</strong> privacy and freedom are worth defending. <a href="https://x.com/obi" target="_blank" rel="noopener">Obi Nwosu</a> of <a href="https://www.fedi.xyz" target="_blank" rel="noopener">Fedi</a> joined for the last part and gave the other half of the answer. Some people will always do it for free. But if a guardian earns fees, they fix a problem in minutes, not days, and that makes everyone&rsquo;s money safer.</p>
+      <blockquote class="quote"><p>&ldquo;The backbone of Bitcoin is only maintained by people who have a sustainable setup.&rdquo;</p><cite><a href="https://x.com/obi" target="_blank" rel="noopener">Obi Nwosu</a>, Fedi</cite></blockquote>
+      <blockquote class="quote"><p>&ldquo;We&rsquo;re monetizing trust.&rdquo;</p><cite><a href="https://x.com/obi" target="_blank" rel="noopener">Obi Nwosu</a>, on paying guardians</cite></blockquote>
+      <div class="viz" role="figure" aria-label="How to go from user to guardian">
+        <p class="eyebrow">From user to guardian</p>
+        <div class="layers">
+          <div class="layer top"><strong>1. Use it</strong><p>Join a federation in the Fedi app and send a few sats.</p><span>Today</span></div>
+          <div class="layer"><strong>2. Start one</strong><p>Set up a federation with <a href="https://manifold.fedi.xyz" target="_blank" rel="noopener">Manifold</a>, with your own guardians or verified ones.</p><span>Federation ambassador</span></div>
+          <div class="layer"><strong>3. Guard one</strong><p>Run a guardian on an Umbrel or Start9 box. Plan to keep it on for years.</p><span>Guardian &middot; earns fees</span></div>
+        </div>
+        <p class="viz-fix"><b>How do you know a guardian is real?</b> Fedi&rsquo;s field team checks people with a track record in the community and gives them a privacy-preserving badge. You can see that a guardian is verified and roughly where in the world they are, but not who they are.</p>
+      </div>
+
+      <p class="part"><b>7</b>The Bitcoin banks from 2010</p>
+      <p>While the quiz loaded, keypleb brought up an old forum thread. On 30 December 2010 Hal Finney wrote that <a href="https://bitcointalk.org/index.php?topic=2500.msg34211#msg34211" target="_blank" rel="noopener">Bitcoin-backed banks would issue their own digital cash</a>, because the blockchain can&rsquo;t carry every payment in the world. Sixteen years later you can run a small part of one on a box at home.</p>
+
+      <h2>Fact check</h2>
+      <div class="w7-fact">
+        <p class="eyebrow">Small fixes to what was said live</p>
+        <ul>
+          <li><b>Which signatures?</b> Razor was right to doubt RSA. Fedimint uses threshold blind BLS signatures on the BLS12-381 curve (<a href="https://docs.fedimint.org/crypto/index.html" target="_blank" rel="noopener">Fedimint docs</a>).</li>
+          <li><b>The Bitcoin banks post</b> is a public forum post by Hal Finney, not one of Satoshi&rsquo;s emails.</li>
+          <li><b>Post-quantum signatures</b> were called 10 to 20 times bigger. It depends on the scheme: the smallest SHRINCS signature is 324 bytes, about 5 times a Schnorr signature. Its backup mode needs several thousand bytes (<a href="https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/" target="_blank" rel="noopener">Blockstream</a>).</li>
+        </ul>
+      </div>
+
+      <h2>Key takeaways</h2>
+      <p><strong>1. A federation is not trustless.</strong> It spreads the trust, so one bad guardian can&rsquo;t hurt you.</p>
+      <p><strong>2. Claim ecash quickly.</strong> A note is only yours after your wallet has swapped it.</p>
+      <p><strong>3. Spread your sats</strong> over more than one federation.</p>
+      <p><strong>4. Paid guardians are better guardians.</strong> Fees are what keep the box online in a hard year.</p>
+      <p><strong>5. You don&rsquo;t need to be a cryptographer to help.</strong> Use a wallet, note what confuses you, then improve the docs or open a PR.</p>
+
+      <h2>Word bank</h2>
+      <div class="w7-words">
+        <div><b>Guardian</b>A person who runs one of the servers of a federation.</div>
+        <div><b>Threshold signature</b>A signature that needs enough people, for example 7 of 10.</div>
+        <div><b>Blind signature</b>The signer signs without seeing what is inside, so it can&rsquo;t recognise the note later.</div>
+        <div><b>AlephBFT</b>The protocol guardians use to agree on the order of requests.</div>
+        <div><b>Gateway</b>A service that connects a federation to Lightning.</div>
+        <div><b>Rug pull</b>When the people holding the money run away with it.</div>
+      </div>
+      <p>Missed part 1? Start with <a href="/session-notes/2026-12-15-privacy-track-fedimint">ecash, guardians and community custody</a>, or see <a href="/privacy-track">the whole Privacy Track</a>, from <a href="/session-notes/2026-10-06-privacy-track">PayJoin</a> to <a href="/session-notes/2026-11-17-privacy-track-silent-payments">Silent Payments</a>.</p>
+
+      <section class="qz" data-quiz="2026-12-29-privacy-track-fedimint-part-2" aria-label="Test yourself">
+        <script type="application/json">[{"q": "A federation has 10 guardians. How many can go offline before payments stop?", "o": ["1", "3", "6"], "a": 1, "w": "7 of 10 must agree, so 3 can be missing. With a 4th one gone, the federation waits."}, {"q": "Alice sends the same ecash note to Bob and Eve. Who gets the money?", "o": ["Whoever has the bigger wallet", "The first valid spend the guardians agree on", "Both"], "a": 1, "w": "The guardians agree on one order of requests. The first spend counts and the second is refused."}, {"q": "What does Bob send the guardians to claim a note?", "o": ["A signature made with the note's key", "The note's private key", "His ID"], "a": 0, "w": "A signature proves he holds the key, so no guardian can take the note."}, {"q": "You split your ecash evenly over 5 federations and one runs away. What do you lose?", "o": ["Everything", "20%", "Nothing"], "a": 1, "w": "That is what compartments do: the damage stays in one place."}]</script>
+        <div class="qz-head"><p class="eyebrow">Test yourself</p><span class="qz-best"></span></div>
+        <div class="qz-play"><div class="qz-bar"><i></i></div><p class="qz-n"></p><h3 class="qz-q"></h3><div class="qz-opts"></div><p class="qz-why" hidden></p><button type="button" class="button small qz-next" hidden>Next question</button></div>
+        <div class="qz-done" hidden><p class="qz-score"></p><p class="qz-msg"></p><div class="cta-row"><button type="button" class="ghost small qz-again">Play again</button><a class="ghost small qz-x" href="#" target="_blank" rel="noopener">Post my score on X</a><a class="ghost small" href="/session-notes#passport">See my passport</a></div></div>
+      </section>
+      <script src="/assets/session-notes/quiz.js?v=20261112b" defer></script>
+      <h2>Resources shared</h2>
+      <h3>Reading</h3>
+      <ul>
+        <li><a href="https://docs.fedimint.org/crypto/index.html" target="_blank" rel="noopener">Fedimint cryptography</a>, Fedimint: Blind signatures, shared keys and threshold decryption, for when you want the maths</li>
+        <li><a href="https://fedimint.org/guardians/how-federations-work" target="_blank" rel="noopener">How federations work</a>, Fedimint: Guardians, consensus and modules on one page</li>
+        <li><a href="https://bitcointalk.org/index.php?topic=2500.msg34211#msg34211" target="_blank" rel="noopener">Bitcoin-backed banks (30 December 2010)</a>, Hal Finney: The forum post keypleb brought up on the call</li>
+        <li><a href="https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/" target="_blank" rel="noopener">SHRINCS: 324-byte post-quantum signatures</a>, Blockstream Research, 2025: The scheme that came up when we talked about block space</li>
+      </ul>
+      <h3>Tools</h3>
+      <ul>
+        <li><a href="https://observer.fedimint.org" target="_blank" rel="noopener">Fedimint Observer</a>, Fedimint community: See live federations, their guardians and how much bitcoin they hold</li>
+        <li><a href="https://manifold.fedi.xyz" target="_blank" rel="noopener">Manifold</a>, Fedi: Start a federation, or become a verified guardian</li>
+        <li><a href="https://apps.umbrel.com/app/manifold-fedimint-guardian" target="_blank" rel="noopener">Manifold Fedimint Guardian</a>, Fedi: The Umbrel app for running guardian seats. Keep it updated: a security update came out on 25 December 2026</li>
+        <li><a href="https://github.com/fedimint/fedimint" target="_blank" rel="noopener">Fedimint source code</a>, Fedimint: Try a wallet first, then pick a small issue or a docs fix</li>
+      </ul>
+      <h3>Wallets</h3>
+      <ul>
+        <li><a href="https://www.fedi.xyz" target="_blank" rel="noopener">Fedi</a>, Fedi: The app we used to send ecash live</li>
+      </ul>
+      <h3>Code Orange</h3>
+      <ul>
+        <li><a href="/session-notes/2026-12-15-privacy-track-fedimint">Part 1: ecash, guardians and community custody</a>, Code Orange: Start here if ecash is new to you</li>
+        <li><a href="/privacy-track">Privacy Track</a>, Code Orange: PayJoin, Silent Payments and ecash, live on Discord</li>
+      </ul>
+      <p>Also on the call: Code Orange plans to run its own test federation soon. Fedi now has voice and video calls, and you can send sats inside a private chat. Alex asked what else blind signatures could be used for, which is a good topic for a small tool or a future session.</p>
+      <p><strong>Our guides on this:</strong> <a href="/articles/fedimint-explained-by-its-builders">Fedimint Explained by Its Builders: Ecash and Guardians</a> &middot; <a href="/articles/fedimint-for-the-debanked">Fedimint for the Debanked: Private Money, Shared Custody</a> &middot; <a href="/articles/how-chain-analysis-finds-your-change">How Chain Analysis Finds Your Change (and How to Hide It)</a> &middot; <a href="/articles/what-is-payjoin">What Is PayJoin? How It Works and Which Wallets Support It</a></p>
+      <p><a href="/resources">Browse every resource from every session &rarr;</a></p>
+    </div>
+    <aside class="next-card nx" data-next data-match="privacy track">
+      <div class="nx-head"><p class="eyebrow">Come to the next one</p><div data-next-static><h3>Privacy Track, first session of 2027</h3><p>Tuesday 12 January, 3pm UTC+8 on Discord. Before that: Decoding Bitcoin on Monday 4 January, 7pm UTC+8, and the Self Custody Workshop on Friday 8 January, 3pm UTC+8.</p></div>
+        <div data-next-live hidden><h3>Up next at Code Orange</h3><ol class="nx-list" data-next-list></ol></div></div>
+      <div class="nx-side">
+        <div class="cta-row"><a class="button small" href="https://calendar.google.com/calendar/r?cid=466de2be7431d78be2049f96f5fd31f9b06b5a9cd94f909ba3182b18442ed499%40group.calendar.google.com" target="_blank" rel="noopener">Add all sessions to my calendar</a><a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+        <form class="nx-form" action="https://assets.mailerlite.com/jsonp/2133495/forms/201289376620086972/subscribe" method="post"><label for="nx-email">Or get the week's sessions by email</label><div><input type="email" id="nx-email" name="fields[email]" placeholder="you@example.com" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="ghost small" type="submit">Subscribe</button></div></form>
+        <p class="nx-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </aside>
+    <script src="/assets/session-notes/next.js?v=20261112b" defer></script>
+    <div class="share-row"><strong>Share these notes:</strong><a href="https://x.com/intent/post?text=How%20ten%20guardians%20run%20a%20Bitcoin%20bank%3A%20shared%20keys%2C%20double%20spends%2C%20Lightning%20gateways%20and%20live%20ecash.%20Privacy%20Track%20notes%20with%20%40fedibtc%20from%20%40CodeOrangeDevs&amp;url=https%3A%2F%2Fcodeorange.dev%2Fsession-notes%2F2026-12-29-privacy-track-fedimint-part-2" target="_blank" rel="noopener">Post on X</a><button type="button" data-copy="https://codeorange.dev/session-notes/2026-12-29-privacy-track-fedimint-part-2">Copy link</button></div>
+    <div class="rp" aria-hidden="true"></div><script>(function(){var b=document.querySelector('.rp');if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%';}addEventListener('scroll',u,{passive:true});u();})();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Link copied';});});});
+(function(){var v=document.getElementById('video');if(!v)return;function play(t){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&start='+(t||0)+'" title="Session recording" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}v.querySelector('button').addEventListener('click',function(){play(0);});document.querySelectorAll('.chapters a[data-t]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();play(a.dataset.t);v.scrollIntoView({behavior:'smooth',block:'center'});});});})();</script>
+    <script src="/assets/session-notes/passport.js?v=20261201a" data-slug="2026-12-29-privacy-track-fedimint-part-2" data-total="26"></script>
+    <p style="margin:18px 0 0"><a class="pill orange" href="/session-notes/privacy-track" style="text-decoration:none">&#9776; Privacy Track playlist: all 6 sessions &rarr;</a></p><nav class="more-notes" aria-label="More session notes"><a class="older" href="/session-notes/2026-12-28-decoding-bitcoin-week-7"><small>&larr; Earlier session</small>Decoding Bitcoin: Week 7: Script on the stack, P2SH and a live 2-of-3 multisig</a></nav>
+    <p class="source-box">These notes are also on GitHub: <a href="https://github.com/code-orange-dev/session-notes/blob/main/2026/2026-12-29-privacy-track-fedimint-part-2.md" target="_blank" rel="noopener">code-orange-dev/session-notes</a>. Free to share and reuse (CC0).</p>
+  </article>
+  <section class="section-inner final-cta">
+  <p class="eyebrow">Bitcoin Only</p>
+  <h2>Ready to become a Bitcoin builder?</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Start with Decoding Bitcoin, our free study cohort on Discord. Mondays 7pm WITA, join anytime. Sign-up takes 30 seconds.</p>
+  <div class="cta-row" style="justify-content:center"><a class="button" href="/decoding-bitcoin#signup">Join the free Decoding Bitcoin cohort</a><a class="ghost" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Join Discord</a></div>
+  <p data-until="2027-01-01T00:00:00+08:00" style="margin:18px 0 0;color:var(--muted)">Already coding? <a href="/boss" style="color:var(--orange)">Apply for the BOSS Challenge 2027</a>, free, by 31 Dec.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-media">
+    <video data-lazy-video data-src="/assets/co-footer-720.mp4" poster="/assets/co-footer-poster.webp" autoplay muted loop playsinline preload="none"></video>
+    <div class="footer-media-copy">
+      <p class="eyebrow">Scenes from the school</p>
+      <h2>Real workshops. Real devices. Real Bitcoin builders.</h2>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <img src="/assets/logo-v3-wordmark.svg" alt="Code Orange Dev School" style="height:58px;width:auto;margin-bottom:18px">
+      <p style="color:var(--dim);max-width:420px;line-height:1.7">Code Orange Dev School trains Bitcoin developers, node runners, and technical community leaders through practical education and open-source contribution.</p>
+      <p><a href="mailto:hello@codeorange.dev">hello@codeorange.dev</a></p>
+      <div class="cta-row" style="gap:10px;justify-content:flex-start">
+        <a class="ghost small" href="https://x.com/CodeOrangeDevs" target="_blank" rel="noopener">X</a>
+        <a class="ghost small" href="https://www.instagram.com/codeorangedevs" target="_blank" rel="noopener">Instagram</a>
+        <a class="ghost small" href="https://njump.me/npub1gxqyeea3xspkd68mxlxsvvk3gdzdd555u504ynwpdj0ghg503mvq2gydt0" target="_blank" rel="noopener">Nostr</a>
+        <a class="ghost small" href="https://discord.gg/ZtvA79paWa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div>
+      <div class="link-list">
+        <strong>School</strong>
+        <a href="/about">About</a>
+        <a href="/community">Community</a>
+        <a href="/fellowships">Fellowships</a>
+        <a href="/calendar">Calendar</a>
+        <a href="https://geyser.fund/project/codeorangedevschool" target="_blank" rel="noopener">Support on Geyser</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

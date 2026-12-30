@@ -1,0 +1,317 @@
+{
+  "slug": "2026-12-29-privacy-track-fedimint-part-2",
+  "date": "2026-12-29",
+  "series": "Privacy Track",
+  "title": "Inside Fedimint: guardians, double spends and Bitcoin banks",
+  "image_title": "Inside Fedimint:|run a Bitcoin bank",
+  "host": "Razor, with Fedi",
+  "tag": "Privacy",
+  "hero_photo": "/assets/hero/privacy-roundtable.webp",
+  "summary": "Part two of our Fedimint sessions with Fedi. Razor opened the box: how ten guardians share one key, how they stop a double spend, how Lightning gets in, and what a rug pull would take. We sent real ecash in the chat, and Obi Nwosu of Fedi explained why guardians should be paid and how to become one.",
+  "share_text": "How ten guardians run a Bitcoin bank: shared keys, double spends, Lightning gateways and live ecash. Privacy Track notes with @fedibtc from @CodeOrangeDevs",
+  "minutes": 7,
+  "duration": "about 93 min",
+  "tldr": [
+    "A Fedimint federation of 10 needs <strong>7 guardians to agree</strong>. Up to 3 can fail or cheat and your money is still fine.",
+    "An ecash note is only data, so it can be copied. The receiver <strong>swaps it right away</strong>, and the guardians agree on who came first.",
+    "Safety comes in two forms: many guardians inside one federation, and your sats <strong>spread over several federations</strong>.",
+    "You can run a guardian on a home box and earn fees. Obi&rsquo;s point: <strong>paid guardians are more reliable</strong> than volunteers."
+  ],
+  "chapters": [
+    [
+      0,
+      "Welcome and plan for the day"
+    ],
+    [
+      560,
+      "Fedimint Observer: federations in numbers"
+    ],
+    [
+      633,
+      "Recap: digital cash that keeps secrets"
+    ],
+    [
+      838,
+      "Blind signatures, step by step"
+    ],
+    [
+      1182,
+      "Recap: do not trust just one mint"
+    ],
+    [
+      1504,
+      "Minting and melting over Lightning"
+    ],
+    [
+      1690,
+      "Who are the guardians?"
+    ],
+    [
+      2019,
+      "Making a payment"
+    ],
+    [
+      2057,
+      "A key nobody holds in full"
+    ],
+    [
+      2180,
+      "Alice pays Bob"
+    ],
+    [
+      2590,
+      "Why you sign a note, not share its key"
+    ],
+    [
+      2670,
+      "Agreeing on what happens first"
+    ],
+    [
+      2922,
+      "Live demo: who claims the ecash?"
+    ],
+    [
+      3189,
+      "All or nothing payments"
+    ],
+    [
+      3262,
+      "When guardians fail"
+    ],
+    [
+      3322,
+      "Two layers of protection"
+    ],
+    [
+      3617,
+      "Bob gets paid over Lightning"
+    ],
+    [
+      3852,
+      "For developers: inside fedimint-server"
+    ],
+    [
+      3954,
+      "Three things to remember"
+    ],
+    [
+      3998,
+      "Start contributing this week"
+    ],
+    [
+      4100,
+      "Quiz time"
+    ],
+    [
+      4151,
+      "Hal Finney and Bitcoin banks"
+    ],
+    [
+      4688,
+      "Q&A: how to join or run a federation"
+    ],
+    [
+      5463,
+      "How guardians get verified"
+    ]
+  ],
+  "todo": {
+    "title": "Try it before next time",
+    "items": [
+      "Download <a href=\"https://www.fedi.xyz\" target=\"_blank\" rel=\"noopener\">Fedi</a>, join a federation and send a few sats of ecash to a friend.",
+      "Open the <a href=\"https://observer.fedimint.org\" target=\"_blank\" rel=\"noopener\">Fedimint Observer</a> and pick a federation. How many guardians does it have, and are they all online?",
+      "Have an Umbrel or Start9 at home? Read what it takes to be a guardian on <a href=\"https://manifold.fedi.xyz\" target=\"_blank\" rel=\"noopener\">Manifold</a>.",
+      "Write down one thing that confused you in the app, and turn it into an issue or a docs fix."
+    ]
+  },
+  "next": {
+    "title": "Privacy Track, first session of 2027",
+    "when": "Tuesday 12 January, 3pm UTC+8 on Discord. Before that: Decoding Bitcoin on Monday 4 January, 7pm UTC+8, and the Self Custody Workshop on Friday 8 January, 3pm UTC+8."
+  },
+  "resources": [
+    {
+      "group": "Reading",
+      "topic": "Ecash",
+      "title": "Fedimint cryptography",
+      "url": "https://docs.fedimint.org/crypto/index.html",
+      "by": "Fedimint",
+      "note": "Blind signatures, shared keys and threshold decryption, for when you want the maths"
+    },
+    {
+      "group": "Reading",
+      "topic": "Ecash",
+      "title": "How federations work",
+      "url": "https://fedimint.org/guardians/how-federations-work",
+      "by": "Fedimint",
+      "note": "Guardians, consensus and modules on one page"
+    },
+    {
+      "group": "Reading",
+      "topic": "Ecash",
+      "title": "Bitcoin-backed banks (30 December 2010)",
+      "url": "https://bitcointalk.org/index.php?topic=2500.msg34211#msg34211",
+      "by": "Hal Finney",
+      "note": "The forum post keypleb brought up on the call"
+    },
+    {
+      "group": "Reading",
+      "topic": "Privacy",
+      "title": "SHRINCS: 324-byte post-quantum signatures",
+      "url": "https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/",
+      "by": "Blockstream Research, 2025",
+      "note": "The scheme that came up when we talked about block space"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Fedimint Observer",
+      "url": "https://observer.fedimint.org",
+      "by": "Fedimint community",
+      "note": "See live federations, their guardians and how much bitcoin they hold"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Manifold",
+      "url": "https://manifold.fedi.xyz",
+      "by": "Fedi",
+      "note": "Start a federation, or become a verified guardian"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Manifold Fedimint Guardian",
+      "url": "https://apps.umbrel.com/app/manifold-fedimint-guardian",
+      "by": "Fedi",
+      "note": "The Umbrel app for running guardian seats. Keep it updated: a security update came out on 25 December 2026"
+    },
+    {
+      "group": "Tools",
+      "topic": "Ecash",
+      "title": "Fedimint source code",
+      "url": "https://github.com/fedimint/fedimint",
+      "by": "Fedimint",
+      "note": "Try a wallet first, then pick a small issue or a docs fix"
+    },
+    {
+      "group": "Wallets",
+      "topic": "Ecash",
+      "title": "Fedi",
+      "url": "https://www.fedi.xyz",
+      "by": "Fedi",
+      "note": "The app we used to send ecash live"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Part 1: ecash, guardians and community custody",
+      "url": "/session-notes/2026-12-15-privacy-track-fedimint",
+      "by": "Code Orange",
+      "note": "Start here if ecash is new to you"
+    },
+    {
+      "group": "Code Orange",
+      "topic": "Code Orange",
+      "title": "Privacy Track",
+      "url": "/privacy-track",
+      "by": "Code Orange",
+      "note": "PayJoin, Silent Payments and ecash, live on Discord"
+    }
+  ],
+  "ideas": "Also on the call: Code Orange plans to run its own test federation soon. Fedi now has voice and video calls, and you can send sats inside a private chat. Alex asked what else blind signatures could be used for, which is a good topic for a small tool or a future session.",
+  "host_html": "Hosted by <a href=\"https://x.com/Razor_gh\" target=\"_blank\" rel=\"noopener\" title=\"Razor on X\">Razor</a>, with <a href=\"https://www.fedi.xyz\" target=\"_blank\" rel=\"noopener\">Fedi</a>",
+  "seo_title": "How Fedimint Works: Guardians, Ecash &amp; Double Spends",
+  "seo_description": "How a Fedimint federation works inside: shared keys, double spends, AlephBFT, Lightning gateways, rug pulls and how to run a guardian, with Fedi.",
+  "keywords": [
+    "Fedimint",
+    "Fedi",
+    "ecash",
+    "Fedimint guardian",
+    "federation",
+    "threshold signatures",
+    "blind signatures",
+    "AlephBFT",
+    "double spend",
+    "Lightning gateway",
+    "Manifold",
+    "Bitcoin banks",
+    "Bitcoin privacy"
+  ],
+  "about": [
+    [
+      "Fedimint",
+      "https://fedimint.org"
+    ],
+    [
+      "Fedi",
+      "https://www.fedi.xyz"
+    ],
+    [
+      "Ecash",
+      "https://en.wikipedia.org/wiki/Ecash"
+    ],
+    [
+      "Blind signature",
+      "https://en.wikipedia.org/wiki/Blind_signature"
+    ]
+  ],
+  "people": [
+    {
+      "name": "Obi Nwosu",
+      "role": "Fedi",
+      "links": [
+        "https://x.com/obi"
+      ]
+    },
+    {
+      "name": "Razor",
+      "role": "Privacy Track host, Code Orange",
+      "links": [
+        "https://x.com/Razor_gh"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A federation has 10 guardians. How many can go offline before payments stop?",
+      "o": [
+        "1",
+        "3",
+        "6"
+      ],
+      "a": 1,
+      "w": "7 of 10 must agree, so 3 can be missing. With a 4th one gone, the federation waits."
+    },
+    {
+      "q": "Alice sends the same ecash note to Bob and Eve. Who gets the money?",
+      "o": [
+        "Whoever has the bigger wallet",
+        "The first valid spend the guardians agree on",
+        "Both"
+      ],
+      "a": 1,
+      "w": "The guardians agree on one order of requests. The first spend counts and the second is refused."
+    },
+    {
+      "q": "What does Bob send the guardians to claim a note?",
+      "o": [
+        "A signature made with the note's key",
+        "The note's private key",
+        "His ID"
+      ],
+      "a": 0,
+      "w": "A signature proves he holds the key, so no guardian can take the note."
+    },
+    {
+      "q": "You split your ecash evenly over 5 federations and one runs away. What do you lose?",
+      "o": [
+        "Everything",
+        "20%",
+        "Nothing"
+      ],
+      "a": 1,
+      "w": "That is what compartments do: the damage stays in one place."
+    }
+  ],
+  "video": "s-1SPNssFcQ"
+}
